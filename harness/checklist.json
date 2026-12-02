@@ -1,0 +1,34 @@
+{
+  "stages": ["hook", "intuition", "bridge", "formal", "predict", "transfer"],
+  "minPredictChallenges": 2,
+  "minDistinctTerms": 3,
+  "minTermNodes": 4,
+  "minPrinciplesOnHome": 6,
+  "concepts": [
+    {
+      "id": "bayes",
+      "href": "concepts/bayes/",
+      "title": "When a yes is still probably no"
+    },
+    {
+      "id": "fourier",
+      "href": "concepts/fourier/",
+      "title": "Circles that add up to a wave"
+    },
+    {
+      "id": "eigenvectors",
+      "href": "concepts/eigenvectors/",
+      "title": "Arrows a transform will not turn"
+    },
+    {
+      "id": "derivative",
+      "href": "concepts/derivative/",
+      "title": "Steepness, and the area that brings you back"
+    },
+    {
+      "id": "central-limit",
+      "href": "concepts/central-limit/",
+      "title": "Averages forget the shape you started with"
+    }
+  ]
+}

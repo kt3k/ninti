@@ -1,0 +1,22 @@
+{
+  "name": "ninti",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A cognitive harness for interactive mathematical explainers.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test tools/math.test.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "verify": "node tools/check.mjs && node --test tools/math.test.mjs && node tools/smoke.mjs"
+  },
+  "devDependencies": {
+    "node-html-parser": "^7.0.1",
+    "puppeteer-core": "^24.15.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ninti — mathematics you can touch before you name</title>
+  <meta name="description" content="Ninti is a harness for interactive pages that teach mathematics the way understanding actually forms: a picture you can change, then the symbols for what you just saw.">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/ninti.css">
+</head>
+<body data-ninti="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
+          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
+          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Ninti
+      </a>
+      <p class="topbar-note">A harness for mathematical understanding</p>
+      <a class="topbar-link" href="harness/guide.html">Read the harness</a>
+    </header>
+
+    <main id="main">
+      <header class="page-intro">
+        <p class="kicker">Interactive mathematics</p>
+        <h1 class="hero">See the idea before the symbol.</h1>
+        <p class="lede">Ninti is a small studio of interactive explainers, and the harness those explainers are built with. Each page starts with something you can move. The notation arrives only to name what the picture has already shown you.</p>
+      </header>
+
+      <h2 class="section-label">How a page thinks</h2>
+      <ol class="principles">
+        <li data-principle="concrete">
+          <span class="num">01</span>
+          <div>
+            <h2>Concrete before symbolic</h2>
+            <p>The hook is a count, a circle, an arrow, a zoom, or a draw. Bayes opens on a hundred people. The formula is a later name for regions of that same grid.</p>
+          </div>
+        </li>
+        <li data-principle="segment">
+          <span class="num">02</span>
+          <div>
+            <h2>One new load at a time</h2>
+            <p>Six stages, and one of them is on screen. Controls appear when the story is ready for them. Intrinsic difficulty stays. Decorative difficulty goes.</p>
+          </div>
+        </li>
+        <li data-principle="manipulate">
+          <span class="num">03</span>
+          <div>
+            <h2>Direct manipulation</h2>
+            <p>Drag the arrow, the spectrum bar, the window, the population. The picture answers on the next frame. Every gesture is reversible, and a slider sits beside the drag for the keyboard.</p>
+          </div>
+        </li>
+        <li data-principle="dual">
+          <span class="num">04</span>
+          <div>
+            <h2>Picture and symbol, locked together</h2>
+            <p>Hover a term in the equation and the matching part of the figure steps forward. The two representations are one object seen twice, not two lessons glued side by side.</p>
+          </div>
+        </li>
+        <li data-principle="predict">
+          <span class="num">05</span>
+          <div>
+            <h2>Predict, then look</h2>
+            <p>A guess is locked in before the revealing case is shown. Being wrong is part of the page. The explanation names the feature you can now point at.</p>
+          </div>
+        </li>
+        <li data-principle="object">
+          <span class="num">06</span>
+          <div>
+            <h2>One object, carried through</h2>
+            <p>The instrument stays put while the narration changes. You do not abandon the grid to meet the theorem. The theorem is the grid, counted.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h2 class="section-label">The explainers</h2>
+      <div class="toc">
+        <a href="concepts/bayes/">
+          <svg class="toc-fig" viewBox="0 0 92 72" aria-hidden="true">
+            <rect width="92" height="72" rx="10" fill="#efe8da"/>
+            <g fill="#0e6d72">
+              <circle cx="18" cy="22" r="5"/><circle cx="34" cy="22" r="5"/><circle cx="50" cy="22" r="5"/>
+              <circle cx="18" cy="38" r="5"/>
+            </g>
+            <g fill="none" stroke="#c4baa8" stroke-width="1.6">
+              <circle cx="34" cy="38" r="5"/><circle cx="50" cy="38" r="5"/><circle cx="66" cy="22" r="5"/>
+              <circle cx="66" cy="38" r="5"/><circle cx="18" cy="54" r="5"/><circle cx="34" cy="54" r="5"/>
+            </g>
+            <circle cx="50" cy="54" r="5" fill="#b8431f"/>
+            <circle cx="66" cy="54" r="5" fill="#b8431f"/>
+          </svg>
+          <div>
+            <p class="kicker">Probability</p>
+            <h2>When a yes is still probably no</h2>
+            <p>Bayes' theorem as a crowd of one hundred. True flags and false alarms, counted before they are named.</p>
+          </div>
+          <span class="area">Bayes</span>
+        </a>
+        <a href="concepts/fourier/">
+          <svg class="toc-fig" viewBox="0 0 92 72" aria-hidden="true">
+            <rect width="92" height="72" rx="10" fill="#efe8da"/>
+            <circle cx="28" cy="36" r="14" fill="none" stroke="#8d8478" stroke-width="1.4"/>
+            <circle cx="36" cy="28" r="7" fill="none" stroke="#0e6d72" stroke-width="1.6"/>
+            <path d="M48 40 C56 40 56 22 64 22 S80 40 84 28" fill="none" stroke="#1d1a16" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="39" cy="23" r="2.2" fill="#b8431f"/>
+          </svg>
+          <div>
+            <p class="kicker">Analysis</p>
+            <h2>Circles that add up to a wave</h2>
+            <p>Fourier series drawn as epicycles. Drag the spectrum. Square, triangle, saw, and a bright fifth.</p>
+          </div>
+          <span class="area">Fourier</span>
+        </a>
+        <a href="concepts/eigenvectors/">
+          <svg class="toc-fig" viewBox="0 0 92 72" aria-hidden="true">
+            <rect width="92" height="72" rx="10" fill="#efe8da"/>
+            <ellipse cx="46" cy="38" rx="22" ry="12" transform="rotate(-28 46 38)" fill="none" stroke="#6b4c7a" stroke-width="1.5"/>
+            <path d="M46 38 L70 30" stroke="#1d1a16" stroke-width="2" stroke-linecap="round"/>
+            <path d="M46 38 L62 46" stroke="#b8431f" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 52 L74 24" stroke="#7a560c" stroke-width="1.2" stroke-dasharray="3 3"/>
+          </svg>
+          <div>
+            <p class="kicker">Linear algebra</p>
+            <h2>Arrows a transform will not turn</h2>
+            <p>A 2D sandbox for eigenvectors. Drag until the image lies on the original, or discover that a turn has no such arrow.</p>
+          </div>
+          <span class="area">Eigen</span>
+        </a>
+        <a href="concepts/derivative/">
+          <svg class="toc-fig" viewBox="0 0 92 72" aria-hidden="true">
+            <rect width="92" height="72" rx="10" fill="#efe8da"/>
+            <path d="M12 50 C28 50 30 18 46 22 S70 58 82 28" fill="none" stroke="#1d1a16" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="62" cy="16" r="10" fill="none" stroke="#0e6d72" stroke-width="1.4"/>
+            <path d="M54 18 L70 14" stroke="#b8431f" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <p class="kicker">Calculus</p>
+            <h2>Steepness, and the area that brings you back</h2>
+            <p>Local linearity, then the fundamental theorem. Shrink a window until the trail is straight. Shade the derivative and recover the change in height.</p>
+          </div>
+          <span class="area">Calculus</span>
+        </a>
+        <a href="concepts/central-limit/">
+          <svg class="toc-fig" viewBox="0 0 92 72" aria-hidden="true">
+            <rect width="92" height="72" rx="10" fill="#efe8da"/>
+            <g fill="#1a7c82">
+              <rect x="14" y="40" width="6" height="16"/><rect x="22" y="30" width="6" height="26"/>
+              <rect x="30" y="36" width="6" height="20"/><rect x="54" y="28" width="6" height="28"/>
+              <rect x="62" y="22" width="6" height="34"/><rect x="70" y="34" width="6" height="22"/>
+            </g>
+            <path d="M40 48 C46 48 48 18 58 18 S74 48 80 48" fill="none" stroke="#6b4c7a" stroke-width="1.7"/>
+          </svg>
+          <div>
+            <p class="kicker">Statistics</p>
+            <h2>Averages forget the shape you started with</h2>
+            <p>The central limit theorem, sampled live. Paint a population, average it, and watch a bell whose width tracks one over square root n.</p>
+          </div>
+          <span class="area">Limit</span>
+        </a>
+      </div>
+
+      <h2 class="section-label">For people building the next one</h2>
+      <p class="lede">The harness is the design system, the stage runtime, the math helpers, the rubric, and the checker that refuses a page which skips the hook or the prediction. Static files only. Any host that can serve a folder can serve Ninti, including GitHub Pages.</p>
+      <p><a class="btn btn-ink" href="harness/guide.html">Open the harness guide</a></p>
+    </main>
+
+    <footer class="footer">
+      <p>Type is Fraunces, Source Sans 3, and JetBrains Mono, used under the SIL Open Font License. Pages keep no data.</p>
+      <p><a href="harness/guide.html">Harness guide</a> · <a href="harness/SPEC.md">Specification</a> · <a href="harness/RUBRIC.md">Rubric</a></p>
+    </footer>
+  </div>
+</body>
+</html>
