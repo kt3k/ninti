@@ -57,6 +57,14 @@ npm run verify
 
 Chrome needs to be installed for the smoke test. The unit tests and the structural check need only Node 20 or newer.
 
+## Deploy
+
+Pushes to `main` publish the site through GitHub Actions. The workflow is `.github/workflows/pages.yml`, and it can also be run by hand from the Actions tab.
+
+Ninti has no compile step. The job copies the public files — `index.html`, `assets/`, `concepts/`, `harness/`, `templates/`, and `LICENSE` — into a staging directory, adds `.nojekyll`, and deploys that directory. Relative paths are unchanged, so the pages work at a domain root and under a project path such as `https://kt3k.github.io/ninti/`. Development files stay in the repository only: `tools/`, the tests, `package.json`, and `node_modules`.
+
+The first time, set Pages to build from GitHub Actions under Settings → Pages → Build and deployment → Source.
+
 ## Fonts
 
 Fraunces, Source Sans 3, and JetBrains Mono are shipped as Latin subset WOFF2 files under `assets/fonts/`. Each family is used under the SIL Open Font License. The license texts sit next to the files.
