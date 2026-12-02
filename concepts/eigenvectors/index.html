@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eigenvectors — Ninti</title>
+  <meta name="description" content="Drag arrows through a 2D linear transformation and find the directions that only stretch.">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/ninti.css">
+</head>
+<body data-ninti="concept" data-concept="eigenvectors" data-area="linear-algebra">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
+          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
+          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Ninti
+      </a>
+      <p class="topbar-note">Find the arrow that only stretches.</p>
+      <a class="topbar-link" href="../../harness/guide.html">Harness</a>
+    </header>
+    <main id="main">
+      <header class="page-intro">
+        <p class="kicker">Eigenvectors · Linear algebra</p>
+        <h1>Arrows a transform will not turn</h1>
+        <p class="lede">Most arrows change direction when a linear transform hits them. A few only get longer, shorter, or flipped. Those directions are the whole idea.</p>
+      </header>
+      <div class="shell">
+        <div class="narrative">
+          <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
+            <p class="stage-count" data-stage-count>Stage 1 of 6</p>
+            <div class="tablist" role="tablist" aria-label="Stages">
+              <button class="stage-tab" type="button" role="tab" id="tab-hook" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Drag an arrow</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-intuition" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">The still ones</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-bridge" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">The names</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-formal" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">The definition</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-predict" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Predict</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-transfer" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">A new matrix</button>
+            </div>
+          </nav>
+
+          <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
+            <h2 id="hook-title">Drag until the red arrow lies on the black one</h2>
+            <p>The black arrow is yours. The red arrow is where this transform sends it. The pale grid is the plane before the rule. This opening transform only stretches: vertical gaps widen, horizontal gaps tighten, and the lines stay upright. A shear or a turn, later, will slant them.</p>
+            <p>Turn your arrow. Most of the time a gap opens between black and red. That gap is a twist. Hunt for a direction where the twist disappears and red only changes length.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
+            <h2 id="intuition-title">The guides are the directions that survive</h2>
+            <p>The dashed lines are the directions that do not twist, computed for this matrix. On a pure stretch they are the axes. On a shear there is only one. On a quarter turn there are none: every arrow moves, and the readout never reaches zero.</p>
+            <p>Length is a distraction. Slide your arrow in or out along a guide and the twist stays zero. Direction is the property. The stretch factor along that direction is the number that comes with it.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
+            <h2 id="bridge-title">One sentence, three parts</h2>
+            <p>Hover the matrix, the arrow, or the stretch number. Each one is already on the canvas.</p>
+            <div class="eq" role="group" aria-label="A v equals lambda v.">
+              <button type="button" class="term t-blue" data-term="matrix" aria-label="The matrix">A</button>
+              <button type="button" class="term t-ink" data-term="vector" aria-label="The eigenvector">v</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-accent" data-term="lambda" aria-label="The eigenvalue">λ</button>
+              <button type="button" class="term t-ink" data-term="vector" aria-label="The same eigenvector">v</button>
+            </div>
+            <p>A is the transform. v is a direction the transform refuses to turn. λ is how much that direction stretches. A negative λ flips the arrow and stretches by the absolute value.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
+            <h2 id="formal-title">A nonzero arrow that stays on its own line</h2>
+            <p>A nonzero vector v is an eigenvector of A, with eigenvalue λ, when A v = λ v. For a 2×2 matrix the eigenvalues solve λ² − (trace) λ + (determinant) = 0. The discriminant is what you feel when you drag:</p>
+            <div class="eq" role="group" aria-label="Lambda squared minus trace lambda plus determinant equals zero.">
+              <span>λ² − (trace) λ + (det) = 0</span>
+            </div>
+            <p>A positive discriminant gives two real directions. Zero gives one. A negative discriminant, as in a rotation, gives none on this real plane. The determinant, shown in the readout, is the factor by which areas scale. A negative determinant flips orientation: the plane turns over.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
+            <h2 id="predict-title">Guess the special directions</h2>
+
+            <form class="predict" data-predict data-predict-id="axes" data-answer="axes" data-correct="Yes. A pure horizontal and vertical stretch leaves the axes on themselves." data-incorrect="This matrix multiplies x by 2 and y by 1/2. The axes stay put. Diagonals swing toward the stronger axis.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-axes">The matrix stretches horizontally by 2 and vertically by 1/2. Its eigenvectors are…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-axes">
+                <label><input type="radio" name="axes" value="axes"> the horizontal and vertical axes</label>
+                <label><input type="radio" name="axes" value="diag"> the two diagonals</label>
+                <label><input type="radio" name="axes" value="none"> nowhere — every arrow turns</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Show the stretch</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>Drag onto an axis and the twist meter hits zero. Off-axis, the stronger direction wins and the arrow turns toward it.</p>
+            </form>
+
+            <form class="predict" data-predict data-predict-id="rotate" data-answer="none" data-correct="Yes. A quarter turn moves every direction. There is no real eigenvector." data-incorrect="Watch the twist meter on the quarter turn. It never reaches zero, in any direction.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-rotate">A rotation by 90°. How many real eigenvectors?</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-rotate">
+                <label><input type="radio" name="rotate" value="none"> none — every arrow turns</label>
+                <label><input type="radio" name="rotate" value="one"> one</label>
+                <label><input type="radio" name="rotate" value="all"> every direction</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Show the turn</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>The characteristic polynomial still has roots, and they are complex. On this real plane you simply never find an arrow that stays on its line.</p>
+            </form>
+
+            <form class="predict" data-predict data-predict-id="double" data-answer="same" data-correct="Yes. Directions stay. Stretch numbers double, because 2(Av) = (2λ)v." data-incorrect="Doubling every entry doubles the output of every arrow. Directions that did not twist still do not. The stretch numbers double.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-double">Double every entry of a matrix. Its eigenvectors and eigenvalues…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-double">
+                <label><input type="radio" name="double" value="same"> eigenvectors stay, eigenvalues double</label>
+                <label><input type="radio" name="double" value="both"> both double</label>
+                <label><input type="radio" name="double" value="swap"> eigenvectors double, eigenvalues stay</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Double the stretch</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>The stretch by 2 and by 1/2 becomes a stretch by 4 and by 1. Same axes. New eigenvalues. The guides do not move.</p>
+            </form>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
+            <h2 id="transfer-title">Try a matrix that flips one axis</h2>
+            <p>The saddle preset stretches one axis and flips the other. One eigenvalue is positive, one is negative. The negative one is still an eigenvector: the arrow stays on its line and points the other way.</p>
+            <p>Then try Shear. Everything slides, and a single horizontal line holds. A transform does not owe you two directions.</p>
+          </section>
+
+          <div class="stage-actions">
+            <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
+            <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
+          </div>
+        </div>
+
+        <div class="instrument" id="instrument">
+          <div class="instrument-head">
+            <h2 class="instrument-title">The plane</h2>
+            <p class="prompt" id="prompt">Drag the black arrow until the twist vanishes.</p>
+          </div>
+          <div class="canvas-frame is-drag">
+            <canvas id="plane" role="img" aria-label="A 2D linear transform. Drag the black arrow. The red arrow is its image."></canvas>
+          </div>
+          <ul class="legend">
+            <li><span class="swatch" style="--swatch:#1d1a16"></span> Your arrow</li>
+            <li><span class="swatch" style="--swatch:#b8431f"></span> Where it goes</li>
+            <li data-reveal="intuition" hidden><span class="swatch" style="--swatch:#7a560c"></span> Directions that do not twist</li>
+          </ul>
+          <div class="eq" role="group" data-reveal="bridge" hidden aria-label="A v equals lambda v.">
+            <button type="button" class="term t-blue" data-term="matrix" aria-label="Matrix">A</button>
+            <button type="button" class="term t-ink" data-term="vector" aria-label="Vector">v</button>
+            <span class="op">=</span>
+            <button type="button" class="term t-accent" data-term="lambda" aria-label="Lambda">λ</button>
+            <button type="button" class="term t-ink" data-term="vector" aria-label="Vector again">v</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item" id="twist-card"><span>Twist</span><strong id="twist-read">—</strong></div>
+            <div class="readout-item"><span>Stretch along it</span><strong id="scale-read">—</strong></div>
+            <div class="readout-item" data-reveal="intuition" hidden><span>Eigenvalues</span><strong id="lambda-read">—</strong></div>
+            <div class="readout-item" data-reveal="formal" hidden><span>Determinant</span><strong id="det-read">—</strong></div>
+          </div>
+          <p class="detail" id="matrix-label">Matrix</p>
+          <div class="matrix-view" id="matrix-view" aria-hidden="true"></div>
+          <div class="controls">
+            <label class="slider">
+              <span class="slider-row"><span>Arrow direction</span><output for="angle">38°</output></span>
+              <input id="angle" type="range" min="0" max="359" step="1" value="38">
+            </label>
+            <div class="seg" role="group" aria-label="Preset matrix" data-reveal="intuition" hidden>
+              <button type="button" data-matrix="2,0,0,0.5" aria-pressed="true">Stretch</button>
+              <button type="button" data-matrix="1,0.85,0,1" aria-pressed="false">Shear</button>
+              <button type="button" data-matrix="0,-1,1,0" aria-pressed="false">Turn 90°</button>
+              <button type="button" data-matrix="0,1,1,0" aria-pressed="false">Reflect</button>
+              <button type="button" data-matrix="1.5,0,0,-0.8" aria-pressed="false">Saddle</button>
+              <button type="button" data-matrix="1.6,0.7,0.7,1.1" aria-pressed="false">Tilt</button>
+            </div>
+            <label class="slider" data-reveal="intuition" hidden>
+              <span class="slider-row"><span>a · top left</span><output for="a">2</output></span>
+              <input id="a" type="range" min="-2" max="4" step="0.05" value="2">
+            </label>
+            <label class="slider" data-reveal="intuition" hidden>
+              <span class="slider-row"><span>b · top right</span><output for="b">0</output></span>
+              <input id="b" type="range" min="-2" max="4" step="0.05" value="0">
+            </label>
+            <label class="slider" data-reveal="intuition" hidden>
+              <span class="slider-row"><span>c · bottom left</span><output for="c">0</output></span>
+              <input id="c" type="range" min="-2" max="4" step="0.05" value="0">
+            </label>
+            <label class="slider" data-reveal="intuition" hidden>
+              <span class="slider-row"><span>d · bottom right</span><output for="d">0.5</output></span>
+              <input id="d" type="range" min="-2" max="4" step="0.05" value="0.5">
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>Real eigenpairs of a 2×2 matrix, drawn as directions that a linear transform does not rotate. Nothing is stored.</p>
+      <p><a href="../../index.html">All explainers</a> · <a href="../../harness/guide.html">Design harness</a></p>
+    </footer>
+  </div>
+  <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>
+  <noscript><style>[data-stage]{display:block !important}</style></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

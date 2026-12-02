@@ -1,0 +1,351 @@
+/**
+ * Ninti runtime.
+ * Stages, term linking, predict-then-reveal, canvas sizing, and accessible sliders.
+ * Pages call start(setup). This file does not touch the DOM until start() runs.
+ */
+
+export const STAGES = ["hook", "intuition", "bridge", "formal", "predict", "transfer"];
+
+export const ink = {
+  paper: "#f3efe4",
+  paper2: "#e7e1d2",
+  ink: "#1d1a16",
+  soft: "#5c564e",
+  line: "#d4ccbc",
+  accent: "#b8431f",
+  accentDeep: "#8e3014",
+  teal: "#0e6d72",
+  blue: "#1d4e89",
+  green: "#2c6b45",
+  gold: "#7a560c",
+  violet: "#6b4c7a",
+  white: "#fffaf4",
+};
+
+export function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+export function fmt(n, digits = 2) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+  const v = Object.is(Number(n), -0) ? 0 : Number(n);
+  if (v !== 0 && Math.abs(v) < 10 ** -(digits + 1)) return "0";
+  return v.toLocaleString("en-US", {
+    maximumFractionDigits: digits,
+    minimumFractionDigits: 0,
+  });
+}
+
+export function fmtPct(n, digits = 1) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+  return `${fmt(Number(n) * 100, digits)}%`;
+}
+
+export function stageOrder() {
+  return STAGES.slice();
+}
+
+export function currentStage() {
+  return document.documentElement.dataset.stage || STAGES[0];
+}
+
+export function stageReached(name) {
+  const cur = STAGES.indexOf(currentStage());
+  const need = STAGES.indexOf(name);
+  if (cur < 0 || need < 0) return false;
+  return cur >= need;
+}
+
+let hot = null;
+const hotListeners = new Set();
+
+export function hotTerm() {
+  return hot;
+}
+
+export function onHotTerm(fn) {
+  hotListeners.add(fn);
+  return () => hotListeners.delete(fn);
+}
+
+function paintHot() {
+  const root = document.documentElement;
+  if (hot) root.dataset.hotTerm = hot;
+  else delete root.dataset.hotTerm;
+  root.classList.toggle("has-hot-term", Boolean(hot));
+  document.querySelectorAll("[data-term]").forEach((el) => {
+    const on = Boolean(hot) && el.dataset.term === hot;
+    el.classList.toggle("is-hot", on);
+    if (el.tagName === "BUTTON") el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  for (const fn of hotListeners) fn(hot);
+}
+
+function setHot(term) {
+  const next = term || null;
+  if (hot === next) return;
+  hot = next;
+  paintHot();
+}
+
+export function initSync(scope = document) {
+  scope.addEventListener("pointerover", (event) => {
+    const el = event.target.closest?.("[data-term]");
+    if (!el || !scope.contains(el)) return;
+    setHot(el.dataset.term);
+  });
+  scope.addEventListener("pointerout", (event) => {
+    const el = event.target.closest?.("[data-term]");
+    if (!el) return;
+    const next = event.relatedTarget?.closest?.("[data-term]");
+    if (next && next.dataset.term === el.dataset.term) return;
+    setHot(null);
+  });
+  scope.addEventListener("focusin", (event) => {
+    const el = event.target.closest?.("[data-term]");
+    if (el) setHot(el.dataset.term);
+  });
+  scope.addEventListener("focusout", () => {
+    requestAnimationFrame(() => {
+      const active = document.activeElement?.closest?.("[data-term]");
+      if (!active) setHot(null);
+    });
+  });
+  scope.querySelectorAll("button[data-term]").forEach((el) => {
+    if (!el.hasAttribute("aria-pressed")) el.setAttribute("aria-pressed", "false");
+  });
+}
+
+let liveTimer = 0;
+
+export function announce(message) {
+  const live = document.querySelector("[data-live]");
+  if (!live || !message) return;
+  window.clearTimeout(liveTimer);
+  live.textContent = "";
+  liveTimer = window.setTimeout(() => {
+    live.textContent = message;
+  }, 40);
+}
+
+export function initPredict(scope = document) {
+  scope.querySelectorAll("[data-predict]").forEach((form) => {
+    const answer = form.dataset.answer;
+    const feedback = form.querySelector("[data-feedback]");
+    const explain = form.querySelector("[data-explain]");
+    const apply = form.querySelector("[data-apply]");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const chosen = form.querySelector("input[type=radio]:checked");
+      if (!chosen) {
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.dataset.state = "need";
+          feedback.textContent = "Choose a guess first. A wrong guess still teaches; skipping does not.";
+        }
+        return;
+      }
+      const correct = chosen.value === answer;
+      form.dataset.resolved = correct ? "correct" : "incorrect";
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.dataset.state = correct ? "correct" : "incorrect";
+        feedback.textContent = correct
+          ? form.dataset.correct || "Yes. That matches the picture."
+          : form.dataset.incorrect || "Not quite. Look again at the picture, then read why.";
+      }
+      if (explain) explain.hidden = false;
+      if (apply) apply.hidden = false;
+      form.dispatchEvent(
+        new CustomEvent("ninti:predict", {
+          bubbles: true,
+          detail: {
+            id: form.dataset.predictId || "",
+            correct,
+            value: chosen.value,
+          },
+        }),
+      );
+      announce(feedback?.textContent || "");
+    });
+    apply?.addEventListener("click", () => {
+      form.dispatchEvent(
+        new CustomEvent("ninti:apply", {
+          bubbles: true,
+          detail: { id: form.dataset.predictId || "" },
+        }),
+      );
+    });
+  });
+}
+
+function showStage(id, { user, writeHash = true }) {
+  if (!STAGES.includes(id)) id = STAGES[0];
+  const doc = document;
+  doc.documentElement.dataset.stage = id;
+  const index = STAGES.indexOf(id);
+  doc.querySelectorAll("[data-stage]").forEach((panel) => {
+    panel.hidden = panel.dataset.stage !== id;
+  });
+  doc.querySelectorAll("[data-stage-tab]").forEach((tab) => {
+    const on = tab.dataset.stageTab === id;
+    tab.setAttribute("aria-selected", on ? "true" : "false");
+    tab.tabIndex = on ? 0 : -1;
+  });
+  doc.querySelectorAll("[data-reveal]").forEach((el) => {
+    const need = STAGES.indexOf(el.dataset.reveal);
+    el.hidden = need === -1 || need > index;
+  });
+  const prev = doc.querySelector("[data-stage-prev]");
+  const next = doc.querySelector("[data-stage-next]");
+  if (prev) prev.hidden = index === 0;
+  if (next) {
+    next.hidden = false;
+    next.textContent = index === STAGES.length - 1 ? "Back to the start" : "Next stage";
+  }
+  const count = doc.querySelector("[data-stage-count]");
+  if (count) count.textContent = `Stage ${index + 1} of ${STAGES.length}`;
+  const hash = `#${id}`;
+  if (writeHash && location.hash !== hash) history.replaceState(null, "", hash);
+  window.dispatchEvent(
+    new CustomEvent("ninti:stage", { detail: { id, index, user: Boolean(user) } }),
+  );
+  if (user) {
+    const heading = doc.querySelector(`[data-stage="${id}"] h2`);
+    const label = heading?.textContent?.trim() || id;
+    announce(`${count?.textContent || ""}. ${label}`);
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: false });
+    }
+  }
+}
+
+export function initPage() {
+  const tabs = [...document.querySelectorAll("[data-stage-tab]")];
+  const panels = [...document.querySelectorAll("[data-stage]")];
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => showStage(tab.dataset.stageTab, { user: true }));
+  });
+  document.querySelector("[data-stage-next]")?.addEventListener("click", () => {
+    const index = STAGES.indexOf(currentStage());
+    showStage(STAGES[(index + 1) % STAGES.length], { user: true });
+  });
+  document.querySelector("[data-stage-prev]")?.addEventListener("click", () => {
+    const index = STAGES.indexOf(currentStage());
+    if (index > 0) showStage(STAGES[index - 1], { user: true });
+  });
+  document.querySelector("[data-stage-nav]")?.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    const index = STAGES.indexOf(currentStage());
+    const dir = event.key === "ArrowRight" ? 1 : -1;
+    const next = (index + dir + STAGES.length) % STAGES.length;
+    event.preventDefault();
+    showStage(STAGES[next], { user: true });
+    document.querySelector(`[data-stage-tab="${STAGES[next]}"]`)?.focus();
+  });
+
+  initSync(document);
+  initPredict(document);
+  const fromHash = location.hash.replace("#", "");
+  const deepLink = STAGES.includes(fromHash);
+  showStage(deepLink ? fromHash : STAGES[0], { user: false, writeHash: deepLink });
+}
+
+/**
+ * Size a canvas to its CSS box and redraw on resize, stage changes, and font load.
+ * draw(ctx, { w, h, dpr }) uses CSS pixels. The transform already includes dpr.
+ */
+export function setupCanvas(canvas, draw) {
+  const ctx = canvas.getContext("2d");
+  let w = 2;
+  let h = 2;
+  let dpr = 1;
+  let framing = false;
+
+  const render = () => {
+    if (framing) return;
+    framing = true;
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    w = Math.max(2, rect.width);
+    h = Math.max(2, rect.height);
+    const bw = Math.max(2, Math.round(w * dpr));
+    const bh = Math.max(2, Math.round(h * dpr));
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(ctx, { w, h, dpr });
+    framing = false;
+  };
+
+  const observer = new ResizeObserver(() => render());
+  observer.observe(canvas);
+  window.addEventListener("ninti:stage", render);
+  window.addEventListener("ninti:redraw", render);
+  render();
+  return { redraw: render };
+}
+
+/**
+ * Bind a range input to its <output for="id">.
+ * Returns { value, set, input }. set() notifies onInput.
+ */
+export function bindRange(input, { format, onInput } = {}) {
+  const out = input.id ? document.querySelector(`output[for="${CSS.escape(input.id)}"]`) : null;
+  const apply = () => {
+    const value = Number(input.value);
+    if (out && format) out.textContent = format(value);
+    onInput?.(value);
+  };
+  input.addEventListener("input", apply);
+  apply();
+  return {
+    get value() {
+      return Number(input.value);
+    },
+    set(v) {
+      input.value = String(v);
+      apply();
+    },
+    input,
+  };
+}
+
+/** dt is seconds, capped. The callback does not run while the tab is hidden. */
+export function frameLoop(fn) {
+  let raf = 0;
+  let alive = true;
+  let last = performance.now();
+  const tick = (now) => {
+    if (!alive) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!document.hidden) fn(dt, now);
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  return () => {
+    alive = false;
+    cancelAnimationFrame(raf);
+  };
+}
+
+export function start(setup) {
+  const run = () => {
+    setup();
+    initPage();
+    document.fonts?.ready?.then(() => {
+      window.dispatchEvent(new CustomEvent("ninti:redraw"));
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run, { once: true });
+  } else {
+    run();
+  }
+}

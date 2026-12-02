@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The central limit theorem — Ninti</title>
+  <meta name="description" content="Sample averages from a distribution you can reshape, and watch them form a bell whose width shrinks like one over square root n.">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/ninti.css">
+</head>
+<body data-ninti="concept" data-concept="central-limit" data-area="statistics">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
+          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
+          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Ninti
+      </a>
+      <p class="topbar-note">One draw keeps the shape. An average forgets it.</p>
+      <a class="topbar-link" href="../../harness/guide.html">Harness</a>
+    </header>
+    <main id="main">
+      <header class="page-intro">
+        <p class="kicker">The central limit theorem · Statistics</p>
+        <h1>Averages forget the shape you started with</h1>
+        <p class="lede">A lopsided population stays lopsided, one draw at a time. Average a handful of draws and the histogram of those averages becomes a bell, centered on the population mean, and thinner as the handful grows.</p>
+      </header>
+      <div class="shell">
+        <div class="narrative">
+          <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
+            <p class="stage-count" data-stage-count>Stage 1 of 6</p>
+            <div class="tablist" role="tablist" aria-label="Stages">
+              <button class="stage-tab" type="button" role="tab" id="tab-hook" data-stage-tab="hook" aria-controls="hook" aria-selected="true">One draw</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-intuition" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Average a handful</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-bridge" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">The names</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-formal" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">The theorem</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-predict" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Predict</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-transfer" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">A factory</button>
+            </div>
+          </nav>
+
+          <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
+            <h2 id="hook-title">One draw copies the population</h2>
+            <p>The top shape is the population: sixteen possible scores, some more common than others. It is two humps, not a bell. Draw one. The dot lands in a tall place more often than a short one, and the histogram of single draws rebuilds the humps.</p>
+            <p>Drag a bar if you want a different population. The draws follow whatever shape you leave there. With sample size 1, nothing is being averaged, so nothing is being forgotten.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
+            <h2 id="intuition-title">Average a few, and watch them meet</h2>
+            <p>Raise the sample size. Draw one sample and watch the dots slide to their average. That average is one mark in the lower histogram. Draw 40, then 200. The humps of the population do not reappear. A pile forms in the middle.</p>
+            <p>The center of the pile is the population mean. The population can stay weird. The averages have a harder time staying weird, because a high draw and a low draw cancel inside a single sample.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
+            <h2 id="bridge-title">Width, center, and how many you averaged</h2>
+            <p>Hover a piece of the statement. The curve is the prediction. The histogram is the experiment.</p>
+            <div class="eq" role="group" aria-label="The sample average is approximately normal with mean mu and standard deviation sigma over square root n.">
+              <button type="button" class="term t-accent" data-term="average" aria-label="Sample average">X̄</button>
+              <span class="op">≈</span>
+              <span>Normal(</span>
+              <button type="button" class="term t-teal" data-term="mean" aria-label="Population mean">μ</button>
+              <span class="op">,</span>
+              <button type="button" class="term t-violet" data-term="width" aria-label="Standard error, sigma over square root n">σ/√n</button>
+              <span>)</span>
+            </div>
+            <p>
+              <button type="button" class="term t-gold" data-term="samplesize" aria-label="Sample size n">n</button>
+              is how many draws sit inside one average.
+              <button type="button" class="term t-teal" data-term="mean" aria-label="Mean">μ</button>
+              is the balance point of the population, and it does not move when n grows.
+              <button type="button" class="term t-violet" data-term="width" aria-label="Width">σ/√n</button>
+              is the width of the bell. The square root is why you have to quadruple the sample to halve the width.
+            </p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
+            <h2 id="formal-title">What the theorem actually claims</h2>
+            <p>Take independent draws from a population with mean μ and finite standard deviation σ. The average of n draws has a distribution that, as n grows, approaches a normal curve with mean μ and standard deviation σ/√n. The population does not have to be normal. It does have to have a finite spread. A single outrageous heavy tail can break that.</p>
+            <div class="eq" role="group" aria-label="Standard error equals sigma divided by the square root of n.">
+              <span>SE</span>
+              <span class="op">=</span>
+              <button type="button" class="term t-violet" data-term="width" aria-label="Standard error">σ/√n</button>
+            </div>
+            <p>The histogram is one experiment. The curve is the theorem. They agree more closely as you collect more averages. The law of large numbers is the center settling on μ. The central limit theorem is the shape becoming a bell whose width shrinks like one over square root n. They travel together, and they are not the same sentence.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
+            <h2 id="predict-title">Guess the pile before you grow it</h2>
+
+            <form class="predict" data-predict data-predict-id="narrow" data-answer="narrower" data-correct="Yes. More draws inside each average, a thinner pile. The center stays at the population mean." data-incorrect="Look at the predicted width as n grows. The square root in the denominator pulls the bell inward.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-narrow">You average more draws. The histogram of those averages gets…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-narrow">
+                <label><input type="radio" name="narrow" value="narrower"> narrower, bunching around the population mean</label>
+                <label><input type="radio" name="narrow" value="wider"> wider</label>
+                <label><input type="radio" name="narrow" value="same"> more like the original two-humped shape</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Grow the samples</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>Independent errors cancel. The standard deviation of the average is σ/√n, so a larger n is a thinner bell. The center is μ the whole time.</p>
+            </form>
+
+            <form class="predict" data-predict data-predict-id="skew" data-answer="bell" data-correct="Yes. Around n = 30 the averages are already close to a bell, even though each draw is skewed." data-incorrect="The population stays skewed. The histogram you are watching is made of averages. Those are allowed to look unlike their parents.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-skew">The population is strongly skewed. Around n = 30, the histogram of averages looks…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-skew">
+                <label><input type="radio" name="skew" value="bell"> approximately bell-shaped</label>
+                <label><input type="radio" name="skew" value="skewed"> just as skewed as the population</label>
+                <label><input type="radio" name="skew" value="flat"> flat</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Show a skewed population</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>Thirty is a classroom rule of thumb, not a law. A very skewed population needs more draws before the bell looks clean. The direction of the change is already clear at 30: the skew has washed out of the averages.</p>
+            </form>
+
+            <form class="predict" data-predict data-predict-id="quadruple" data-answer="half" data-correct="Yes. The square root of 4 is 2, and that 2 sits in the denominator. Quadruple n, halve the width." data-incorrect="Width follows 1/√n. Multiply n by 4 and the square root multiplies by 2, so the width is cut in half — not in four.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-quad">The sample size becomes four times larger. The theoretical width σ/√n…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-quad">
+                <label><input type="radio" name="quadruple" value="half"> halves</label>
+                <label><input type="radio" name="quadruple" value="quarter"> shrinks to a quarter</label>
+                <label><input type="radio" name="quadruple" value="double"> doubles</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Compare n and 4n</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>The readout prints both widths. Slide from 10 to 40 and the predicted curve should visibly halve. The histogram follows if you draw enough averages at each size.</p>
+            </form>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
+            <h2 id="transfer-title">A factory averages a skewed error</h2>
+            <p>Each measurement of a machining error is skewed: small errors are common, large ones are rare and positive. An inspector does not trust one measurement. They average 10, and they are considering averaging 40.</p>
+            <p>The average should already look roughly bell-shaped at 10, and the width at 40 should be half the width at 10. Set the factory population and compare the two widths in the readout. Then draw a pile at each sample size and see the histogram agree.</p>
+            <p><button type="button" class="btn" id="factory">Set up the factory</button></p>
+          </section>
+
+          <div class="stage-actions">
+            <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
+            <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
+          </div>
+        </div>
+
+        <div class="instrument" id="instrument">
+          <div class="instrument-head">
+            <h2 class="instrument-title">The sampling bench</h2>
+            <p class="prompt" id="prompt">Draw one. Sample size is 1.</p>
+          </div>
+          <div class="canvas-frame is-drag tall">
+            <canvas id="bench" role="img" aria-label="A two-humped population, a sample, and a histogram of averages."></canvas>
+          </div>
+          <p class="callout" id="callout">No averages yet. Draw one.</p>
+          <p class="detail" id="se-line" data-reveal="bridge" hidden></p>
+          <div class="eq" role="group" data-reveal="bridge" hidden aria-label="Sample average is approximately normal.">
+            <button type="button" class="term t-accent" data-term="average" aria-label="Average">X̄</button>
+            <span class="op">≈</span>
+            <span>Normal(</span>
+            <button type="button" class="term t-teal" data-term="mean" aria-label="Mean">μ</button>
+            <span class="op">,</span>
+            <button type="button" class="term t-violet" data-term="width" aria-label="Width">σ/√n</button>
+            <span>)</span>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><span>Population mean</span><strong id="mu-read">—</strong></div>
+            <div class="readout-item"><span>Population σ</span><strong id="sigma-read">—</strong></div>
+            <div class="readout-item"><span>Width σ/√n</span><strong id="se-read">—</strong></div>
+            <div class="readout-item" data-reveal="formal" hidden><span>Observed width</span><strong id="obs-read">—</strong></div>
+          </div>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Population shape">
+              <button type="button" data-pop="bimodal" aria-pressed="true">Two humps</button>
+              <button type="button" data-pop="skew" aria-pressed="false">Skewed</button>
+              <button type="button" data-pop="flat" aria-pressed="false">Flat</button>
+              <button type="button" data-pop="ends" aria-pressed="false">Piled at the ends</button>
+            </div>
+            <label class="slider">
+              <span class="slider-row"><span>Draws inside each average</span><output for="nsample">1</output></span>
+              <input id="nsample" type="range" min="1" max="40" step="1" value="1">
+            </label>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary" id="draw-one">Draw one sample</button>
+              <button type="button" class="btn" id="draw-many">Draw 40</button>
+              <button type="button" class="btn" id="clear-samples">Clear the pile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>Independent draws, finite variance, and the sampling distribution of the mean. Nothing is stored.</p>
+      <p><a href="../../index.html">All explainers</a> · <a href="../../harness/guide.html">Design harness</a></p>
+    </footer>
+  </div>
+  <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>
+  <noscript><style>[data-stage]{display:block !important}</style></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

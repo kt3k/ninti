@@ -1,0 +1,41 @@
+# Ninti rubric
+
+Score each row 0, 1, or 2. A concept page is ready when every row that the checker can see is a 2, no row is a 0, and the total is at least 28 of 34.
+
+The automated check covers the rows marked “check”. The others are a human or reviewing-agent judgment. A passing checker does not excuse a 0 on a judgment row.
+
+| # | Criterion | 0 | 1 | 2 | Check |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Hook before symbols | The first screen leads with notation | Notation is nearby but the picture is present | Hook and intuition contain no equation and no `data-term` | check |
+| 2 | Single instrument | The page swaps representations each stage | The instrument persists but the learner must relearn it | One object carries hook through transfer | judgment |
+| 3 | Segmenting | All controls and all stages are visible at once | Stages exist but every control is present on arrival | Later controls use `data-reveal` | check |
+| 4 | Direct manipulation | State changes only by typing numbers | Sliders exist, the picture lags or jumps | Drag or slider updates the figure on the next frame, and the action is reversible | judgment |
+| 5 | Accessible twin | The important state is mouse-only | A control exists but is unlabeled | Every continuous state has a labeled slider or button, with an output | check |
+| 6 | Linked representations | Symbols and figure are unrelated | Color matches, but hover does nothing | `data-term` on the equation and `onHotTerm` in the picture | check |
+| 7 | Not color alone | Meaning is color only | A legend exists, the figure still depends on hue | Shape, position, or text carries the distinction as well | judgment |
+| 8 | Prediction | No guess, or the answer is visible first | One guess, or the reason is missing | At least two committed guesses, each with feedback, a reason, and a way to show the case | check |
+| 9 | Formal honesty | The slogan is the theorem | The statement is right and missing a hypothesis | The statement matches a careful text, hypotheses included | judgment |
+| 10 | Transfer | The page ends on the definition | A new story is described and not interactive | The same instrument answers a new question | judgment |
+| 11 | Number agreement | The sentence and the figure use different values | They agree after a generous reading | The sentence uses the figure’s rounded values | judgment |
+| 12 | Extraneous load | The page explains the interface at length, or decorates for its own sake | A few redundant captions | Copy points at the next thing to notice and then stops | judgment |
+| 13 | Motion | Autoplay cannot be stopped, or reduced-motion is ignored | Playback exists with a stop control | Nothing plays until asked, and reduced motion refuses autoplay | judgment |
+| 14 | Accessibility floor | Missing labels, contrast failures, or keyboard traps | Minor gaps | Skip link, one h1, `lang`, viewport, button types, canvas name, live region, visible focus | check |
+| 15 | Static delivery | Requires a bundler or a server API | Mostly static with a remote asset | Relative local assets, ES modules, works on a static host | check |
+| 16 | Mathematical tests | The formula lives only in the page and is untested | A comment claims a check | Shared pure functions have tests for the cases the page teaches | check |
+| 17 | English | Another language appears in copy or comments | Mixed asides | English throughout, symbols used as mathematics | check |
+
+## How to score a judgment row
+
+Read the page in order, using only the controls the current stage has revealed. On the hook, say out loud what the picture is doing before you open the bridge. If you cannot, row 1 is not a 2 even when the checker is green.
+
+On predict, commit the wrong answer on purpose. The reason should make the right picture inevitable. If it only says the guess was wrong, row 8 is a 1.
+
+On transfer, change the nouns or the preset and answer the new question with the instrument. If you need a different diagram, row 10 is not a 2.
+
+## Pass line
+
+- No zeros.
+- Every “check” row is a 2. `npm run verify` is the evidence for those rows.
+- Total at least 28.
+
+A page at 28 with a 1 on formal honesty is not ready to teach. Raise that row before adding decoration.

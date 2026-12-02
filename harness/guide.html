@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The harness — Ninti</title>
+  <meta name="description" content="How Ninti pages are structured, and why: cognitive load, concreteness fading, dual coding, and prediction.">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/ninti.css">
+</head>
+<body data-ninti="guide">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
+          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
+          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Ninti
+      </a>
+      <p class="topbar-note">Design harness</p>
+      <a class="topbar-link" href="../index.html">All explainers</a>
+    </header>
+    <main id="main" class="doc">
+      <p class="kicker">For authors and agents</p>
+      <h1>Build a page the way understanding arrives</h1>
+      <p class="lede">This is the short guide. The contract lives in the repository as <a href="SPEC.md">SPEC.md</a>, the scores in <a href="RUBRIC.md">RUBRIC.md</a>, and the steps in <a href="AUTHORING.md">AUTHORING.md</a>.</p>
+
+      <h2>What a page is</h2>
+      <p>One mathematical idea. One instrument that stays on screen. Six stages of narration. The instrument is a canvas the learner can change. The narration tells them what to notice, then gives the change a name, then asks them to predict.</p>
+      <ol class="anatomy">
+        <li><span class="num">1</span><div><h2>Hook</h2><p>A concrete picture and one or two controls. No equation and no symbolic term. The learner should be able to say what they see in ordinary words.</p></div></li>
+        <li><span class="num">2</span><div><h2>Intuition</h2><p>The mechanism, still in words and in the picture. New controls may appear. The formal line stays hidden.</p></div></li>
+        <li><span class="num">3</span><div><h2>Bridge</h2><p>Symbols arrive as names for parts of the picture. Hovering a term highlights that part. Highlighting is the lesson, not a decoration.</p></div></li>
+        <li><span class="num">4</span><div><h2>Formal</h2><p>The definition or theorem, in a sentence a careful textbook would accept, still tied to the same instrument.</p></div></li>
+        <li><span class="num">5</span><div><h2>Predict</h2><p>At least two guesses, committed before the revealing configuration is applied. Feedback, then a reason, then a button that shows the case.</p></div></li>
+        <li><span class="num">6</span><div><h2>Transfer</h2><p>The same structure with different nouns, a different preset, or a new question. Understanding that only works on the example it was born in has not transferred.</p></div></li>
+      </ol>
+
+      <h2>Where the rules come from</h2>
+      <p>Sweller’s cognitive load theory: spend the learner’s effort on the idea (intrinsic and germane), and refuse effort spent on a confusing layout (extraneous). Mayer’s multimedia principles show up as segmenting, signaling, and keeping a word next to the picture it names. Bruner’s path from action to image to symbol, and concreteness fading after Fyfe, McNeil, Son, and Goldstone, are the six stages. Paivio’s dual coding is the linked term. Chi’s ICAP framework is why a prediction beats another paragraph. Shneiderman’s direct manipulation is why a drag beats a table of inputs. Gigerenzer’s natural frequencies are why Bayes is a crowd. The Web Content Accessibility Guidelines are why none of that is mouse-only, color-only, or motion-only.</p>
+
+      <h2>What the checker enforces</h2>
+      <p><code>npm run check</code> reads <a href="checklist.json">checklist.json</a> and refuses a concept page that skips a stage, puts an equation in the hook, ships a prediction whose answer is not one of the choices, leaves a canvas unlabeled, or forgets to connect symbols to the picture. <code>npm test</code> checks the mathematics. <code>npm run smoke</code> opens every public page in Chrome and fails on a console error, a blank canvas, a dead slider, or a prediction that does not resolve.</p>
+
+      <h2>Open an explainer</h2>
+      <ul>
+        <li><a href="../concepts/bayes/">When a yes is still probably no</a></li>
+        <li><a href="../concepts/fourier/">Circles that add up to a wave</a></li>
+        <li><a href="../concepts/eigenvectors/">Arrows a transform will not turn</a></li>
+        <li><a href="../concepts/derivative/">Steepness, and the area that brings you back</a></li>
+        <li><a href="../concepts/central-limit/">Averages forget the shape you started with</a></li>
+      </ul>
+    </main>
+    <footer class="footer">
+      <p><a href="../index.html">All explainers</a> · <a href="SPEC.md">Full specification</a></p>
+    </footer>
+  </div>
+</body>
+</html>

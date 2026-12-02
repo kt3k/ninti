@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derivatives and the fundamental theorem — Ninti</title>
+  <meta name="description" content="See local linearity become a derivative, then watch area under the derivative return the change in height.">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/ninti.css">
+</head>
+<body data-ninti="concept" data-concept="derivative" data-area="calculus">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
+          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
+          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Ninti
+      </a>
+      <p class="topbar-note">Zoom in. Then collect the area.</p>
+      <a class="topbar-link" href="../../harness/guide.html">Harness</a>
+    </header>
+    <main id="main">
+      <header class="page-intro">
+        <p class="kicker">Derivatives and the fundamental theorem · Calculus</p>
+        <h1>Steepness, and the area that brings you back</h1>
+        <p class="lede">A smooth trail looks straight once you zoom in far enough. How steep that straight piece is — that is a derivative. The area under steepness is how much height you gained.</p>
+      </header>
+      <div class="shell">
+        <div class="narrative">
+          <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
+            <p class="stage-count" data-stage-count>Stage 1 of 6</p>
+            <div class="tablist" role="tablist" aria-label="Stages">
+              <button class="stage-tab" type="button" role="tab" id="tab-hook" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Zoom in</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-intuition" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Collect steepness</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-bridge" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">The names</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-formal" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">Area brings you back</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-predict" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Predict</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-transfer" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Speed only</button>
+            </div>
+          </nav>
+
+          <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
+            <h2 id="hook-title">Shrink the window until the trail looks straight</h2>
+            <p>The curve is elevation along a trail. The two dots mark a short walk, and the line through them is the average steepness of that walk. The panel on the right shows only that walk, stretched to fill the frame.</p>
+            <p>Slide window width to the right. The walk gets shorter. Bends fall outside it. A smooth trail, seen closely enough, is a straight line. That straightness is the whole geometric content of a derivative.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
+            <h2 id="intuition-title">Keep the steepness as you walk</h2>
+            <p>Scrub along the trail. The lower graph records the steepness at the dot. Where the trail crests, steepness crosses zero. Where the trail is falling, steepness is negative.</p>
+            <p>The faint line on the main graph is the tangent: the line the shrinking window is falling onto. When the window is tight, the secant and the tangent agree.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
+            <h2 id="bridge-title">The quotient is the picture you have been using</h2>
+            <p>Hover the window, the slope, or the change. The same marks light up on the trail.</p>
+            <div class="eq" role="group" aria-label="The difference quotient, rise over window, approaches the derivative.">
+              <button type="button" class="term t-teal" data-term="slope" aria-label="Derivative, the local steepness">f′(a)</button>
+              <span class="op">≈</span>
+              <span class="frac">
+                <span class="num">
+                  <button type="button" class="term t-accent" data-term="change" aria-label="Change in height across the window">f(a+h) − f(a)</button>
+                </span>
+                <span class="den">
+                  <button type="button" class="term t-gold" data-term="window" aria-label="Window width h">h</button>
+                </span>
+              </span>
+            </div>
+            <p>h is the width of the walk. The numerator is how much elevation you gained along it. Their ratio is the secant slope. Let h shrink and the ratio settles on the steepness at a single step. That limit is f′(a).</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
+            <h2 id="formal-title">Area under steepness is the change in height</h2>
+            <p>Switch the instrument to Area. The lower graph is now the derivative, and the shade from the left edge to your marker is a signed area. Above the axis counts positive. Below counts negative. The fundamental theorem says that signed area equals the change in the original height:</p>
+            <div class="eq" role="group" aria-label="The integral of f prime from a to b equals f of b minus f of a.">
+              <button type="button" class="term t-violet" data-term="area" aria-label="Signed area under the derivative">∫ f′</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-accent" data-term="change" aria-label="Change in the original function">f(b) − f(a)</button>
+            </div>
+            <p>Rectangles are a Riemann sum, a computable stand-in for the area. Add rectangles and they close on the exact change. On the wave, elevation starts at zero, so the area under cosine equals the height of sine. That match is the theorem you can see.</p>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
+            <h2 id="predict-title">Predict the steepness, then the change</h2>
+
+            <form class="predict" data-predict data-predict-id="crest" data-answer="zero" data-correct="Yes. At a crest the trail has stopped rising and has not started falling. Steepness is zero." data-incorrect="A crest is a flat instant. The window, shrunk there, becomes a horizontal line.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-crest">Where the trail crests, the steepness is…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-crest">
+                <label><input type="radio" name="crest" value="zero"> zero — the tangent is level</label>
+                <label><input type="radio" name="crest" value="pos"> large and positive</label>
+                <label><input type="radio" name="crest" value="neg"> large and negative</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Go to the crest</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>On the wave the crest is at π/2. Cosine, the steepness, is zero there. The lower graph crosses the axis exactly at the top of the hill.</p>
+            </form>
+
+            <form class="predict" data-predict data-predict-id="wide" data-answer="misses" data-correct="Yes. A wide window averages a bend. The secant is not yet the steepness at the point." data-incorrect="Shrink the window and watch the secant fall onto the tangent. While the window is wide, those two slopes disagree.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-wide">While the window is still wide, the secant slope…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-wide">
+                <label><input type="radio" name="wide" value="misses"> misses the steepness at the point, because the trail bends inside the window</label>
+                <label><input type="radio" name="wide" value="equals"> already equals the derivative</label>
+                <label><input type="radio" name="wide" value="zero"> is always zero</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Open the window</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>The difference quotient is an average over h. Average steepness equals local steepness only after the bend has been pushed out of the window.</p>
+            </form>
+
+            <form class="predict" data-predict data-predict-id="net" data-answer="lower" data-correct="Yes. Negative signed area is a loss of height. The fundamental theorem is that sentence." data-incorrect="Negative area sits under the axis. It subtracts height. The elevation at the right edge ends lower than where the shade began.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-net">When the shaded area under steepness is negative, elevation at the right edge, compared with the left edge, is…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-net">
+                <label><input type="radio" name="net" value="lower"> lower</label>
+                <label><input type="radio" name="net" value="higher"> higher</label>
+                <label><input type="radio" name="net" value="same"> the same</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Shade a descent</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>On the roller coaster the left edge is high and the right edge is low. The signed area is the difference, and it is negative. Rectangles below the axis are the descent.</p>
+            </form>
+          </section>
+
+          <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
+            <h2 id="transfer-title">You are handed only the steepness</h2>
+            <p>The bell hill rises and then falls. From the far left to the far right, the climb and the descent cancel. The shaded area returns to about zero, and so does the net change in height, even though the middle of the trail is high.</p>
+            <p>Area is not the height. Area is the change in height. Set up the bell and drag the right edge across the whole domain. Watch the two numbers agree, and watch both come home.</p>
+            <p><button type="button" class="btn" id="setup-bell">Set up the bell hill</button></p>
+          </section>
+
+          <div class="stage-actions">
+            <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
+            <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
+          </div>
+        </div>
+
+        <div class="instrument" id="instrument">
+          <div class="instrument-head">
+            <h2 class="instrument-title" id="instrument-title">The trail</h2>
+            <p class="prompt" id="prompt">Slide the window right until the zoom looks straight.</p>
+          </div>
+          <div class="stack">
+            <div class="canvas-frame split">
+              <canvas id="graph" role="img" aria-label="Elevation along the trail, with a secant across the window."></canvas>
+            </div>
+            <div class="canvas-frame short">
+              <canvas id="zoom" role="img" aria-label="The window, magnified. As it shrinks, the trail straightens."></canvas>
+            </div>
+            <div class="canvas-frame short" data-reveal="intuition" hidden>
+              <canvas id="lower" role="img" aria-label="Steepness along the trail."></canvas>
+            </div>
+          </div>
+          <div class="eq" role="group" data-reveal="bridge" hidden aria-label="Derivative approximates the difference quotient.">
+            <button type="button" class="term t-teal" data-term="slope" aria-label="Slope">f′(a)</button>
+            <span class="op">≈</span>
+            <span class="frac">
+              <span class="num"><button type="button" class="term t-accent" data-term="change" aria-label="Change">f(a+h)−f(a)</button></span>
+              <span class="den"><button type="button" class="term t-gold" data-term="window" aria-label="Window">h</button></span>
+            </span>
+          </div>
+          <div class="eq" role="group" data-reveal="formal" hidden aria-label="Integral of the derivative equals change in the function.">
+            <button type="button" class="term t-violet" data-term="area" aria-label="Area">∫ f′</button>
+            <span class="op">=</span>
+            <button type="button" class="term t-accent" data-term="change" aria-label="Change">f(b)−f(a)</button>
+          </div>
+          <div class="readout">
+            <div class="readout-item"><span>Window h</span><strong id="val-h">—</strong></div>
+            <div class="readout-item"><span>Secant</span><strong id="val-sec">—</strong></div>
+            <div class="readout-item" data-reveal="intuition" hidden><span>Derivative</span><strong id="val-der">—</strong></div>
+            <div class="readout-item" data-reveal="formal" hidden><span>Rectangles</span><strong id="val-rie">—</strong></div>
+            <div class="readout-item" data-reveal="formal" hidden><span>Exact change</span><strong id="val-net">—</strong></div>
+          </div>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Trail">
+              <button type="button" data-trail="sine" aria-pressed="true">Wave</button>
+              <button type="button" data-trail="roller" aria-pressed="false">Roller coaster</button>
+              <button type="button" data-trail="bump" aria-pressed="false">Bell hill</button>
+            </div>
+            <div class="seg" role="group" aria-label="Instrument mode" data-reveal="formal" hidden>
+              <button type="button" data-mode="slope" aria-pressed="true">Steepness</button>
+              <button type="button" data-mode="area" aria-pressed="false">Area</button>
+            </div>
+            <label class="slider">
+              <span class="slider-row"><span id="place-label">Place on the trail</span><output for="place">1</output></span>
+              <input id="place" type="range" min="0" max="6.2832" step="0.01" value="1">
+            </label>
+            <label class="slider" id="window-control">
+              <span class="slider-row"><span>Window width h</span><output for="hwin">—</output></span>
+              <input id="hwin" type="range" min="0" max="100" step="1" value="8">
+            </label>
+            <label class="slider" id="rect-control" data-reveal="formal" hidden>
+              <span class="slider-row"><span>Rectangles</span><output for="rects">8</output></span>
+              <input id="rects" type="range" min="2" max="48" step="1" value="8">
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>Secants shrink onto tangents. Signed area under the derivative equals net change. Nothing is stored.</p>
+      <p><a href="../../index.html">All explainers</a> · <a href="../../harness/guide.html">Design harness</a></p>
+    </footer>
+  </div>
+  <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>
+  <noscript><style>[data-stage]{display:block !important}</style></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

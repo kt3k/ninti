@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concept template — Ninti</title>
+  <meta name="description" content="Starting point for a Ninti concept page. Copy this folder into concepts and replace the placeholder idea.">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/ninti.css">
+</head>
+<body data-ninti="concept" data-concept="template">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
+          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
+          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Ninti
+      </a>
+      <p class="topbar-note">Template</p>
+      <a class="topbar-link" href="../../harness/guide.html">Harness</a>
+    </header>
+    <main id="main">
+      <header class="page-intro">
+        <p class="kicker">Replace this kicker · Area of mathematics</p>
+        <h1>Replace this with the human question</h1>
+        <p class="lede">One sentence on what the learner will be able to see. Keep the formula out of this paragraph.</p>
+      </header>
+      <div class="shell">
+        <div class="narrative">
+          <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
+            <p class="stage-count" data-stage-count>Stage 1 of 6</p>
+            <div class="tablist" role="tablist" aria-label="Stages">
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">See it</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Change it</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Name it</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">State it</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Predict</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Reuse it</button>
+            </div>
+          </nav>
+          <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
+            <h2 id="hook-title">Start without the symbol</h2>
+            <p>Describe the picture in ordinary words and tell the learner which control to move. This panel must not contain an equation or a linked term.</p>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
+            <h2 id="intuition-title">Say what the change means</h2>
+            <p>Still no formal line. Point at the part of the picture that carries the idea.</p>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
+            <h2 id="bridge-title">Give the parts their names</h2>
+            <div class="eq" role="group" aria-label="Replace with a spoken form of the equation.">
+              <button type="button" class="term t-ink" data-term="value" aria-label="The value on the line">x</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-teal" data-term="place" aria-label="The place of the dot">place</button>
+            </div>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
+            <h2 id="formal-title">State it carefully</h2>
+            <div class="eq" role="group" aria-label="The place of the dot is the value x.">
+              <span>The dot sits at</span>
+              <button type="button" class="term t-ink" data-term="value" aria-label="Value">x</button>
+            </div>
+            <p>Include the hypotheses. A slogan is not a statement.</p>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
+            <h2 id="predict-title">Ask for a guess</h2>
+            <form class="predict" data-predict data-predict-id="sign" data-answer="right" data-correct="Yes. Positive values sit to the right of zero." data-incorrect="Zero is the middle. Positive is the right-hand side.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-sign">A positive value puts the dot…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-sign">
+                <label><input type="radio" name="sign" value="left"> left of zero</label>
+                <label><input type="radio" name="sign" value="right"> right of zero</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Show a positive value</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>The line is a ruler. Sign is direction from the origin, which is the center of this picture.</p>
+            </form>
+            <form class="predict" data-predict data-predict-id="zero" data-answer="center" data-correct="Yes. Zero is the origin, drawn at the center." data-incorrect="Move the slider to zero and watch the dot. It meets the center tick.">
+              <p class="kicker">Predict</p>
+              <p class="predict-q" id="q-zero">At zero, the dot is…</p>
+              <div class="choices" role="radiogroup" aria-labelledby="q-zero">
+                <label><input type="radio" name="zero" value="center"> on the center tick</label>
+                <label><input type="radio" name="zero" value="end"> at the right-hand end</label>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                <button type="button" class="btn" data-apply hidden>Move to zero</button>
+              </div>
+              <p class="feedback" data-feedback hidden></p>
+              <p class="explain" data-explain hidden>Replace this pair of questions with predictions that hurt a little if the learner has only memorized a slogan.</p>
+            </form>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
+            <h2 id="transfer-title">Ask a cousin of the same question</h2>
+            <p>Keep the instrument. Change the nouns or the target value. Here, the cousin is simply “put the dot on the left”. Your real page should change the story.</p>
+          </section>
+          <div class="stage-actions">
+            <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
+            <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
+          </div>
+        </div>
+        <div class="instrument" id="instrument">
+          <div class="instrument-head">
+            <h2 class="instrument-title">The line</h2>
+            <p class="prompt" id="prompt">Drag the slider. The dot moves.</p>
+          </div>
+          <div class="canvas-frame short">
+            <canvas id="line" role="img" aria-label="A number line with a dot at zero."></canvas>
+          </div>
+          <p class="callout" id="callout">The dot is at 0.</p>
+          <div class="eq" role="group" data-reveal="bridge" hidden aria-label="x equals the place of the dot.">
+            <button type="button" class="term t-ink" data-term="value" aria-label="Value">x</button>
+            <span class="op">=</span>
+            <button type="button" class="term t-teal" data-term="place" aria-label="Place">place</button>
+          </div>
+          <div class="controls">
+            <label class="slider">
+              <span class="slider-row"><span>Value</span><output for="x">0</output></span>
+              <input id="x" type="range" min="-2" max="2" step="0.1" value="0">
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>Copy this folder to <code>concepts/&lt;id&gt;/</code> and follow <a href="../../harness/AUTHORING.md">AUTHORING.md</a>.</p>
+    </footer>
+  </div>
+  <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>
+  <noscript><style>[data-stage]{display:block !important}</style></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
