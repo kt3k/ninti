@@ -39,6 +39,8 @@ const required = [
   "harness/SPEC.md",
   "harness/RUBRIC.md",
   "harness/AUTHORING.md",
+  "harness/PROCESS.md",
+  "harness/README.md",
   "harness/checklist.json",
   "harness/guide.html",
   "templates/concept/index.html",

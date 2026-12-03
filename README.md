@@ -35,6 +35,8 @@ Open `http://127.0.0.1:4173/`. The landing page links every explainer. The same 
 - [Specification](harness/SPEC.md) — the cognitive contract and the page anatomy
 - [Rubric](harness/RUBRIC.md) — what “done” means, including the rows a checker cannot see
 - [Authoring](harness/AUTHORING.md) — the order of work for a new concept
+- [Process](harness/PROCESS.md) — the five-lens loop for changing the harness. Lens 1 reviews the first screen at 1280×720, 1024×600, and 390×844
+- [Harness index](harness/README.md) — where those files sit
 - [Template](templates/concept/) — copy this folder to `concepts/<id>/`
 - `assets/css/ninti.css` — paper, ink, type, stages, equations, controls
 - `assets/js/manifest.js` — the five concepts: order, domain, level, next, and related
