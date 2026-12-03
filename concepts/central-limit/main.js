@@ -1,4 +1,4 @@
-import { clear, haloText } from "../../assets/js/draw.js";
+import { clear, grabHandle, haloText } from "../../assets/js/draw.js";
 import {
   distribution,
   normalPdf,
@@ -14,6 +14,7 @@ import {
   hotTerm,
   ink,
   onHotTerm,
+  paintReveal,
   prefersReducedMotion,
   setupCanvas,
   stageReached,
@@ -92,6 +93,7 @@ function draw(ctx, { w, h }) {
     ctx.fillStyle = hot === "mean" ? ink.teal : "#1a7c82";
     ctx.globalAlpha = !hot || hot === "mean" ? 1 : 0.35;
     ctx.fillRect(x + 2, base - bh, Math.max(2, geo.barW - 4), bh);
+    grabHandle(ctx, x + geo.barW / 2, base - bh, { r: 4, color: "#1a7c82" });
   }
   ctx.globalAlpha = 1;
   ctx.strokeStyle = ink.teal;
@@ -201,6 +203,7 @@ function draw(ctx, { w, h }) {
   ctx.moveTo(plotX(model.mean), geo.histTop);
   ctx.lineTo(plotX(model.mean), geo.histBot);
   ctx.stroke();
+  paintReveal(ctx, w, h);
 }
 
 function render() {
@@ -290,9 +293,18 @@ function localPoint(event) {
   return { x: event.clientX - rect.left, y: event.clientY - rect.top, w: rect.width, h: rect.height };
 }
 
+function seedOpening() {
+  const model = dist();
+  const sample = sampleMean(model.values, model.probs, state.n);
+  state.current = { draws: sample.draws, mean: sample.mean, t: 1, committed: true };
+  for (let i = 0; i < 12; i++) pushMean(sampleMean(model.values, model.probs, state.n).mean);
+  pushMean(sample.mean);
+}
+
 start(() => {
   view = setupCanvas(canvas, draw);
   onHotTerm(() => view.redraw());
+  seedOpening();
 
   const nSlider = bindRange(document.getElementById("nsample"), {
     format: (v) => String(v),

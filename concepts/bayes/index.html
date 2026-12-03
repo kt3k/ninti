@@ -29,7 +29,7 @@
       <header class="page-intro">
         <p class="kicker">Bayes' theorem · Probability</p>
         <h1>When a yes is still probably no</h1>
-        <p class="lede">A careful test can be wrong most of the times it says yes. The reason is not a trick of notation. It is a count you can see.</p>
+        <p class="lede">A careful test can be wrong most of the times it says yes. The reason is a count you can see.</p>
       </header>
 
       <div class="shell">
@@ -37,125 +37,94 @@
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
-              <button class="stage-tab" type="button" role="tab" id="tab-hook" data-stage-tab="hook" aria-controls="hook" aria-selected="true">The crowd</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-intuition" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">The test</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-bridge" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">The names</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-formal" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">The rule</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-predict" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Predict</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-transfer" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">A new story</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-hook" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Crowd</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-intuition" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Test</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-bridge" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Names</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-formal" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">Rule</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-predict" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Guess</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-transfer" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Reuse</button>
             </div>
+            <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
 
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <h2 id="hook-title">Start with a crowd, not a formula</h2>
-            <p>Here are 100 people. Drag the slider and decide how many of them are in the group you care about — sick, if this is a disease. That count is the whole starting point. A test has not run. There is nothing to update yet.</p>
-            <p>Keep the group small for a moment and just look. The empty rings are the crowd a later test can be fooled by.</p>
+            <p>These 100 people are the whole crowd. Drag how many belong to the group — a test has not run yet.</p>
           </section>
 
           <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
             <h2 id="intuition-title">Run the test on everyone</h2>
-            <p>A filled circle was flagged. A dot in the middle means the person is truly in the group. Flags with a dot are hits. Flags without a dot are false alarms, and every false alarm comes out of the large outside crowd.</p>
-            <p>Read the sentence under the grid before you reach for a symbol. It already answers the question people use the theorem for: of the flags, how many are real?</p>
+            <p>Filled circles were flagged, and a center dot means the person is truly in the group. Flags without a dot are false alarms from the outside crowd.</p>
           </section>
 
           <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
             <h2 id="bridge-title">The symbols name regions you can point at</h2>
-            <p>Hover a piece of the formula, or tab to it. The grid dims everything that symbol is not talking about.</p>
-            <div class="eq" role="group" aria-label="Posterior equals likelihood times prior, divided by the evidence.">
-              <button type="button" class="term t-violet" data-term="posterior" aria-label="Posterior, probability of the group given a flag">P(H|D)</button>
-              <span class="op">=</span>
-              <span class="frac">
-                <span class="num">
-                  <button type="button" class="term t-teal" data-term="likelihood" aria-label="Likelihood, probability of a flag given the group">P(D|H)</button>
-                  <button type="button" class="term t-blue" data-term="prior" aria-label="Prior, probability of the group">P(H)</button>
-                </span>
-                <span class="den">
-                  <button type="button" class="term t-accent" data-term="evidence" aria-label="Evidence, probability of a flag">P(D)</button>
-                </span>
-              </span>
-            </div>
-            <ul class="legend">
-              <li><button type="button" class="term t-blue" data-term="prior">P(H)</button> the group itself</li>
-              <li><button type="button" class="term t-teal" data-term="likelihood">P(D|H)</button> hits among the group</li>
-              <li><button type="button" class="term t-gold" data-term="falsePositive">P(D|not H)</button> flags among the outsiders</li>
-              <li><button type="button" class="term t-accent" data-term="evidence">P(D)</button> every flag</li>
-              <li><button type="button" class="term t-violet" data-term="posterior">P(H|D)</button> hits among the flags</li>
-            </ul>
+            <p>Hover a term in the equation under the grid. Each symbol keeps only the region it names.</p>
           </section>
 
           <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
             <h2 id="formal-title">The rule is the count, written once</h2>
-            <p>The chance you are in the group, given a flag, is the true flags divided by all flags. That is Bayes' theorem. The denominator is the two kinds of filled circle added together:</p>
-            <div class="eq" role="group" aria-label="Probability of a flag equals hits from the group plus false alarms from outside.">
-              <button type="button" class="term t-accent" data-term="evidence" aria-label="Evidence">P(D)</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-teal" data-term="likelihood" aria-label="Likelihood">P(D|H)</button>
-              <button type="button" class="term t-blue" data-term="prior" aria-label="Prior">P(H)</button>
-              <span class="op">+</span>
-              <button type="button" class="term t-gold" data-term="falsePositive" aria-label="False positive rate">P(D|¬H)</button>
-              <button type="button" class="term t-green" data-term="priorNot" aria-label="Probability of being outside the group">P(¬H)</button>
-            </div>
-            <p>Natural frequencies are this arithmetic done in people instead of in percentages. One hundred is a big enough reference class to see the base rate, and small enough to count.</p>
+            <p>The chance a flag is real is the true flags divided by every flag. That count, in people, is Bayes' theorem.</p>
           </section>
 
           <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
             <h2 id="predict-title">Guess, then look</h2>
-            <p>Lock in a guess before you move the sliders. Afterward, show the case on the grid.</p>
-
-            <form class="predict" data-predict data-predict-id="rarity" data-answer="less" data-correct="Yes. A smaller true group means the false alarms, which come from everyone else, take over the flags." data-incorrect="Count the flags again after the group shrinks. The false alarms come from the outside crowd, and that crowd just got larger.">
-              <p class="kicker">Predict</p>
-              <p class="predict-q" id="q-rarity">The group becomes much rarer. The test stays the same. A flag is now…</p>
-              <div class="choices" role="radiogroup" aria-labelledby="q-rarity">
-                <label><input type="radio" name="rarity" value="more"> more trustworthy than before</label>
-                <label><input type="radio" name="rarity" value="less"> less trustworthy than before</label>
-                <label><input type="radio" name="rarity" value="same"> just as trustworthy</label>
+            <p>Answer one question, then the next. Lock the guess, then show that case on the grid.</p>
+            <div class="predict-stepper" data-predict-stepper>
+              <p class="predict-progress" data-predict-progress>Question 1 of 3</p>
+              <form class="predict" data-predict data-predict-id="rarity" data-answer="less" data-correct="Yes. A smaller true group means the false alarms, which come from everyone else, take over the flags." data-incorrect="Count the flags again after the group shrinks. The false alarms come from the outside crowd, and that crowd just got larger.">
+                <p class="predict-q" id="q-rarity">The group becomes much rarer. The test stays the same. A flag is now…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-rarity">
+                  <label><input type="radio" name="rarity" value="more"> more trustworthy than before</label>
+                  <label><input type="radio" name="rarity" value="less"> less trustworthy than before</label>
+                  <label><input type="radio" name="rarity" value="same"> just as trustworthy</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="button" class="btn" data-apply hidden>Show a rare group</button>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>False alarms are a rate times a large crowd. Shrink the true group and that product starts to outnumber the hits.</p>
+              </form>
+              <form class="predict" data-predict data-predict-id="nofalse" data-answer="certain" data-correct="Yes. With no false alarms, every flag is a hit. Missed people never enter the flag bar." data-incorrect="False alarms are the only way a flag can be wrong. Turn them off and look at who is left in the flag bar." hidden>
+                <p class="predict-q" id="q-nofalse">False alarms drop to zero. You are flagged. The chance you are in the group is…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-nofalse">
+                  <label><input type="radio" name="nofalse" value="certain"> certain — every flag is a true one</label>
+                  <label><input type="radio" name="nofalse" value="half"> about half</label>
+                  <label><input type="radio" name="nofalse" value="prior"> still just the original rarity</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="button" class="btn" data-apply hidden>Turn false alarms off</button>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>People the test misses are not flagged, so they never enter this question. With zero false alarms the flag bar is one color.</p>
+              </form>
+              <form class="predict" data-predict data-predict-id="classic" data-answer="17" data-correct="Yes. 1 true flag and 5 false alarms. 1 of 6 is about 17%." data-incorrect="The test caught the one sick person, and it also flagged 5 healthy people. The chance you are sick is the 1, not the 99." hidden>
+                <p class="predict-q" id="q-classic">1 in 100 is sick. The test catches that person and flags 5 healthy people. A positive test means you are sick about…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-classic">
+                  <label><input type="radio" name="classic" value="99"> 99%</label>
+                  <label><input type="radio" name="classic" value="50"> 50%</label>
+                  <label><input type="radio" name="classic" value="17"> 17%</label>
+                  <label><input type="radio" name="classic" value="1"> 1%</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="button" class="btn" data-apply hidden>Show this crowd</button>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>1 of 6 positive tests is a true illness. The test was perfect on the one sick person and still wrong five times out of six flags.</p>
+              </form>
+              <div class="predict-nav">
+                <button type="button" class="btn" data-predict-prev hidden>Previous question</button>
+                <button type="button" class="btn" data-predict-next>Next question</button>
               </div>
-              <div class="row-actions">
-                <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                <button type="button" class="btn" data-apply hidden>Show a rare group</button>
-              </div>
-              <p class="feedback" data-feedback hidden></p>
-              <p class="explain" data-explain hidden>False alarms are a rate times a large crowd. Shrink the true group and that product starts to outnumber the hits. This is the base-rate effect, visible as two colors of filled circle.</p>
-            </form>
-
-            <form class="predict" data-predict data-predict-id="nofalse" data-answer="certain" data-correct="Yes. With no false alarms, every flag is a hit. Missed people never enter the flag bar." data-incorrect="False alarms are the only way a flag can be wrong. Turn them off and look at who is left in the flag bar.">
-              <p class="kicker">Predict</p>
-              <p class="predict-q" id="q-nofalse">False alarms drop to zero. The test still catches people in the group. You are flagged. The chance you are in the group is…</p>
-              <div class="choices" role="radiogroup" aria-labelledby="q-nofalse">
-                <label><input type="radio" name="nofalse" value="certain"> certain — every flag is a true one</label>
-                <label><input type="radio" name="nofalse" value="half"> about half</label>
-                <label><input type="radio" name="nofalse" value="prior"> still just the original rarity</label>
-              </div>
-              <div class="row-actions">
-                <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                <button type="button" class="btn" data-apply hidden>Turn false alarms off</button>
-              </div>
-              <p class="feedback" data-feedback hidden></p>
-              <p class="explain" data-explain hidden>People the test misses are not flagged, so they do not enter this question. With zero false alarms the flag bar is a single color. A flag is then certain, even though the test is not perfect at finding everyone.</p>
-            </form>
-
-            <form class="predict" data-predict data-predict-id="classic" data-answer="17" data-correct="Yes. 1 true flag and 5 false alarms. 1 of 6 is about 17%." data-incorrect="The test caught the one sick person, and it also flagged 5 healthy people. The chance you are sick is the 1, not the 99.">
-              <p class="kicker">Predict</p>
-              <p class="predict-q" id="q-classic">1 person in 100 is sick. The test catches that person, and also flags 5 healthy people. If you test positive, your chance of being sick is closest to…</p>
-              <div class="choices" role="radiogroup" aria-labelledby="q-classic">
-                <label><input type="radio" name="classic" value="99"> 99%</label>
-                <label><input type="radio" name="classic" value="50"> 50%</label>
-                <label><input type="radio" name="classic" value="17"> about 17%</label>
-                <label><input type="radio" name="classic" value="1"> 1%</label>
-              </div>
-              <div class="row-actions">
-                <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                <button type="button" class="btn" data-apply hidden>Show this crowd</button>
-              </div>
-              <p class="feedback" data-feedback hidden></p>
-              <p class="explain" data-explain hidden>1 of 6 positive tests is a true illness. The test was perfect on the one sick person and still wrong five times out of every six flags, because almost everyone is healthy.</p>
-            </form>
+            </div>
           </section>
 
           <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
             <h2 id="transfer-title">The people can be emails</h2>
-            <p>Switch the story to a spam filter. The group is spam. A flag is the filter saying “spam.” If real mail is common and the filter sometimes cries wolf, a spam flag is weak evidence — the same grid, the same count, different nouns.</p>
-            <p>Try a rare spam rate and a filter that false-flags a few percent of real mail. Read the sentence again. It should feel like the disease, because it is the disease.</p>
+            <p>Switch the nouns to a spam filter. The same grid counts emails instead of patients.</p>
           </section>
 
           <div class="stage-actions">
@@ -172,28 +141,40 @@
           <div class="canvas-frame">
             <canvas id="grid" role="img" aria-label="One hundred people. Twelve are in the group."></canvas>
           </div>
-          <p class="callout" id="callout">12 of these 100 people are in the group.</p>
-          <p class="detail" id="detail">Filled dots are the group. Rings are everyone else. No test has run.</p>
-          <ul class="legend">
-            <li id="leg-in"><span class="swatch" style="--swatch:#0e6d72"></span> <span id="leg-in-label">In the group</span></li>
-            <li id="leg-out"><span class="swatch ring" style="--swatch:#8a8175"></span> <span id="leg-out-label">Outside it</span></li>
-            <li data-reveal="intuition" hidden><span class="swatch" style="--swatch:#0e6d72"></span> Flagged and truly in</li>
-            <li data-reveal="intuition" hidden><span class="swatch" style="--swatch:#b8431f"></span> Flagged and outside</li>
-          </ul>
-
-          <div class="eq" role="group" data-reveal="bridge" hidden aria-label="Posterior equals likelihood times prior, over evidence.">
-            <button type="button" class="term t-violet" data-term="posterior" aria-label="Posterior">P(H|D)</button>
-            <span class="op">=</span>
-            <span class="frac">
-              <span class="num">
-                <button type="button" class="term t-teal" data-term="likelihood" aria-label="Likelihood">P(D|H)</button>
-                <button type="button" class="term t-blue" data-term="prior" aria-label="Prior">P(H)</button>
-              </span>
-              <span class="den">
-                <button type="button" class="term t-accent" data-term="evidence" aria-label="Evidence">P(D)</button>
-              </span>
-            </span>
+          <div class="primary-control" data-primary>
+            <p class="hint-chip" data-hint>Drag the slider</p>
+            <label class="slider">
+              <span class="slider-row"><span id="prior-label">How many are sick</span><output for="prev">12 of 100</output></span>
+              <input id="prev" type="range" min="0" max="60" step="1" value="12" aria-describedby="prior-label">
+            </label>
           </div>
+          <div class="eq-slot" data-eq-slot>
+            <p class="hover-hint" data-hover-hint data-reveal="bridge" hidden>Hover a term</p>
+            <div class="eq" data-eq="bridge" data-reveal="bridge" hidden role="group" aria-label="Posterior equals likelihood times prior, over evidence.">
+              <button type="button" class="term t-violet" data-term="posterior" aria-label="Posterior, probability of the group given a flag">P(H|D)</button>
+              <span class="op">=</span>
+              <span class="frac">
+                <span class="num">
+                  <button type="button" class="term t-teal" data-term="likelihood" aria-label="Likelihood, probability of a flag given the group">P(D|H)</button>
+                  <button type="button" class="term t-blue" data-term="prior" aria-label="Prior, probability of the group">P(H)</button>
+                </span>
+                <span class="den">
+                  <button type="button" class="term t-accent" data-term="evidence" aria-label="Evidence, probability of a flag">P(D)</button>
+                </span>
+              </span>
+            </div>
+            <div class="eq" data-eq="formal" data-reveal="formal" hidden role="group" aria-label="Probability of a flag equals hits from the group plus false alarms from outside.">
+              <button type="button" class="term t-accent" data-term="evidence" aria-label="Evidence">P(D)</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-teal" data-term="likelihood" aria-label="Likelihood">P(D|H)</button>
+              <button type="button" class="term t-blue" data-term="prior" aria-label="Prior">P(H)</button>
+              <span class="op">+</span>
+              <button type="button" class="term t-gold" data-term="falsePositive" aria-label="False positive rate">P(D|¬H)</button>
+              <button type="button" class="term t-green" data-term="priorNot" aria-label="Probability of being outside the group">P(¬H)</button>
+            </div>
+          </div>
+          <p class="callout" id="callout">12 of these 100 people are in the group.</p>
+          <p class="detail" id="detail">Filled dots are the group. Rings are everyone else.</p>
           <p class="detail" data-reveal="bridge" hidden>
             <button type="button" class="term t-teal" data-term="likelihood" id="n-tp" aria-label="True positive count">11</button>
             true flags,
@@ -201,15 +182,16 @@
             false alarms.
             <button type="button" class="term t-violet" data-term="posterior" id="n-post" aria-label="Posterior as a percent">55%</button>
             of flags are true.
-            Outside the group:
+            Outside:
             <button type="button" class="term t-green" data-term="priorNot" id="n-out" aria-label="Count outside the group">88</button>.
           </p>
-
+          <ul class="legend">
+            <li id="leg-in"><span class="swatch" style="--swatch:#0e6d72"></span> <span id="leg-in-label">In the group</span></li>
+            <li id="leg-out"><span class="swatch ring" style="--swatch:#8a8175"></span> <span id="leg-out-label">Outside it</span></li>
+            <li data-reveal="intuition" hidden><span class="swatch" style="--swatch:#0e6d72"></span> Flagged and truly in</li>
+            <li data-reveal="intuition" hidden><span class="swatch" style="--swatch:#b8431f"></span> Flagged and outside</li>
+          </ul>
           <div class="controls">
-            <label class="slider">
-              <span class="slider-row"><span id="prior-label">How many are sick</span><output for="prev">12 of 100</output></span>
-              <input id="prev" type="range" min="0" max="60" step="1" value="12" aria-describedby="prior-label">
-            </label>
             <label class="slider" data-reveal="intuition" hidden>
               <span class="slider-row"><span id="sens-label">Share of the group the test catches</span><output for="sens">90%</output></span>
               <input id="sens" type="range" min="0" max="100" step="1" value="90">

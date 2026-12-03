@@ -116,6 +116,66 @@ export function initSync(scope = document) {
   });
 }
 
+let reveal = null;
+let revealFrame = 0;
+
+export function revealState() {
+  return reveal;
+}
+
+/** Soft wash drawn over a canvas while a guess or a revealing case is in motion. */
+export function paintReveal(ctx, w, h) {
+  const rev = revealState();
+  if (!rev || w < 4 || h < 4) return;
+  const t = (performance.now() - rev.at) / 900;
+  if (t < 0 || t > 1) return;
+  const amount = Math.sin(Math.PI * Math.min(1, t));
+  ctx.save();
+  ctx.fillStyle = `rgba(184, 67, 31, ${0.04 + amount * 0.1})`;
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = `rgba(184, 67, 31, ${0.35 + amount * 0.6})`;
+  ctx.lineWidth = 2 + amount * 4;
+  ctx.strokeRect(3, 3, Math.max(0, w - 6), Math.max(0, h - 6));
+  ctx.restore();
+}
+
+function flashInstrument() {
+  document.querySelectorAll("#instrument .canvas-frame").forEach((frame) => {
+    frame.classList.remove("is-revealing");
+    void frame.offsetWidth;
+    frame.classList.add("is-revealing");
+  });
+}
+
+function armReveal(detail) {
+  reveal = { ...detail, at: performance.now() };
+  const started = reveal.at;
+  flashInstrument();
+  window.dispatchEvent(new CustomEvent("ninti:reveal", { detail: reveal }));
+  window.dispatchEvent(new CustomEvent("ninti:redraw"));
+  cancelAnimationFrame(revealFrame);
+  if (prefersReducedMotion()) {
+    window.setTimeout(() => {
+      if (reveal && reveal.at === started) {
+        reveal = null;
+        window.dispatchEvent(new CustomEvent("ninti:redraw"));
+      }
+    }, 60);
+    return;
+  }
+  const tick = () => {
+    if (!reveal || reveal.at !== started) return;
+    if (performance.now() - started > 920) {
+      reveal = null;
+      window.dispatchEvent(new CustomEvent("ninti:redraw"));
+      return;
+    }
+    window.dispatchEvent(new CustomEvent("ninti:redraw"));
+    revealFrame = requestAnimationFrame(tick);
+  };
+  revealFrame = requestAnimationFrame(tick);
+}
+
 let liveTimer = 0;
 
 export function announce(message) {
@@ -128,54 +188,121 @@ export function announce(message) {
   }, 40);
 }
 
-export function initPredict(scope = document) {
-  scope.querySelectorAll("[data-predict]").forEach((form) => {
-    const answer = form.dataset.answer;
-    const feedback = form.querySelector("[data-feedback]");
-    const explain = form.querySelector("[data-explain]");
-    const apply = form.querySelector("[data-apply]");
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const chosen = form.querySelector("input[type=radio]:checked");
-      if (!chosen) {
-        if (feedback) {
-          feedback.hidden = false;
-          feedback.dataset.state = "need";
-          feedback.textContent = "Choose a guess first. A wrong guess still teaches; skipping does not.";
-        }
-        return;
-      }
-      const correct = chosen.value === answer;
-      form.dataset.resolved = correct ? "correct" : "incorrect";
+function bindPredictForm(form) {
+  const answer = form.dataset.answer;
+  const feedback = form.querySelector("[data-feedback]");
+  const explain = form.querySelector("[data-explain]");
+  const apply = form.querySelector("[data-apply]");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const chosen = form.querySelector("input[type=radio]:checked");
+    if (!chosen) {
       if (feedback) {
         feedback.hidden = false;
-        feedback.dataset.state = correct ? "correct" : "incorrect";
-        feedback.textContent = correct
-          ? form.dataset.correct || "Yes. That matches the picture."
-          : form.dataset.incorrect || "Not quite. Look again at the picture, then read why.";
+        feedback.dataset.state = "need";
+        feedback.textContent = "Choose a guess first. A wrong guess still teaches; skipping does not.";
       }
-      if (explain) explain.hidden = false;
-      if (apply) apply.hidden = false;
-      form.dispatchEvent(
-        new CustomEvent("ninti:predict", {
-          bubbles: true,
-          detail: {
-            id: form.dataset.predictId || "",
-            correct,
-            value: chosen.value,
-          },
-        }),
-      );
-      announce(feedback?.textContent || "");
+      return;
+    }
+    const correct = chosen.value === answer;
+    form.dataset.resolved = correct ? "correct" : "incorrect";
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.dataset.state = correct ? "correct" : "incorrect";
+      feedback.textContent = correct
+        ? form.dataset.correct || "Yes. That matches the picture."
+        : form.dataset.incorrect || "Not quite. Look again at the picture, then read why.";
+    }
+    if (explain) explain.hidden = false;
+    if (apply) apply.hidden = false;
+    const detail = {
+      id: form.dataset.predictId || "",
+      correct,
+      value: chosen.value,
+      phase: "guess",
+    };
+    form.dispatchEvent(new CustomEvent("ninti:predict", { bubbles: true, detail }));
+    armReveal(detail);
+    announce(feedback?.textContent || "");
+  });
+  apply?.addEventListener("click", () => {
+    const detail = { id: form.dataset.predictId || "", phase: "apply" };
+    form.dispatchEvent(new CustomEvent("ninti:apply", { bubbles: true, detail }));
+    armReveal(detail);
+  });
+}
+
+export function initPredict(scope = document) {
+  const forms = [...scope.querySelectorAll("[data-predict]")];
+  forms.forEach(bindPredictForm);
+  const steppers = [...scope.querySelectorAll("[data-predict-stepper]")];
+  steppers.forEach((host) => {
+    const group = [...host.querySelectorAll("[data-predict]")];
+    if (!group.length) return;
+    let index = group.findIndex((form) => !form.hidden);
+    if (index < 0) index = 0;
+    const progress = host.querySelector("[data-predict-progress]");
+    const prev = host.querySelector("[data-predict-prev]");
+    const next = host.querySelector("[data-predict-next]");
+    const show = (nextIndex) => {
+      index = Math.max(0, Math.min(group.length - 1, nextIndex));
+      group.forEach((form, n) => {
+        form.hidden = n !== index;
+      });
+      if (progress) progress.textContent = `Question ${index + 1} of ${group.length}`;
+      if (prev) prev.hidden = index === 0;
+      if (next) next.hidden = index === group.length - 1;
+    };
+    prev?.addEventListener("click", () => show(index - 1));
+    next?.addEventListener("click", () => show(index + 1));
+    show(index);
+  });
+}
+
+function syncEquations() {
+  document.querySelectorAll("[data-eq-slot]").forEach((slot) => {
+    const eqs = [...slot.querySelectorAll(".eq")];
+    const visible = eqs.filter((eq) => !eq.hidden);
+    const live = visible[visible.length - 1] || null;
+    eqs.forEach((eq) => {
+      const on = eq === live;
+      eq.classList.toggle("is-live", on);
+      if (on) eq.removeAttribute("aria-hidden");
+      else eq.setAttribute("aria-hidden", "true");
     });
-    apply?.addEventListener("click", () => {
-      form.dispatchEvent(
-        new CustomEvent("ninti:apply", {
-          bubbles: true,
-          detail: { id: form.dataset.predictId || "" },
-        }),
-      );
+  });
+}
+
+function syncHoverHints() {
+  document.querySelectorAll("[data-hover-hint]").forEach((chip) => {
+    if (chip.dataset.dismissed === "true") chip.hidden = true;
+  });
+}
+
+function initAffordances(scope = document) {
+  scope.querySelectorAll("[data-primary]").forEach((host) => {
+    host.classList.add("is-hinting");
+    const stop = () => {
+      host.classList.remove("is-hinting");
+      host.querySelectorAll("[data-hint]").forEach((chip) => {
+        chip.hidden = true;
+      });
+    };
+    host.addEventListener("pointerdown", stop, { once: true });
+    host.addEventListener("input", stop, { once: true });
+    host.addEventListener("keydown", stop, { once: true });
+  });
+  const dismissHover = () => {
+    scope.querySelectorAll("[data-hover-hint]").forEach((chip) => {
+      chip.dataset.dismissed = "true";
+      chip.hidden = true;
     });
+  };
+  scope.addEventListener("pointerover", (event) => {
+    if (event.target.closest?.("button.term")) dismissHover();
+  });
+  scope.addEventListener("focusin", (event) => {
+    if (event.target.closest?.("button.term")) dismissHover();
   });
 }
 
@@ -205,6 +332,10 @@ function showStage(id, { user, writeHash = true }) {
   }
   const count = doc.querySelector("[data-stage-count]");
   if (count) count.textContent = `Stage ${index + 1} of ${STAGES.length}`;
+  const meter = doc.querySelector("[data-stage-meter]");
+  if (meter) meter.style.width = `${((index + 1) / STAGES.length) * 100}%`;
+  syncEquations();
+  syncHoverHints();
   const hash = `#${id}`;
   if (writeHash && location.hash !== hash) history.replaceState(null, "", hash);
   window.dispatchEvent(
@@ -249,6 +380,7 @@ export function initPage() {
 
   initSync(document);
   initPredict(document);
+  initAffordances(document);
   const fromHash = location.hash.replace("#", "");
   const deepLink = STAGES.includes(fromHash);
   showStage(deepLink ? fromHash : STAGES[0], { user: false, writeHash: deepLink });
@@ -278,8 +410,10 @@ export function setupCanvas(canvas, draw) {
       canvas.width = bw;
       canvas.height = bh;
     }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw(ctx, { w, h, dpr });
+    const scaleX = bw / w;
+    const scaleY = bh / h;
+    ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+    draw(ctx, { w, h, dpr: scaleX });
     framing = false;
   };
 

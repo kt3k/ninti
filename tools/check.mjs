@@ -153,8 +153,6 @@ function checkConcept(entry) {
   const intuition = dom.querySelector('[data-stage="intuition"]');
   if (hook?.querySelector(".eq, [data-term]")) fail(file, "hook must stay free of formal notation");
   if (intuition?.querySelector(".eq, [data-term]")) fail(file, "intuition must stay free of the formal equation");
-  if (!dom.querySelector('[data-stage="bridge"] .eq')) fail(file, "bridge must introduce an equation");
-  if (!dom.querySelector('[data-stage="formal"] .eq')) fail(file, "formal stage must state the relation");
 
   const terms = dom.querySelectorAll("[data-term]");
   const names = new Set(terms.map((el) => el.getAttribute("data-term")).filter(Boolean));
@@ -187,6 +185,75 @@ function checkConcept(entry) {
   });
   if (!dom.querySelector("[data-live]")) fail(file, "missing polite live region");
   if (!text.includes('lang="en"')) fail(file, "language attribute missing from source");
+
+  const meter = dom.querySelector("[data-stage-meter]");
+  if (!meter) fail(file, "missing stage progress meter");
+  if (!dom.querySelector(".tablist")) fail(file, "missing stage tablist");
+
+  for (const stage of checklist.stages) {
+    const panel = dom.querySelector(`[data-stage="${stage}"]`);
+    if (panel?.querySelector(".eq")) fail(file, `${stage} must not repeat the equation; keep it in the instrument slot`);
+    const prose = stageProse(panel);
+    const count = sentenceCount(prose);
+    if (count > checklist.maxSentencesPerStage) {
+      fail(file, `${stage} has ${count} sentences; keep it to ${checklist.maxSentencesPerStage}`);
+    }
+    if (prose.length > checklist.maxStageChars) {
+      fail(file, `${stage} prose is ${prose.length} characters; keep it under ${checklist.maxStageChars}`);
+    }
+  }
+
+  const outsideEq = [...dom.querySelectorAll(".eq")].filter((el) => !el.closest("[data-eq-slot]"));
+  if (outsideEq.length) fail(file, "equation must live only in [data-eq-slot]");
+  if (!dom.querySelector('[data-eq-slot] .eq[data-eq="bridge"]')) fail(file, "missing bridge equation in the instrument slot");
+  if (!dom.querySelector('[data-eq-slot] .eq[data-eq="formal"]')) fail(file, "missing formal equation in the instrument slot");
+  if (!dom.querySelector("[data-eq-slot] [data-hover-hint]")) fail(file, "missing hover affordance on the equation");
+
+  const instrument = dom.querySelector("#instrument");
+  const primary = instrument?.querySelector("[data-primary]");
+  if (!primary) fail(file, "missing [data-primary] under the canvas");
+  else if (!primary.querySelector("[data-hint]")) fail(file, "primary control needs a first-load hint chip");
+  if (instrument && primary) {
+    const kids = [...instrument.childNodes].filter((node) => node.tagName);
+    const frameAt = kids.findIndex((node) => node.querySelector?.("canvas") && node !== primary);
+    const primaryAt = kids.findIndex((node) => node === primary || node.querySelector?.("[data-primary]"));
+    if (frameAt < 0 || primaryAt !== frameAt + 1) {
+      fail(file, "primary control must be the sibling immediately under the canvas");
+    }
+  }
+
+  if (!dom.querySelector("[data-predict-stepper]")) fail(file, "predict challenges must sit in a stepper");
+  if (!dom.querySelector("[data-predict-next]")) fail(file, "missing next-question control");
+  const predictForms = [...dom.querySelectorAll('[data-stage="predict"] [data-predict]')];
+  const visibleForms = predictForms.filter((form) => !form.hasAttribute("hidden"));
+  if (predictForms.length > 1 && visibleForms.length !== 1) {
+    fail(file, "only one prediction may be visible at a time");
+  }
+
+  if (!mainJs || !fs.existsSync(mainJs)) return;
+  const scriptText = fs.readFileSync(mainJs, "utf8");
+  if (!scriptText.includes("paintReveal")) fail(mainJs, "draw must call paintReveal so a guess moves the picture");
+  if (dom.querySelector(".is-drag") && !scriptText.includes("grabHandle")) {
+    fail(mainJs, "draggable canvas must draw grabHandle");
+  }
+}
+
+function stageProse(panel) {
+  if (!panel) return "";
+  const chunks = [];
+  for (const para of panel.querySelectorAll("p")) {
+    if (para.closest("[data-predict-stepper], [data-predict]")) continue;
+    const kind = para.getAttribute("class") || "";
+    if (/\b(kicker|feedback|explain|predict-progress|hint-chip|hover-hint)\b/.test(kind)) continue;
+    chunks.push(para.text.replace(/\s+/g, " ").trim());
+  }
+  return chunks.filter(Boolean).join(" ");
+}
+
+function sentenceCount(text) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (!clean) return 0;
+  return clean.split(/(?<=[.!?])\s+/).map((part) => part.trim()).filter(Boolean).length;
 }
 
 const home = loadHtml("index.html");
@@ -196,6 +263,19 @@ if (home.dom.querySelector("body")?.getAttribute("data-ninti") !== "home") {
 }
 const principles = home.dom.querySelectorAll("[data-principle]");
 if (principles.length < checklist.minPrinciplesOnHome) fail(home.file, "home page must introduce the harness principles");
+const homeHtml = home.text;
+const gridAt = homeHtml.indexOf("data-concept-grid");
+const philosophyAt = homeHtml.indexOf("data-philosophy");
+if (gridAt < 0 || philosophyAt < 0 || gridAt > philosophyAt) {
+  fail(home.file, "concept cards must precede the philosophy section");
+}
+const cards = [...home.dom.querySelectorAll("[data-concept-card]")];
+if (cards.length < checklist.concepts.length) fail(home.file, "home page is missing concept cards");
+for (const concept of checklist.concepts) {
+  const card = cards.find((anchor) => (anchor.getAttribute("href") || "").includes(concept.href));
+  if (!card) fail(home.file, `home page has no card for ${concept.href}`);
+  else if (!card.querySelector("svg")) fail(home.file, `card for ${concept.href} needs an SVG thumbnail`);
+}
 for (const concept of checklist.concepts) {
   const link = home.dom.querySelectorAll("a").some((anchor) => (anchor.getAttribute("href") || "").includes(concept.href));
   if (!link) fail(home.file, `home page does not link to ${concept.href}`);
@@ -206,6 +286,31 @@ const guide = loadHtml("harness/guide.html");
 checkDocument(guide.file, guide.dom);
 if (guide.dom.querySelector("body")?.getAttribute("data-ninti") !== "guide") {
   fail(guide.file, "guide must set data-ninti=guide");
+}
+
+checkConcept({ id: "template", href: "templates/concept/" });
+
+const css = fs.readFileSync(path.join(root, "assets/css/ninti.css"), "utf8");
+if (!css.includes("grid-template-columns: repeat(6, minmax(0, 1fr))")) {
+  fail(path.join(root, "assets/css/ninti.css"), "stage rail must lay out all 6 tabs on one row");
+}
+const instrumentBlocks = [...css.matchAll(/\.instrument\s*\{([^}]*)\}/g)].map((match) => match[1]);
+if (!instrumentBlocks.length) fail(path.join(root, "assets/css/ninti.css"), "missing .instrument rule");
+for (const block of instrumentBlocks) {
+  if (/overflow\s*:\s*(auto|scroll)/.test(block)) {
+    fail(path.join(root, "assets/css/ninti.css"), "instrument must not be an internal scroller");
+  }
+}
+if (!css.includes(".is-revealing") || !css.includes(".hint-chip") || !css.includes("button.term")) {
+  fail(path.join(root, "assets/css/ninti.css"), "missing reveal, hint, or term affordance styles");
+}
+const runtime = fs.readFileSync(path.join(root, "assets/js/ninti.js"), "utf8");
+for (const token of ["revealState", "paintReveal", "data-predict-next", "data-stage-meter", "data-eq-slot"]) {
+  if (!runtime.includes(token)) fail(path.join(root, "assets/js/ninti.js"), `runtime missing ${token}`);
+}
+const labels = fs.readFileSync(path.join(root, "assets/js/draw.js"), "utf8");
+if (!labels.includes("Math.round") || !labels.includes("function grabHandle") && !labels.includes("export function grabHandle")) {
+  fail(path.join(root, "assets/js/draw.js"), "labels must snap to the device pixel grid and expose grabHandle");
 }
 
 if (errors.length) {

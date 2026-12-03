@@ -6,6 +6,7 @@ import {
   fmt,
   hotTerm,
   ink,
+  paintReveal,
   onHotTerm,
   setupCanvas,
   stageReached,
@@ -187,6 +188,7 @@ function drawGraph(ctx, { w, h }) {
   }
 
   haloText(ctx, tr.name, 18, 18, { align: "left", size: 12, color: ink.soft });
+  paintReveal(ctx, w, h);
 }
 
 function drawZoom(ctx, { w, h }) {
@@ -215,6 +217,7 @@ function drawZoom(ctx, { w, h }) {
   ctx.stroke();
   ctx.restore();
   haloText(ctx, "Zoomed window", 12, 12, { align: "left", size: 12, color: ink.soft });
+  paintReveal(ctx, w, h);
 }
 
 function drawLower(ctx, { w, h }) {
@@ -254,6 +257,7 @@ function drawLower(ctx, { w, h }) {
   ctx.beginPath();
   ctx.arc(map.x(marker), map.y(tr.fp(marker)), 4, 0, Math.PI * 2);
   ctx.fill();
+  paintReveal(ctx, w, h);
 }
 
 function render() {

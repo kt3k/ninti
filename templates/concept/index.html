@@ -26,81 +26,80 @@
     </header>
     <main id="main">
       <header class="page-intro">
-        <p class="kicker">Replace this kicker · Area of mathematics</p>
+        <p class="kicker">Replace this kicker</p>
         <h1>Replace this with the human question</h1>
-        <p class="lede">One sentence on what the learner will be able to see. Keep the formula out of this paragraph.</p>
+        <p class="lede">One sentence on what the learner will see. Keep the formula out of this line.</p>
       </header>
       <div class="shell">
         <div class="narrative">
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">See it</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Change it</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Name it</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">State it</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Predict</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Reuse it</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">See</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Change</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Name</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">State</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Guess</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Reuse</button>
             </div>
+            <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <h2 id="hook-title">Start without the symbol</h2>
-            <p>Describe the picture in ordinary words and tell the learner which control to move. This panel must not contain an equation or a linked term.</p>
+            <p>The dot is already on the line. Drag the slider and watch which side of center it uses.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
             <h2 id="intuition-title">Say what the change means</h2>
-            <p>Still no formal line. Point at the part of the picture that carries the idea.</p>
+            <p>Positive values sit to the right of the center tick. Negative values sit to the left.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
             <h2 id="bridge-title">Give the parts their names</h2>
-            <div class="eq" role="group" aria-label="Replace with a spoken form of the equation.">
-              <button type="button" class="term t-ink" data-term="value" aria-label="The value on the line">x</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-teal" data-term="place" aria-label="The place of the dot">place</button>
-            </div>
+            <p>Hover a term in the equation under the line. The dot and the tick answer.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
             <h2 id="formal-title">State it carefully</h2>
-            <div class="eq" role="group" aria-label="The place of the dot is the value x.">
-              <span>The dot sits at</span>
-              <button type="button" class="term t-ink" data-term="value" aria-label="Value">x</button>
-            </div>
-            <p>Include the hypotheses. A slogan is not a statement.</p>
+            <p>The dot marks the value x, and zero is the origin at the center tick. Include the hypotheses on a real page.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
             <h2 id="predict-title">Ask for a guess</h2>
-            <form class="predict" data-predict data-predict-id="sign" data-answer="right" data-correct="Yes. Positive values sit to the right of zero." data-incorrect="Zero is the middle. Positive is the right-hand side.">
-              <p class="kicker">Predict</p>
-              <p class="predict-q" id="q-sign">A positive value puts the dot…</p>
-              <div class="choices" role="radiogroup" aria-labelledby="q-sign">
-                <label><input type="radio" name="sign" value="left"> left of zero</label>
-                <label><input type="radio" name="sign" value="right"> right of zero</label>
+            <p>Answer one question, then the next. Lock the guess before you show the case.</p>
+            <div class="predict-stepper" data-predict-stepper>
+              <p class="predict-progress" data-predict-progress>Question 1 of 2</p>
+              <form class="predict" data-predict data-predict-id="sign" data-answer="right" data-correct="Yes. Positive values sit to the right of zero." data-incorrect="Zero is the middle. Positive is the right-hand side.">
+                <p class="predict-q" id="q-sign">A positive value puts the dot…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-sign">
+                  <label><input type="radio" name="sign" value="left"> left of zero</label>
+                  <label><input type="radio" name="sign" value="right"> right of zero</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="button" class="btn" data-apply hidden>Show a positive value</button>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>The line is a ruler. Sign is direction from the origin, which is the center of this picture.</p>
+              </form>
+              <form class="predict" data-predict data-predict-id="zero" data-answer="center" data-correct="Yes. Zero is the origin, drawn at the center." data-incorrect="Move the slider to zero and watch the dot. It meets the center tick." hidden>
+                <p class="predict-q" id="q-zero">At zero, the dot is…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-zero">
+                  <label><input type="radio" name="zero" value="center"> on the center tick</label>
+                  <label><input type="radio" name="zero" value="end"> at the right-hand end</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="button" class="btn" data-apply hidden>Move to zero</button>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>Replace these questions with predictions that hurt if the learner only memorized a slogan.</p>
+              </form>
+              <div class="predict-nav">
+                <button type="button" class="btn" data-predict-prev hidden>Previous question</button>
+                <button type="button" class="btn" data-predict-next>Next question</button>
               </div>
-              <div class="row-actions">
-                <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                <button type="button" class="btn" data-apply hidden>Show a positive value</button>
-              </div>
-              <p class="feedback" data-feedback hidden></p>
-              <p class="explain" data-explain hidden>The line is a ruler. Sign is direction from the origin, which is the center of this picture.</p>
-            </form>
-            <form class="predict" data-predict data-predict-id="zero" data-answer="center" data-correct="Yes. Zero is the origin, drawn at the center." data-incorrect="Move the slider to zero and watch the dot. It meets the center tick.">
-              <p class="kicker">Predict</p>
-              <p class="predict-q" id="q-zero">At zero, the dot is…</p>
-              <div class="choices" role="radiogroup" aria-labelledby="q-zero">
-                <label><input type="radio" name="zero" value="center"> on the center tick</label>
-                <label><input type="radio" name="zero" value="end"> at the right-hand end</label>
-              </div>
-              <div class="row-actions">
-                <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                <button type="button" class="btn" data-apply hidden>Move to zero</button>
-              </div>
-              <p class="feedback" data-feedback hidden></p>
-              <p class="explain" data-explain hidden>Replace this pair of questions with predictions that hurt a little if the learner has only memorized a slogan.</p>
-            </form>
+            </div>
           </section>
           <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
             <h2 id="transfer-title">Ask a cousin of the same question</h2>
-            <p>Keep the instrument. Change the nouns or the target value. Here, the cousin is simply “put the dot on the left”. Your real page should change the story.</p>
+            <p>Keep the instrument and change the nouns. Here the cousin is simply to put the dot on the left.</p>
           </section>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
@@ -112,20 +111,29 @@
             <h2 class="instrument-title">The line</h2>
             <p class="prompt" id="prompt">Drag the slider. The dot moves.</p>
           </div>
-          <div class="canvas-frame short">
-            <canvas id="line" role="img" aria-label="A number line with a dot at zero."></canvas>
+          <div class="canvas-frame">
+            <canvas id="line" role="img" aria-label="A number line with a dot at 1.2."></canvas>
           </div>
-          <p class="callout" id="callout">The dot is at 0.</p>
-          <div class="eq" role="group" data-reveal="bridge" hidden aria-label="x equals the place of the dot.">
-            <button type="button" class="term t-ink" data-term="value" aria-label="Value">x</button>
-            <span class="op">=</span>
-            <button type="button" class="term t-teal" data-term="place" aria-label="Place">place</button>
-          </div>
-          <div class="controls">
+          <div class="primary-control" data-primary>
+            <p class="hint-chip" data-hint>Drag the slider</p>
             <label class="slider">
-              <span class="slider-row"><span>Value</span><output for="x">0</output></span>
-              <input id="x" type="range" min="-2" max="2" step="0.1" value="0">
+              <span class="slider-row"><span>Value</span><output for="x">1.2</output></span>
+              <input id="x" type="range" min="-2" max="2" step="0.1" value="1.2">
             </label>
+          </div>
+          <p class="callout" id="callout">The dot is at 1.2.</p>
+          <div class="eq-slot" data-eq-slot>
+            <p class="hover-hint" data-hover-hint data-reveal="bridge" hidden>Hover a term</p>
+            <div class="eq" data-eq="bridge" data-reveal="bridge" hidden role="group" aria-label="x equals the place of the dot.">
+              <button type="button" class="term t-ink" data-term="value" aria-label="Value">x</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-teal" data-term="place" aria-label="Place of the dot">place</button>
+            </div>
+            <div class="eq" data-eq="formal" data-reveal="formal" hidden role="group" aria-label="The dot sits at x, and zero is the origin.">
+              <button type="button" class="term t-ink" data-term="value" aria-label="Value">x</button>
+              <span class="op">from</span>
+              <button type="button" class="term t-gold" data-term="origin" aria-label="The origin at the center tick">0</button>
+            </div>
           </div>
         </div>
       </div>
