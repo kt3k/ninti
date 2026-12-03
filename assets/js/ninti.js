@@ -57,6 +57,7 @@ export function stageReached(name) {
 }
 
 let hot = null;
+let lockedTerm = null;
 const hotListeners = new Set();
 
 export function hotTerm() {
@@ -99,7 +100,25 @@ export function initSync(scope = document) {
     if (!el) return;
     const next = event.relatedTarget?.closest?.("[data-term]");
     if (next && next.dataset.term === el.dataset.term) return;
-    setHot(null);
+    setHot(lockedTerm);
+  });
+  scope.addEventListener("click", (event) => {
+    const el = event.target.closest?.("[data-term]");
+    if (!el || !scope.contains(el)) {
+      if (lockedTerm) {
+        lockedTerm = null;
+        setHot(null);
+      }
+      return;
+    }
+    const term = el.dataset.term;
+    if (lockedTerm === term) {
+      lockedTerm = null;
+      setHot(null);
+      return;
+    }
+    lockedTerm = term;
+    setHot(term);
   });
   scope.addEventListener("focusin", (event) => {
     const el = event.target.closest?.("[data-term]");
@@ -222,14 +241,51 @@ function bindPredictForm(form) {
       phase: "guess",
     };
     form.dispatchEvent(new CustomEvent("ninti:predict", { bubbles: true, detail }));
+    runReveal(form);
     armReveal(detail);
-    announce(feedback?.textContent || "");
+    announce(feedback?.textContent || explain?.textContent || "");
   });
   apply?.addEventListener("click", () => {
     const detail = { id: form.dataset.predictId || "", phase: "apply" };
+    runReveal(form);
     form.dispatchEvent(new CustomEvent("ninti:apply", { bubbles: true, detail }));
     armReveal(detail);
   });
+}
+
+const scenarios = new Map();
+
+/** Register the canvas setup for a prediction, and the reveal after the guess. */
+export function onScenario(id, hooks) {
+  scenarios.set(id, { ...scenarios.get(id), ...hooks });
+}
+
+function visiblePredictForm() {
+  return [...document.querySelectorAll("[data-predict]")].find((form) => !form.hidden) || null;
+}
+
+function runSetup(form) {
+  if (!form || currentStage() !== "predict") return;
+  const id = form.dataset.predictId || "";
+  document.documentElement.dataset.scenario = id;
+  scenarios.get(id)?.setup?.();
+  window.dispatchEvent(new CustomEvent("ninti:predict-setup", { detail: { id } }));
+}
+
+function runReveal(form) {
+  if (!form) return;
+  const id = form.dataset.predictId || "";
+  scenarios.get(id)?.reveal?.();
+  window.dispatchEvent(new CustomEvent("ninti:predict-reveal", { detail: { id } }));
+}
+
+/** Stage 1 discovery cue. Hidden again when `on` is false. */
+export function markSuccess(on, label = "You got it") {
+  document.querySelectorAll("[data-success]").forEach((el) => {
+    el.hidden = !on;
+    if (on) el.textContent = label;
+  });
+  document.querySelector("[data-plain]")?.classList.toggle("is-success", Boolean(on));
 }
 
 export function initPredict(scope = document) {
@@ -252,6 +308,7 @@ export function initPredict(scope = document) {
       if (progress) progress.textContent = `Question ${index + 1} of ${group.length}`;
       if (prev) prev.hidden = index === 0;
       if (next) next.hidden = index === group.length - 1;
+      runSetup(group[index]);
     };
     prev?.addEventListener("click", () => show(index - 1));
     next?.addEventListener("click", () => show(index + 1));
@@ -259,9 +316,49 @@ export function initPredict(scope = document) {
   });
 }
 
+function mountGlosses(scope = document) {
+  scope.querySelectorAll("[data-eq-slot] .eq").forEach((eq) => {
+    if (eq.closest("[data-deeper]")) return;
+    if (eq.querySelector(":scope > .eq-glosses")) return;
+    const row = document.createElement("span");
+    row.className = "eq-glosses";
+    const seen = new Set();
+    eq.querySelectorAll("button.term[data-gloss]").forEach((btn) => {
+      const term = btn.dataset.term;
+      const gloss = btn.dataset.gloss?.trim();
+      if (!term || !gloss || seen.has(term)) return;
+      seen.add(term);
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "gloss-chip";
+      const tone = [...btn.classList].find((name) => name.startsWith("t-"));
+      if (tone) chip.classList.add(tone);
+      chip.dataset.term = term;
+      chip.textContent = gloss;
+      chip.setAttribute("aria-label", gloss);
+      chip.setAttribute("aria-pressed", "false");
+      row.appendChild(chip);
+    });
+    if (row.childElementCount) eq.appendChild(row);
+  });
+}
+
+function gateOpen(el, index) {
+  const stageName = STAGES[index];
+  if (el.dataset.stages) {
+    return el.dataset.stages.trim().split(/\s+/).filter(Boolean).includes(stageName);
+  }
+  const from = el.dataset.fromStage || el.dataset.reveal;
+  if (from) {
+    const need = STAGES.indexOf(from);
+    return need !== -1 && index >= need;
+  }
+  return true;
+}
+
 function syncEquations() {
   document.querySelectorAll("[data-eq-slot]").forEach((slot) => {
-    const eqs = [...slot.querySelectorAll(".eq")];
+    const eqs = [...slot.querySelectorAll(".eq")].filter((eq) => !eq.closest("[data-deeper]"));
     const visible = eqs.filter((eq) => !eq.hidden);
     const live = visible[visible.length - 1] || null;
     eqs.forEach((eq) => {
@@ -299,10 +396,10 @@ function initAffordances(scope = document) {
     });
   };
   scope.addEventListener("pointerover", (event) => {
-    if (event.target.closest?.("button.term")) dismissHover();
+    if (event.target.closest?.("button.term, .gloss-chip")) dismissHover();
   });
   scope.addEventListener("focusin", (event) => {
-    if (event.target.closest?.("button.term")) dismissHover();
+    if (event.target.closest?.("button.term, .gloss-chip")) dismissHover();
   });
 }
 
@@ -319,9 +416,8 @@ function showStage(id, { user, writeHash = true }) {
     tab.setAttribute("aria-selected", on ? "true" : "false");
     tab.tabIndex = on ? 0 : -1;
   });
-  doc.querySelectorAll("[data-reveal]").forEach((el) => {
-    const need = STAGES.indexOf(el.dataset.reveal);
-    el.hidden = need === -1 || need > index;
+  doc.querySelectorAll("[data-reveal], [data-from-stage], [data-stages]").forEach((el) => {
+    el.hidden = !gateOpen(el, index);
   });
   const prev = doc.querySelector("[data-stage-prev]");
   const next = doc.querySelector("[data-stage-next]");
@@ -336,6 +432,7 @@ function showStage(id, { user, writeHash = true }) {
   if (meter) meter.style.width = `${((index + 1) / STAGES.length) * 100}%`;
   syncEquations();
   syncHoverHints();
+  if (id === "predict") runSetup(visiblePredictForm());
   const hash = `#${id}`;
   if (writeHash && location.hash !== hash) history.replaceState(null, "", hash);
   window.dispatchEvent(
@@ -381,6 +478,7 @@ export function initPage() {
   initSync(document);
   initPredict(document);
   initAffordances(document);
+  mountGlosses(document);
   const fromHash = location.hash.replace("#", "");
   const deepLink = STAGES.includes(fromHash);
   showStage(deepLink ? fromHash : STAGES[0], { user: false, writeHash: deepLink });

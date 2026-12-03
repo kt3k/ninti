@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Central limit theorem — Ninti</title>
-  <meta name="description" content="Sample a population you can repaint and watch the averages forget that shape.">
+  <meta name="description" content="Sample a crowd you can repaint and watch the averages forget that shape.">
   <meta name="theme-color" content="#f3efe4">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/ninti.css">
@@ -26,9 +26,9 @@
     </header>
     <main id="main">
       <header class="page-intro">
-        <p class="kicker">Central limit theorem · Statistics</p>
+        <p class="kicker">Averages of a crowd</p>
         <h1>Averages forget the shape you started with</h1>
-        <p class="lede">A two-humped population is already on the bench, with a small pile of draws. Average more, and the pile becomes a bell.</p>
+        <p class="lede">A two-humped crowd is already on the bench. Average more draws, and the pile becomes a bell.</p>
       </header>
       <div class="shell">
         <div class="narrative">
@@ -36,65 +36,70 @@
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
               <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Draw</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Mean</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Name</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">State</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Group</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Words</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">Bell</button>
               <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Guess</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Reuse</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Shop</button>
             </div>
             <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
-            <h2 id="hook-title">One draw copies the population</h2>
-            <p>The top shape is two humps, and a small pile of single draws is already underneath. Draw another, or drag the bars to repaint the population.</p>
+            <p class="takeaway"><strong>One draw copies the crowd.</strong></p>
+            <h2 id="hook-title">One draw copies the shape</h2>
+            <p>The top shape is two humps, and a small pile of single draws is already underneath.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
+            <p class="takeaway"><strong>Averages pull toward the middle.</strong></p>
             <h2 id="intuition-title">Average a few, and watch them meet</h2>
             <p>Raise how many draws sit inside each average. High and low cancel, so the pile gathers in the middle.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
+            <p class="takeaway"><strong>The bell uses center, width, and count.</strong></p>
             <h2 id="bridge-title">Width, center, and how many you averaged</h2>
-            <p>Hover a term under the bench. The curve is the prediction, and the histogram is the experiment.</p>
+            <p>Tap a word under the bench. The curve is the prediction, and the bars are the experiment.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
+            <p class="takeaway"><strong>Averages approach a bell around the center.</strong></p>
             <h2 id="formal-title">What the theorem actually claims</h2>
-            <p>Independent draws with a finite spread have averages that approach a bell of width σ/√n centered on μ. The population itself need not be a bell.</p>
+            <p>Independent draws with a finite spread have averages that approach a bell. The crowd itself need not be a bell.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
-            <h2 id="predict-title">Guess the pile before you grow it</h2>
-            <p>Answer one question, then the next. Grow the pile only after the guess is locked.</p>
+            <p class="takeaway"><strong>Guess the pile before you grow it.</strong></p>
+            <h2 id="predict-title">Guess the pile</h2>
+            <p>Answer one question, then the next.</p>
             <div class="predict-stepper" data-predict-stepper>
               <p class="predict-progress" data-predict-progress>Question 1 of 3</p>
-              <form class="predict" data-predict data-predict-id="narrow" data-answer="narrower" data-correct="Yes. More draws inside each average, a thinner pile. The center stays at the population mean." data-incorrect="Look at the predicted width as n grows. The square root in the denominator pulls the bell inward.">
-                <p class="predict-q" id="q-narrow">You average more draws. The histogram of those averages gets…</p>
+              <form class="predict" data-predict data-predict-id="narrow" data-answer="narrower" data-correct="Yes. More draws inside each average make a thinner pile. The center stays put." data-incorrect="Look at the pile as each average uses more draws. It pulls inward.">
+                <p class="predict-q" id="q-narrow">You average more draws. The pile of those averages gets…</p>
                 <div class="choices" role="radiogroup" aria-labelledby="q-narrow">
-                  <label><input type="radio" name="narrow" value="narrower"> narrower, bunching around the population mean</label>
+                  <label><input type="radio" name="narrow" value="narrower"> narrower, bunching around the middle</label>
                   <label><input type="radio" name="narrow" value="wider"> wider</label>
-                  <label><input type="radio" name="narrow" value="same"> more like the original two-humped shape</label>
+                  <label><input type="radio" name="narrow" value="same"> more like the original two humps</label>
                 </div>
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                  <button type="button" class="btn" data-apply hidden>Grow the samples</button>
+                  <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
-                <p class="explain" data-explain hidden>The standard deviation of the average is σ/√n, so a larger n is a thinner bell. The center stays at the population mean.</p>
+                <p class="explain" data-explain hidden>Because highs and lows cancel, so more draws pull the pile into a thinner bell.</p>
               </form>
-              <form class="predict" data-predict data-predict-id="skew" data-answer="bell" data-correct="Yes. Around n = 30 the averages are already close to a bell, even though each draw is skewed." data-incorrect="The population stays skewed. The histogram you are watching is made of averages. Those are allowed to look unlike their parents." hidden>
-                <p class="predict-q" id="q-skew">The population is strongly skewed. Around n = 30, the histogram of averages looks…</p>
+              <form class="predict" data-predict data-predict-id="skew" data-answer="bell" data-correct="Yes. Around 30 draws the averages are already close to a bell." data-incorrect="The crowd stays lopsided. The pile you are watching is made of averages." hidden>
+                <p class="predict-q" id="q-skew">The crowd is piled on one side. After about 30 draws per average, the pile looks…</p>
                 <div class="choices" role="radiogroup" aria-labelledby="q-skew">
-                  <label><input type="radio" name="skew" value="bell"> approximately bell-shaped</label>
-                  <label><input type="radio" name="skew" value="skewed"> just as skewed as the population</label>
+                  <label><input type="radio" name="skew" value="bell"> about like a bell</label>
+                  <label><input type="radio" name="skew" value="skewed"> just as lopsided as the crowd</label>
                   <label><input type="radio" name="skew" value="flat"> flat</label>
                 </div>
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                  <button type="button" class="btn" data-apply hidden>Show a skewed population</button>
+                  <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
-                <p class="explain" data-explain hidden>Thirty is a rule of thumb, not a law. The skew has already started to wash out of the averages.</p>
+                <p class="explain" data-explain hidden>Because averages wash out the lopsided shape, and thirty draws is enough to see the bell.</p>
               </form>
-              <form class="predict" data-predict data-predict-id="quadruple" data-answer="half" data-correct="Yes. The square root of 4 is 2, and that 2 sits in the denominator. Quadruple n, halve the width." data-incorrect="Width follows 1/√n. Multiply n by 4 and the square root multiplies by 2, so the width is cut in half — not in four." hidden>
-                <p class="predict-q" id="q-quad">The sample size becomes four times larger. The theoretical width…</p>
+              <form class="predict" data-predict data-predict-id="quadruple" data-answer="half" data-correct="Yes. Four times as many draws cuts the width in half." data-incorrect="Width follows one over the square root of the count. Four times the count cuts the width in half, not in four." hidden>
+                <p class="predict-q" id="q-quad">You average four times as many draws. The width of the pile…</p>
                 <div class="choices" role="radiogroup" aria-labelledby="q-quad">
                   <label><input type="radio" name="quadruple" value="half"> halves</label>
                   <label><input type="radio" name="quadruple" value="quarter"> shrinks to a quarter</label>
@@ -102,10 +107,10 @@
                 </div>
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                  <button type="button" class="btn" data-apply hidden>Compare n and 4n</button>
+                  <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
-                <p class="explain" data-explain hidden>Width follows 1/√n. Multiply n by 4 and the square root multiplies by 2, so the width is cut in half.</p>
+                <p class="explain" data-explain hidden>Because the width follows one over the square root of the count, and the square root of four is two.</p>
               </form>
               <div class="predict-nav">
                 <button type="button" class="btn" data-predict-prev hidden>Previous question</button>
@@ -114,8 +119,12 @@
             </div>
           </section>
           <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
-            <h2 id="transfer-title">A factory averages a skewed error</h2>
-            <p>Set the skewed factory errors and compare the width at 10 with the width at 40. The bell should be about half as wide.</p>
+            <p class="takeaway"><strong>Try it yourself: compare ten and forty.</strong></p>
+            <h2 id="transfer-title">A factory averages a lopsided error</h2>
+            <p>Set the lopsided factory errors and compare the width at 10 with the width at 40.</p>
+            <aside class="recap" data-recap>
+              <p>Averages forget the shape and keep a bell.</p>
+            </aside>
             <div class="row-actions">
               <button type="button" class="btn" id="factory">Set up the factory</button>
             </div>
@@ -128,55 +137,60 @@
         <div class="instrument" id="instrument">
           <div class="instrument-head">
             <h2 class="instrument-title">The sampling bench</h2>
-            <p class="prompt" id="prompt">Draw one. Sample size is 1.</p>
+            <p class="prompt" id="prompt">Draw one. Each average uses a single draw.</p>
           </div>
           <div class="canvas-frame is-drag">
-            <canvas id="bench" role="img" aria-label="A two-humped population, a sample, and a histogram of averages."></canvas>
+            <canvas id="bench" role="img" aria-label="A two-humped crowd, one sample, and a pile of averages."></canvas>
           </div>
+          <p class="plain-line" data-plain>
+            <span id="callout">A small pile of single draws is already here.</span>
+            <span class="success-badge" data-success hidden>You got it</span>
+          </p>
           <div class="primary-control" data-primary>
-            <p class="hint-chip" data-hint>Draw one or drag a bar</p>
-            <label class="slider">
-              <span class="slider-row"><span>Draws inside each average</span><output for="nsample">1</output></span>
-              <input id="nsample" type="range" min="1" max="40" step="1" value="1">
-            </label>
+            <p class="hint-chip" data-hint>Draw one</p>
             <div class="row-actions">
-              <button type="button" class="btn btn-primary" id="draw-one">Draw one sample</button>
-              <button type="button" class="btn" id="draw-many">Draw 40</button>
-              <button type="button" class="btn" id="clear-samples">Clear the pile</button>
+              <button type="button" class="btn btn-primary" id="draw-one">Draw one</button>
             </div>
           </div>
           <div class="eq-slot" data-eq-slot>
-            <p class="hover-hint" data-hover-hint data-reveal="bridge" hidden>Hover a term</p>
-            <div class="eq" data-eq="bridge" data-reveal="bridge" hidden role="group" aria-label="The sample average is approximately normal with mean mu and standard deviation sigma over square root n.">
-              <button type="button" class="term t-accent" data-term="average" aria-label="Sample average">X̄</button>
+            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
+            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="The width of the pile is the spread of the crowd divided by the square root of how many draws.">
+              <button type="button" class="term t-violet" data-term="width" data-gloss="width of the pile" aria-label="width of the pile">σ/√n</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-teal" data-term="spread" data-gloss="spread of the crowd" aria-label="spread of the crowd">σ</button>
+              <span class="op">/</span>
+              <span class="op">√</span>
+              <button type="button" class="term t-gold" data-term="samplesize" data-gloss="how many draws" aria-label="how many draws">n</button>
+            </div>
+            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="An average is about a bell around the center, with the width of the pile.">
+              <button type="button" class="term t-accent" data-term="average" data-gloss="an average" aria-label="an average">X̄</button>
               <span class="op">≈</span>
-              <span>Normal(</span>
-              <button type="button" class="term t-teal" data-term="mean" aria-label="Population mean">μ</button>
+              <span>bell(</span>
+              <button type="button" class="term t-teal" data-term="mean" data-gloss="center of the crowd" aria-label="center of the crowd">μ</button>
               <span class="op">,</span>
-              <button type="button" class="term t-violet" data-term="width" aria-label="Standard error, sigma over square root n">σ/√n</button>
+              <button type="button" class="term t-violet" data-term="width" data-gloss="width of the pile" aria-label="width of the pile">σ/√n</button>
               <span>)</span>
             </div>
-            <div class="eq" data-eq="formal" data-reveal="formal" hidden role="group" aria-label="Standard error equals sigma divided by the square root of n.">
-              <span>SE</span>
-              <span class="op">=</span>
-              <button type="button" class="term t-violet" data-term="width" aria-label="Standard error">σ/√n</button>
-              <span class="op">,</span>
-              <button type="button" class="term t-gold" data-term="samplesize" aria-label="Sample size n">n</button>
-              <span>draws</span>
-            </div>
           </div>
-          <p class="callout" id="callout">A small pile is already here.</p>
-          <p class="detail" id="se-line" data-reveal="bridge" hidden></p>
+          <p class="detail" id="se-line" data-from-stage="bridge" hidden></p>
           <div class="readout">
-            <div class="readout-item"><span>Population mean</span><strong id="mu-read">—</strong></div>
-            <div class="readout-item"><span>Population σ</span><strong id="sigma-read">—</strong></div>
-            <div class="readout-item"><span>Width σ/√n</span><strong id="se-read">—</strong></div>
-            <div class="readout-item" data-reveal="formal" hidden><span>Observed width</span><strong id="obs-read">—</strong></div>
+            <div class="readout-item"><span>Center of the crowd</span><strong id="mu-read">—</strong></div>
+            <div class="readout-item"><span>Spread of the crowd</span><strong id="sigma-read">—</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>Width of the pile</span><strong id="se-read">—</strong></div>
+            <div class="readout-item" data-from-stage="formal" hidden><span>Width you see</span><strong id="obs-read">—</strong></div>
           </div>
           <div class="controls">
-            <div class="seg" role="group" aria-label="Population shape">
+            <label class="slider" data-from-stage="intuition" hidden>
+              <span class="slider-row"><span>Draws inside each average</span><output for="nsample">1</output></span>
+              <input id="nsample" type="range" min="1" max="40" step="1" value="1">
+            </label>
+            <div class="row-actions" data-from-stage="intuition" hidden>
+              <button type="button" class="btn" id="draw-many">Draw 40</button>
+              <button type="button" class="btn" id="clear-samples">Clear the pile</button>
+            </div>
+            <div class="seg" role="group" aria-label="Crowd shape" data-from-stage="transfer" hidden>
               <button type="button" data-pop="bimodal" aria-pressed="true">Two humps</button>
-              <button type="button" data-pop="skew" aria-pressed="false">Skewed</button>
+              <button type="button" data-pop="skew" aria-pressed="false">Lopsided</button>
               <button type="button" data-pop="flat" aria-pressed="false">Flat</button>
               <button type="button" data-pop="ends" aria-pressed="false">Piled at the ends</button>
             </div>
@@ -185,7 +199,7 @@
       </div>
     </main>
     <footer class="footer">
-      <p>Independent draws, finite variance, and the sampling distribution of the mean. Nothing is stored.</p>
+      <p>Independent draws, a finite spread, and the pile of averages. Nothing is stored.</p>
       <p><a href="../../index.html">All explainers</a> · <a href="../../harness/guide.html">Design harness</a></p>
     </footer>
   </div>

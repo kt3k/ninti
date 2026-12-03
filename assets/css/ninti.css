@@ -249,7 +249,7 @@ p { margin: 0 0 0.8rem; }
   align-self: start;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   max-height: calc(100dvh - 16px);
   overflow: clip;
   min-width: 0;
@@ -280,7 +280,7 @@ p { margin: 0 0 0.8rem; }
 .prompt {
   margin: 0;
   color: var(--soft);
-  font-size: 0.82rem;
+  font-size: 13px;
   text-align: right;
 }
 
@@ -293,8 +293,8 @@ p { margin: 0 0 0.8rem; }
 .instrument > .canvas-frame,
 .instrument > .stack {
   flex: 1 1 auto;
-  min-height: 112px;
-  height: clamp(132px, calc(100dvh - 340px), 360px);
+  min-height: 84px;
+  height: clamp(100px, calc(100dvh - 430px), 320px);
   background: #ebe4d4;
   border-radius: 12px;
   border: 1px solid var(--line);
@@ -365,7 +365,7 @@ p { margin: 0 0 0.8rem; }
 }
 output {
   font-family: var(--mono);
-  font-size: 0.82rem;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -454,7 +454,7 @@ input[type="range"]::-moz-range-thumb {
   padding: 0;
   list-style: none;
   color: var(--soft);
-  font-size: 0.8rem;
+  font-size: 13px;
 }
 .legend li { display: inline-flex; align-items: center; gap: 6px; }
 .swatch {
@@ -471,22 +471,28 @@ input[type="range"]::-moz-range-thumb {
 
 .readout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 4px;
   margin: 0;
 }
 .readout-item {
   background: var(--paper);
   border-radius: 10px;
-  padding: 4px 8px;
+  padding: 3px 6px;
   border: 1px solid var(--line);
+}
+.control-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  align-items: center;
 }
 .readout-item span {
   display: block;
   color: var(--soft);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
   font-weight: 600;
 }
 .readout-item strong {
@@ -504,7 +510,7 @@ input[type="range"]::-moz-range-thumb {
   margin: 0 0 4px;
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 13px;
   font-weight: 500;
 }
 .tablist {
@@ -514,12 +520,12 @@ input[type="range"]::-moz-range-thumb {
 }
 .stage-tab {
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 13px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--soft);
   border-radius: 999px;
-  padding: 0.2rem 0.15rem;
+  padding: 0.15rem 0.05rem;
   cursor: pointer;
   min-height: 40px;
   white-space: nowrap;
@@ -628,7 +634,7 @@ html.has-hot-term [data-term].is-hot {
 .predict-progress {
   margin: 0;
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 13px;
   color: var(--accent-deep);
   font-weight: 500;
 }
@@ -725,23 +731,27 @@ html.has-hot-term [data-term].is-hot {
 .concept-card:hover { border-color: var(--accent); }
 .concept-thumb {
   width: 100%;
-  height: 78px;
+  height: 52px;
   display: block;
   background: #efe8da;
   border-radius: 10px;
 }
 .concept-card h2 {
-  font-size: 1rem;
+  font-size: 0.98rem;
   margin: 0;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 .concept-card p {
   margin: 0;
   color: var(--soft);
-  font-size: 0.8rem;
+  font-size: 13px;
   line-height: 1.3;
 }
-.concept-card .kicker { margin: 0; font-size: 0.66rem; }
+.concept-card .card-name {
+  color: var(--ink);
+  font-weight: 650;
+}
+.concept-card .card-meta { color: var(--soft); }
 .philosophy { margin: 4px 0 18px; }
 .philosophy summary {
   font-family: var(--serif);
@@ -754,24 +764,110 @@ html.has-hot-term [data-term].is-hot {
 }
 .hero { max-width: 16em; }
 
-.primary-control { position: relative; display: grid; gap: 4px; }
+.primary-control { position: static; display: grid; gap: 4px; }
 .hint-chip,
 .hover-hint {
-  position: absolute;
-  z-index: 2;
+  position: static;
+  z-index: auto;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
   pointer-events: none;
   background: var(--ink);
   color: var(--paper);
-  font-size: 0.72rem;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 0.12rem 0.45rem;
+  letter-spacing: 0;
+  padding: 0.12rem 0.5rem;
   border-radius: 999px;
   white-space: nowrap;
 }
-.hint-chip { right: 4px; top: -10px; }
-.hover-hint { right: 0; top: -8px; background: var(--blue); }
+.hover-hint { background: var(--blue); }
+.plain-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 2px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+.success-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--green);
+  color: #f4fff8;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.08rem 0.5rem;
+}
+.takeaway {
+  margin: 0 0 0.35rem;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+.takeaway strong { font-family: var(--serif); font-weight: 700; }
+.recap {
+  margin-top: 10px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  background: var(--paper-sunken);
+  border: 1px solid var(--line);
+}
+.recap p { margin: 0; }
+.more,
+.deeper {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 8px 6px;
+  background: var(--paper);
+}
+.more summary,
+.deeper summary {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.deeper-formula {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+}
+.eq-glosses {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.gloss-chip {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+}
+.gloss-chip:hover,
+html.has-hot-term .gloss-chip.is-hot {
+  border-color: var(--term, var(--accent));
+  background: color-mix(in srgb, var(--term, var(--accent)) 16%, var(--paper));
+}
 .primary-control.is-hinting input[type="range"]::-webkit-slider-thumb {
   animation: thumb-pulse 1.4s ease-in-out infinite;
 }

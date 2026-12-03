@@ -26,7 +26,7 @@
     </header>
     <main id="main">
       <header class="page-intro">
-        <p class="kicker">Derivative · Fundamental theorem</p>
+        <p class="kicker">How steep the trail is</p>
         <h1>Steepness, and the area that brings you back</h1>
         <p class="lede">A smooth trail, seen closely enough, is a straight line. The area under that steepness is the change in height.</p>
       </header>
@@ -35,66 +35,71 @@
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Shrink</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Zoom</button>
               <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Walk</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Name</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Words</button>
               <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">Area</button>
               <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Guess</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Reuse</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Hills</button>
             </div>
             <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
+            <p class="takeaway"><strong>Close up, the trail is straight.</strong></p>
             <h2 id="hook-title">Shrink the window until the trail looks straight</h2>
-            <p>The curve is elevation, and the line through the two dots is the steepness of that walk. Slide the window until the zoom is straight.</p>
+            <p>The curve is elevation, and the line through the two dots is the steepness of that short walk.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
+            <p class="takeaway"><strong>Steepness follows you along the trail.</strong></p>
             <h2 id="intuition-title">Keep the steepness as you walk</h2>
             <p>Scrub along the trail. Where it crests, steepness crosses zero, and where it falls, steepness is negative.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
-            <h2 id="bridge-title">The quotient is the picture you have been using</h2>
-            <p>Hover the window, the slope, or the change under the trail. The same marks light up.</p>
+            <p class="takeaway"><strong>The fraction is the slope you see.</strong></p>
+            <h2 id="bridge-title">The quotient is the picture</h2>
+            <p>Tap the window, the slope, or the height change under the trail.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
-            <h2 id="formal-title">Area under steepness is the change in height</h2>
-            <p>Switch to Area. Signed area under the steepness equals the change in height, above the axis adding and below subtracting.</p>
+            <p class="takeaway"><strong>Area under steepness is the height change.</strong></p>
+            <h2 id="formal-title">Area brings the height back</h2>
+            <p>Switch to Area. Signed area under the steepness equals the change in height.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
-            <h2 id="predict-title">Predict the steepness, then the change</h2>
-            <p>Answer one question, then the next. Show the case on the trail after you lock the guess.</p>
+            <p class="takeaway"><strong>Guess the slope, then the height change.</strong></p>
+            <h2 id="predict-title">Predict the steepness</h2>
+            <p>Answer one question, then the next.</p>
             <div class="predict-stepper" data-predict-stepper>
               <p class="predict-progress" data-predict-progress>Question 1 of 3</p>
-              <form class="predict" data-predict data-predict-id="crest" data-answer="zero" data-correct="Yes. At a crest the trail has stopped rising and has not started falling. Steepness is zero." data-incorrect="A crest is a flat instant. The window, shrunk there, becomes a horizontal line.">
+              <form class="predict" data-predict data-predict-id="crest" data-answer="zero" data-correct="Yes. At a crest the trail has stopped rising and has not started falling." data-incorrect="A crest is a flat instant. The window, shrunk there, becomes a horizontal line.">
                 <p class="predict-q" id="q-crest">Where the trail crests, the steepness is…</p>
                 <div class="choices" role="radiogroup" aria-labelledby="q-crest">
-                  <label><input type="radio" name="crest" value="zero"> zero — the tangent is level</label>
-                  <label><input type="radio" name="crest" value="pos"> large and positive</label>
-                  <label><input type="radio" name="crest" value="neg"> large and negative</label>
+                  <label><input type="radio" name="crest" value="zero"> zero, because the line is level</label>
+                  <label><input type="radio" name="crest" value="pos"> large and uphill</label>
+                  <label><input type="radio" name="crest" value="neg"> large and downhill</label>
                 </div>
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                  <button type="button" class="btn" data-apply hidden>Go to the crest</button>
+                  <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
-                <p class="explain" data-explain hidden>On the wave the crest is at a quarter turn of the cycle. The steepness there is zero.</p>
+                <p class="explain" data-explain hidden>Because a crest has stopped rising and has not started falling, so the slope is level.</p>
               </form>
-              <form class="predict" data-predict data-predict-id="wide" data-answer="misses" data-correct="Yes. A wide window averages a bend. The secant is not yet the steepness at the point." data-incorrect="Shrink the window and watch the secant fall onto the tangent. While the window is wide, those two slopes disagree." hidden>
-                <p class="predict-q" id="q-wide">While the window is still wide, the secant slope…</p>
+              <form class="predict" data-predict data-predict-id="wide" data-answer="misses" data-correct="Yes. A wide window averages a bend." data-incorrect="Shrink the window and watch the line fall onto the trail. While the window is wide, those two slopes disagree." hidden>
+                <p class="predict-q" id="q-wide">While the window is still wide, the line across it…</p>
                 <div class="choices" role="radiogroup" aria-labelledby="q-wide">
-                  <label><input type="radio" name="wide" value="misses"> misses the steepness at the point, because the trail bends inside the window</label>
-                  <label><input type="radio" name="wide" value="equals"> already equals the derivative</label>
-                  <label><input type="radio" name="wide" value="zero"> is always zero</label>
+                  <label><input type="radio" name="wide" value="misses"> misses the steepness at the point, because the trail bends inside</label>
+                  <label><input type="radio" name="wide" value="equals"> already matches the steepness at the point</label>
+                  <label><input type="radio" name="wide" value="zero"> is always level</label>
                 </div>
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                  <button type="button" class="btn" data-apply hidden>Open the window</button>
+                  <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
-                <p class="explain" data-explain hidden>The difference quotient averages steepness over the window. It matches the point only after the bend is pushed out.</p>
+                <p class="explain" data-explain hidden>Because the trail still bends inside a wide window, so that line is not the steepness at one point.</p>
               </form>
-              <form class="predict" data-predict data-predict-id="net" data-answer="lower" data-correct="Yes. Negative signed area is a loss of height. The fundamental theorem is that sentence." data-incorrect="Negative area sits under the axis. It subtracts height. The elevation at the right edge ends lower than where the shade began." hidden>
-                <p class="predict-q" id="q-net">When the shaded area under steepness is negative, elevation at the right edge is…</p>
+              <form class="predict" data-predict data-predict-id="net" data-answer="lower" data-correct="Yes. Negative signed area is a loss of height." data-incorrect="Negative area sits under the axis. It subtracts height." hidden>
+                <p class="predict-q" id="q-net">When the shaded area under the steepness is negative, the height at the right edge is…</p>
                 <div class="choices" role="radiogroup" aria-labelledby="q-net">
                   <label><input type="radio" name="net" value="lower"> lower</label>
                   <label><input type="radio" name="net" value="higher"> higher</label>
@@ -102,10 +107,10 @@
                 </div>
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                  <button type="button" class="btn" data-apply hidden>Shade a descent</button>
+                  <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
-                <p class="explain" data-explain hidden>Negative area subtracts height. The fundamental theorem is that sentence.</p>
+                <p class="explain" data-explain hidden>Because area below the axis subtracts height, so the trail ends lower than where the shade began.</p>
               </form>
               <div class="predict-nav">
                 <button type="button" class="btn" data-predict-prev hidden>Previous question</button>
@@ -114,8 +119,12 @@
             </div>
           </section>
           <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
+            <p class="takeaway"><strong>Try it yourself: climb and come home.</strong></p>
             <h2 id="transfer-title">You are handed only the steepness</h2>
-            <p>On the bell hill, climb and descent cancel, so the shaded area comes home to about zero. Area is the change in height, not the height.</p>
+            <p>On the bell hill, climb and descent cancel, so the shaded area comes home near zero.</p>
+            <aside class="recap" data-recap>
+              <p>Steepness tells you the change in height, not the height itself.</p>
+            </aside>
             <div class="row-actions">
               <button type="button" class="btn" id="setup-bell">Set up the bell hill</button>
             </div>
@@ -132,61 +141,65 @@
           </div>
           <div class="stack">
             <div class="canvas-frame">
-              <canvas id="graph" role="img" aria-label="Elevation along the trail, with a secant across the window."></canvas>
+              <canvas id="graph" role="img" aria-label="Elevation along the trail, with a line across the window."></canvas>
             </div>
             <div class="canvas-frame">
               <canvas id="zoom" role="img" aria-label="The window, magnified. As it shrinks, the trail straightens."></canvas>
             </div>
-            <div class="canvas-frame" data-reveal="intuition" hidden>
+            <div class="canvas-frame" data-from-stage="intuition" hidden>
               <canvas id="lower" role="img" aria-label="Steepness along the trail."></canvas>
             </div>
           </div>
+          <p class="plain-line" data-plain>
+            <span id="callout">The window still covers a bend in the trail.</span>
+            <span class="success-badge" data-success hidden>You got it</span>
+          </p>
           <div class="primary-control" data-primary>
             <p class="hint-chip" data-hint>Slide the window</p>
             <label class="slider" id="window-control">
-              <span class="slider-row"><span>Window width h</span><output for="hwin">—</output></span>
+              <span class="slider-row"><span>Window width</span><output for="hwin">—</output></span>
               <input id="hwin" type="range" min="0" max="100" step="1" value="8">
-            </label>
-            <label class="slider">
-              <span class="slider-row"><span id="place-label">Place on the trail</span><output for="place">1</output></span>
-              <input id="place" type="range" min="0" max="6.2832" step="0.01" value="1">
             </label>
           </div>
           <div class="eq-slot" data-eq-slot>
-            <p class="hover-hint" data-hover-hint data-reveal="bridge" hidden>Hover a term</p>
-            <div class="eq" data-eq="bridge" data-reveal="bridge" hidden role="group" aria-label="Derivative approximates the difference quotient.">
-              <button type="button" class="term t-teal" data-term="slope" aria-label="Derivative, the local steepness">f′(a)</button>
+            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
+            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="Steepness here is about the height change divided by the window width.">
+              <button type="button" class="term t-teal" data-term="slope" data-gloss="steepness here" aria-label="steepness here">f′(a)</button>
               <span class="op">≈</span>
               <span class="frac">
-                <span class="num"><button type="button" class="term t-accent" data-term="change" aria-label="Change in height across the window">f(a+h)−f(a)</button></span>
-                <span class="den"><button type="button" class="term t-gold" data-term="window" aria-label="Window width h">h</button></span>
+                <span class="num"><button type="button" class="term t-accent" data-term="change" data-gloss="height change" aria-label="height change">f(a+h)−f(a)</button></span>
+                <span class="den"><button type="button" class="term t-gold" data-term="window" data-gloss="window width" aria-label="window width">h</button></span>
               </span>
             </div>
-            <div class="eq" data-eq="formal" data-reveal="formal" hidden role="group" aria-label="Integral of the derivative equals change in the function.">
-              <button type="button" class="term t-violet" data-term="area" aria-label="Signed area under the derivative">∫ f′</button>
+            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="Area under the steepness equals the change in height.">
+              <button type="button" class="term t-violet" data-term="area" data-gloss="area under steepness" aria-label="area under steepness">∫ f′</button>
               <span class="op">=</span>
-              <button type="button" class="term t-accent" data-term="change" aria-label="Change in the original function">f(b)−f(a)</button>
+              <button type="button" class="term t-accent" data-term="change" data-gloss="height change" aria-label="height change">f(b)−f(a)</button>
             </div>
           </div>
           <div class="readout">
-            <div class="readout-item"><span>Window h</span><strong id="val-h">—</strong></div>
-            <div class="readout-item"><span>Secant</span><strong id="val-sec">—</strong></div>
-            <div class="readout-item" data-reveal="intuition" hidden><span>Derivative</span><strong id="val-der">—</strong></div>
-            <div class="readout-item" data-reveal="formal" hidden><span>Rectangles</span><strong id="val-rie">—</strong></div>
-            <div class="readout-item" data-reveal="formal" hidden><span>Exact change</span><strong id="val-net">—</strong></div>
+            <div class="readout-item"><span>Window width</span><strong id="val-h">—</strong></div>
+            <div class="readout-item"><span>Line slope</span><strong id="val-sec">—</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>Steepness here</span><strong id="val-der">—</strong></div>
+            <div class="readout-item" data-from-stage="formal" hidden><span>Boxes</span><strong id="val-rie">—</strong></div>
+            <div class="readout-item" data-from-stage="formal" hidden><span>Exact change</span><strong id="val-net">—</strong></div>
           </div>
           <div class="controls">
-            <div class="seg" role="group" aria-label="Trail">
+            <label class="slider" data-from-stage="intuition" hidden>
+              <span class="slider-row"><span id="place-label">Place on the trail</span><output for="place">1</output></span>
+              <input id="place" type="range" min="0" max="6.2832" step="0.01" value="1">
+            </label>
+            <div class="seg" role="group" aria-label="Trail" data-from-stage="transfer" hidden>
               <button type="button" data-trail="sine" aria-pressed="true">Wave</button>
               <button type="button" data-trail="roller" aria-pressed="false">Roller coaster</button>
               <button type="button" data-trail="bump" aria-pressed="false">Bell hill</button>
             </div>
-            <div class="seg" role="group" aria-label="Instrument mode" data-reveal="formal" hidden>
+            <div class="seg" role="group" aria-label="Instrument mode" data-from-stage="formal" hidden>
               <button type="button" data-mode="slope" aria-pressed="true">Steepness</button>
               <button type="button" data-mode="area" aria-pressed="false">Area</button>
             </div>
-            <label class="slider" id="rect-control" data-reveal="formal" hidden>
-              <span class="slider-row"><span>Rectangles</span><output for="rects">8</output></span>
+            <label class="slider" id="rect-control" data-from-stage="formal" hidden>
+              <span class="slider-row"><span>Boxes</span><output for="rects">8</output></span>
               <input id="rects" type="range" min="2" max="48" step="1" value="8">
             </label>
           </div>
@@ -194,7 +207,7 @@
       </div>
     </main>
     <footer class="footer">
-      <p>Secants shrink onto tangents. Signed area under the derivative equals net change. Nothing is stored.</p>
+      <p>A window shrinks onto the local slope. Signed area under that slope equals the change in height. Nothing is stored.</p>
       <p><a href="../../index.html">All explainers</a> · <a href="../../harness/guide.html">Design harness</a></p>
     </footer>
   </div>

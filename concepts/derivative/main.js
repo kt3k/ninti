@@ -3,11 +3,14 @@ import { TRAILS, mapLogWindow, riemann } from "../../assets/js/math.js";
 import {
   announce,
   bindRange,
+  currentStage,
   fmt,
   hotTerm,
   ink,
+  markSuccess,
   paintReveal,
   onHotTerm,
+  onScenario,
   setupCanvas,
   stageReached,
   start,
@@ -22,12 +25,12 @@ const state = {
 };
 
 const prompts = {
-  hook: "Slide window width to the right until the zoom looks straight.",
+  hook: "Slide the window until the zoom looks straight.",
   intuition: "Scrub the trail. Steepness collects on the lower graph.",
-  bridge: "Hover the window, the slope, or the change.",
-  formal: "Switch to Area. The shade and the change in height match.",
-  predict: "Guess, then show the case on the trail.",
-  transfer: "Set up the bell. Area is change, not height.",
+  bridge: "Tap the window, the slope, or the change.",
+  formal: "Switch to Area. The shade and the height change match.",
+  predict: "Guess, then press Show me.",
+  transfer: "Set up the bell. Area is the change, not the height.",
 };
 
 function trail() {
@@ -273,24 +276,31 @@ function render() {
   document.getElementById("val-der").textContent = fmt(deriv, 3);
   document.getElementById("val-rie").textContent = fmt(approx, 3);
   document.getElementById("val-net").textContent = fmt(exact, 3);
-  document.getElementById("place-label").textContent = state.mode === "area" ? "Right edge of the shaded area" : "Place on the trail";
+  document.getElementById("place-label").textContent = state.mode === "area" ? "Right edge of the shade" : "Place on the trail";
   const showArea = state.mode === "area" && stageReached("formal");
   document.getElementById("window-control").hidden = showArea;
   document.getElementById("rect-control").hidden = !showArea;
   const hOut = document.querySelector('output[for="hwin"]');
-  if (hOut) hOut.textContent = `h = ${fmt(windowH(), 2)}`;
-  const stage = document.documentElement.dataset.stage || "hook";
+  if (hOut) hOut.textContent = fmt(windowH(), 2);
+  const stage = currentStage();
   document.getElementById("prompt").textContent = prompts[stage] || prompts.hook;
+  const straight = state.t >= 70 && state.mode !== "area";
+  document.getElementById("callout").textContent = state.mode === "area"
+    ? `The shaded area is about ${fmt(approx, 2)}, and the height change is ${fmt(exact, 2)}.`
+    : straight
+      ? "Up close, the trail is a straight line."
+      : "The window still covers a bend in the trail.";
+  markSuccess(stage === "hook" && straight);
   graph.setAttribute(
     "aria-label",
     `${tr.name}. Elevation ${tr.fLabel}. At ${fmt(state.a, 2)}, height ${fmt(tr.f(state.a), 2)}, steepness ${fmt(deriv, 2)}.`,
   );
-  zoom.setAttribute("aria-label", `Zoomed window of width ${fmt(hWin, 3)}. Secant slope ${fmt(secant, 3)}.`);
+  zoom.setAttribute("aria-label", `Zoomed window of width ${fmt(hWin, 3)}. Line slope ${fmt(secant, 3)}.`);
   lower.setAttribute(
     "aria-label",
     state.mode === "area"
-      ? `Signed area about ${fmt(approx, 3)} compared with exact change ${fmt(exact, 3)}.`
-      : `Steepness graph. Current derivative ${fmt(deriv, 3)}.`,
+      ? `Shaded area about ${fmt(approx, 3)} compared with exact change ${fmt(exact, 3)}.`
+      : `Steepness graph. Current steepness ${fmt(deriv, 3)}.`,
   );
   views?.graph.redraw();
   views?.zoom.redraw();
@@ -317,7 +327,7 @@ start(() => {
     },
   });
   const windowSlider = bindRange(document.getElementById("hwin"), {
-    format: (v) => `h = ${fmt(hFromT(v), 2)}`,
+    format: (v) => fmt(hFromT(v), 2),
     onInput: (v) => {
       state.t = v;
       render();
@@ -359,6 +369,42 @@ start(() => {
     btn.addEventListener("click", () => setMode(btn.dataset.mode));
   });
 
+  onScenario("crest", {
+    setup: () => {
+      setMode("slope");
+      setTrail("sine", 1);
+      windowSlider.set(55);
+    },
+    reveal: () => {
+      setMode("slope");
+      setTrail("sine", Math.PI / 2);
+      windowSlider.set(100);
+    },
+  });
+  onScenario("wide", {
+    setup: () => {
+      setMode("slope");
+      setTrail("sine", 1);
+      windowSlider.set(8);
+    },
+    reveal: () => {
+      setMode("slope");
+      setTrail("sine", 1);
+      windowSlider.set(0);
+    },
+  });
+  onScenario("net", {
+    setup: () => {
+      setMode("slope");
+      setTrail("roller", 0);
+    },
+    reveal: () => {
+      setTrail("roller", 2);
+      setMode("area");
+      rects.set(16);
+    },
+  });
+
   window.addEventListener("ninti:stage", (event) => {
     const early = event.detail.id === "hook" || event.detail.id === "intuition" || event.detail.id === "bridge";
     if (early && state.mode !== "slope") {
@@ -368,22 +414,6 @@ start(() => {
       });
     }
     render();
-  });
-  window.addEventListener("ninti:apply", (event) => {
-    const id = event.detail.id;
-    if (id === "crest") {
-      setMode("slope");
-      setTrail("sine", Math.PI / 2);
-      windowSlider.set(100);
-    } else if (id === "wide") {
-      setMode("slope");
-      setTrail("sine", 1);
-      windowSlider.set(0);
-    } else if (id === "net") {
-      setTrail("roller", 2);
-      setMode("area");
-      rects.set(12);
-    }
   });
 
   document.getElementById("setup-bell").addEventListener("click", () => {

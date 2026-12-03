@@ -213,6 +213,8 @@ async function assertInstrument(page, label) {
       frameHeight: fr.height,
       tabTops: tops,
       meterWidth: meterBox.width,
+      plainTop: document.querySelector("[data-plain]")?.getBoundingClientRect().top ?? -1,
+      plainBottom: document.querySelector("[data-plain]")?.getBoundingClientRect().bottom ?? -1,
     };
   });
   if (fit.overflow === "auto" || fit.overflow === "scroll") note(`${label}: instrument is a nested scroller`);
@@ -254,11 +256,54 @@ async function layoutPass(page, viewport) {
     if (hook.frameTop < -1 || hook.frameBottom > vh + 1 || hook.frameHeight < 80) {
       note(`${viewport.name} ${item.name}: canvas is not fully above the fold`);
     }
-    if (hook.primaryBottom > vh + 1 || hook.primaryTop < hook.frameBottom - 2) {
+    if (hook.primaryBottom > vh + 1) {
       note(`${viewport.name} ${item.name}: primary control is not in the first viewport with the canvas`);
     }
-    if (hook.primaryTop - hook.frameBottom > 28) {
-      note(`${viewport.name} ${item.name}: primary control is detached from the canvas`);
+    if (hook.plainTop < hook.frameBottom - 2 || hook.plainTop - hook.frameBottom > 20) {
+      note(`${viewport.name} ${item.name}: plain-language line is not directly under the canvas`);
+    }
+    if (hook.primaryTop - hook.plainBottom > 24) {
+      note(`${viewport.name} ${item.name}: primary control is detached from the plain-language line`);
+    }
+    const novice = await page.evaluate(() => {
+      const shown = (el) => el && el.getClientRects().length > 0;
+      const px = (el) => (el ? parseFloat(getComputedStyle(el).fontSize) : 0);
+      const hint = document.querySelector("[data-hint]");
+      const control = document.querySelector("[data-primary] input, [data-primary] .btn");
+      const card = document.querySelector("#instrument");
+      const hintBox = hint?.getBoundingClientRect();
+      const controlBox = control?.getBoundingClientRect();
+      const cardBox = card?.getBoundingClientRect();
+      const overlaps = Boolean(
+        hintBox &&
+          controlBox &&
+          hintBox.left < controlBox.right &&
+          hintBox.right > controlBox.left &&
+          hintBox.top < controlBox.bottom &&
+          hintBox.bottom > controlBox.top,
+      );
+      const outside = Boolean(
+        hintBox &&
+          cardBox &&
+          (hintBox.left < cardBox.left - 1 || hintBox.right > cardBox.right + 1 || hintBox.top < cardBox.top - 1),
+      );
+      return {
+        readouts: [...document.querySelectorAll(".readout-item")].filter(shown).length,
+        ranges: [...document.querySelectorAll("#instrument input[type=range]")].filter(shown).length,
+        tab: px(document.querySelector(".stage-tab")),
+        hint: px(hint),
+        readout: px(document.querySelector(".readout-item span")),
+        overlaps,
+        outside,
+      };
+    });
+    if (novice.readouts > 2) note(`${viewport.name} ${item.name}: stage 1 shows ${novice.readouts} readouts`);
+    if (novice.ranges > 1) note(`${viewport.name} ${item.name}: stage 1 shows ${novice.ranges} sliders`);
+    if (novice.tab < 13 || novice.hint < 13 || novice.readout < 13) {
+      note(`${viewport.name} ${item.name}: text is under 13px (${JSON.stringify({ tab: novice.tab, hint: novice.hint, readout: novice.readout })})`);
+    }
+    if (novice.overlaps || novice.outside) {
+      note(`${viewport.name} ${item.name}: hint chip overlaps a control or the panel edge`);
     }
     for (const stage of ["bridge", "formal", "predict", "transfer"]) {
       await page.click(`[data-stage-tab="${stage}"]`);
@@ -275,6 +320,18 @@ async function layoutPass(page, viewport) {
       return { ok: inside, height: er.height, bottom: er.bottom, cardBottom: ir.bottom };
     });
     if (!equation.ok) note(`${viewport.name} ${item.name}: equation is missing or clipped (${JSON.stringify(equation)})`);
+    const gloss = await page.evaluate(() => {
+      const chip = document.querySelector(".eq.is-live .gloss-chip");
+      if (!chip || chip.getClientRects().length === 0) return { ok: false, reason: "missing" };
+      const size = parseFloat(getComputedStyle(chip).fontSize);
+      chip.click();
+      return {
+        ok: size >= 13 && document.documentElement.dataset.hotTerm === chip.dataset.term,
+        size,
+        hot: document.documentElement.dataset.hotTerm || "",
+      };
+    });
+    if (!gloss.ok) note(`${viewport.name} ${item.name}: equation gloss is not visible or tappable (${JSON.stringify(gloss)})`);
     await page.click('[data-stage-tab="predict"]');
     const stepped = await page.evaluate(() => {
       const forms = [...document.querySelectorAll("[data-predict]")];
@@ -286,6 +343,15 @@ async function layoutPass(page, viewport) {
     });
     if (stepped.before.length !== 1 || stepped.after.length !== 1 || stepped.before[0] === stepped.after[0]) {
       note(`${viewport.name} ${item.name}: predictions are not one at a time (${JSON.stringify(stepped)})`);
+    }
+    const scenario = await page.evaluate(() => {
+      const first = document.documentElement.dataset.scenario || "";
+      document.querySelector("[data-predict-prev]")?.click();
+      const back = document.documentElement.dataset.scenario || "";
+      return { first, back };
+    });
+    if (!scenario.first || !scenario.back || scenario.first === scenario.back) {
+      note(`${viewport.name} ${item.name}: prediction did not set the canvas for the active question (${JSON.stringify(scenario)})`);
     }
     const pulsed = await page.evaluate(() => {
       const form = [...document.querySelectorAll("[data-predict]")].find((candidate) => !candidate.hidden);

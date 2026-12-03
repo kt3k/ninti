@@ -64,9 +64,61 @@ export function haloText(ctx, text, x, y, opts = {}) {
   ctx.restore();
 }
 
-/** Visible grip drawn on a draggable point. */
+/**
+ * Split bar with a caption and labels that stay off each other.
+ * Wide slices are labeled inside. Narrow slices take a lane above the bar.
+ * Returns the bottom y of the bar.
+ */
+export function labeledSplitBar(ctx, x, y, w, barH, segments, caption) {
+  const captionH = caption ? 18 : 0;
+  ctx.save();
+  ctx.font = '600 13px "Source Sans 3", sans-serif';
+  let cursor = 0;
+  const parts = segments.map((seg) => {
+    const sw = Math.max(0, seg.ratio) * w;
+    const label = seg.label || "";
+    const tw = label ? ctx.measureText(label).width : 0;
+    const part = { ...seg, x0: x + cursor, sw, label, tw, inside: Boolean(label) && sw >= tw + 14 };
+    cursor += sw;
+    return part;
+  });
+  ctx.restore();
+  const outside = parts.filter((part) => part.label && !part.inside && part.sw > 0);
+  const outsideH = outside.length ? 18 : 0;
+  if (caption) {
+    haloText(ctx, caption, x, y + 9, { align: "left", size: 13, color: "#5c564e", weight: 600 });
+  }
+  const barY = y + captionH + outsideH;
+  for (const part of parts) {
+    if (part.sw <= 0) continue;
+    ctx.fillStyle = part.fill;
+    ctx.fillRect(part.x0, barY, part.sw, barH);
+    if (part.label && part.inside) {
+      haloText(ctx, part.label, part.x0 + part.sw / 2, barY + barH / 2, {
+        size: 13,
+        color: part.color || "#1d1a16",
+      });
+    }
+  }
+  const laneY = y + captionH + 9;
+  const boxes = outside
+    .map((part) => ({ ...part, left: part.x0 + part.sw / 2 - part.tw / 2 }))
+    .sort((a, b) => a.left - b.left);
+  let lastRight = x;
+  for (const box of boxes) {
+    let left = Math.max(box.left, lastRight);
+    const maxLeft = x + w - box.tw;
+    if (left > maxLeft) left = Math.max(x, maxLeft);
+    lastRight = left + box.tw + 8;
+    haloText(ctx, box.label, left + box.tw / 2, laneY, { size: 13, color: box.color || "#1d1a16" });
+  }
+  return barY + barH;
+}
+
+/** Visible grip drawn on a draggable point. The ring is at least 22px across. */
 export function grabHandle(ctx, x, y, opts = {}) {
-  const { r = 6, color = "#1d1a16" } = opts;
+  const { color = "#1d1a16" } = opts;
+  const r = Math.max(11, opts.r || 0);
   const scale = ctx.getTransform().a || 1;
   const px = Math.round(x * scale) / scale;
   const py = Math.round(y * scale) / scale;

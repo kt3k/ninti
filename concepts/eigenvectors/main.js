@@ -3,11 +3,14 @@ import { arrow, clear, clipLine, grabHandle, haloText } from "../../assets/js/dr
 import {
   announce,
   bindRange,
+  currentStage,
   fmt,
   hotTerm,
   ink,
+  markSuccess,
   paintReveal,
   onHotTerm,
+  onScenario,
   setupCanvas,
   stageReached,
   start,
@@ -23,12 +26,12 @@ const state = {
 };
 
 const prompts = {
-  hook: "Drag the black arrow until the twist vanishes.",
+  hook: "Drag until the red arrow lies on the black one.",
   intuition: "The dashed lines are the directions that survive.",
-  bridge: "Hover A, v, or λ.",
-  formal: "Determinant is the area scale. Sign flips orientation.",
-  predict: "Guess, then show the matrix.",
-  transfer: "Try Saddle, then Shear.",
+  bridge: "Tap the stretch, the arrow, or the amount.",
+  formal: "A survivor only changes length.",
+  predict: "Guess, then press Show me.",
+  transfer: "Try Saddle, then Slide.",
 };
 
 const canvas = document.getElementById("plane");
@@ -151,7 +154,7 @@ function draw(ctx, { w, h }) {
       ctx.stroke();
       ctx.restore();
       eigenLabels.push({
-        text: `λ = ${fmt(pair.lambda, 2)}`,
+        text: stageReached("bridge") ? `λ = ${fmt(pair.lambda, 2)}` : "no twist",
         x: seg[1][0],
         y: seg[1][1],
         color,
@@ -161,7 +164,7 @@ function draw(ctx, { w, h }) {
   ctx.restore();
   for (const label of eigenLabels) {
     haloText(ctx, label.text, label.x, label.y, {
-      size: 12,
+      size: 13,
       color: label.color,
       align: label.x > w * 0.62 ? "right" : "left",
     });
@@ -212,7 +215,7 @@ function render() {
   twistCard.classList.toggle("is-eigen", aligned);
   let twistText = `${fmt(degrees, 0)}°`;
   if (info.outLen < 0.05) twistText = "crushed";
-  else if (aligned) twistText = "0° · eigenvector";
+  else if (aligned) twistText = "0° · lined up";
   document.getElementById("twist-read").textContent = twistText;
   document.getElementById("scale-read").textContent = info.outLen < 0.05 ? "0" : `× ${fmt(info.scale, 2)}`;
   const lambdas = info.spec.real.map((pair) => fmt(pair.lambda, 2));
@@ -222,11 +225,15 @@ function render() {
   document.getElementById("matrix-view").innerHTML = [state.a, state.b, state.c, state.d]
     .map((n) => `<span>${fmt(n, 2)}</span>`)
     .join("");
-  const stage = document.documentElement.dataset.stage || "hook";
+  const stage = currentStage();
   document.getElementById("prompt").textContent = prompts[stage] || prompts.hook;
+  document.getElementById("callout").textContent = aligned
+    ? "The red arrow lies on the black one."
+    : `The red arrow is ${fmt(degrees, 0)}° off the black one.`;
+  markSuccess(stage === "hook" && aligned);
   canvas.setAttribute(
     "aria-label",
-    `Matrix with entries ${fmt(state.a, 2)}, ${fmt(state.b, 2)}, ${fmt(state.c, 2)}, ${fmt(state.d, 2)}. Arrow at ${fmt((state.angle * 180) / Math.PI, 0)} degrees. Twist ${twistText}. Stretch ${fmt(info.scale, 2)}.`,
+    `Stretch entries ${fmt(state.a, 2)}, ${fmt(state.b, 2)}, ${fmt(state.c, 2)}, ${fmt(state.d, 2)}. Arrow at ${fmt((state.angle * 180) / Math.PI, 0)} degrees. Twist ${twistText}. Stretch ${fmt(info.scale, 2)}.`,
   );
   view?.redraw();
 }
@@ -325,20 +332,38 @@ start(() => {
     dragging = false;
   });
 
-  window.addEventListener("ninti:stage", render);
-  window.addEventListener("ninti:apply", (event) => {
-    const id = event.detail.id;
-    if (id === "axes") {
+  onScenario("axes", {
+    setup: () => {
       setMatrix(2, 0, 0, 0.5, "Stretch");
       setAngle(38);
-    } else if (id === "rotate") {
-      setMatrix(0, -1, 1, 0, "Quarter turn");
-      setAngle(20);
-    } else if (id === "double") {
-      setMatrix(4, 0, 0, 1, "Doubled stretch");
-      setAngle(38);
-    }
+    },
+    reveal: () => {
+      setMatrix(2, 0, 0, 0.5, "Stretch");
+      setAngle(0);
+    },
   });
+  onScenario("rotate", {
+    setup: () => {
+      setMatrix(0, -1, 1, 0, "Turn");
+      setAngle(30);
+    },
+    reveal: () => {
+      setMatrix(0, -1, 1, 0, "Turn");
+      setAngle(70);
+    },
+  });
+  onScenario("double", {
+    setup: () => {
+      setMatrix(2, 0, 0, 0.5, "Stretch");
+      setAngle(0);
+    },
+    reveal: () => {
+      setMatrix(4, 0, 0, 1, "Doubled");
+      setAngle(0);
+    },
+  });
+
+  window.addEventListener("ninti:stage", render);
 
   render();
 });
