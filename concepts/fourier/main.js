@@ -145,52 +145,67 @@ function draw(ctx, { w, h }) {
   ctx.fill();
   ctx.restore();
 
-  const zeroY = spectrumTop + (h - spectrumTop - 28) * 0.58;
-  const ampScale = (zeroY - spectrumTop - 16) / 1.6;
+  const cols = w < 480 ? 6 : N;
+  const rows = Math.ceil(N / cols);
   const gap = 8;
-  const barW = (w - pad * 2 - gap * (N - 1)) / N;
+  const barW = (w - pad * 2 - gap * (cols - 1)) / cols;
   layout.bars = [];
-  layout.zeroY = zeroY;
-  layout.ampScale = ampScale;
   layout.spectrumTop = spectrumTop;
 
-  ctx.strokeStyle = ink.line;
-  ctx.beginPath();
-  ctx.moveTo(pad, zeroY);
-  ctx.lineTo(w - pad, zeroY);
-  ctx.stroke();
-
-  for (let n = 1; n <= N; n++) {
-    const coeff = state.coeffs[n - 1];
-    const bx = pad + (n - 1) * (barW + gap);
-    const included = n <= state.count;
-    const bh = coeff * ampScale;
-    const by = bh >= 0 ? zeroY - bh : zeroY;
-    const selected = n === state.selected;
-    const hotBar = !hot || hot === "amplitude" || (hot === "harmonic" && selected);
-    ctx.save();
-    ctx.globalAlpha = !included ? 0.25 : hotBar ? 1 : 0.22;
-    ctx.fillStyle = coeff < 0 ? ink.accent : ink.teal;
-    const height = Math.max(coeff === 0 ? 0 : 1.5, Math.abs(bh));
-    ctx.fillRect(bx, coeff === 0 ? zeroY - 1 : by, Math.max(2, barW), coeff === 0 ? 2 : height);
-    if (selected) {
-      ctx.globalAlpha = 1;
-      ctx.strokeStyle = ink.ink;
-      ctx.lineWidth = 1.6;
-      const markTop = coeff === 0 ? zeroY - 5 : Math.min(by, zeroY);
-      const markH = coeff === 0 ? 10 : Math.max(8, Math.abs(bh));
-      ctx.strokeRect(bx - 1.5, markTop, Math.max(2, barW) + 3, markH);
+  for (let row = 0; row < rows; row++) {
+    const rowTop = spectrumTop + ((h - spectrumTop) * row) / rows;
+    const rowH = (h - spectrumTop) / rows;
+    const zeroY = rows === 1
+      ? spectrumTop + (h - spectrumTop - 28) * 0.58
+      : rowTop + (rowH - 18) * 0.62;
+    const ampScale = rows === 1
+      ? (zeroY - spectrumTop - 16) / 1.6
+      : Math.max(10, zeroY - rowTop - 8) / 1.6;
+    if (row === 0) {
+      layout.zeroY = zeroY;
+      layout.ampScale = ampScale;
     }
-    ctx.restore();
-    drawLabel(ctx, String(n), bx + barW / 2, h - 14, {
-      size: 13,
-      color: selected ? ink.ink : ink.soft,
-      weight: selected ? 700 : 500,
-    });
-    const gripY = coeff === 0 ? zeroY : coeff > 0 ? by : by + height;
-    if (selected) grabHandle(ctx, bx + barW / 2, gripY, { color: ink.ink });
-    else grabHandle(ctx, bx + barW / 2, gripY, { quiet: true, color: ink.teal });
-    layout.bars.push({ n, x: bx, y: spectrumTop, w: barW + gap, h: h - spectrumTop });
+    ctx.strokeStyle = ink.line;
+    ctx.beginPath();
+    ctx.moveTo(pad, zeroY);
+    ctx.lineTo(w - pad, zeroY);
+    ctx.stroke();
+
+    for (let col = 0; col < cols; col++) {
+      const n = row * cols + col + 1;
+      if (n > N) break;
+      const coeff = state.coeffs[n - 1];
+      const bx = pad + col * (barW + gap);
+      const included = n <= state.count;
+      const bh = coeff * ampScale;
+      const by = bh >= 0 ? zeroY - bh : zeroY;
+      const selected = n === state.selected;
+      const hotBar = !hot || hot === "amplitude" || (hot === "harmonic" && selected);
+      ctx.save();
+      ctx.globalAlpha = !included ? 0.25 : hotBar ? 1 : 0.22;
+      ctx.fillStyle = coeff < 0 ? ink.accent : ink.teal;
+      const height = Math.max(coeff === 0 ? 0 : 1.5, Math.abs(bh));
+      ctx.fillRect(bx, coeff === 0 ? zeroY - 1 : by, Math.max(2, barW), coeff === 0 ? 2 : height);
+      if (selected) {
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = ink.ink;
+        ctx.lineWidth = 1.6;
+        const markTop = coeff === 0 ? zeroY - 5 : Math.min(by, zeroY);
+        const markH = coeff === 0 ? 10 : Math.max(8, Math.abs(bh));
+        ctx.strokeRect(bx - 1.5, markTop, Math.max(2, barW) + 3, markH);
+      }
+      ctx.restore();
+      const labelY = rows === 1 ? h - 14 : rowTop + rowH - 8;
+      drawLabel(ctx, String(n), bx + barW / 2, labelY, {
+        size: 13,
+        color: selected ? ink.ink : ink.soft,
+        weight: selected ? 700 : 500,
+      });
+      const gripY = coeff === 0 ? zeroY : coeff > 0 ? by : by + height;
+      if (selected) grabHandle(ctx, bx + barW / 2, gripY, { color: ink.ink });
+      else grabHandle(ctx, bx + barW / 2, gripY, { quiet: true, color: ink.teal });
+      layout.bars.push({ n, x: bx, y: rowTop, w: barW + gap, h: rowH, zeroY, ampScale });
+    }
   }
   paintReveal(ctx, w, h);
 }
@@ -202,7 +217,9 @@ function render() {
   document.getElementById("wave-now").textContent = fmt(height, 2);
   document.getElementById("circle-now").textContent = String(state.count);
   document.getElementById("amp-now").textContent = fmt(state.coeffs[state.selected - 1], 2);
-  document.getElementById("harm-name").textContent = String(state.selected);
+  document.querySelectorAll("[data-harmonic]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", Number(btn.dataset.harmonic) === state.selected ? "true" : "false");
+  });
   document.getElementById("coeff-label").textContent = `Size of circle ${state.selected}`;
   document.getElementById("callout").textContent = state.count === 1
     ? `One circle. The wave height is ${fmt(height, 2)}.`
@@ -295,14 +312,15 @@ start(() => {
 
   document.getElementById("play").addEventListener("click", () => setPlaying(!state.playing));
   document.getElementById("time").addEventListener("pointerdown", () => setPlaying(false));
-  document.getElementById("harm-prev").addEventListener("click", () => selectHarmonic(state.selected - 1));
-  document.getElementById("harm-next").addEventListener("click", () => selectHarmonic(state.selected + 1));
+  document.querySelectorAll("[data-harmonic]").forEach((btn) => {
+    btn.addEventListener("click", () => selectHarmonic(Number(btn.dataset.harmonic)));
+  });
   document.querySelectorAll("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
   });
 
   function editBar(bar, y) {
-    const value = Math.min(1.6, Math.max(-1.6, (layout.zeroY - y) / (layout.ampScale || 1)));
+    const value = Math.min(1.6, Math.max(-1.6, (bar.zeroY - y) / (bar.ampScale || 1)));
     const rounded = Number(value.toFixed(2));
     state.selected = bar.n;
     state.coeffs[bar.n - 1] = rounded;

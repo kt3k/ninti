@@ -172,16 +172,6 @@
             <p class="trail-kicker">So far</p>
             <ol data-trail-list></ol>
           </aside>
-          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
-            <summary>Symbol key</summary>
-            <p>f(t) is the wave at one moment. A<sub>n</sub> is that circle’s size, n is which circle, and t is the moment.</p>
-            <ul>
-              <li>f(t) — the wave</li>
-              <li>A<sub>n</sub> — circle size</li>
-              <li>n — which circle</li>
-              <li>t — the moment</li>
-            </ul>
-          </details>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
@@ -231,6 +221,16 @@
               <span class="op">)</span>
             </div>
           </div>
+          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
+            <summary>Symbol key</summary>
+            <p>f(t) is the wave at one moment. A<sub>n</sub> is that circle’s size, n is which circle, and t is the moment.</p>
+            <ul>
+              <li>f(t) — the wave</li>
+              <li>A<sub>n</sub> — circle size</li>
+              <li>n — which circle</li>
+              <li>t — the moment</li>
+            </ul>
+          </details>
           <div class="readout">
             <div class="readout-item"><span>Height now</span><strong id="wave-now">0</strong></div>
             <div class="readout-item" data-from-stage="intuition" hidden><span>Circles in use</span><strong id="circle-now">1</strong></div>
@@ -254,10 +254,19 @@
                 <input id="coeff" type="range" min="-1.6" max="1.6" step="0.01" value="1" aria-label="Size of the selected circle">
               </label>
             </div>
-            <div class="harm-picker" data-from-stage="intuition" hidden>
-              <button type="button" class="btn" id="harm-prev">Previous</button>
-              <span>Circle <strong id="harm-name">1</strong></span>
-              <button type="button" class="btn" id="harm-next">Next</button>
+            <div class="harm-picker" data-from-stage="intuition" hidden role="group" aria-label="Which circle">
+              <button type="button" class="btn" data-harmonic="1" aria-pressed="true">1</button>
+              <button type="button" class="btn" data-harmonic="2" aria-pressed="false">2</button>
+              <button type="button" class="btn" data-harmonic="3" aria-pressed="false">3</button>
+              <button type="button" class="btn" data-harmonic="4" aria-pressed="false">4</button>
+              <button type="button" class="btn" data-harmonic="5" aria-pressed="false">5</button>
+              <button type="button" class="btn" data-harmonic="6" aria-pressed="false">6</button>
+              <button type="button" class="btn" data-harmonic="7" aria-pressed="false">7</button>
+              <button type="button" class="btn" data-harmonic="8" aria-pressed="false">8</button>
+              <button type="button" class="btn" data-harmonic="9" aria-pressed="false">9</button>
+              <button type="button" class="btn" data-harmonic="10" aria-pressed="false">10</button>
+              <button type="button" class="btn" data-harmonic="11" aria-pressed="false">11</button>
+              <button type="button" class="btn" data-harmonic="12" aria-pressed="false">12</button>
             </div>
           </div>
         </div>

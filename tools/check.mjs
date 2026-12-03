@@ -555,6 +555,16 @@ function checkInformationArchitecture(file, dom, entry, scriptText) {
   else if ((key.getAttribute("data-from-stage") || key.getAttribute("data-reveal")) !== "bridge") {
     fail(file, "symbol key must be reachable from stage 3 onward");
   }
+  const instrumentEl = dom.querySelector("#instrument");
+  const slot = instrumentEl?.querySelector("[data-eq-slot]");
+  if (key && instrumentEl && slot) {
+    const kids = [...instrumentEl.childNodes].filter((child) => child.tagName);
+    const slotAt = kids.indexOf(slot);
+    const keyAt = kids.indexOf(key);
+    if (key.parentNode !== instrumentEl || slotAt < 0 || keyAt !== slotAt + 1) {
+      fail(file, "symbol key must sit in the instrument, directly under the equation");
+    }
+  }
   if (entry.id === "bayes" && key) {
     const text = key.text;
     if (!/\bH is\b/.test(text) || !/\bD is\b/.test(text)) fail(file, "Bayes symbol key must define H and D");
@@ -760,7 +770,7 @@ if (!css.includes(".gloss-chip") || !css.includes(".plain-line") || !css.include
   fail(path.join(root, "assets/css/ninti.css"), "missing gloss, plain-line, or success styles");
 }
 const runtime = fs.readFileSync(path.join(root, "assets/js/ninti.js"), "utf8");
-for (const token of ["revealState", "paintReveal", "data-predict-next", "data-stage-meter", "data-eq-slot", "onScenario", "markSuccess", "data-from-stage", "eq-glosses", "data-trail-stage", "data-replay", "is-visited", "ninti-progress", "paintCardProgress"]) {
+for (const token of ["revealState", "paintReveal", "data-predict-next", "data-stage-meter", "data-eq-slot", "onScenario", "markSuccess", "data-from-stage", "eq-glosses", "data-trail-stage", "data-replay", "is-visited", "ninti-progress", "paintCardProgress", "scrollStageIntoView"]) {
   if (!runtime.includes(token)) fail(path.join(root, "assets/js/ninti.js"), `runtime missing ${token}`);
 }
 const labels = fs.readFileSync(path.join(root, "assets/js/draw.js"), "utf8");
@@ -825,6 +835,24 @@ manifestConcepts.forEach((concept, index) => {
 });
 if (!css.includes(".crumbs") || !css.includes(".concept-switcher") || !css.includes(".closure") || !css.includes(".card-domain") || !css.includes(".for-authors") || !css.includes(".stage-role")) {
   fail(path.join(root, "assets/css/ninti.css"), "missing wayfinding, closure, or domain styles");
+}
+if (!/@media\s*\(\s*max-width:\s*540px\s*\)[\s\S]*?\.concept-grid\s*\{[^}]*grid-template-columns:\s*1fr/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "landing cards must stack in one column below 540px");
+}
+if (!/@media\s*\(\s*max-width:\s*640px\s*\)[\s\S]*?min-height:\s*44px/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "touch viewports need a 44px target floor");
+}
+if (!/@media\s*\(\s*max-width:\s*820px\s*\)[\s\S]*?position:\s*sticky/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "the mobile canvas must stay sticky above its controls");
+}
+if (!css.includes("touch-action: none") || !css.includes("touch-action: pan-y")) {
+  fail(path.join(root, "assets/css/ninti.css"), "drag canvases need touch-action none and the others pan-y");
+}
+if (!/\.eq\s*\{[^}]*font-size:\s*clamp\(/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "equations need a fluid clamp() size");
+}
+if (!/@media\s*\(\s*max-width:\s*640px\s*\)[\s\S]*?\.harm-picker\s*\{[^}]*repeat\(6/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "a dense picker must wrap into rows of 6 on a narrow screen");
 }
 
 if (errors.length) {

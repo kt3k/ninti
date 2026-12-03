@@ -168,19 +168,6 @@
             <p class="trail-kicker">So far</p>
             <ol data-trail-list></ol>
           </aside>
-          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
-            <summary>Symbol key</summary>
-            <p>H is the case you are testing, such as being sick. D is the data, a yes from the test.</p>
-            <p class="symbol-eq">P(H|D) is the chance a yes is real, shown beside P(D), the share of all yeses.</p>
-            <ul>
-              <li>P(H|D) — chance a yes is real</li>
-              <li>P(D) — share of all yeses</li>
-              <li>P(H) — how common the case is</li>
-              <li>P(D|H) — share of real cases the test catches</li>
-              <li>P(D|¬H) — share of outsiders the test flags</li>
-              <li>P(¬H) — share of outsiders</li>
-            </ul>
-          </details>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
@@ -230,6 +217,19 @@
               <button type="button" class="term t-green" data-term="priorNot" data-gloss="share of outsiders" aria-label="share of outsiders">P(¬H)</button>
             </div>
           </div>
+          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
+            <summary>Symbol key</summary>
+            <p>H is the case you are testing, such as being sick. D is the data, a yes from the test.</p>
+            <p class="symbol-eq">P(H|D) is the chance a yes is real, shown beside P(D), the share of all yeses.</p>
+            <ul>
+              <li>P(H|D) — chance a yes is real</li>
+              <li>P(D) — share of all yeses</li>
+              <li>P(H) — how common the case is</li>
+              <li>P(D|H) — share of real cases the test catches</li>
+              <li>P(D|¬H) — share of outsiders the test flags</li>
+              <li>P(¬H) — share of outsiders</li>
+            </ul>
+          </details>
           <div class="readout">
             <div class="readout-item"><span id="in-label">Sick people</span><strong id="in-read">12</strong></div>
             <div class="readout-item"><span id="out-label">Healthy people</span><strong id="out-read">88</strong></div>

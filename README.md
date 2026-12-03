@@ -54,7 +54,7 @@ npm run verify
 
 - `npm run check` — structure, accessibility floor, and harness rules in `tools/check.mjs`
 - `npm test` — mathematical cases in `tools/math.test.mjs`
-- `npm run smoke` — headless Chrome loads every public page, rejects console errors, uses the stage, slider, and prediction controls, and checks the layout contract at 1280×720 and 1024×600
+- `npm run smoke` — headless Chrome loads every public page, rejects console errors, uses the stage, slider, and prediction controls, and checks the layout contract at 1280×720, 1024×600, and 390×844
 
 Chrome needs to be installed for the smoke test. The unit tests and the structural check need only Node 20 or newer.
 
