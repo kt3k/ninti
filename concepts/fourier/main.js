@@ -34,11 +34,11 @@ const state = {
 };
 
 const prompts = {
-  hook: "Press play, or scrub time.",
+  hook: "Scrub around the cycle.",
   intuition: "Add circles, or drag a bar.",
   bridge: "Tap a word. The matching part lights up.",
   formal: "Square, triangle, and saw are three lists of sizes.",
-  predict: "Guess, then press Show me.",
+  predict: "The picture is the case this question asks about.",
   transfer: "Build a hum plus a fifth.",
 };
 

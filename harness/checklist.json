@@ -22,14 +22,9 @@
       "title": "When a yes is still probably no"
     },
     {
-      "id": "fourier",
-      "href": "concepts/fourier/",
-      "title": "Circles that add up to a wave"
-    },
-    {
-      "id": "eigenvectors",
-      "href": "concepts/eigenvectors/",
-      "title": "Arrows a transform will not turn"
+      "id": "central-limit",
+      "href": "concepts/central-limit/",
+      "title": "Averages forget the shape you started with"
     },
     {
       "id": "derivative",
@@ -37,9 +32,14 @@
       "title": "Steepness, and the area that brings you back"
     },
     {
-      "id": "central-limit",
-      "href": "concepts/central-limit/",
-      "title": "Averages forget the shape you started with"
+      "id": "eigenvectors",
+      "href": "concepts/eigenvectors/",
+      "title": "Arrows a transform will not turn"
+    },
+    {
+      "id": "fourier",
+      "href": "concepts/fourier/",
+      "title": "Circles that add up to a wave"
     }
   ]
 }

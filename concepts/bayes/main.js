@@ -25,8 +25,10 @@ const nounsFor = {
     crowd: "people",
     flags: "positive tests",
     filter: "test",
-    inLabel: "Sick",
-    outLabel: "Healthy",
+    inLabel: "Sick people",
+    outLabel: "Healthy people",
+    legendIn: "Flagged and sick",
+    legendOut: "Flagged and healthy",
   },
   spam: {
     prior: "How many are spam",
@@ -37,8 +39,10 @@ const nounsFor = {
     crowd: "emails",
     flags: "spam flags",
     filter: "filter",
-    inLabel: "Spam",
+    inLabel: "Spam messages",
     outLabel: "Real mail",
+    legendIn: "Flagged spam",
+    legendOut: "Flagged real mail",
   },
 };
 
@@ -50,11 +54,11 @@ const state = {
 };
 
 const prompts = {
-  hook: "Drag until only a handful are sick.",
+  hook: "Shrink the sick group.",
   intuition: "Change the test. Read the count under the grid.",
   bridge: "Tap a word. The grid answers.",
   formal: "The fraction is the flag bar, written down.",
-  predict: "Guess, then press Show me.",
+  predict: "The picture is the case this question asks about.",
   transfer: "Switch the story to mail.",
 };
 
@@ -195,6 +199,10 @@ function render() {
   document.getElementById("prior-label").textContent = nouns.prior;
   document.getElementById("sens-label").textContent = nouns.sens;
   document.getElementById("fpr-label").textContent = nouns.fpr;
+  document.getElementById("in-label").textContent = nouns.inLabel;
+  document.getElementById("out-label").textContent = nouns.outLabel;
+  document.getElementById("legend-in").textContent = nouns.legendIn;
+  document.getElementById("legend-out").textContent = nouns.legendOut;
   document.getElementById("in-read").textContent = String(counts.sick);
   document.getElementById("out-read").textContent = String(counts.healthy);
   document.getElementById("n-tp").textContent = String(counts.tp);

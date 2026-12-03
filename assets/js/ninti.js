@@ -1,8 +1,12 @@
 /**
  * Ninti runtime.
- * Stages, term linking, predict-then-reveal, canvas sizing, and accessible sliders.
- * Pages call start(setup). This file does not touch the DOM until start() runs.
+ * Stages, term linking, predict-then-reveal, canvas sizing, accessible sliders,
+ * the "So far" trail, and per-concept progress stored only in this browser.
+ * Pages call start(setup). This file does not touch the DOM until start() or
+ * paintCardProgress() runs.
  */
+
+export const PROGRESS_KEY = "ninti-progress";
 
 export const STAGES = ["hook", "intuition", "bridge", "formal", "predict", "transfer"];
 
@@ -302,6 +306,49 @@ function shown(el) {
   return Boolean(el) && !el.hidden && !el.closest("[hidden]");
 }
 
+export function readProgress() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeProgress(index) {
+  const slug = document.body?.dataset?.concept;
+  if (!slug || slug === "template") return;
+  const all = readProgress();
+  const prev = all[slug] && typeof all[slug] === "object" ? all[slug] : {};
+  const stage = Math.max(Number(prev.stage) || 1, index + 1);
+  const completed = Boolean(prev.completed) || index === STAGES.length - 1;
+  all[slug] = { stage, completed };
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+  } catch {
+    /* Private mode can refuse storage. The page still works. */
+  }
+}
+
+/** Paint "Resume stage N" or "Completed ✓" on landing cards from local progress. */
+export function paintCardProgress(root = document) {
+  const all = readProgress();
+  root.querySelectorAll("[data-concept-card]").forEach((card) => {
+    const slug = card.getAttribute("data-concept-slug") || "";
+    const slot = card.querySelector("[data-card-progress]");
+    if (!slot) return;
+    const rec = all[slug];
+    if (!rec || !rec.stage) {
+      slot.hidden = true;
+      slot.textContent = "";
+      return;
+    }
+    slot.hidden = false;
+    slot.textContent = rec.completed ? "Completed ✓" : `Resume stage ${rec.stage}`;
+  });
+}
+
 function syncTrail(index) {
   const narrative = document.querySelector(".narrative");
   if (!narrative) return;
@@ -318,14 +365,28 @@ function syncTrail(index) {
   }
   const list = host.querySelector("[data-trail-list]");
   if (!list) return;
-  const items = STAGES.slice(0, index)
-    .map((id) => document.querySelector(`[data-stage="${id}"] .takeaway`)?.textContent?.replace(/\s+/g, " ").trim())
-    .filter(Boolean);
+  const last = index === STAGES.length - 1;
+  const items = last
+    ? []
+    : STAGES.slice(0, index)
+        .map((id) => {
+          const text = document
+            .querySelector(`[data-stage="${id}"] [data-finding]`)
+            ?.textContent?.replace(/\s+/g, " ")
+            .trim();
+          return text ? { id, text } : null;
+        })
+        .filter(Boolean);
   host.hidden = items.length === 0;
+  host.classList.toggle("is-collapsed", last);
   list.replaceChildren(
-    ...items.map((text) => {
+    ...items.map(({ id, text }) => {
       const item = document.createElement("li");
-      item.textContent = text;
+      const link = document.createElement("a");
+      link.href = `#${id}`;
+      link.dataset.trailStage = id;
+      link.textContent = text;
+      item.appendChild(link);
       return item;
     }),
   );
@@ -364,6 +425,13 @@ function syncFormChrome(host) {
     next.textContent = "Next question";
   }
   if (prev) prev.hidden = index === 0;
+  const cue = form.querySelector("[data-action-cue]");
+  if (cue) {
+    if (!resolved) cue.textContent = "Check your answer.";
+    else if (!revealed) cue.textContent = "Show me the case.";
+    else cue.textContent = "That case is on the picture.";
+    cue.hidden = false;
+  }
   if (progress) {
     const note = document.createElement("span");
     note.className = "sr-only";
@@ -555,8 +623,17 @@ function showStage(id, { user, writeHash = true }) {
   });
   doc.querySelectorAll("[data-stage-tab]").forEach((tab) => {
     const on = tab.dataset.stageTab === id;
+    const tabIndex = STAGES.indexOf(tab.dataset.stageTab);
     tab.setAttribute("aria-selected", on ? "true" : "false");
     tab.tabIndex = on ? 0 : -1;
+    tab.classList.toggle("is-visited", tabIndex > -1 && tabIndex < index);
+    let done = tab.querySelector(".stage-done");
+    if (!done) {
+      done = document.createElement("span");
+      done.className = "sr-only stage-done";
+      tab.appendChild(done);
+    }
+    done.textContent = tabIndex > -1 && tabIndex < index ? "Visited." : "";
   });
   doc.querySelectorAll("[data-reveal], [data-from-stage], [data-stages]").forEach((el) => {
     el.hidden = !gateOpen(el, index);
@@ -565,9 +642,10 @@ function showStage(id, { user, writeHash = true }) {
   const next = doc.querySelector("[data-stage-next]");
   if (prev) prev.hidden = index === 0;
   if (next) {
-    next.hidden = false;
+    const last = index === STAGES.length - 1;
+    next.hidden = last;
     next.classList.remove("is-continue");
-    next.textContent = index === STAGES.length - 1 ? "Back to the start" : "Next stage";
+    if (!last) next.textContent = "Next stage";
   }
   const count = doc.querySelector("[data-stage-count]");
   if (count) count.textContent = `Stage ${index + 1} of ${STAGES.length}`;
@@ -576,6 +654,7 @@ function showStage(id, { user, writeHash = true }) {
   syncEquations();
   syncHoverHints();
   syncTrail(index);
+  writeProgress(index);
   if (id === "predict") {
     refreshPredictChrome();
     runSetup(visiblePredictForm());
@@ -623,6 +702,15 @@ export function initPage() {
     event.preventDefault();
     showStage(STAGES[next], { user: true });
     document.querySelector(`[data-stage-tab="${STAGES[next]}"]`)?.focus();
+  });
+  document.querySelector("[data-trail]")?.addEventListener("click", (event) => {
+    const link = event.target.closest?.("[data-trail-stage]");
+    if (!link) return;
+    event.preventDefault();
+    showStage(link.dataset.trailStage, { user: true });
+  });
+  document.querySelector("[data-replay]")?.addEventListener("click", () => {
+    showStage(STAGES[0], { user: true });
   });
 
   initSync(document);

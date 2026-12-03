@@ -24,10 +24,10 @@ Open `http://127.0.0.1:4173/`. The landing page links every explainer. The same 
 | Page | Idea |
 | --- | --- |
 | [When a yes is still probably no](concepts/bayes/) | Bayes as a natural-frequency grid of 100 people, then the same grid as a spam filter |
-| [Circles that add up to a wave](concepts/fourier/) | Fourier series as epicycles, with a spectrum you can drag |
-| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix, including a turn that has none |
-| [Steepness, and the area that brings you back](concepts/derivative/) | Local linearity, then the fundamental theorem as signed area |
 | [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem, sampled from a population you can repaint |
+| [Steepness, and the area that brings you back](concepts/derivative/) | Local linearity, then the fundamental theorem as signed area |
+| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix, including a turn that has none |
+| [Circles that add up to a wave](concepts/fourier/) | Fourier series as summed circles, with a spectrum you can drag |
 
 ## The harness
 
@@ -37,7 +37,8 @@ Open `http://127.0.0.1:4173/`. The landing page links every explainer. The same 
 - [Authoring](harness/AUTHORING.md) — the order of work for a new concept
 - [Template](templates/concept/) — copy this folder to `concepts/<id>/`
 - `assets/css/ninti.css` — paper, ink, type, stages, equations, controls
-- `assets/js/ninti.js` — stages, linked terms, predictions, canvas sizing, sliders
+- `assets/js/manifest.js` — the five concepts: order, domain, level, next, and related
+- `assets/js/ninti.js` — stages, linked terms, predictions, canvas sizing, sliders, and browser-only progress
 - `assets/js/math.js` — pure functions shared with the tests
 
 A concept page is six stages (`hook`, `intuition`, `bridge`, `formal`, `predict`, `transfer`) beside one instrument. The hook has no equation. The equation lives once, beside the canvas. Symbols highlight the part of the figure they name. Predictions arrive one at a time, and a guess is locked in before the revealing case is shown.

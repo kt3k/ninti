@@ -21,8 +21,24 @@
         </svg>
         Ninti
       </a>
-      <p class="topbar-note">Drag first. Name the survivors later.</p>
-      <a class="topbar-link" href="../../harness/guide.html">Harness</a>
+      <nav class="crumbs" data-breadcrumb aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../index.html">Ninti</a></li>
+          <li>Linear algebra</li>
+          <li aria-current="page">Arrows a transform will not turn</li>
+        </ol>
+        <p class="crumb-pos">4 of 5</p>
+      </nav>
+      <details class="concept-switcher" data-concept-switcher>
+        <summary>Concepts</summary>
+        <ul>
+          <li><a href="../bayes/">1. When a yes is still probably no</a></li>
+          <li><a href="../central-limit/">2. Averages forget the shape you started with</a></li>
+          <li><a href="../derivative/">3. Steepness, and the area that brings you back</a></li>
+          <li><a href="../eigenvectors/" aria-current="page">4. Arrows a transform will not turn</a></li>
+          <li><a href="../fourier/">5. Circles that add up to a wave</a></li>
+        </ul>
+      </details>
     </header>
     <main id="main">
       <header class="page-intro">
@@ -35,32 +51,36 @@
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Drag</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Lines</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Words</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">Stay</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Guess</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Flip</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true"><span class="stage-role">Notice</span><span class="stage-topic">Drag</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1"><span class="stage-role">Explore</span><span class="stage-topic">Lines</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1"><span class="stage-role">Name</span><span class="stage-topic">Words</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1"><span class="stage-role">Connect</span><span class="stage-topic">Stay</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1"><span class="stage-role">Predict</span><span class="stage-topic">Guess</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1"><span class="stage-role">Apply</span><span class="stage-topic">Flip</span></button>
             </div>
             <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <p class="takeaway"><strong>Some arrows only stretch.</strong></p>
+            <p class="finding" data-finding hidden>Some arrows only stretch, and the red one can lie on the black one.</p>
             <h2 id="hook-title">Drag until the red arrow lies on the black one</h2>
             <p>The black arrow is yours, and the red arrow is where this stretch sends it.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
             <p class="takeaway"><strong>Dashed lines never twist.</strong></p>
+            <p class="finding" data-finding hidden>The dashed lines are directions that never twist.</p>
             <h2 id="intuition-title">The guides are the directions that survive</h2>
             <p>Those lines are the directions that do not twist. A quarter turn has none, because every arrow moves.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
             <p class="takeaway"><strong>The symbols name the arrow and the stretch.</strong></p>
+            <p class="finding" data-finding hidden>The words name the stretch, your arrow, and the amount.</p>
             <h2 id="bridge-title">Three parts of one picture</h2>
             <p>Tap a word under the plane. The stretch, your arrow, or the amount answers.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
             <p class="takeaway"><strong>A survivor arrow only changes length.</strong></p>
+            <p class="finding" data-finding hidden>A survivor arrow changes length and stays on its line.</p>
             <h2 id="formal-title">A nonzero arrow that stays on its own line</h2>
             <p>A nonzero arrow that stays on its line is an eigenvector. A quarter turn has none on this plane.</p>
             <details class="deeper" data-deeper>
@@ -91,7 +111,8 @@
             </details>
           </section>
           <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
-            <p class="takeaway"><strong>Guess which arrows stay straight.</strong></p>
+            <p class="takeaway"><strong>Only some arrows stay straight.</strong></p>
+            <p class="finding" data-finding hidden>Left-right and up-down survive this stretch, and a quarter turn has none.</p>
             <h2 id="predict-title">Guess the special directions</h2>
             <p>Answer one question, then the next.</p>
             <div class="predict-stepper" data-predict-stepper>
@@ -106,6 +127,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because left-right and up-down stay on themselves, and every other arrow turns.</p>
@@ -120,6 +142,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because a quarter turn moves every direction, so no arrow stays on its line.</p>
@@ -134,6 +157,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because doubling every number doubles the stretch and leaves the surviving directions where they were.</p>
@@ -146,16 +170,38 @@
           </section>
           <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
             <p class="takeaway"><strong>Try it yourself: flip one direction.</strong></p>
+            <p class="finding" data-finding hidden>A flip still leaves arrows that stay on a line.</p>
             <h2 id="transfer-title">Try a stretch that flips one axis</h2>
             <p>The saddle stretches one way and flips the other. Then try Slide, which keeps only one survivor.</p>
             <aside class="recap" data-recap>
               <p>The arrows that survive are the ones a stretch will not turn.</p>
+            </aside>
+            <aside class="closure" data-closure>
+              <p class="synthesis" data-synthesis>The arrows that survive a stretch are the ones it will not turn.</p>
+              <p class="closure-primary"><a class="btn btn-primary" data-next-concept href="../fourier/">Next: Circles that add up to a wave</a></p>
+              <ul class="related" data-related>
+                <li><a href="../derivative/">Related: Steepness, and the area that brings you back</a></li>
+                <li><a href="../central-limit/">Related: Averages forget the shape you started with</a></li>
+              </ul>
+              <p class="closure-secondary">
+                <a href="../../index.html">All explainers</a>
+                <button type="button" data-replay>Replay from Stage 1</button>
+              </p>
             </aside>
           </section>
           <aside class="trail" data-trail hidden>
             <p class="trail-kicker">So far</p>
             <ol data-trail-list></ol>
           </aside>
+          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
+            <summary>Symbol key</summary>
+            <p>A is the stretch. v is your arrow. λ is how much that arrow stretches when it stays on its line.</p>
+            <ul>
+              <li>A — the stretch</li>
+              <li>v — your arrow</li>
+              <li>λ — how much it stretches</li>
+            </ul>
+          </details>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
@@ -164,7 +210,7 @@
         <div class="instrument" id="instrument">
           <div class="instrument-head">
             <h2 class="instrument-title">The arrows</h2>
-            <p class="prompt" id="prompt">Drag until the red arrow lies on the black one.</p>
+            <p class="prompt" id="prompt">Turn your arrow until the two arrows line up.</p>
           </div>
           <div class="canvas-frame is-drag">
             <canvas id="plane" role="img" aria-label="A stretch of the plane. Drag the black arrow. The red arrow is where it goes."></canvas>
@@ -224,8 +270,10 @@
       </div>
     </main>
     <footer class="footer">
-      <p>Directions a stretch does not rotate. Nothing is stored.</p>
-      <p><a href="../../index.html">All explainers</a> · <a href="../../harness/guide.html">Design harness</a></p>
+      <p>Directions a stretch does not rotate.</p>
+      <p>Progress stays in your browser; nothing is sent.</p>
+      <p><a href="../../index.html">All explainers</a></p>
+      <p class="for-authors" data-for-authors>For authors · <a href="../../harness/guide.html">Harness guide</a> · <a href="../../harness/SPEC.md">Specification</a> · <a href="../../harness/RUBRIC.md">Rubric</a></p>
     </footer>
   </div>
   <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>

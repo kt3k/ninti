@@ -286,6 +286,8 @@ async function layoutPass(page, viewport) {
   await page.setViewport({ width: viewport.width, height: viewport.height, deviceScaleFactor: 1 });
   const seen = watch(page);
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: "networkidle0" });
   await page.evaluate(() => document.fonts.ready);
   const home = await page.evaluate(() => {
     const cards = [...document.querySelectorAll("[data-concept-card]")];
@@ -426,6 +428,91 @@ async function layoutPass(page, viewport) {
   }
 }
 
+async function informationPass(page) {
+  await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 });
+  const seen = watch(page);
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(`http://127.0.0.1:${port}/concepts/bayes/`, { waitUntil: "networkidle0" });
+  await page.evaluate(() => document.fonts.ready);
+  const way = await page.evaluate(() => {
+    const top = document.querySelector("header.topbar")?.innerText || "";
+    const crumb = document.querySelector("[data-breadcrumb]")?.innerText || "";
+    const switcher = document.querySelector("details[data-concept-switcher]");
+    const roles = [...document.querySelectorAll(".stage-role")].map((el) => el.textContent.trim());
+    return { harness: /\bHarness\b/.test(top), crumb, links: switcher ? switcher.querySelectorAll("a").length : 0, roles };
+  });
+  if (way.harness) note("bayes: Harness is in the learner header");
+  if (!way.crumb.includes("Ninti") || !way.crumb.includes("Probability") || !way.crumb.includes("1 of 5")) {
+    note(`bayes: breadcrumb is wrong (${way.crumb})`);
+  }
+  if (way.links < 5) note("bayes: concept switcher is missing");
+  if (way.roles.join(",") !== "Notice,Explore,Name,Connect,Predict,Apply") {
+    note(`bayes: stage roles are ${way.roles.join(",")}`);
+  }
+  await page.click('[data-stage-tab="bridge"]');
+  await page.click("[data-symbol-key] summary");
+  const key = await page.evaluate(() => {
+    const el = document.querySelector("[data-symbol-key]");
+    return { open: Boolean(el?.open), hidden: Boolean(el?.hidden), text: el?.textContent || "" };
+  });
+  if (key.hidden || !key.open || !key.text.includes("H is") || !key.text.includes("D is") || !key.text.includes("P(H|D)") || !key.text.includes("P(D)")) {
+    note("bayes: symbol key is not reachable with H, D, P(H|D), and P(D)");
+  }
+  const visited = await page.$$eval(".stage-tab.is-visited", (els) => els.length);
+  if (visited < 2) note(`bayes: visited stages are not marked (${visited})`);
+  await page.click('[data-stage-tab="formal"]');
+  const trail = await page.evaluate(() => {
+    return [...document.querySelectorAll("[data-trail] a[data-trail-stage]")].map((link) => ({
+      href: link.getAttribute("href") || "",
+      text: link.textContent.trim(),
+    }));
+  });
+  const imperative = /^(guess|drag|press|draw|switch|try|tap|set|slide|make|look|answer|add|choose|build|raise|scrub|use|show|click|hover|pick|turn|keep|send|put|move|watch|open|play)\b/i;
+  if (trail.length < 3 || trail.some((item) => imperative.test(item.text) || !item.href.startsWith("#"))) {
+    note(`bayes: So far trail is not linked insights (${JSON.stringify(trail)})`);
+  } else {
+    await page.click(`[data-trail-stage="${trail[0].href.slice(1)}"]`);
+    const back = await page.$eval('[data-stage="hook"]', (el) => !el.hidden);
+    if (!back) note("bayes: So far link did not open that stage");
+  }
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
+  const resume = await page.$eval('[data-concept-slug="bayes"] [data-card-progress]', (el) => ({
+    hidden: el.hidden,
+    text: el.textContent.trim(),
+  }));
+  if (resume.hidden || resume.text !== "Resume stage 4") note(`home: bayes progress is ${JSON.stringify(resume)}`);
+  await page.goto(`http://127.0.0.1:${port}/concepts/bayes/#transfer`, { waitUntil: "networkidle0" });
+  const closure = await page.evaluate(() => {
+    const block = document.querySelector("[data-closure]");
+    const next = block?.querySelector("[data-next-concept]");
+    return {
+      shown: Boolean(block) && !block.closest("[hidden]"),
+      next: next?.getAttribute("href") || "",
+      nextText: next?.textContent.trim() || "",
+      all: [...(block?.querySelectorAll("a") || [])].some((anchor) => anchor.textContent.includes("All explainers")),
+      related: block?.querySelectorAll("[data-related] a").length || 0,
+      replay: block?.querySelector("[data-replay]")?.textContent.trim() || "",
+      synthesis: block?.querySelector("[data-synthesis]")?.textContent.trim() || "",
+      trailHidden: document.querySelector("[data-trail]")?.hidden ?? true,
+    };
+  });
+  if (!closure.shown || !closure.next.includes("central-limit") || !closure.nextText.startsWith("Next:")) {
+    note(`bayes: stage 6 next link failed (${JSON.stringify(closure)})`);
+  }
+  if (!closure.all || closure.related < 2 || closure.replay !== "Replay from Stage 1" || !closure.synthesis || !closure.trailHidden) {
+    note(`bayes: stage 6 closure is incomplete (${JSON.stringify(closure)})`);
+  }
+  await page.click("[data-replay]");
+  const replayed = await page.$eval('[data-stage="hook"]', (el) => !el.hidden);
+  if (!replayed) note("bayes: replay did not return to stage 1");
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
+  const done = await page.$eval('[data-concept-slug="bayes"] [data-card-progress]', (el) => el.textContent.trim());
+  if (done !== "Completed ✓") note(`home: bayes card should read Completed ✓ (${done})`);
+  for (const error of seen.errors) note(`ia: ${error}`);
+  seen.stop();
+}
+
 try {
   await waitForServer();
   const browser = await puppeteer.launch({
@@ -453,6 +540,7 @@ try {
     for (const error of errors) note(`${item.name} mobile: ${error}`);
   }
   for (const viewport of checklist.layoutViewports) await layoutPass(page, viewport);
+  await informationPass(page);
 
   await page.setViewport({ width: 1100, height: 760, deviceScaleFactor: 2 });
   const crisp = watch(page);

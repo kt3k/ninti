@@ -26,12 +26,12 @@ const state = {
 };
 
 const prompts = {
-  hook: "Drag until the red arrow lies on the black one.",
+  hook: "Turn your arrow until the two arrows line up.",
   intuition: "The dashed lines are the directions that survive.",
   bridge: "Tap the stretch, the arrow, or the amount.",
   formal: "A survivor only changes length.",
-  predict: "Guess, then press Show me.",
-  transfer: "Try Saddle, then Slide.",
+  predict: "The picture is the case this question asks about.",
+  transfer: "Saddle flips one way. Slide keeps one survivor.",
 };
 
 const canvas = document.getElementById("plane");

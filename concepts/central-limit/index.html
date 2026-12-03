@@ -21,8 +21,24 @@
         </svg>
         Ninti
       </a>
-      <p class="topbar-note">Draw first. Name the bell later.</p>
-      <a class="topbar-link" href="../../harness/guide.html">Harness</a>
+      <nav class="crumbs" data-breadcrumb aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../index.html">Ninti</a></li>
+          <li>Probability</li>
+          <li aria-current="page">Averages forget the shape you started with</li>
+        </ol>
+        <p class="crumb-pos">2 of 5</p>
+      </nav>
+      <details class="concept-switcher" data-concept-switcher>
+        <summary>Concepts</summary>
+        <ul>
+          <li><a href="../bayes/">1. When a yes is still probably no</a></li>
+          <li><a href="../central-limit/" aria-current="page">2. Averages forget the shape you started with</a></li>
+          <li><a href="../derivative/">3. Steepness, and the area that brings you back</a></li>
+          <li><a href="../eigenvectors/">4. Arrows a transform will not turn</a></li>
+          <li><a href="../fourier/">5. Circles that add up to a wave</a></li>
+        </ul>
+      </details>
     </header>
     <main id="main">
       <header class="page-intro">
@@ -35,37 +51,42 @@
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Draw</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Group</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Words</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">Bell</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Guess</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Shop</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true"><span class="stage-role">Notice</span><span class="stage-topic">Draw</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1"><span class="stage-role">Explore</span><span class="stage-topic">Group</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1"><span class="stage-role">Name</span><span class="stage-topic">Words</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1"><span class="stage-role">Connect</span><span class="stage-topic">Bell</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1"><span class="stage-role">Predict</span><span class="stage-topic">Guess</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1"><span class="stage-role">Apply</span><span class="stage-topic">Shop</span></button>
             </div>
             <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <p class="takeaway"><strong>One draw copies the crowd.</strong></p>
+            <p class="finding" data-finding hidden>A single draw copies the shape of the crowd.</p>
             <h2 id="hook-title">One draw copies the shape</h2>
             <p>The top shape is two humps, and a small pile of single draws is already underneath.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
             <p class="takeaway"><strong>Averages pull toward the middle.</strong></p>
+            <p class="finding" data-finding hidden>Averages cancel highs and lows and pull toward the middle.</p>
             <h2 id="intuition-title">Average a few, and watch them meet</h2>
             <p>Raise how many draws sit inside each average. High and low cancel, so the pile gathers in the middle.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
             <p class="takeaway"><strong>The bell uses center, width, and count.</strong></p>
+            <p class="finding" data-finding hidden>The bell is a center, a width, and a count of draws.</p>
             <h2 id="bridge-title">Width, center, and how many you averaged</h2>
             <p>Tap a word under the bench. The curve is the prediction, and the bars are the experiment.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
             <p class="takeaway"><strong>Averages approach a bell around the center.</strong></p>
+            <p class="finding" data-finding hidden>Independent draws with a finite spread make averages approach a bell.</p>
             <h2 id="formal-title">What the theorem actually claims</h2>
             <p>Independent draws with a finite spread have averages that approach a bell. The crowd itself need not be a bell.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
-            <p class="takeaway"><strong>Guess the pile before you grow it.</strong></p>
+            <p class="takeaway"><strong>More draws make a thinner bell.</strong></p>
+            <p class="finding" data-finding hidden>More draws make a thinner bell, even when the crowd is lopsided.</p>
             <h2 id="predict-title">Guess the pile</h2>
             <p>Answer one question, then the next.</p>
             <div class="predict-stepper" data-predict-stepper>
@@ -80,6 +101,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because highs and lows cancel, so more draws pull the pile into a thinner bell.</p>
@@ -94,6 +116,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because averages wash out the lopsided shape, and thirty draws is enough to see the bell.</p>
@@ -108,6 +131,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because the width follows one over the square root of the count, and the square root of four is two.</p>
@@ -120,10 +144,23 @@
           </section>
           <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
             <p class="takeaway"><strong>Try it yourself: compare ten and forty.</strong></p>
+            <p class="finding" data-finding hidden>Factory errors keep a bell when each average uses more draws.</p>
             <h2 id="transfer-title">A factory averages a lopsided error</h2>
             <p>Set the lopsided factory errors and compare the width at 10 with the width at 40.</p>
             <aside class="recap" data-recap>
               <p>Averages forget the shape and keep a bell.</p>
+            </aside>
+            <aside class="closure" data-closure>
+              <p class="synthesis" data-synthesis>Averages forget the starting shape and settle into a bell around the center.</p>
+              <p class="closure-primary"><a class="btn btn-primary" data-next-concept href="../derivative/">Next: Steepness, and the area that brings you back</a></p>
+              <ul class="related" data-related>
+                <li><a href="../bayes/">Related: When a yes is still probably no</a></li>
+                <li><a href="../eigenvectors/">Related: Arrows a transform will not turn</a></li>
+              </ul>
+              <p class="closure-secondary">
+                <a href="../../index.html">All explainers</a>
+                <button type="button" data-replay>Replay from Stage 1</button>
+              </p>
             </aside>
             <div class="row-actions">
               <button type="button" class="btn" id="factory">Set up the factory</button>
@@ -133,6 +170,16 @@
             <p class="trail-kicker">So far</p>
             <ol data-trail-list></ol>
           </aside>
+          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
+            <summary>Symbol key</summary>
+            <p>μ is the center of the crowd. σ is its spread. n is how many draws sit in each average.</p>
+            <ul>
+              <li>μ — center of the crowd</li>
+              <li>σ — spread of the crowd</li>
+              <li>n — how many draws</li>
+              <li>σ/√n — width of the pile</li>
+            </ul>
+          </details>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
@@ -141,7 +188,7 @@
         <div class="instrument" id="instrument">
           <div class="instrument-head">
             <h2 class="instrument-title">The sampling bench</h2>
-            <p class="prompt" id="prompt">Draw one. Each average uses a single draw.</p>
+            <p class="prompt" id="prompt">A single draw copies the shape.</p>
           </div>
           <div class="canvas-frame is-drag">
             <canvas id="bench" role="img" aria-label="A two-humped crowd, one sample, and a pile of averages."></canvas>
@@ -151,7 +198,7 @@
             <span class="success-badge" data-success hidden>You got it</span>
           </p>
           <div class="primary-control" data-primary>
-            <p class="hint-chip" data-hint>Draw one</p>
+            <p class="hint-chip" data-hint>Start sampling</p>
             <div class="row-actions">
               <button type="button" class="btn btn-primary" id="draw-one">Draw one</button>
             </div>
@@ -203,8 +250,10 @@
       </div>
     </main>
     <footer class="footer">
-      <p>Independent draws, a finite spread, and the pile of averages. Nothing is stored.</p>
-      <p><a href="../../index.html">All explainers</a> · <a href="../../harness/guide.html">Design harness</a></p>
+      <p>Independent draws, a finite spread, and the pile of averages.</p>
+      <p>Progress stays in your browser; nothing is sent.</p>
+      <p><a href="../../index.html">All explainers</a></p>
+      <p class="for-authors" data-for-authors>For authors · <a href="../../harness/guide.html">Harness guide</a> · <a href="../../harness/SPEC.md">Specification</a> · <a href="../../harness/RUBRIC.md">Rubric</a></p>
     </footer>
   </div>
   <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>
