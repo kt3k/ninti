@@ -225,6 +225,63 @@ async function assertInstrument(page, label) {
   return fit;
 }
 
+async function designPass(page, label) {
+  const design = await page.evaluate(() => {
+    const shown = (el) => el && !el.closest("[hidden]") && el.getClientRects().length > 0;
+    const probe = document.createElement("button");
+    probe.className = "btn btn-primary";
+    probe.style.cssText = "position:absolute;left:-9999px;top:0";
+    document.body.appendChild(probe);
+    const accent = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    const primaries = [...document.querySelectorAll("button")].filter((el) => shown(el) && getComputedStyle(el).backgroundColor === accent).map((el) => el.textContent.trim().slice(0, 32));
+    const nested = [...document.querySelectorAll("#instrument *")].filter((el) => {
+      if (!shown(el) || el.matches("button, input, select, textarea, .seg, .harm-picker")) return false;
+      const style = getComputedStyle(el);
+      const sides = ["Top", "Right", "Bottom", "Left"].filter((side) => {
+        return parseFloat(style[`border${side}Width`]) >= 1 && style[`border${side}Style`] !== "none";
+      });
+      return sides.length >= 3 && (parseFloat(style.borderTopLeftRadius) || 0) >= 8;
+    }).map((el) => el.className || el.tagName);
+    const range = document.querySelector("#instrument input[type=range]");
+    let slider = { ok: true };
+    if (range) {
+      const appearance = getComputedStyle(range).appearance;
+      const thumb = parseFloat(getComputedStyle(range, "::-webkit-slider-thumb").width) || 0;
+      const pct = range.style.getPropertyValue("--pct");
+      const row = range.closest(".slider")?.querySelector(".slider-row");
+      let stacked = true;
+      if (shown(range) && row && shown(row)) {
+        const track = range.getBoundingClientRect();
+        const label = row.getBoundingClientRect();
+        stacked = track.top >= label.bottom - 2;
+        const value = row.querySelector("output");
+        const name = row.querySelector("span");
+        if (value && name) {
+          const same = Math.abs(value.getBoundingClientRect().top - name.getBoundingClientRect().top) < 8;
+          stacked = stacked && same;
+        }
+      }
+      slider = {
+        ok: (appearance === "none" || appearance === "auto") && thumb >= 16 && /%$/.test(pct) && stacked,
+        appearance,
+        thumb,
+        pct,
+        stacked,
+      };
+      if (appearance !== "none") slider.ok = false;
+    }
+    return { primaries, nested, slider };
+  });
+  if (design.primaries.length > 1) {
+    note(`${label}: more than one primary button (${design.primaries.join(" | ")})`);
+  }
+  if (design.nested.length) {
+    note(`${label}: nested bordered card inside the instrument (${design.nested.slice(0, 4).join(", ")})`);
+  }
+  if (!design.slider.ok) note(`${label}: slider is not the shared styled control (${JSON.stringify(design.slider)})`);
+}
+
 async function layoutPass(page, viewport) {
   await page.setViewport({ width: viewport.width, height: viewport.height, deviceScaleFactor: 1 });
   const seen = watch(page);
@@ -290,6 +347,7 @@ async function layoutPass(page, viewport) {
       return {
         readouts: [...document.querySelectorAll(".readout-item")].filter(shown).length,
         ranges: [...document.querySelectorAll("#instrument input[type=range]")].filter(shown).length,
+        body: px(document.body),
         tab: px(document.querySelector(".stage-tab")),
         hint: px(hint),
         readout: px(document.querySelector(".readout-item span")),
@@ -299,15 +357,17 @@ async function layoutPass(page, viewport) {
     });
     if (novice.readouts > 2) note(`${viewport.name} ${item.name}: stage 1 shows ${novice.readouts} readouts`);
     if (novice.ranges > 1) note(`${viewport.name} ${item.name}: stage 1 shows ${novice.ranges} sliders`);
-    if (novice.tab < 13 || novice.hint < 13 || novice.readout < 13) {
-      note(`${viewport.name} ${item.name}: text is under 13px (${JSON.stringify({ tab: novice.tab, hint: novice.hint, readout: novice.readout })})`);
+    if (novice.body < 16 || novice.tab < 13 || novice.hint < 13 || novice.readout < 13) {
+      note(`${viewport.name} ${item.name}: text is under the floor (${JSON.stringify({ body: novice.body, tab: novice.tab, hint: novice.hint, readout: novice.readout })})`);
     }
     if (novice.overlaps || novice.outside) {
       note(`${viewport.name} ${item.name}: hint chip overlaps a control or the panel edge`);
     }
+    await designPass(page, `${viewport.name} ${item.name} hook`);
     for (const stage of ["bridge", "formal", "predict", "transfer"]) {
       await page.click(`[data-stage-tab="${stage}"]`);
       await assertInstrument(page, `${viewport.name} ${item.name} ${stage}`);
+      await designPass(page, `${viewport.name} ${item.name} ${stage}`);
     }
     const equation = await page.evaluate(() => {
       document.querySelector('[data-stage-tab="bridge"]')?.click();

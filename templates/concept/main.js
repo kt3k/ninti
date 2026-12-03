@@ -1,4 +1,4 @@
-import { clear, haloText } from "../../assets/js/draw.js";
+import { clear, drawAxis, drawLabel, layout } from "../../assets/js/draw.js";
 import {
   bindRange,
   currentStage,
@@ -27,17 +27,15 @@ const prompts = {
 };
 
 function draw(ctx, { w, h }) {
-  clear(ctx, w, h, "#f6f1e6");
+  clear(ctx, w, h);
   const hot = hotTerm();
-  const mid = h / 2;
-  const left = 28;
-  const right = w - 28;
-  ctx.strokeStyle = "#cfc6b6";
+  const box = layout(w, h, { margin: 28 });
+  const mid = box.cy;
+  const left = box.left;
+  const right = box.right;
+  drawAxis(ctx, box, { y: mid, yAxis: false, color: ink.line });
+  ctx.strokeStyle = ink.ink;
   ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(left, mid);
-  ctx.lineTo(right, mid);
-  ctx.stroke();
   for (let tick = -2; tick <= 2; tick++) {
     const x = left + ((tick + 2) / 4) * (right - left);
     ctx.beginPath();
@@ -50,7 +48,7 @@ function draw(ctx, { w, h }) {
   ctx.beginPath();
   ctx.arc(px, mid, hot === "value" ? 9 : 7, 0, Math.PI * 2);
   ctx.fill();
-  haloText(ctx, fmt(state.x, 1), px, mid - 18, { size: 13, color: ink.ink });
+  drawLabel(ctx, fmt(state.x, 1), px, mid - 18, { size: 13, color: ink.ink });
   paintReveal(ctx, w, h);
 }
 

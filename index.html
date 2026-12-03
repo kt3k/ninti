@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ninti — mathematics you can touch before you name</title>
   <meta name="description" content="Ninti is a harness for interactive pages that teach mathematics the way understanding actually forms: a picture you can change, then the symbols for what you just saw.">
-  <meta name="theme-color" content="#f3efe4">
+  <meta name="theme-color" content="#f4f0e6">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/ninti.css">
 </head>
@@ -15,9 +15,9 @@
     <header class="topbar">
       <a class="brand" href="./">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
-          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
-          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
+          <rect width="32" height="32" rx="8" fill="#1c1915"/>
+          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f4f0e6" stroke-width="1.6"/>
+          <path d="M5.5 13.2 L26.5 8.6" stroke="#b8431f" stroke-width="1.7" stroke-linecap="round"/>
         </svg>
         Ninti
       </a>
@@ -33,74 +33,94 @@
 
       <div class="concept-grid" data-concept-grid>
         <a class="concept-card" data-concept-card href="concepts/bayes/">
-          <svg class="concept-thumb" viewBox="0 0 92 72" aria-hidden="true">
-            <rect width="92" height="72" rx="10" fill="#efe8da"/>
+          <svg class="concept-thumb" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#f7f3ea"/>
+            <g fill="none" stroke="#0e6d72" stroke-width="2.25">
+              <circle cx="78" cy="58" r="9"/><circle cx="108" cy="58" r="9"/><circle cx="138" cy="58" r="9"/>
+              <circle cx="78" cy="90" r="9"/>
+            </g>
             <g fill="#0e6d72">
-              <circle cx="18" cy="22" r="5"/><circle cx="34" cy="22" r="5"/><circle cx="50" cy="22" r="5"/>
-              <circle cx="18" cy="38" r="5"/>
+              <circle cx="108" cy="90" r="9"/><circle cx="138" cy="90" r="9"/><circle cx="168" cy="58" r="9"/>
             </g>
-            <g fill="none" stroke="#c4baa8" stroke-width="1.6">
-              <circle cx="34" cy="38" r="5"/><circle cx="50" cy="38" r="5"/><circle cx="66" cy="22" r="5"/>
-              <circle cx="66" cy="38" r="5"/><circle cx="18" cy="54" r="5"/><circle cx="34" cy="54" r="5"/>
+            <g fill="none" stroke="#c9bfae" stroke-width="2.25">
+              <circle cx="168" cy="90" r="9"/><circle cx="198" cy="58" r="9"/><circle cx="198" cy="90" r="9"/>
+              <circle cx="228" cy="58" r="9"/><circle cx="78" cy="122" r="9"/><circle cx="108" cy="122" r="9"/>
+              <circle cx="168" cy="122" r="9"/><circle cx="198" cy="122" r="9"/><circle cx="228" cy="90" r="9"/>
+              <circle cx="228" cy="122" r="9"/><circle cx="138" cy="122" r="9"/>
             </g>
-            <circle cx="50" cy="54" r="5" fill="#b8431f"/>
-            <circle cx="66" cy="54" r="5" fill="#b8431f"/>
+            <g fill="#b8431f">
+              <circle cx="78" cy="58" r="9"/><circle cx="108" cy="58" r="9"/><circle cx="138" cy="58" r="9"/>
+              <circle cx="78" cy="90" r="9"/>
+            </g>
           </svg>
           <h2>Why a 90%-accurate test is usually wrong</h2>
-          <p class="card-name">Bayes' theorem</p>
-          <p class="card-meta">Tests · ~3 min · 6 steps</p>
+          <p class="card-name"><span class="card-tag">Tests</span> Bayes' theorem</p>
+          <p class="card-meta">~3 min · 6 steps</p>
         </a>
         <a class="concept-card" data-concept-card href="concepts/fourier/">
-          <svg class="concept-thumb" viewBox="0 0 92 72" aria-hidden="true">
-            <rect width="92" height="72" rx="10" fill="#efe8da"/>
-            <circle cx="28" cy="36" r="14" fill="none" stroke="#8d8478" stroke-width="1.4"/>
-            <circle cx="36" cy="28" r="7" fill="none" stroke="#0e6d72" stroke-width="1.6"/>
-            <path d="M48 40 C56 40 56 22 64 22 S80 40 84 28" fill="none" stroke="#1d1a16" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="39" cy="23" r="2.2" fill="#b8431f"/>
+          <svg class="concept-thumb" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#f7f3ea"/>
+            <circle cx="92" cy="90" r="42" fill="none" stroke="#5c564e" stroke-width="2.25"/>
+            <circle cx="118" cy="68" r="22" fill="none" stroke="#0e6d72" stroke-width="2.25"/>
+            <path d="M148 90 H168" fill="none" stroke="#b8431f" stroke-width="2.25" stroke-linecap="round"/>
+            <path d="M168 112 C188 112 196 58 214 58 S248 122 268 90 S300 58 308 72" fill="none" stroke="#1c1915" stroke-width="2.25" stroke-linecap="round"/>
+            <circle cx="132" cy="52" r="5" fill="#b8431f"/>
           </svg>
           <h2>How a few circles draw almost any wave</h2>
-          <p class="card-name">Fourier series</p>
-          <p class="card-meta">Waves · ~3 min · 6 steps</p>
+          <p class="card-name"><span class="card-tag">Waves</span> Fourier series</p>
+          <p class="card-meta">~3 min · 6 steps</p>
         </a>
         <a class="concept-card" data-concept-card href="concepts/eigenvectors/">
-          <svg class="concept-thumb" viewBox="0 0 92 72" aria-hidden="true">
-            <rect width="92" height="72" rx="10" fill="#efe8da"/>
-            <ellipse cx="46" cy="38" rx="22" ry="12" transform="rotate(-28 46 38)" fill="none" stroke="#6b4c7a" stroke-width="1.5"/>
-            <path d="M46 38 L70 30" stroke="#1d1a16" stroke-width="2" stroke-linecap="round"/>
-            <path d="M46 38 L62 46" stroke="#b8431f" stroke-width="2" stroke-linecap="round"/>
-            <path d="M20 52 L74 24" stroke="#7a560c" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <svg class="concept-thumb" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#f7f3ea"/>
+            <g stroke="rgba(28,25,21,0.12)" stroke-width="1.25">
+              <path d="M40 36 H280 M40 72 H280 M40 108 H280 M40 144 H280"/>
+              <path d="M70 24 V156 M120 24 V156 M170 24 V156 M220 24 V156 M270 24 V156"/>
+            </g>
+            <ellipse cx="160" cy="92" rx="78" ry="36" transform="rotate(-24 160 92)" fill="none" stroke="#0e6d72" stroke-width="2.25"/>
+            <path d="M160 92 L228 64" stroke="#1c1915" stroke-width="2.25" stroke-linecap="round"/>
+            <path d="M160 92 L214 112" stroke="#b8431f" stroke-width="2.25" stroke-linecap="round"/>
+            <path d="M48 132 L272 52" stroke="#0e6d72" stroke-width="2.25" stroke-dasharray="5 4" fill="none"/>
           </svg>
           <h2>Find the arrows a stretch will not twist</h2>
-          <p class="card-name">Eigenvectors</p>
-          <p class="card-meta">Arrows · ~3 min · 6 steps</p>
+          <p class="card-name"><span class="card-tag">Arrows</span> Eigenvectors</p>
+          <p class="card-meta">~3 min · 6 steps</p>
         </a>
         <a class="concept-card" data-concept-card href="concepts/derivative/">
-          <svg class="concept-thumb" viewBox="0 0 92 72" aria-hidden="true">
-            <rect width="92" height="72" rx="10" fill="#efe8da"/>
-            <path d="M12 50 C28 50 30 18 46 22 S70 58 82 28" fill="none" stroke="#1d1a16" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="62" cy="16" r="10" fill="none" stroke="#0e6d72" stroke-width="1.4"/>
-            <path d="M54 18 L70 14" stroke="#b8431f" stroke-width="1.6" stroke-linecap="round"/>
+          <svg class="concept-thumb" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#f7f3ea"/>
+            <path d="M36 128 C78 128 86 46 140 54 S214 150 284 72" fill="none" stroke="#1c1915" stroke-width="2.25" stroke-linecap="round"/>
+            <circle cx="214" cy="52" r="28" fill="none" stroke="#0e6d72" stroke-width="2.25"/>
+            <path d="M196 58 L236 44" stroke="#b8431f" stroke-width="2.25" stroke-linecap="round"/>
+            <circle cx="214" cy="52" r="4" fill="#b8431f"/>
           </svg>
           <h2>Why a curve looks straight up close</h2>
-          <p class="card-name">The derivative</p>
-          <p class="card-meta">Slopes · ~3 min · 6 steps</p>
+          <p class="card-name"><span class="card-tag">Slopes</span> The derivative</p>
+          <p class="card-meta">~3 min · 6 steps</p>
         </a>
         <a class="concept-card" data-concept-card href="concepts/central-limit/">
-          <svg class="concept-thumb" viewBox="0 0 92 72" aria-hidden="true">
-            <rect width="92" height="72" rx="10" fill="#efe8da"/>
-            <g fill="#1a7c82">
-              <rect x="14" y="40" width="6" height="16"/><rect x="22" y="30" width="6" height="26"/>
-              <rect x="30" y="36" width="6" height="20"/><rect x="54" y="28" width="6" height="28"/>
-              <rect x="62" y="22" width="6" height="34"/><rect x="70" y="34" width="6" height="22"/>
+          <svg class="concept-thumb" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#f7f3ea"/>
+            <g fill="#0e6d72">
+              <rect x="48" y="96" width="16" height="40" rx="2"/>
+              <rect x="70" y="72" width="16" height="64" rx="2"/>
+              <rect x="92" y="88" width="16" height="48" rx="2"/>
+              <rect x="114" y="104" width="16" height="32" rx="2"/>
             </g>
-            <path d="M40 48 C46 48 48 18 58 18 S74 48 80 48" fill="none" stroke="#6b4c7a" stroke-width="1.7"/>
+            <g fill="#b8431f">
+              <rect x="168" y="108" width="14" height="28" rx="2"/>
+              <rect x="186" y="86" width="14" height="50" rx="2"/>
+              <rect x="204" y="62" width="14" height="74" rx="2"/>
+              <rect x="222" y="84" width="14" height="52" rx="2"/>
+              <rect x="240" y="106" width="14" height="30" rx="2"/>
+            </g>
+            <path d="M160 128 C184 128 190 48 210 48 S236 128 268 128" fill="none" stroke="#1c1915" stroke-width="2.25" stroke-linecap="round"/>
           </svg>
           <h2>Why averages turn into a bell</h2>
-          <p class="card-name">The central limit theorem</p>
-          <p class="card-meta">Averages · ~3 min · 6 steps</p>
+          <p class="card-name"><span class="card-tag">Averages</span> The central limit theorem</p>
+          <p class="card-meta">~3 min · 6 steps</p>
         </a>
       </div>
-
     </main>
 
     <footer class="footer">

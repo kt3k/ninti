@@ -38,7 +38,7 @@ In `main.js`:
 ## 3. Register the page
 
 - Add the concept to `harness/checklist.json`.
-- Add a card to `[data-concept-grid]` on `index.html`. The `href` is `concepts/<id>/`. Include an inline SVG thumbnail. The question is the `h2`, the concept name is `.card-name`, and `.card-meta` carries an everyday tag plus `~3 min · 6 steps`. Leave “How a page thinks” in the footer.
+- Add a card to `[data-concept-grid]` on `index.html`. The `href` is `concepts/<id>/`. Include a 16:9 inline SVG thumbnail. In source order the question is the `h2`, then `.card-name` (concept name plus a `.card-tag` for the everyday topic), then `.card-meta` with `~3 min · 6 steps`. The shared stylesheet shows the name as a small-caps eyebrow above the question. Leave “How a page thinks” in the footer.
 - Add a link on `harness/guide.html`.
 
 Paths stay relative. Do not start an asset URL with `/`.

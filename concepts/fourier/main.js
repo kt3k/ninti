@@ -1,4 +1,4 @@
-import { clear, grabHandle, haloText } from "../../assets/js/draw.js";
+import { clear, drawLabel, grabHandle, layout as frame } from "../../assets/js/draw.js";
 import {
   FOURIER_HARMONICS,
   fourierValue,
@@ -54,10 +54,11 @@ function valueAt(theta) {
 }
 
 function draw(ctx, { w, h }) {
-  clear(ctx, w, h, "#f6f1e6");
+  clear(ctx, w, h);
   const hot = hotTerm();
-  const pad = 16;
-  const spectrumTop = h * 0.7;
+  const box = frame(w, h, { margin: 16 });
+  const pad = box.left;
+  const spectrumTop = h * 0.58;
   const epiW = Math.min(w * 0.42, 300);
   const waveX = pad + epiW + 8;
   const waveW = Math.max(40, w - waveX - pad);
@@ -70,7 +71,7 @@ function draw(ctx, { w, h }) {
   const scale = Math.min(epiW * 0.4, spectrumTop * 0.34) / Math.max(radiusSum, peak, 0.5);
   const ox = pad + epiW * 0.5;
 
-  ctx.strokeStyle = "#ddd4c4";
+  ctx.strokeStyle = ink.grid;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(waveX, oy);
@@ -109,7 +110,7 @@ function draw(ctx, { w, h }) {
     const emphasize = !hot || hot === "wave" || hot === "time" || (hot === "harmonic" && selected) || hot === "amplitude";
     ctx.save();
     ctx.globalAlpha = emphasize ? 1 : 0.18;
-    ctx.strokeStyle = selected ? ink.teal : "#8d8478";
+    ctx.strokeStyle = selected ? ink.teal : ink.soft;
     ctx.lineWidth = selected ? 2 : 1.15;
     if (mag * scale > 1.4) {
       ctx.beginPath();
@@ -144,16 +145,16 @@ function draw(ctx, { w, h }) {
   ctx.fill();
   ctx.restore();
 
-  const zeroY = spectrumTop + (h - spectrumTop - 22) * 0.55;
-  const ampScale = (zeroY - spectrumTop - 12) / 1.6;
-  const gap = 5;
+  const zeroY = spectrumTop + (h - spectrumTop - 28) * 0.58;
+  const ampScale = (zeroY - spectrumTop - 16) / 1.6;
+  const gap = 8;
   const barW = (w - pad * 2 - gap * (N - 1)) / N;
   layout.bars = [];
   layout.zeroY = zeroY;
   layout.ampScale = ampScale;
   layout.spectrumTop = spectrumTop;
 
-  ctx.strokeStyle = "#d9d0c0";
+  ctx.strokeStyle = ink.line;
   ctx.beginPath();
   ctx.moveTo(pad, zeroY);
   ctx.lineTo(w - pad, zeroY);
@@ -181,13 +182,14 @@ function draw(ctx, { w, h }) {
       ctx.strokeRect(bx - 1.5, markTop, Math.max(2, barW) + 3, markH);
     }
     ctx.restore();
-    haloText(ctx, String(n), bx + barW / 2, h - 12, {
+    drawLabel(ctx, String(n), bx + barW / 2, h - 14, {
       size: 13,
       color: selected ? ink.ink : ink.soft,
       weight: selected ? 700 : 500,
     });
     const gripY = coeff === 0 ? zeroY : coeff > 0 ? by : by + height;
-    grabHandle(ctx, bx + barW / 2, gripY, { r: selected ? 6 : 4, color: selected ? ink.ink : ink.teal });
+    if (selected) grabHandle(ctx, bx + barW / 2, gripY, { color: ink.ink });
+    else grabHandle(ctx, bx + barW / 2, gripY, { quiet: true, color: ink.teal });
     layout.bars.push({ n, x: bx, y: spectrumTop, w: barW + gap, h: h - spectrumTop });
   }
   paintReveal(ctx, w, h);

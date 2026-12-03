@@ -74,7 +74,7 @@ Stage 1 shows that primary control and at most two plain-English readouts. Extra
 
 The instrument is sticky and must not grow an internal scrollbar. Later stages add an equation and extra controls by shrinking the canvas inside `max-height: calc(100dvh - 16px)`, not by setting `overflow: auto` on the card. Nothing in the card, including the equation, is clipped.
 
-The six stage tabs share one row (`grid-template-columns: repeat(6, …)`). A meter (`[data-stage-meter]`) shows how far the learner is. Each stage opens with a bold takeaway of at most 12 words (`p.takeaway`), then at most two short sentences, not counting the prediction forms. The transfer takeaway is a “Try it yourself” goal, and the stage ends with a one-sentence recap card (`[data-recap]`).
+The six stage tabs share one row (`grid-template-columns: repeat(6, …)`), drawn as a numbered stepper. A meter (`[data-stage-meter]`) is the stepper’s progress track. Each stage opens with a pull-quote takeaway of at most 12 words (`p.takeaway`), then at most two short sentences, not counting the prediction forms. A “So far” trail (`[data-trail]`) lists the takeaways the learner has already passed. The transfer takeaway is a “Try it yourself” goal, and the stage ends with a one-sentence recap (`[data-recap]`).
 
 ### One question, then the next
 
@@ -159,11 +159,9 @@ A page script calls `onHotTerm` and redraws. The structural checker requires tha
 
 ## Visual system
 
-The surface is warm paper (`--paper`) and ink (`--ink`), with one vermilion accent. Fraunces carries titles and equations. Source Sans 3 carries interface text. JetBrains Mono carries readouts. Term colors are the tokens `--teal`, `--blue`, `--accent-deep`, `--gold`, `--violet`, and `--green`, applied with the classes `t-teal`, `t-blue`, `t-accent`, `t-gold`, `t-violet`, and `t-green`.
+The surface is warm paper (`--paper`) and ink (`--ink`). Teal (`--teal`) is the primary data color. Rust (`--accent`) is the contrast data color and the single primary action. Fraunces carries titles, pull-quotes, and equations. Source Sans 3 carries interface text at 16–17px. JetBrains Mono is reserved for numeric readouts, with `tabular-nums`. Term underlines use `--teal`, `--blue`, `--accent`, `--gold`, `--violet`, and `--green` through the classes `t-teal`, `t-blue`, `t-accent`, `t-gold`, `t-violet`, and `t-green`. The instrument card is the only bordered surface. Sliders, the stage stepper, segmented controls, and the prediction card are shared components. Do not add a second theme or a page-specific stylesheet.
 
-Do not invent a second theme inside a concept page. A page may add a short `<style>` only for a term color that the shared classes do not cover, and it should not.
-
-Figures are calm: a curve, the object the learner is dragging, and one comparison. Grid lines are quiet. Chartjunk, gradients used as decoration, and a legend that repeats every color without a noun are extraneous load.
+Figures are calm: a curve, the object the learner is dragging, and one comparison. Grid lines are hairlines at about 12% ink. Chartjunk, gradients used as decoration, and a legend that repeats every color without a noun are extraneous load. Canvas helpers (`layout`, `drawLabel`, `drawAxis`, `drawArrow`) read the same CSS tokens and keep labels inside the frame.
 
 ## Content style
 

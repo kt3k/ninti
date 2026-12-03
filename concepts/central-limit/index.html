@@ -78,7 +78,7 @@
                   <label><input type="radio" name="narrow" value="same"> more like the original two humps</label>
                 </div>
                 <div class="row-actions">
-                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
@@ -92,7 +92,7 @@
                   <label><input type="radio" name="skew" value="flat"> flat</label>
                 </div>
                 <div class="row-actions">
-                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
@@ -106,7 +106,7 @@
                   <label><input type="radio" name="quadruple" value="double"> doubles</label>
                 </div>
                 <div class="row-actions">
-                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
@@ -129,6 +129,10 @@
               <button type="button" class="btn" id="factory">Set up the factory</button>
             </div>
           </section>
+          <aside class="trail" data-trail hidden>
+            <p class="trail-kicker">So far</p>
+            <ol data-trail-list></ol>
+          </aside>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
