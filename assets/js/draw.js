@@ -37,12 +37,58 @@ export function haloText(ctx, text, x, y, opts = {}) {
   ctx.font = `${weight} ${size}px "${font}", sans-serif`;
   ctx.textAlign = align;
   ctx.textBaseline = baseline;
-  ctx.lineJoin = "round";
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = "rgba(243, 239, 228, 0.94)";
-  ctx.strokeText(text, x, y);
+  const scale = ctx.getTransform().a || 1;
+  const cssW = ctx.canvas.width / scale;
+  const cssH = ctx.canvas.height / scale;
+  const metrics = ctx.measureText(text);
+  const width = metrics.width;
+  const height = size;
+  let px = x;
+  let py = y;
+  if (align === "center") px = Math.min(cssW - 4 - width / 2, Math.max(4 + width / 2, x));
+  else if (align === "right") px = Math.min(cssW - 4, Math.max(4 + width, x));
+  else px = Math.min(cssW - 4 - width, Math.max(4, x));
+  if (baseline === "middle") py = Math.min(cssH - 4 - height / 2, Math.max(4 + height / 2, y));
+  else if (baseline === "bottom" || baseline === "alphabetic") py = Math.min(cssH - 4, Math.max(4 + height, y));
+  else py = Math.min(cssH - 4 - height, Math.max(4, y));
+  px = Math.round(px * scale) / scale;
+  py = Math.round(py * scale) / scale;
+  const left = align === "center" ? px - width / 2 : align === "right" ? px - width : px;
+  const top = baseline === "middle" ? py - height / 2 : baseline === "bottom" || baseline === "alphabetic" ? py - height : py;
+  ctx.fillStyle = "rgba(246, 241, 230, 0.94)";
+  ctx.beginPath();
+  ctx.roundRect(Math.round(left - 3), Math.round(top - 1), Math.ceil(width + 6), Math.ceil(height + 3), 3);
+  ctx.fill();
   ctx.fillStyle = color;
-  ctx.fillText(text, x, y);
+  ctx.fillText(text, px, py);
+  ctx.restore();
+}
+
+/** Visible grip drawn on a draggable point. */
+export function grabHandle(ctx, x, y, opts = {}) {
+  const { r = 6, color = "#1d1a16" } = opts;
+  const scale = ctx.getTransform().a || 1;
+  const px = Math.round(x * scale) / scale;
+  const py = Math.round(y * scale) / scale;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(px, py, r + 3.5, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(255, 250, 244, 0.92)";
+  ctx.fill();
+  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = color;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(px, py, 1.7, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(px - 3.2, py);
+  ctx.lineTo(px + 3.2, py);
+  ctx.moveTo(px, py - 3.2);
+  ctx.lineTo(px, py + 3.2);
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
   ctx.restore();
 }
 

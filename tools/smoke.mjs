@@ -46,6 +46,8 @@ function waitForServer() {
   });
 }
 
+const checklist = JSON.parse(fs.readFileSync(path.join(root, "harness/checklist.json"), "utf8"));
+
 const pages = [
   { path: "/", name: "home", concept: false },
   { path: "/harness/guide.html", name: "guide", concept: false },
@@ -168,6 +170,136 @@ async function exercise(page, item) {
   for (const error of errors) note(`${item.name}: ${error}`);
 }
 
+function watch(page) {
+  const errors = [];
+  const onPage = (error) => errors.push(`pageerror: ${error.message}`);
+  const onConsole = (msg) => {
+    if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
+  };
+  page.on("pageerror", onPage);
+  page.on("console", onConsole);
+  return {
+    errors,
+    stop() {
+      page.off("pageerror", onPage);
+      page.off("console", onConsole);
+    },
+  };
+}
+
+async function assertInstrument(page, label) {
+  const fit = await page.evaluate(() => {
+    const instrument = document.querySelector("#instrument");
+    const stack = document.querySelector("#instrument > .stack");
+    const frame = stack || document.querySelector("#instrument .canvas-frame");
+    const primary = document.querySelector("[data-primary]");
+    const style = getComputedStyle(instrument);
+    const fr = frame.getBoundingClientRect();
+    const pr = primary.getBoundingClientRect();
+    const ir = instrument.getBoundingClientRect();
+    const tabs = [...document.querySelectorAll("[data-stage-tab]")];
+    const tops = tabs.map((tab) => Math.round(tab.getBoundingClientRect().top));
+    const meter = document.querySelector("[data-stage-meter]");
+    const meterBox = meter.getBoundingClientRect();
+    return {
+      overflow: style.overflowY,
+      scrollGap: instrument.scrollHeight - instrument.clientHeight,
+      height: ir.height,
+      viewport: window.innerHeight,
+      frameTop: fr.top,
+      frameBottom: fr.bottom,
+      primaryTop: pr.top,
+      primaryBottom: pr.bottom,
+      frameHeight: fr.height,
+      tabTops: tops,
+      meterWidth: meterBox.width,
+    };
+  });
+  if (fit.overflow === "auto" || fit.overflow === "scroll") note(`${label}: instrument is a nested scroller`);
+  if (fit.scrollGap > 4 && fit.overflow !== "visible") note(`${label}: instrument clips or scrolls (${fit.scrollGap}px)`);
+  if (fit.height > fit.viewport - 4) note(`${label}: instrument taller than the viewport (${Math.round(fit.height)} > ${fit.viewport})`);
+  if (new Set(fit.tabTops).size !== 1 || fit.tabTops.length !== 6) note(`${label}: stage tabs are not on one row`);
+  if (fit.meterWidth < 8) note(`${label}: stage meter is not visible`);
+  return fit;
+}
+
+async function layoutPass(page, viewport) {
+  await page.setViewport({ width: viewport.width, height: viewport.height, deviceScaleFactor: 1 });
+  const seen = watch(page);
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
+  await page.evaluate(() => document.fonts.ready);
+  const home = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll("[data-concept-card]")];
+    const boxes = cards.map((card) => card.getBoundingClientRect());
+    const philosophy = document.querySelector("[data-philosophy]")?.getBoundingClientRect();
+    const last = boxes[boxes.length - 1];
+    const vh = window.innerHeight;
+    return {
+      count: cards.length,
+      allInFold: boxes.length > 0 && boxes.every((box) => box.top >= -1 && box.bottom <= vh + 1 && box.height > 40),
+      philosophyAfter: Boolean(philosophy && last && philosophy.top >= last.bottom - 2),
+    };
+  });
+  if (home.count < 5 || !home.allInFold) note(`${viewport.name} home: concept cards are not above the fold`);
+  if (!home.philosophyAfter) note(`${viewport.name} home: philosophy section is not below the cards`);
+  for (const error of seen.errors) note(`${viewport.name} home: ${error}`);
+  seen.stop();
+
+  for (const item of pages.filter((entry) => entry.concept)) {
+    const seenPage = watch(page);
+    await page.goto(`http://127.0.0.1:${port}${item.path}`, { waitUntil: "networkidle0" });
+    await page.evaluate(() => document.fonts.ready);
+    const hook = await assertInstrument(page, `${viewport.name} ${item.name} hook`);
+    const vh = viewport.height;
+    if (hook.frameTop < -1 || hook.frameBottom > vh + 1 || hook.frameHeight < 80) {
+      note(`${viewport.name} ${item.name}: canvas is not fully above the fold`);
+    }
+    if (hook.primaryBottom > vh + 1 || hook.primaryTop < hook.frameBottom - 2) {
+      note(`${viewport.name} ${item.name}: primary control is not in the first viewport with the canvas`);
+    }
+    if (hook.primaryTop - hook.frameBottom > 28) {
+      note(`${viewport.name} ${item.name}: primary control is detached from the canvas`);
+    }
+    for (const stage of ["bridge", "formal", "predict", "transfer"]) {
+      await page.click(`[data-stage-tab="${stage}"]`);
+      await assertInstrument(page, `${viewport.name} ${item.name} ${stage}`);
+    }
+    const equation = await page.evaluate(() => {
+      document.querySelector('[data-stage-tab="bridge"]')?.click();
+      const live = document.querySelector(".eq-slot .eq.is-live");
+      const instrument = document.querySelector("#instrument");
+      if (!live || !instrument) return { ok: false, reason: "missing" };
+      const er = live.getBoundingClientRect();
+      const ir = instrument.getBoundingClientRect();
+      const inside = er.height > 8 && er.top >= ir.top - 1 && er.bottom <= ir.bottom + 1;
+      return { ok: inside, height: er.height, bottom: er.bottom, cardBottom: ir.bottom };
+    });
+    if (!equation.ok) note(`${viewport.name} ${item.name}: equation is missing or clipped (${JSON.stringify(equation)})`);
+    await page.click('[data-stage-tab="predict"]');
+    const stepped = await page.evaluate(() => {
+      const forms = [...document.querySelectorAll("[data-predict]")];
+      const visible = () => forms.filter((form) => !form.hidden).map((form) => form.dataset.predictId);
+      const before = visible();
+      document.querySelector("[data-predict-next]")?.click();
+      const after = visible();
+      return { before, after };
+    });
+    if (stepped.before.length !== 1 || stepped.after.length !== 1 || stepped.before[0] === stepped.after[0]) {
+      note(`${viewport.name} ${item.name}: predictions are not one at a time (${JSON.stringify(stepped)})`);
+    }
+    const pulsed = await page.evaluate(() => {
+      const form = [...document.querySelectorAll("[data-predict]")].find((candidate) => !candidate.hidden);
+      const choice = form?.querySelector(`input[value="${form.dataset.answer}"]`);
+      choice?.click();
+      form?.requestSubmit();
+      return Boolean(document.querySelector(".canvas-frame.is-revealing"));
+    });
+    if (!pulsed) note(`${viewport.name} ${item.name}: locking a guess did not reveal on the widget`);
+    for (const error of seenPage.errors) note(`${viewport.name} ${item.name}: ${error}`);
+    seenPage.stop();
+  }
+}
+
 try {
   await waitForServer();
   const browser = await puppeteer.launch({
@@ -194,6 +326,21 @@ try {
     page.off("pageerror", onError);
     for (const error of errors) note(`${item.name} mobile: ${error}`);
   }
+  for (const viewport of checklist.layoutViewports) await layoutPass(page, viewport);
+
+  await page.setViewport({ width: 1100, height: 760, deviceScaleFactor: 2 });
+  const crisp = watch(page);
+  await page.goto(`http://127.0.0.1:${port}/concepts/bayes/`, { waitUntil: "networkidle0" });
+  await page.evaluate(() => document.fonts.ready);
+  const ratio = await page.evaluate(() => {
+    const canvas = document.querySelector("canvas");
+    const box = canvas.getBoundingClientRect();
+    return canvas.width / box.width;
+  });
+  if (ratio < 1.7) note(`canvas backing store ignores devicePixelRatio (${ratio.toFixed(2)})`);
+  for (const error of crisp.errors) note(`dpr: ${error}`);
+  crisp.stop();
+
   await browser.close();
 } catch (error) {
   note(error.stack || error.message);

@@ -1,11 +1,12 @@
 import { apply2, eigen2, signedAngle, signedScale } from "../../assets/js/math.js";
-import { arrow, clear, clipLine, haloText } from "../../assets/js/draw.js";
+import { arrow, clear, clipLine, grabHandle, haloText } from "../../assets/js/draw.js";
 import {
   announce,
   bindRange,
   fmt,
   hotTerm,
   ink,
+  paintReveal,
   onHotTerm,
   setupCanvas,
   stageReached,
@@ -112,6 +113,7 @@ function draw(ctx, { w, h }) {
     ctx.stroke();
   }
 
+  const eigenLabels = [];
   if (stageReached("intuition")) {
     ctx.strokeStyle = "rgba(29, 78, 137, 0.35)";
     ctx.lineWidth = 1.25;
@@ -148,14 +150,22 @@ function draw(ctx, { w, h }) {
       ctx.lineTo(seg[1][0], seg[1][1]);
       ctx.stroke();
       ctx.restore();
-      haloText(ctx, `λ = ${fmt(pair.lambda, 2)}`, seg[1][0], seg[1][1], {
-        size: 12,
+      eigenLabels.push({
+        text: `λ = ${fmt(pair.lambda, 2)}`,
+        x: seg[1][0],
+        y: seg[1][1],
         color,
-        align: "left",
       });
     });
   }
   ctx.restore();
+  for (const label of eigenLabels) {
+    haloText(ctx, label.text, label.x, label.y, {
+      size: 12,
+      color: label.color,
+      align: label.x > w * 0.62 ? "right" : "left",
+    });
+  }
 
   const tip = to(info.vx, info.vy);
   const image = to(info.wx, info.wy);
@@ -166,6 +176,7 @@ function draw(ctx, { w, h }) {
   ctx.lineWidth = hot === "vector" ? 3.4 : 2.4;
   ctx.lineCap = "round";
   arrow(ctx, ox, oy, tip[0], tip[1]);
+  grabHandle(ctx, tip[0], tip[1], { r: 7, color: ink.ink });
   ctx.restore();
 
   ctx.save();
@@ -190,6 +201,7 @@ function draw(ctx, { w, h }) {
   if (stageReached("intuition") && spec.real.length === 0) {
     haloText(ctx, "Every arrow turns", w / 2, 28, { size: 14, color: ink.accentDeep });
   }
+  paintReveal(ctx, w, h);
 }
 
 function render() {

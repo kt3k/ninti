@@ -36,7 +36,7 @@ The six stages are that path:
 | `predict` | At least two committed guesses, then the case | The answer showing before the guess |
 | `transfer` | The same structure in a new story or preset | A new representation |
 
-The hook panel and the intuition panel contain no element with class `eq` and no element with `data-term`. The bridge and formal panels each contain an equation.
+The hook panel and the intuition panel contain no element with class `eq` and no element with `data-term`. Equations live in one instrument slot, not in the narration. The bridge and formal stages point at that slot. They do not repeat it.
 
 ### Let the hand teach
 
@@ -58,6 +58,38 @@ Every control has a visible label and a textual output. The canvas has an `aria-
 
 Color contrast for text meets WCAG 2.2 AA on the paper background. Focus is visible for keyboard users. Hit targets are at least 40px on the controls the harness styles. The page has one `h1`, a skip link, `lang="en"`, and a viewport meta tag. Buttons declare a `type`. Scripts are local ES modules. Asset URLs are relative, so the site works both at a domain root and under a project path such as GitHub Pages.
 
+## Layout contract
+
+The page is for someone who will touch it and then leave. The first screen has to offer that touch.
+
+### Home
+
+The landing page is a row of concept cards, each with an inline SVG thumbnail, before any essay about the harness. A short title may sit above the cards. “How a page thinks” comes after the cards, in a compact disclosure (`details[data-philosophy]`). On a 1280×720 and a 1024×600 viewport, every card is fully above the fold.
+
+### Concept page
+
+The top bar, kicker, title, and lede together stay short enough that the canvas and its primary control fit in the first viewport together, including 1024×600 and 1280×720. The primary control (`[data-primary]`) is the next sibling after the canvas frame or the canvas stack. Manipulating it changes the picture that is still on screen.
+
+The instrument is sticky and must not grow an internal scrollbar. Later stages add an equation and extra controls by shrinking the canvas inside `max-height: calc(100dvh - 16px)`, not by setting `overflow: auto` on the card. Nothing in the card, including the equation, is clipped.
+
+The six stage tabs share one row (`grid-template-columns: repeat(6, …)`). A meter (`[data-stage-meter]`) shows how far the learner is. Each stage panel is at most two short sentences, not counting the prediction forms.
+
+### One question, then the next
+
+Predict challenges sit in `[data-predict-stepper]`. Only one `[data-predict]` form is visible. Previous and next question buttons move through the rest. Locking a guess, and showing the case, both call the reveal hook: the canvas frame gains `is-revealing`, and `paintReveal` washes the picture for a moment so the widget answers instead of sitting still.
+
+### Opening state and affordances
+
+The widget opens on a populated picture. An empty placeholder, a blank histogram, or a control that does nothing visible is unfinished. Draggable canvases use `canvas-frame.is-drag` (grab cursor) and draw `grabHandle` on the point that moves. `[data-hint]` is a first-load chip on the primary control, with a pulse until the first gesture. Equation terms are visibly pressable (tint, underline, pointer). `[data-hover-hint]` says “Hover a term” until the first hover or focus.
+
+### One equation
+
+`[data-eq-slot]` is the only place an `.eq` may appear. It holds a bridge equation (`data-eq="bridge"`) and a formal equation (`data-eq="formal"`). The runtime shows the latest one the learner has reached, directly under the primary control, beside the canvas. The narration does not carry a second copy.
+
+### Crisp labels
+
+`setupCanvas` sizes the backing store from `devicePixelRatio` (capped at 2) and maps it onto the CSS box with a matching scale. `haloText` snaps to that pixel grid, keeps the label inside the canvas, and draws a flat plate behind the glyphs instead of a thick stroke.
+
 ## Page anatomy
 
 ```text
@@ -71,19 +103,28 @@ body[data-ninti="concept"][data-concept="id"]
     div.shell
       div.narrative
         nav[data-stage-nav]
-          button[data-stage-tab="hook|intuition|bridge|formal|predict|transfer"]
-        section[data-stage="…"]
+          p[data-stage-count]
+          div.tablist
+            button[data-stage-tab="hook|intuition|bridge|formal|predict|transfer"]
+          div.stage-meter > span[data-stage-meter]
+        section[data-stage="…"]   (at most two short sentences)
+        div[data-predict-stepper]  (inside the predict section, one form visible)
         button[data-stage-prev]
         button[data-stage-next]
       div#instrument.instrument
-        canvas[aria-label]
-        controls, some [data-reveal="stage"]
-        .eq[data-reveal="bridge"] with button.term[data-term]
+        canvas frame or .stack
+        [data-primary]             (slider, Play, or Draw — immediately under the canvas)
+        [data-eq-slot]
+          .eq[data-eq="bridge"][data-reveal="bridge"]
+          .eq[data-eq="formal"][data-reveal="formal"]
+        secondary controls, some [data-reveal="stage"]
   [data-live]
   script type="module" src="./main.js"
 ```
 
-Stages that are not the hook start with the `hidden` attribute so a reader without JavaScript, and the first paint, see the hook. A `noscript` style may reveal every stage for reading. The runtime then shows one stage and moves the hash (`#intuition`) without adding history entries on every click.
+Home anatomy puts `[data-concept-grid]` of `[data-concept-card]` links, each with an `svg` thumbnail, before `[data-philosophy]`.
+
+Stages that are not the hook start with the `hidden` attribute so a reader without JavaScript, and the first paint, see the hook. A `noscript` style may reveal every stage for reading. The runtime then shows one stage and moves the hash (`#intuition`) without adding history entries on every click. Prediction forms after the first also start `hidden`.
 
 `data-reveal="intuition"` hides an element until the learner has reached that stage or a later one. Use it for controls and for the equation that would spoil the hook. Do not use it to hide the only accessible path to a state the learner is being asked to reach.
 
@@ -103,8 +144,10 @@ Stages that are not the hook start with the `hidden` attribute so a reader witho
 | `prefersReducedMotion()` | The operating-system motion preference |
 | `fmt` / `fmtPct` | Learner-facing numbers |
 | `ink` | Canvas colors aligned with the CSS tokens |
+| `revealState()` | The active guess or apply pulse, if any |
+| `paintReveal(ctx, w, h)` | Draw the reveal wash. Every concept `draw` calls it |
 
-`assets/js/math.js` is pure and covered by `node --test`. Put a formula there when a page and a test should share it. `assets/js/draw.js` holds arrowheads, haloed labels, and clipped lines.
+`assets/js/math.js` is pure and covered by `node --test`. Put a formula there when a page and a test should share it. `assets/js/draw.js` holds arrowheads, pixel-snapped labels, grab handles, and clipped lines.
 
 A page script calls `onHotTerm` and redraws. The structural checker requires that call, because a term that does not move the picture is only styled text.
 
@@ -118,7 +161,8 @@ Figures are calm: a curve, the object the learner is dragging, and one compariso
 
 ## Content style
 
-- Second person, present tense, short sentences.
+- Second person, present tense, short sentences. A stage is at most two of them.
+- The landing page leads with the explainers. The philosophy is a disclosure underneath.
 - Name the object in the picture (“the flag bar”, “the red arrow”) before the symbol.
 - When a number is on screen, the sentence uses that number.
 - State the theorem in a form a mathematician would recognize, including its hypotheses. The central limit theorem needs independent draws and finite variance. A rotation has no real eigenvector. Say so.
@@ -145,7 +189,7 @@ npm run verify
 
 - `npm run check` is the structural, accessibility, and harness checker.
 - `npm test` is the mathematical unit tests.
-- `npm run smoke` serves the site and drives Chrome through every public page.
+- `npm run smoke` serves the site and drives Chrome through every public page. It also checks the layout contract at 1280×720 and 1024×600: cards above the fold, canvas and primary control together in the first viewport, no nested scroll in the instrument, six tabs on one row, one prediction visible, the live equation inside the card, a reveal pulse, a canvas sized for `devicePixelRatio`, and zero console errors.
 
 `npm run serve` starts a zero-dependency static server for reading the pages. Open `http://127.0.0.1:4173/`.
 

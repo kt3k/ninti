@@ -40,7 +40,7 @@ Open `http://127.0.0.1:4173/`. The landing page links every explainer. The same 
 - `assets/js/ninti.js` — stages, linked terms, predictions, canvas sizing, sliders
 - `assets/js/math.js` — pure functions shared with the tests
 
-A concept page is six stages (`hook`, `intuition`, `bridge`, `formal`, `predict`, `transfer`) beside one instrument. The hook has no equation. Symbols highlight the part of the figure they name. A prediction is locked in before the revealing case is shown.
+A concept page is six stages (`hook`, `intuition`, `bridge`, `formal`, `predict`, `transfer`) beside one instrument. The hook has no equation. The equation lives once, beside the canvas. Symbols highlight the part of the figure they name. Predictions arrive one at a time, and a guess is locked in before the revealing case is shown.
 
 ## Verify
 
@@ -53,7 +53,7 @@ npm run verify
 
 - `npm run check` — structure, accessibility floor, and harness rules in `tools/check.mjs`
 - `npm test` — mathematical cases in `tools/math.test.mjs`
-- `npm run smoke` — headless Chrome loads every public page, rejects console errors, and uses the stage, slider, and prediction controls
+- `npm run smoke` — headless Chrome loads every public page, rejects console errors, uses the stage, slider, and prediction controls, and checks the layout contract at 1280×720 and 1024×600
 
 Chrome needs to be installed for the smoke test. The unit tests and the structural check need only Node 20 or newer.
 

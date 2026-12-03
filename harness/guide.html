@@ -34,9 +34,9 @@
       <ol class="anatomy">
         <li><span class="num">1</span><div><h2>Hook</h2><p>A concrete picture and one or two controls. No equation and no symbolic term. The learner should be able to say what they see in ordinary words.</p></div></li>
         <li><span class="num">2</span><div><h2>Intuition</h2><p>The mechanism, still in words and in the picture. New controls may appear. The formal line stays hidden.</p></div></li>
-        <li><span class="num">3</span><div><h2>Bridge</h2><p>Symbols arrive as names for parts of the picture. Hovering a term highlights that part. Highlighting is the lesson, not a decoration.</p></div></li>
-        <li><span class="num">4</span><div><h2>Formal</h2><p>The definition or theorem, in a sentence a careful textbook would accept, still tied to the same instrument.</p></div></li>
-        <li><span class="num">5</span><div><h2>Predict</h2><p>At least two guesses, committed before the revealing configuration is applied. Feedback, then a reason, then a button that shows the case.</p></div></li>
+        <li><span class="num">3</span><div><h2>Bridge</h2><p>Symbols arrive once, in the equation beside the canvas. Hovering a term highlights that part. The narration does not repeat the formula.</p></div></li>
+        <li><span class="num">4</span><div><h2>Formal</h2><p>The definition or theorem, in a sentence a careful textbook would accept. The same equation slot swaps in the formal line.</p></div></li>
+        <li><span class="num">5</span><div><h2>Predict</h2><p>One question at a time. A guess is committed before the revealing configuration is applied, and the picture pulses when the guess locks in.</p></div></li>
         <li><span class="num">6</span><div><h2>Transfer</h2><p>The same structure with different nouns, a different preset, or a new question. Understanding that only works on the example it was born in has not transferred.</p></div></li>
       </ol>
 
@@ -44,7 +44,7 @@
       <p>Sweller’s cognitive load theory: spend the learner’s effort on the idea (intrinsic and germane), and refuse effort spent on a confusing layout (extraneous). Mayer’s multimedia principles show up as segmenting, signaling, and keeping a word next to the picture it names. Bruner’s path from action to image to symbol, and concreteness fading after Fyfe, McNeil, Son, and Goldstone, are the six stages. Paivio’s dual coding is the linked term. Chi’s ICAP framework is why a prediction beats another paragraph. Shneiderman’s direct manipulation is why a drag beats a table of inputs. Gigerenzer’s natural frequencies are why Bayes is a crowd. The Web Content Accessibility Guidelines are why none of that is mouse-only, color-only, or motion-only.</p>
 
       <h2>What the checker enforces</h2>
-      <p><code>npm run check</code> reads <a href="checklist.json">checklist.json</a> and refuses a concept page that skips a stage, puts an equation in the hook, ships a prediction whose answer is not one of the choices, leaves a canvas unlabeled, or forgets to connect symbols to the picture. <code>npm test</code> checks the mathematics. <code>npm run smoke</code> opens every public page in Chrome and fails on a console error, a blank canvas, a dead slider, or a prediction that does not resolve.</p>
+      <p><code>npm run check</code> reads <a href="checklist.json">checklist.json</a> and refuses a concept page that skips a stage, puts an equation in the narration, stacks every prediction at once, writes more than two sentences in a stage, leaves a canvas unlabeled, or forgets to connect symbols to the picture. <code>npm test</code> checks the mathematics. <code>npm run smoke</code> opens every public page in Chrome. It fails on a console error, a blank canvas, a dead slider, a prediction that does not resolve, a nested scroller in the widget, a stage tab that wraps, or concept cards that sit below the fold.</p>
 
       <h2>Open an explainer</h2>
       <ul>

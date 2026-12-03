@@ -5,11 +5,12 @@ import {
   hotTerm,
   ink,
   onHotTerm,
+  paintReveal,
   setupCanvas,
   start,
 } from "../../assets/js/ninti.js";
 
-const state = { x: 0 };
+const state = { x: 1.2 };
 const canvas = document.getElementById("line");
 let view;
 
@@ -47,6 +48,7 @@ function draw(ctx, { w, h }) {
   ctx.arc(px, mid, hot === "value" ? 9 : 7, 0, Math.PI * 2);
   ctx.fill();
   haloText(ctx, fmt(state.x, 1), px, mid - 18, { size: 13, color: ink.ink });
+  paintReveal(ctx, w, h);
 }
 
 function render() {

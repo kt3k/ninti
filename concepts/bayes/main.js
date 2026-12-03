@@ -7,6 +7,7 @@ import {
   hotTerm,
   ink,
   onHotTerm,
+  paintReveal,
   setupCanvas,
   stageReached,
   start,
@@ -181,6 +182,7 @@ function draw(ctx, { w, h }) {
     haloText(ctx, "Among the flags only", barX, y, { align: "left", size: 12, color: ink.soft, weight: 600 });
     drawFlagBar(ctx, barX, y + 12, barW, 36, counts);
   }
+  paintReveal(ctx, w, h);
 }
 
 const canvas = document.getElementById("grid");

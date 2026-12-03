@@ -1,6 +1,6 @@
 # Ninti rubric
 
-Score each row 0, 1, or 2. A concept page is ready when every row that the checker can see is a 2, no row is a 0, and the total is at least 28 of 34.
+Score each row 0, 1, or 2. A concept page is ready when every row that the checker can see is a 2, no row is a 0, and the total is at least 44 of 50. The home page is scored on rows 14, 15, 17, and 18.
 
 The automated check covers the rows marked “check”. The others are a human or reviewing-agent judgment. A passing checker does not excuse a 0 on a judgment row.
 
@@ -23,6 +23,14 @@ The automated check covers the rows marked “check”. The others are a human o
 | 15 | Static delivery | Requires a bundler or a server API | Mostly static with a remote asset | Relative local assets, ES modules, works on a static host | check |
 | 16 | Mathematical tests | The formula lives only in the page and is untested | A comment claims a check | Shared pure functions have tests for the cases the page teaches | check |
 | 17 | English | Another language appears in copy or comments | Mixed asides | English throughout, symbols used as mathematics | check |
+| 18 | Interactive-first home | The landing page is an essay and the explainers are below it | Cards exist but sit under a long philosophy section | Thumbnail cards precede “How a page thinks” and sit above the fold | check |
+| 19 | Above-the-fold instrument | The canvas or its main control starts below the first screen | Both exist, but the control is detached from the canvas | Canvas and `[data-primary]` fit together in the first viewport, including 1024×600 | check |
+| 20 | No nested scroll | The widget card scrolls inside the page | The card fits on the hook and scrolls later | The sticky card fits the viewport at every stage with no internal scrollbar and no clipped equation | check |
+| 21 | Stage rail | A tab wraps onto a second line | Six tabs exist but progress is easy to miss | Six tabs share one row and the meter shows the stage | check |
+| 22 | Concise stages | A stage is a long essay | One stage runs past two sentences | Every stage is at most two short sentences | check |
+| 23 | One prediction | All questions stack into a quiz wall | A stepper exists but several questions stay visible | One question is visible, then the next | check |
+| 24 | One equation | The formula is repeated in the text and under the picture | One formula is easy to miss or clipped by the card | A single slot beside the canvas shows the current equation, unclipped | check |
+| 25 | Live opening and affordances | The widget opens empty or blank | Something is drawn, but nothing invites a gesture | The opening state is populated, with a hint chip, grab handles on drags, and hoverable terms | check |
 
 ## How to score a judgment row
 
@@ -36,6 +44,6 @@ On transfer, change the nouns or the preset and answer the new question with the
 
 - No zeros.
 - Every “check” row is a 2. `npm run verify` is the evidence for those rows.
-- Total at least 28.
+- Total at least 44.
 
 A page at 28 with a 1 on formal honesty is not ready to teach. Raise that row before adding decoration.

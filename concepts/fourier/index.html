@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fourier series — Ninti</title>
-  <meta name="description" content="Build waves from spinning circles. Fourier series, epicycles, and a spectrum you can drag.">
+  <meta name="description" content="Fourier series as epicycles. Drag the spectrum and watch circles add up to a wave.">
   <meta name="theme-color" content="#f3efe4">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/ninti.css">
@@ -21,45 +21,128 @@
         </svg>
         Ninti
       </a>
-      <p class="topbar-note">One circle, then the sum.</p>
+      <p class="topbar-note">Circles first. Coefficients later.</p>
       <a class="topbar-link" href="../../harness/guide.html">Harness</a>
     </header>
     <main id="main">
       <header class="page-intro">
         <p class="kicker">Fourier series · Analysis</p>
         <h1>Circles that add up to a wave</h1>
-        <p class="lede">A single spinning circle draws a pure wave. Stack faster circles on its tip and the wave can grow corners, ramps, or a bright fifth.</p>
+        <p class="lede">One circle draws a pure tone. More circles, smaller and faster, draw almost any repeating shape.</p>
       </header>
       <div class="shell">
         <div class="narrative">
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
-              <button class="stage-tab" type="button" role="tab" id="tab-hook" data-stage-tab="hook" aria-controls="hook" aria-selected="true">One circle</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-intuition" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Add circles</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-bridge" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">The names</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-formal" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">The series</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-predict" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Predict</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-transfer" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Make a tone</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Watch</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Add</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Name</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">State</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Guess</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Reuse</button>
             </div>
+            <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
-
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <h2 id="hook-title">Watch one circle draw</h2>
-            <p>Press play, or scrub time yourself. The height of the tip is the wave on the right. Nothing else is going on: one radius, one speed, one smooth hump repeating.</p>
-            <p>Pause wherever you like. The picture is the definition of a pure tone.</p>
+            <p>Press play, or scrub time. The height of the tip is the wave on the right.</p>
           </section>
-
           <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
             <h2 id="intuition-title">Put a faster circle on the tip</h2>
-            <p>Choose Square and raise the number of circles one at a time. Odd circles, getting smaller, push the wave toward flat tops and steep sides. The spectrum under the picture is the size of each circle. Drag a bar, or use the coefficient slider.</p>
-            <p>A negative coefficient flips that circle to the opposite side of its cycle. The wave dips where it used to rise.</p>
+            <p>Choose Square and add circles one at a time. Drag a spectrum bar to change that circle’s size.</p>
           </section>
-
           <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
             <h2 id="bridge-title">Four words for one picture</h2>
-            <p>The sum, the size of a circle, which circle, and the moment in time. Hover a word and the matching part of the picture steps forward.</p>
-            <div class="eq" role="group" aria-label="f of t equals the sum of A sub n times sine of n t.">
+            <p>Hover a term under the picture. The sum, the size, the circle, and the moment each step forward.</p>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
+            <h2 id="formal-title">A periodic shape is a list of sizes</h2>
+            <p>A repeating wave is those circles at whole-number speeds. Square odds follow 4/(πn), and a jump keeps a narrow overshoot.</p>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
+            <h2 id="predict-title">Guess the spectrum, then build it</h2>
+            <p>Answer one question, then the next. Show the wave only after the guess is locked.</p>
+            <div class="predict-stepper" data-predict-stepper>
+              <p class="predict-progress" data-predict-progress>Question 1 of 3</p>
+              <form class="predict" data-predict data-predict-id="even" data-answer="zero" data-correct="Yes. Even circles stay silent in the square wave. Turn them on and the flat tops tilt." data-incorrect="Look at bars 2, 4, and 6 after you show the square. They sit on zero.">
+                <p class="predict-q" id="q-even">A square wave needs the even circles (2, 4, 6, …) to be…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-even">
+                  <label><input type="radio" name="even" value="zero"> silent — amplitude zero</label>
+                  <label><input type="radio" name="even" value="equal"> as large as the odd ones</label>
+                  <label><input type="radio" name="even" value="bigger"> larger than the odd ones</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="button" class="btn" data-apply hidden>Show the square</button>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>Even harmonics would break the up-down symmetry of the square. Their coefficients are exactly zero.</p>
+              </form>
+              <form class="predict" data-predict data-predict-id="third" data-answer="flatten" data-correct="Yes. The third circle is what starts to flatten the top and steepen the sides." data-incorrect="Add only the third circle to a sine and watch the top. It flattens; it does not split into a second wave." hidden>
+                <p class="predict-q" id="q-third">Add the 3rd circle, at the square-wave size, to a pure sine. The wave will…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-third">
+                  <label><input type="radio" name="third" value="flatten"> flatten on top and steepen at the sides</label>
+                  <label><input type="radio" name="third" value="split"> split into two unrelated waves</label>
+                  <label><input type="radio" name="third" value="shrink"> shrink toward a flat line</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="button" class="btn" data-apply hidden>Add the third circle</button>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>One extra odd circle is enough to see the square being born. Further odd circles nibble the remaining ripple.</p>
+              </form>
+              <form class="predict" data-predict data-predict-id="smooth" data-answer="smoother" data-correct="Yes. Triangle bars shrink like 1/n², so a handful of circles already looks almost finished." data-incorrect="Compare the triangle spectrum with the square. The triangle’s high bars are tiny, so the wave is smoother." hidden>
+                <p class="predict-q" id="q-smooth">Triangle sizes shrink like 1/n², square sizes like 1/n. With the same handful of circles, the triangle looks…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-smooth">
+                  <label><input type="radio" name="smooth" value="smoother"> smoother, closer to its final shape</label>
+                  <label><input type="radio" name="smooth" value="rougher"> rougher, with taller ripples</label>
+                  <label><input type="radio" name="smooth" value="same"> about the same</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="button" class="btn" data-apply hidden>Show the triangle</button>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>High, fast circles make wiggles. Tiny high circles leave a calm partial sum.</p>
+              </form>
+              <div class="predict-nav">
+                <button type="button" class="btn" data-predict-prev hidden>Previous question</button>
+                <button type="button" class="btn" data-predict-next>Next question</button>
+              </div>
+            </div>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
+            <h2 id="transfer-title">Build a tone with a bright fifth</h2>
+            <p>Set the first circle large and the fifth about half as large. That hum with a bright edge is the same addition.</p>
+          </section>
+          <div class="stage-actions">
+            <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
+            <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
+          </div>
+        </div>
+        <div class="instrument" id="instrument">
+          <div class="instrument-head">
+            <h2 class="instrument-title">Epicycles</h2>
+            <p class="prompt" id="prompt">Scrub time, or press play.</p>
+          </div>
+          <div class="canvas-frame is-drag">
+            <canvas id="wave" role="img" aria-label="One circle tracing a sine wave, with a spectrum below."></canvas>
+          </div>
+          <div class="primary-control" data-primary>
+            <p class="hint-chip" data-hint>Press play or drag a bar</p>
+            <div class="row-actions">
+              <button type="button" class="btn btn-ink" id="play" aria-pressed="false">Play</button>
+            </div>
+            <label class="slider">
+              <span class="slider-row"><span>Time around the cycle</span><output for="time">13%</output></span>
+              <input id="time" type="range" min="0" max="6.2832" step="0.001" value="0.8">
+            </label>
+          </div>
+          <div class="eq-slot" data-eq-slot>
+            <p class="hover-hint" data-hover-hint data-reveal="bridge" hidden>Hover a term</p>
+            <div class="eq" data-eq="bridge" data-reveal="bridge" hidden role="group" aria-label="f of t equals the sum of A sub n sine n t.">
               <button type="button" class="term t-ink" data-term="wave" aria-label="The wave, f of t">f(t)</button>
               <span class="op">=</span>
               <span class="op">Σ</span>
@@ -69,118 +152,20 @@
               <button type="button" class="term t-blue" data-term="time" aria-label="Time">t</button>
               <span class="op">)</span>
             </div>
-            <p>Each circle in the chain is one term. Sine and cosine at the same speed can be folded into a single circle with a size and a flip. That is the picture here: one circle per frequency.</p>
-          </section>
-
-          <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
-            <h2 id="formal-title">A periodic shape is a list of sizes</h2>
-            <p>On a repeating interval, a well-behaved wave is the sum of these pure tones at whole-number speeds. The coefficients are the spectrum. The square wave’s odd circles follow this list:</p>
-            <div class="eq" role="group" aria-label="For odd n, the square-wave coefficient is 4 divided by pi n.">
-              <span>A<sub>n</sub></span>
+            <div class="eq" data-eq="formal" data-reveal="formal" hidden role="group" aria-label="For odd n, the square-wave coefficient is 4 divided by pi n.">
+              <button type="button" class="term t-teal" data-term="amplitude" aria-label="Square-wave amplitude">A<sub>n</sub></button>
               <span class="op">=</span>
               <span class="frac"><span class="num">4</span><span class="den">π n</span></span>
               <span class="op">for odd n</span>
             </div>
-            <p>Square uses odd harmonics with sizes 4/(πn). Triangle uses the same odds, but 8/(π²n²), so the high circles shrink much faster. The sawtooth uses every harmonic, sized 2/(πn), and falls in a straight ramp.</p>
-            <p>The partial sum is what you see. More circles, a closer shape. Near a jump, the square sum keeps a small overshoot that gets narrower rather than shorter. That is the Gibbs phenomenon, and it shows up once you include enough odd circles.</p>
-          </section>
-
-          <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
-            <h2 id="predict-title">Guess the spectrum, then build it</h2>
-
-            <form class="predict" data-predict data-predict-id="even" data-answer="zero" data-correct="Yes. Even circles stay silent in the square wave. Turn them on and the flat tops tilt." data-incorrect="Look at bars 2, 4, and 6 after you show the square. They sit on zero.">
-              <p class="kicker">Predict</p>
-              <p class="predict-q" id="q-even">A square wave, built from these circles, needs the even ones (2, 4, 6, …) to be…</p>
-              <div class="choices" role="radiogroup" aria-labelledby="q-even">
-                <label><input type="radio" name="even" value="zero"> silent — amplitude zero</label>
-                <label><input type="radio" name="even" value="equal"> as large as the odd ones</label>
-                <label><input type="radio" name="even" value="bigger"> larger than the odd ones</label>
-              </div>
-              <div class="row-actions">
-                <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                <button type="button" class="btn" data-apply hidden>Show the square</button>
-              </div>
-              <p class="feedback" data-feedback hidden></p>
-              <p class="explain" data-explain hidden>Even harmonics would break the up-down symmetry of the square wave. Their coefficients are exactly zero. The odd bars fall off like 1/n.</p>
-            </form>
-
-            <form class="predict" data-predict data-predict-id="third" data-answer="flatten" data-correct="Yes. The third circle is what starts to flatten the top and steepen the sides." data-incorrect="Add only the third circle to a sine and watch the top. It flattens; it does not split into a second wave.">
-              <p class="kicker">Predict</p>
-              <p class="predict-q" id="q-third">Start from a pure sine and bring in the 3rd circle at the square-wave size. The wave will…</p>
-              <div class="choices" role="radiogroup" aria-labelledby="q-third">
-                <label><input type="radio" name="third" value="flatten"> flatten on top and steepen at the sides</label>
-                <label><input type="radio" name="third" value="split"> split into two unrelated waves</label>
-                <label><input type="radio" name="third" value="shrink"> shrink toward a flat line</label>
-              </div>
-              <div class="row-actions">
-                <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                <button type="button" class="btn" data-apply hidden>Add the third circle</button>
-              </div>
-              <p class="feedback" data-feedback hidden></p>
-              <p class="explain" data-explain hidden>One extra odd circle is enough to see the square being born. Further odd circles nibble the remaining ripple.</p>
-            </form>
-
-            <form class="predict" data-predict data-predict-id="smooth" data-answer="smoother" data-correct="Yes. Triangle bars shrink like 1/n², so a handful of circles already looks almost finished." data-incorrect="Compare the triangle spectrum with the square. The triangle’s high bars are tiny, so the wave is smoother.">
-              <p class="kicker">Predict</p>
-              <p class="predict-q" id="q-smooth">Triangle sizes shrink like 1/n². Square sizes shrink like 1/n. With the same handful of circles, the triangle looks…</p>
-              <div class="choices" role="radiogroup" aria-labelledby="q-smooth">
-                <label><input type="radio" name="smooth" value="smoother"> smoother, closer to its final shape</label>
-                <label><input type="radio" name="smooth" value="rougher"> rougher, with taller ripples</label>
-                <label><input type="radio" name="smooth" value="same"> about the same</label>
-              </div>
-              <div class="row-actions">
-                <button type="submit" class="btn btn-primary">Lock in a guess</button>
-                <button type="button" class="btn" data-apply hidden>Show the triangle</button>
-              </div>
-              <p class="feedback" data-feedback hidden></p>
-              <p class="explain" data-explain hidden>High, fast circles are what make wiggles. If those circles are tiny, the partial sum is already calm. Corners and jumps need the slow 1/n decay, so they keep rippling longer.</p>
-            </form>
-          </section>
-
-          <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
-            <h2 id="transfer-title">Build a tone with a bright fifth</h2>
-            <p>A flute is close to one circle. A bowed string is closer to the sawtooth: every harmonic, slowly shrinking, and a buzzy ramp. Set the first circle large, the fifth circle about half as large, and silence the rest. You get a low hum with a bright edge — the preset called Fifth, or build it by dragging bars 1 and 5.</p>
-            <p>The spectrum is the sound. The wave is what the spectrum adds up to.</p>
-          </section>
-
-          <div class="stage-actions">
-            <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
-            <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
           </div>
-        </div>
-
-        <div class="instrument" id="instrument">
-          <div class="instrument-head">
-            <h2 class="instrument-title">Epicycles</h2>
-            <p class="prompt" id="prompt">Scrub time, or press play.</p>
-          </div>
-          <div class="canvas-frame is-drag" style="height: 500px">
-            <canvas id="wave" role="img" aria-label="One circle tracing a sine wave, with a spectrum below."></canvas>
-          </div>
-          <p class="note" id="gibbs" hidden><strong>Gibbs.</strong> Near the jump, the partial sum overshoots by about nine percent of the jump. More circles make that overshoot narrower, not shorter.</p>
-          <div class="eq" role="group" data-reveal="bridge" hidden aria-label="f of t equals the sum of A sub n sine n t.">
-            <button type="button" class="term t-ink" data-term="wave" aria-label="Wave">f(t)</button>
-            <span class="op">=</span>
-            <span class="op">Σ</span>
-            <button type="button" class="term t-teal" data-term="amplitude" aria-label="Amplitude">A<sub>n</sub></button>
-            <span class="op">sin(</span>
-            <button type="button" class="term t-gold" data-term="harmonic" aria-label="Harmonic">n</button>
-            <button type="button" class="term t-blue" data-term="time" aria-label="Time">t</button>
-            <span class="op">)</span>
-          </div>
+          <p class="note" id="gibbs" hidden><strong>Gibbs.</strong> Near the jump, the partial sum overshoots by about nine percent. More circles make that overshoot narrower, not shorter.</p>
           <div class="readout">
             <div class="readout-item"><span>Height now</span><strong id="wave-now">0</strong></div>
             <div class="readout-item"><span>Circles</span><strong id="circle-now">1</strong></div>
             <div class="readout-item"><span>Selected A</span><strong id="amp-now">1</strong></div>
           </div>
           <div class="controls">
-            <div class="row-actions">
-              <button type="button" class="btn btn-ink" id="play" aria-pressed="false">Play</button>
-            </div>
-            <label class="slider">
-              <span class="slider-row"><span>Time around the cycle</span><output for="time">13%</output></span>
-              <input id="time" type="range" min="0" max="6.2832" step="0.001" value="0.8">
-            </label>
             <div class="seg" role="group" aria-label="Preset wave" data-reveal="intuition" hidden>
               <button type="button" data-preset="sine" aria-pressed="true">Sine</button>
               <button type="button" data-preset="square" aria-pressed="false">Square</button>

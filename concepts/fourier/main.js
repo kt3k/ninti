@@ -1,4 +1,4 @@
-import { clear, haloText } from "../../assets/js/draw.js";
+import { clear, grabHandle, haloText } from "../../assets/js/draw.js";
 import {
   FOURIER_HARMONICS,
   fourierValue,
@@ -12,6 +12,7 @@ import {
   hotTerm,
   ink,
   onHotTerm,
+  paintReveal,
   prefersReducedMotion,
   setupCanvas,
   stageReached,
@@ -182,8 +183,11 @@ function draw(ctx, { w, h }) {
       color: selected ? ink.ink : ink.soft,
       weight: selected ? 700 : 500,
     });
+    const gripY = coeff === 0 ? zeroY : coeff > 0 ? by : by + height;
+    grabHandle(ctx, bx + barW / 2, gripY, { r: selected ? 6 : 4, color: selected ? ink.ink : ink.teal });
     layout.bars.push({ n, x: bx, y: spectrumTop, w: barW + gap, h: h - spectrumTop });
   }
+  paintReveal(ctx, w, h);
 }
 
 function render() {

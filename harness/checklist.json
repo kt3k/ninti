@@ -4,6 +4,12 @@
   "minDistinctTerms": 3,
   "minTermNodes": 4,
   "minPrinciplesOnHome": 6,
+  "maxSentencesPerStage": 2,
+  "maxStageChars": 320,
+  "layoutViewports": [
+    { "name": "laptop", "width": 1280, "height": 720 },
+    { "name": "short", "width": 1024, "height": 600 }
+  ],
   "concepts": [
     {
       "id": "bayes",
