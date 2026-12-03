@@ -36,7 +36,7 @@ The automated check covers the rows marked “check”. The others are a human o
 | 28 | Visible gloss | Equation terms are only explained on hover | A gloss exists but is easy to miss | Every core symbol has an always-visible plain-word gloss, and tap or hover lights the picture | check |
 | 29 | One-line takeaway | A stage is a paragraph with no headline | A takeaway exists but runs long | Every stage opens with a bold takeaway of at most 12 words, then at most two sentences | check |
 | 30 | Prediction matches the picture | The question asks about a picture the canvas is not showing | The canvas updates only after the guess | The active question sets the canvas first, then Show me reveals it, with a one-line Because | check |
-| 31 | Novice landing card | The card leads with a field label or a math name | The question is present but easy to miss | The question leads, the concept name follows, with an everyday tag and a `~3 min · 6 steps` cue | check |
+| 31 | Novice landing card | The card leads with a field label or a math name | The question is present but easy to miss | The question leads, the concept name follows, with a domain, a level, and that concept’s own minute cue | check |
 
 ## How to score a judgment row
 

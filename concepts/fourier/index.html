@@ -21,8 +21,24 @@
         </svg>
         Ninti
       </a>
-      <p class="topbar-note">Circles first. Names later.</p>
-      <a class="topbar-link" href="../../harness/guide.html">Harness</a>
+      <nav class="crumbs" data-breadcrumb aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../index.html">Ninti</a></li>
+          <li>Signals</li>
+          <li aria-current="page">Circles that add up to a wave</li>
+        </ol>
+        <p class="crumb-pos">5 of 5</p>
+      </nav>
+      <details class="concept-switcher" data-concept-switcher>
+        <summary>Concepts</summary>
+        <ul>
+          <li><a href="../bayes/">1. When a yes is still probably no</a></li>
+          <li><a href="../central-limit/">2. Averages forget the shape you started with</a></li>
+          <li><a href="../derivative/">3. Steepness, and the area that brings you back</a></li>
+          <li><a href="../eigenvectors/">4. Arrows a transform will not turn</a></li>
+          <li><a href="../fourier/" aria-current="page">5. Circles that add up to a wave</a></li>
+        </ul>
+      </details>
     </header>
     <main id="main">
       <header class="page-intro">
@@ -35,32 +51,36 @@
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Watch</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Add</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Words</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">Sizes</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Guess</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Build</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true"><span class="stage-role">Notice</span><span class="stage-topic">Watch</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1"><span class="stage-role">Explore</span><span class="stage-topic">Add</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1"><span class="stage-role">Name</span><span class="stage-topic">Words</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1"><span class="stage-role">Connect</span><span class="stage-topic">Sizes</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1"><span class="stage-role">Predict</span><span class="stage-topic">Guess</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1"><span class="stage-role">Apply</span><span class="stage-topic">Build</span></button>
             </div>
             <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <p class="takeaway"><strong>One circle draws a smooth wave.</strong></p>
+            <p class="finding" data-finding hidden>One circle draws a smooth wave.</p>
             <h2 id="hook-title">Watch one circle draw</h2>
-            <p>Press play, or scrub time. The height of the tip is the wave on the right.</p>
+            <p>The height of the tip is the wave on the right.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
             <p class="takeaway"><strong>Faster circles bend the wave.</strong></p>
+            <p class="finding" data-finding hidden>Faster circles bend that same wave.</p>
             <h2 id="intuition-title">Put a faster circle on the tip</h2>
             <p>Choose Square and add circles one at a time. Drag a bar to change that circle’s size.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
             <p class="takeaway"><strong>Each word points at a part you moved.</strong></p>
+            <p class="finding" data-finding hidden>The words name the wave, the size, the circle, and the moment.</p>
             <h2 id="bridge-title">Four words for one picture</h2>
             <p>Tap a word under the picture. The wave, the size, the circle, and the moment each step forward.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
             <p class="takeaway"><strong>A repeating shape is a list of sizes.</strong></p>
+            <p class="finding" data-finding hidden>A repeating shape is a list of circle sizes.</p>
             <h2 id="formal-title">The list is the shape</h2>
             <p>Whole-number speeds are enough for a repeating wave. This list is a Fourier series.</p>
             <details class="deeper" data-deeper>
@@ -70,7 +90,8 @@
             </details>
           </section>
           <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
-            <p class="takeaway"><strong>Guess the wave, then build it.</strong></p>
+            <p class="takeaway"><strong>The shape follows the circle sizes.</strong></p>
+            <p class="finding" data-finding hidden>Even circles stay silent on a square, and a third circle starts the flat top.</p>
             <h2 id="predict-title">Guess the shape</h2>
             <p>Answer one question, then the next.</p>
             <div class="predict-stepper" data-predict-stepper>
@@ -85,6 +106,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because the even circles sit at size zero, which keeps the flat tops level.</p>
@@ -99,6 +121,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because one extra odd circle is enough to start flattening the top.</p>
@@ -113,6 +136,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because the triangle’s later circles are tiny, so the wave is already smooth.</p>
@@ -125,16 +149,39 @@
           </section>
           <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
             <p class="takeaway"><strong>Try it yourself: mix two circle sizes.</strong></p>
+            <p class="finding" data-finding hidden>Two circle sizes already make a new tone.</p>
             <h2 id="transfer-title">Build a tone with a bright fifth</h2>
             <p>Set the first circle large and the fifth about half as large.</p>
             <aside class="recap" data-recap>
               <p>Any repeating wave is circles added together.</p>
+            </aside>
+            <aside class="closure" data-closure>
+              <p class="synthesis" data-synthesis>A repeating wave is a stack of circles, each with its own size and speed.</p>
+              <p class="closure-primary"><a class="btn btn-primary" data-next-concept href="../bayes/">Next: When a yes is still probably no</a></p>
+              <ul class="related" data-related>
+                <li><a href="../derivative/">Related: Steepness, and the area that brings you back</a></li>
+                <li><a href="../eigenvectors/">Related: Arrows a transform will not turn</a></li>
+              </ul>
+              <p class="closure-secondary">
+                <a href="../../index.html">All explainers</a>
+                <button type="button" data-replay>Replay from Stage 1</button>
+              </p>
             </aside>
           </section>
           <aside class="trail" data-trail hidden>
             <p class="trail-kicker">So far</p>
             <ol data-trail-list></ol>
           </aside>
+          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
+            <summary>Symbol key</summary>
+            <p>f(t) is the wave at one moment. A<sub>n</sub> is that circle’s size, n is which circle, and t is the moment.</p>
+            <ul>
+              <li>f(t) — the wave</li>
+              <li>A<sub>n</sub> — circle size</li>
+              <li>n — which circle</li>
+              <li>t — the moment</li>
+            </ul>
+          </details>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
@@ -143,7 +190,7 @@
         <div class="instrument" id="instrument">
           <div class="instrument-head">
             <h2 class="instrument-title">Circles and a wave</h2>
-            <p class="prompt" id="prompt">Press play, or scrub time.</p>
+            <p class="prompt" id="prompt">Scrub around the cycle.</p>
           </div>
           <div class="canvas-frame is-drag">
             <canvas id="wave" role="img" aria-label="One circle tracing a smooth wave, with sizes below."></canvas>
@@ -153,7 +200,7 @@
             <span class="success-badge" data-success hidden>You got it</span>
           </p>
           <div class="primary-control" data-primary>
-            <p class="hint-chip" data-hint>Press play</p>
+            <p class="hint-chip" data-hint>Start the drawing</p>
             <div class="row-actions">
               <button type="button" class="btn btn-primary" id="play" aria-pressed="false">Play</button>
             </div>
@@ -187,7 +234,7 @@
           <div class="readout">
             <div class="readout-item"><span>Height now</span><strong id="wave-now">0</strong></div>
             <div class="readout-item" data-from-stage="intuition" hidden><span>Circles in use</span><strong id="circle-now">1</strong></div>
-            <div class="readout-item" data-from-stage="intuition" hidden><span>Size of this circle</span><strong id="amp-now">1</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>Chosen size</span><strong id="amp-now">1</strong></div>
           </div>
           <div class="controls">
             <div class="seg" role="group" aria-label="Preset wave" data-from-stage="intuition" hidden>
@@ -217,8 +264,10 @@
       </div>
     </main>
     <footer class="footer">
-      <p>Partial sums of a classical series. Dragging a bar edits that circle’s size. Nothing is stored.</p>
-      <p><a href="../../index.html">All explainers</a> · <a href="../../harness/guide.html">Design harness</a></p>
+      <p>Partial sums of a classical series. Dragging a bar edits that circle’s size.</p>
+      <p>Progress stays in your browser; nothing is sent.</p>
+      <p><a href="../../index.html">All explainers</a></p>
+      <p class="for-authors" data-for-authors>For authors · <a href="../../harness/guide.html">Harness guide</a> · <a href="../../harness/SPEC.md">Specification</a> · <a href="../../harness/RUBRIC.md">Rubric</a></p>
     </footer>
   </div>
   <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>

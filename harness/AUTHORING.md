@@ -19,8 +19,9 @@ cp -R templates/concept concepts/<id>
 In `concepts/<id>/index.html`:
 
 - Set `data-concept`, the title, the kicker, the `h1`, and the lede.
-- Rename the six stage buttons so the labels are clear actions a novice would recognize. Do not use “Names”, “Rule”, or “State”. Keep the `data-stage-tab` values.
-- Start every stage with `p.takeaway` of at most 12 words, then at most two short sentences. The transfer takeaway begins “Try it yourself”, and the stage ends with `[data-recap]` holding one sentence. Do not add `class="eq"` or `data-term` to the hook or intuition panels. Do not put an `.eq` in the narration at all. Hook and intuition copy, and every stage 1–2 label, stay in everyday words.
+- Keep the six roles Notice, Explore, Name, Connect, Predict, Apply, and put the page’s topic in `.stage-topic`. Do not use “Names”, “Rule”, or “State” as the whole tab. Keep the `data-stage-tab` values.
+- Start every stage with `p.takeaway` of at most 12 words, then at most two short sentences, and add one declarative `[data-finding]` sentence. The finding is an insight, not an instruction. The transfer takeaway begins “Try it yourself”, and the stage ends with `[data-recap]` holding one sentence plus `[data-closure]`: the manifest synthesis, Next, Related, All explainers, and Replay from Stage 1. Do not add `class="eq"` or `data-term` to the hook or intuition panels. Do not put an `.eq` in the narration at all. Hook and intuition copy, and every stage 1–2 label, stay in everyday words. Add `[data-symbol-key]` from the bridge onward. On Bayes, define H and D and show `P(H|D)` beside `P(D)`.
+- Put Check’s cue in the button row (`[data-action-cue]`). The prompt may not say “press Show me” while Check is the control. Do not repeat a control label in the prompt, the heading, or a second readout.
 - Write the bridge and formal equations once, inside `[data-eq-slot]` on the instrument. Each term is a `button.term` with `data-term`, `data-gloss` in at most eight everyday words, a color class (`t-teal`, `t-blue`, `t-accent`, `t-gold`, `t-violet`, `t-green`), and an `aria-label` in words. Mark them `data-eq="bridge"` and `data-eq="formal"`. Keep each core equation to the symbols the learner has manipulated. Put an optional extra formula in `details[data-deeper]` with the summary “Go deeper”.
 - Write at least two predict forms inside `[data-predict-stepper]`. Only the first is visible. The rest start with `hidden`. `data-answer` equals one radio `value`. Fill `data-correct`, `data-incorrect`, and `[data-explain]`. The explanation is one sentence starting with “Because”. The reveal button says “Show me”. Question stems do not use a term the page has not already shown in plain words.
 - Put `[data-plain]` directly under the canvas, with a `[data-success]` cue inside it. Put the primary control in `[data-primary]` immediately after that line. Add a `[data-hint]` chip there, in normal flow. Gate later controls with `data-from-stage` or `data-stages`, and tuck rare sliders in `details[data-more]`.
@@ -37,8 +38,8 @@ In `main.js`:
 
 ## 3. Register the page
 
-- Add the concept to `harness/checklist.json`.
-- Add a card to `[data-concept-grid]` on `index.html`. The `href` is `concepts/<id>/`. Include a 16:9 inline SVG thumbnail. In source order the question is the `h2`, then `.card-name` (concept name plus a `.card-tag` for the everyday topic), then `.card-meta` with `~3 min · 6 steps`. The shared stylesheet shows the name as a small-caps eyebrow above the question. Leave “How a page thinks” in the footer.
+- Add the concept to `assets/js/manifest.js` and to `harness/checklist.json` in that order. `next` and `related` must be real slugs.
+- Add a card to `[data-concept-grid]` on `index.html`, in manifest order. The `href` is `concepts/<id>/`. Include a 16:9 inline SVG thumbnail and `data-concept-slug`. In source order the question is the `h2`, then `.card-name` (concept name plus a `.card-tag` for the everyday topic). `.card-domain` carries the number, the domain, and “Start here” on the first concept. `.card-meta` is `Domain · level · ~N min`. Leave “How a page thinks” in the footer, and put the harness links in `[data-for-authors]`.
 - Add a link on `harness/guide.html`.
 
 Paths stay relative. Do not start an asset URL with `/`.

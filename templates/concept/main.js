@@ -18,11 +18,11 @@ const canvas = document.getElementById("line");
 let view;
 
 const prompts = {
-  hook: "Drag the slider. The dot moves.",
+  hook: "The dot follows the value.",
   intuition: "Watch which side of the center tick the dot uses.",
   bridge: "Tap the number or the place.",
   formal: "The statement is the picture: the dot marks the number.",
-  predict: "Guess, then press Show me.",
+  predict: "The picture is the case this question asks about.",
   transfer: "Send the dot to the left on purpose.",
 };
 

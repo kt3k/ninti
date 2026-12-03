@@ -7,9 +7,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
+import { concepts as manifestConcepts, stageRoles } from "../assets/js/manifest.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checklist = JSON.parse(fs.readFileSync(path.join(root, "harness/checklist.json"), "utf8"));
+const pages = manifestConcepts.map((concept) => ({
+  id: concept.slug,
+  href: `concepts/${concept.slug}/`,
+  title: concept.title,
+  concept,
+}));
 const errors = [];
 
 function fail(file, message) {
@@ -24,6 +31,8 @@ function read(rel) {
 const required = [
   "assets/css/ninti.css",
   "assets/js/ninti.js",
+  "assets/js/manifest.js",
+  "assets/js/home.js",
   "assets/js/math.js",
   "assets/js/draw.js",
   "assets/favicon.svg",
@@ -241,6 +250,7 @@ function checkConcept(entry) {
   if (dom.querySelector(".is-drag") && !scriptText.includes("grabHandle")) {
     fail(mainJs, "draggable canvas must draw grabHandle");
   }
+  checkInformationArchitecture(file, dom, entry, scriptText);
 }
 
 function marked(node, name) {
@@ -260,11 +270,11 @@ function stageProse(panel) {
   if (!panel) return "";
   const chunks = [];
   for (const para of panel.querySelectorAll("p")) {
-    if (hasAncestor(para, (node) => marked(node, "data-predict-stepper") || marked(node, "data-predict") || marked(node, "data-recap") || marked(node, "data-deeper") || marked(node, "data-more"))) {
+    if (hasAncestor(para, (node) => marked(node, "data-predict-stepper") || marked(node, "data-predict") || marked(node, "data-recap") || marked(node, "data-deeper") || marked(node, "data-more") || marked(node, "data-closure") || marked(node, "data-finding") || marked(node, "data-symbol-key"))) {
       continue;
     }
     const kind = para.getAttribute("class") || "";
-    if (/\b(kicker|feedback|explain|predict-progress|hint-chip|hover-hint|takeaway)\b/.test(kind)) continue;
+    if (/\b(kicker|feedback|explain|predict-progress|hint-chip|hover-hint|takeaway|finding|action-cue|synthesis)\b/.test(kind)) continue;
     chunks.push(para.text.replace(/\s+/g, " ").trim());
   }
   return chunks.filter(Boolean).join(" ");
@@ -403,6 +413,216 @@ function checkNovice(file, dom) {
   });
 }
 
+const IMPERATIVE_FINDING =
+  /^(guess|drag|press|draw|switch|try|tap|set|slide|make|look|answer|add|choose|build|raise|scrub|use|show|click|hover|pick|turn|keep|send|put|move|watch|open|play)\b/i;
+
+function normText(text) {
+  return String(text || "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function containsPhrase(hay, needle) {
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:^|\\b)${escaped}(?:\\b|$)`, "i").test(hay);
+}
+
+function visibleOnStage(el, stageName) {
+  if (hiddenOnStage(el, stageName)) return false;
+  const panel = el.closest?.("[data-stage]");
+  if (panel && panel.getAttribute("data-stage") !== stageName) return false;
+  let node = el;
+  while (node && node !== panel) {
+    if (typeof node.hasAttribute === "function" && node.hasAttribute("hidden")) return false;
+    node = node.parentNode;
+  }
+  return true;
+}
+
+function promptMap(scriptText) {
+  const match = scriptText.match(/const prompts = \{([\s\S]*?)\n\};/);
+  const out = {};
+  if (!match) return out;
+  for (const line of match[1].split("\n")) {
+    const found = line.match(/^\s*(hook|intuition|bridge|formal|predict|transfer):\s*"([^"]*)"/);
+    if (found) out[found[1]] = found[2];
+  }
+  return out;
+}
+
+function stageCopy(panel) {
+  if (!panel) return { h2: "", prose: "" };
+  const h2 = panel.querySelector("h2")?.text || "";
+  const chunks = [];
+  for (const para of panel.querySelectorAll("p")) {
+    if (hasAncestor(para, (node) => marked(node, "data-predict-stepper") || marked(node, "data-predict") || marked(node, "data-recap") || marked(node, "data-closure") || marked(node, "data-finding") || marked(node, "data-deeper") || marked(node, "data-more") || marked(node, "data-symbol-key"))) {
+      continue;
+    }
+    const kind = para.getAttribute("class") || "";
+    if (/\b(kicker|feedback|explain|predict-progress|hint-chip|hover-hint|takeaway|finding|action-cue|synthesis)\b/.test(kind)) continue;
+    chunks.push(para.text.replace(/\s+/g, " ").trim());
+  }
+  return { h2, prose: chunks.filter(Boolean).join(" ") };
+}
+
+function controlLabels(dom, stageName) {
+  const labels = [];
+  const take = (el) => {
+    if (!el || !visibleOnStage(el, stageName)) return;
+    if (el.closest?.("[data-eq-slot]") || el.closest?.("[data-predict]") || el.closest?.(".stage-actions")) return;
+    const text = el.text.replace(/\s+/g, " ").trim();
+    if (text) labels.push(text);
+  };
+  dom.querySelectorAll("#instrument [data-hint]").forEach(take);
+  dom.querySelectorAll("#instrument button").forEach(take);
+  dom.querySelectorAll("#instrument .readout-item > span").forEach(take);
+  dom.querySelectorAll("#instrument .slider-row > span").forEach(take);
+  return labels;
+}
+
+function checkInformationArchitecture(file, dom, entry, scriptText) {
+  const topbar = dom.querySelector("header.topbar");
+  if (topbar && /\bHarness\b/.test(topbar.text)) {
+    fail(file, "Harness does not belong in the learner header");
+  }
+  const crumb = dom.querySelector("[data-breadcrumb]");
+  if (!crumb) fail(file, "missing breadcrumb");
+  else if (!/\bNinti\b/.test(crumb.text)) fail(file, "breadcrumb must start at Ninti");
+  const switcher = dom.querySelector("details[data-concept-switcher]");
+  if (!switcher) fail(file, "missing concept switcher");
+  else if (switcher.querySelectorAll("a").length < manifestConcepts.length) {
+    fail(file, "concept switcher must list every concept");
+  }
+  const authors = dom.querySelector("[data-for-authors]");
+  if (!authors || !hasAncestor(authors, (node) => String(node.tagName || "").toLowerCase() === "footer")) {
+    fail(file, "author links belong in a For authors footer row");
+  } else if (!/for authors/i.test(authors.text)) {
+    fail(file, "author row must say For authors");
+  }
+  if (!dom.querySelector("footer")?.text.includes("Progress stays in your browser; nothing is sent.")) {
+    fail(file, "privacy note must say progress stays in the browser");
+  }
+
+  for (const role of stageRoles) {
+    const tab = dom.querySelector(`[data-stage-tab="${role.id}"]`);
+    const label = tab?.querySelector(".stage-role")?.text.trim();
+    if (label !== role.role) fail(file, `stage ${role.id} role must be ${role.role}`);
+    if (!tab?.querySelector(".stage-topic")?.text.trim()) fail(file, `stage ${role.id} needs a topic label`);
+  }
+
+  for (const stage of checklist.stages) {
+    const finding = dom.querySelector(`[data-stage="${stage}"] [data-finding]`);
+    const text = finding?.text.replace(/\s+/g, " ").trim() || "";
+    if (!text) fail(file, `${stage} needs a learned finding for the So far trail`);
+    else if (IMPERATIVE_FINDING.test(text)) fail(file, `${stage} finding is an instruction, not an insight: ${text}`);
+    else if (sentenceCount(text) !== 1) fail(file, `${stage} finding must be one sentence`);
+  }
+
+  dom.querySelectorAll("[data-predict]").forEach((form, index) => {
+    const cue = form.querySelector("[data-action-cue]");
+    if (!cue || !cue.closest(".row-actions")) {
+      fail(file, `predict ${index + 1} needs a Check cue in the same row as the buttons`);
+    } else {
+      const text = cue.text.trim();
+      if (!/\bCheck\b/.test(text) || /show me/i.test(text)) {
+        fail(file, `predict ${index + 1} cue must say Check while that button is the action`);
+      }
+    }
+  });
+
+  const prompts = promptMap(scriptText);
+  for (const stage of checklist.stages) {
+    const said = prompts[stage] || "";
+    if (/show me/i.test(said)) fail(file, `${stage} prompt says Show me away from that button`);
+    const copy = stageCopy(dom.querySelector(`[data-stage="${stage}"]`));
+    const labels = controlLabels(dom, stage);
+    const seen = new Map();
+    for (const label of labels) {
+      const key = normText(label);
+      if (seen.has(key)) fail(file, `${stage} repeats control copy "${label}"`);
+      else seen.set(key, label);
+      if (key.split(" ").filter(Boolean).length < 2) continue;
+      const hay = `${said} ${copy.h2} ${copy.prose}`;
+      if (containsPhrase(hay, label)) {
+        fail(file, `${stage} repeats "${label}" in the prompt or the stage copy`);
+      }
+    }
+    if (normText(copy.h2) && normText(said) && normText(copy.h2) === normText(said)) {
+      fail(file, `${stage} heading repeats the instrument prompt`);
+    }
+  }
+
+  const key = dom.querySelector("[data-symbol-key]");
+  if (!key) fail(file, "missing symbol key");
+  else if ((key.getAttribute("data-from-stage") || key.getAttribute("data-reveal")) !== "bridge") {
+    fail(file, "symbol key must be reachable from stage 3 onward");
+  }
+  if (entry.id === "bayes" && key) {
+    const text = key.text;
+    if (!/\bH is\b/.test(text) || !/\bD is\b/.test(text)) fail(file, "Bayes symbol key must define H and D");
+    if (!text.includes("P(H|D)") || !text.includes("P(D)")) {
+      fail(file, "Bayes symbol key must show P(H|D) alongside P(D)");
+    }
+  }
+  if (entry.id === "derivative") {
+    const lede = dom.querySelector(".lede")?.text || "";
+    const kicker = dom.querySelector(".kicker")?.text || "";
+    if (/trail/i.test(kicker)) fail(file, "define the trail metaphor before a heading uses it");
+    if (!/the curve is a trail/i.test(lede)) fail(file, "the lede must introduce the trail metaphor");
+  }
+
+  const closure = dom.querySelector('[data-stage="transfer"] [data-closure]');
+  if (!closure) fail(file, "stage 6 needs a closure block");
+  else {
+    const synthesis = closure.querySelector("[data-synthesis]")?.text.replace(/\s+/g, " ").trim() || "";
+    if (!synthesis || sentenceCount(synthesis) !== 1) fail(file, "closure needs a one-sentence synthesis");
+    const next = closure.querySelector("[data-next-concept]");
+    if (!next || !/^Next: /.test(next.text.trim())) fail(file, "closure needs a Next: concept link");
+    const replay = closure.querySelector("[data-replay]");
+    if (!replay || replay.text.trim() !== "Replay from Stage 1") fail(file, "closure needs Replay from Stage 1");
+    if (![...closure.querySelectorAll("a")].some((anchor) => anchor.text.includes("All explainers"))) {
+      fail(file, "closure needs an All explainers link");
+    }
+    const related = [...closure.querySelectorAll("[data-related] a")];
+    if (related.length < 2 || related.length > 3) fail(file, "closure needs 2 or 3 related concept links");
+    if (related.some((anchor) => !/related/i.test(anchor.text))) {
+      fail(file, "related links must say Related");
+    }
+    if (entry.concept) {
+      const concept = entry.concept;
+      if (synthesis !== concept.synthesis) fail(file, "synthesis must match the manifest");
+      if (!crumb?.text.includes(concept.domain) || !crumb?.text.includes(concept.title)) {
+        fail(file, "breadcrumb must read Ninti, the domain, and the concept title");
+      }
+      if (!crumb?.text.includes(`${concept.order} of ${manifestConcepts.length}`)) {
+        fail(file, "breadcrumb needs the position in the sequence");
+      }
+      stageRoles.forEach((role, index) => {
+        const topic = dom.querySelector(`[data-stage-tab="${role.id}"] .stage-topic`)?.text.trim();
+        if (topic !== concept.topics[index]) fail(file, `stage ${role.id} topic must be ${concept.topics[index]}`);
+      });
+      const nextHref = next?.getAttribute("href") || "";
+      if (!nextHref.includes(`${concept.next}/`) || !next.text.includes(conceptBy(concept.next).title)) {
+        fail(file, `next link must be Next: ${conceptBy(concept.next).title}`);
+      }
+      for (const slug of concept.related) {
+        const link = related.find((anchor) => (anchor.getAttribute("href") || "").includes(`${slug}/`));
+        if (!link || !link.text.includes(conceptBy(slug).title)) {
+          fail(file, `related link for ${slug} is missing or mistitled`);
+        }
+      }
+      const listed = [...switcher.querySelectorAll("a")].map((anchor) => anchor.getAttribute("href") || "");
+      manifestConcepts.forEach((item, index) => {
+        if (!listed[index] || !listed[index].includes(`${item.slug}/`)) {
+          fail(file, "concept switcher must follow the manifest order");
+        }
+      });
+    }
+  }
+}
+
+function conceptBy(slug) {
+  return manifestConcepts.find((concept) => concept.slug === slug);
+}
+
 const home = loadHtml("index.html");
 checkDocument(home.file, home.dom);
 if (home.dom.querySelector("body")?.getAttribute("data-ninti") !== "home") {
@@ -417,8 +637,42 @@ if (gridAt < 0 || philosophyAt < 0 || gridAt > philosophyAt) {
   fail(home.file, "concept cards must precede the philosophy section");
 }
 const cards = [...home.dom.querySelectorAll("[data-concept-card]")];
-if (cards.length < checklist.concepts.length) fail(home.file, "home page is missing concept cards");
-for (const concept of checklist.concepts) {
+if (cards.length < pages.length) fail(home.file, "home page is missing concept cards");
+if (checklist.concepts.map((concept) => concept.id).join() !== pages.map((concept) => concept.id).join()) {
+  fail(path.join(root, "harness/checklist.json"), "checklist concept order must match assets/js/manifest.js");
+}
+const manifestFile = path.join(root, "assets/js/manifest.js");
+if (manifestConcepts.length !== 5) fail(manifestFile, "the manifest must list 5 concepts");
+const slugs = new Set(manifestConcepts.map((concept) => concept.slug));
+manifestConcepts.forEach((concept, index) => {
+  if (concept.order !== index + 1) fail(manifestFile, `${concept.slug} order must be ${index + 1}`);
+  if (!slugs.has(concept.next)) fail(manifestFile, `${concept.slug} next slug does not resolve`);
+  if (!Array.isArray(concept.related) || concept.related.length < 2 || concept.related.length > 3) {
+    fail(manifestFile, `${concept.slug} needs 2 or 3 related slugs`);
+  }
+  for (const related of concept.related || []) {
+    if (!slugs.has(related) || related === concept.slug) {
+      fail(manifestFile, `${concept.slug} related slug ${related} does not resolve`);
+    }
+  }
+  if (!fs.existsSync(path.join(root, "concepts", concept.slug, "index.html"))) {
+    fail(manifestFile, `missing page for ${concept.slug}`);
+  }
+});
+if (!home.text.includes("Progress stays in your browser; nothing is sent.")) {
+  fail(home.file, "privacy note must say progress stays in the browser");
+}
+const homeScript = home.dom.querySelector("script[type='module'], script[type=module]");
+if (!homeScript?.getAttribute("src")?.endsWith("assets/js/home.js")) {
+  fail(home.file, "home page must load assets/js/home.js for local progress");
+}
+pages.forEach((concept, index) => {
+  const card = cards[index];
+  if (card?.getAttribute("data-concept-slug") !== concept.id) {
+    fail(home.file, `card ${index + 1} must be ${concept.id}`);
+  }
+});
+for (const concept of pages) {
   const card = cards.find((anchor) => (anchor.getAttribute("href") || "").includes(concept.href));
   if (!card) fail(home.file, `home page has no card for ${concept.href}`);
   else if (!card.querySelector("svg")) fail(home.file, `card for ${concept.href} needs an SVG thumbnail`);
@@ -429,12 +683,31 @@ for (const concept of checklist.concepts) {
     if (!card.querySelector("h2") || !card.querySelector(".card-name") || hookAt < 0 || nameAt < 0 || hookAt > nameAt) {
       fail(home.file, `card for ${concept.href} must lead with the question, then the concept name`);
     }
+    const spec = concept.concept;
     const meta = card.querySelector(".card-meta")?.text || "";
-    if (!meta.includes("~3 min") || !meta.includes("6 steps")) {
-      fail(home.file, `card for ${concept.href} needs a ~3 min · 6 steps cue`);
+    const domain = card.querySelector(".card-domain")?.text || "";
+    if (!domain.includes(spec.domain) || !domain.includes(String(spec.order))) {
+      fail(home.file, `card for ${concept.href} needs its domain and sequence number`);
     }
-    if (/\b(linear algebra|analysis|calculus|statistics|epicycles?)\b/i.test(card.text)) {
+    if (spec.order === 1 && !domain.includes("Start here")) {
+      fail(home.file, "the first concept needs a Start here badge");
+    }
+    if (spec.order !== 1 && /Start here/.test(card.text)) {
+      fail(home.file, `only the first concept wears Start here (${concept.href})`);
+    }
+    if (!meta.includes(spec.domain) || !meta.includes(spec.level) || !meta.includes(`~${spec.minutes} min`)) {
+      fail(home.file, `card for ${concept.href} needs domain, level, and its own minute cue`);
+    }
+    if (meta.includes("6 steps")) fail(home.file, `card for ${concept.href} still uses the identical 6 steps boilerplate`);
+    if (!card.querySelector("[data-card-progress]")) {
+      fail(home.file, `card for ${concept.href} needs a progress slot`);
+    }
+    const lead = `${card.querySelector("h2")?.text || ""} ${card.querySelector(".card-name")?.text || ""}`;
+    if (/\b(linear algebra|analysis|calculus|statistics|epicycles?)\b/i.test(lead)) {
       fail(home.file, `card for ${concept.href} leads with an academic label`);
+    }
+    if (card.querySelector("h2")?.text.trim() !== spec.question) {
+      fail(home.file, `card question for ${concept.href} must match the manifest`);
     }
   }
 }
@@ -446,7 +719,7 @@ if (!philosophy || !hasAncestor(philosophy, (node) => String(node.tagName || "")
 if (!footer || ![...footer.querySelectorAll("a")].some((anchor) => (anchor.getAttribute("href") || "").includes("guide"))) {
   fail(home.file, "harness guide link belongs in the footer");
 }
-for (const concept of checklist.concepts) {
+for (const concept of pages) {
   const link = home.dom.querySelectorAll("a").some((anchor) => (anchor.getAttribute("href") || "").includes(concept.href));
   if (!link) fail(home.file, `home page does not link to ${concept.href}`);
   checkConcept(concept);
@@ -487,7 +760,7 @@ if (!css.includes(".gloss-chip") || !css.includes(".plain-line") || !css.include
   fail(path.join(root, "assets/css/ninti.css"), "missing gloss, plain-line, or success styles");
 }
 const runtime = fs.readFileSync(path.join(root, "assets/js/ninti.js"), "utf8");
-for (const token of ["revealState", "paintReveal", "data-predict-next", "data-stage-meter", "data-eq-slot", "onScenario", "markSuccess", "data-from-stage", "eq-glosses"]) {
+for (const token of ["revealState", "paintReveal", "data-predict-next", "data-stage-meter", "data-eq-slot", "onScenario", "markSuccess", "data-from-stage", "eq-glosses", "data-trail-stage", "data-replay", "is-visited", "ninti-progress", "paintCardProgress"]) {
   if (!runtime.includes(token)) fail(path.join(root, "assets/js/ninti.js"), `runtime missing ${token}`);
 }
 const labels = fs.readFileSync(path.join(root, "assets/js/draw.js"), "utf8");
@@ -521,7 +794,7 @@ if (!css.includes(".takeaway") || !/border-left:\s*2px solid var\(--accent\)/.te
   fail(path.join(root, "assets/css/ninti.css"), "the stage takeaway must read as a pull-quote");
 }
 const conceptPages = [
-  ...checklist.concepts.map((entry) => path.join(entry.href, "index.html")),
+  ...pages.map((entry) => path.join(entry.href, "index.html")),
   "templates/concept/index.html",
 ];
 for (const rel of conceptPages) {
@@ -538,9 +811,25 @@ for (const rel of conceptPages) {
   }
 }
 
+const homeAuthors = home.dom.querySelector("[data-for-authors]");
+if (!homeAuthors || !hasAncestor(homeAuthors, (node) => String(node.tagName || "").toLowerCase() === "footer")) {
+  fail(home.file, "For authors belongs in the footer, apart from the learner note");
+}
+const guideLinks = [...guide.dom.querySelectorAll("a")]
+  .map((anchor) => anchor.getAttribute("href") || "")
+  .filter((href) => href.includes("concepts/"));
+manifestConcepts.forEach((concept, index) => {
+  if (!guideLinks[index]?.includes(`concepts/${concept.slug}/`)) {
+    fail(guide.file, `guide concept list must follow the manifest, missing ${concept.slug} at ${index + 1}`);
+  }
+});
+if (!css.includes(".crumbs") || !css.includes(".concept-switcher") || !css.includes(".closure") || !css.includes(".card-domain") || !css.includes(".for-authors") || !css.includes(".stage-role")) {
+  fail(path.join(root, "assets/css/ninti.css"), "missing wayfinding, closure, or domain styles");
+}
+
 if (errors.length) {
   console.error(`Ninti check failed with ${errors.length} problem${errors.length === 1 ? "" : "s"}:\n`);
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log(`Ninti check passed (${checklist.concepts.length} concept pages).`);
+console.log(`Ninti check passed (${pages.length} concept pages).`);

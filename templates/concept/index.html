@@ -21,8 +21,24 @@
         </svg>
         Ninti
       </a>
-      <p class="topbar-note">Template</p>
-      <a class="topbar-link" href="../../harness/guide.html">Harness</a>
+      <nav class="crumbs" data-breadcrumb aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../index.html">Ninti</a></li>
+          <li>Template</li>
+          <li aria-current="page">Concept template</li>
+        </ol>
+        <p class="crumb-pos">Example</p>
+      </nav>
+      <details class="concept-switcher" data-concept-switcher>
+        <summary>Concepts</summary>
+        <ul>
+          <li><a href="../../concepts/bayes/">1. When a yes is still probably no</a></li>
+          <li><a href="../../concepts/central-limit/">2. Averages forget the shape you started with</a></li>
+          <li><a href="../../concepts/derivative/">3. Steepness, and the area that brings you back</a></li>
+          <li><a href="../../concepts/eigenvectors/">4. Arrows a transform will not turn</a></li>
+          <li><a href="../../concepts/fourier/">5. Circles that add up to a wave</a></li>
+        </ul>
+      </details>
     </header>
     <main id="main">
       <header class="page-intro">
@@ -35,37 +51,42 @@
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true">Look</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1">Try</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1">Words</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1">Exact</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1">Guess</button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1">Yours</button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true"><span class="stage-role">Notice</span><span class="stage-topic">Look</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1"><span class="stage-role">Explore</span><span class="stage-topic">Try</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1"><span class="stage-role">Name</span><span class="stage-topic">Words</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1"><span class="stage-role">Connect</span><span class="stage-topic">Exact</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1"><span class="stage-role">Predict</span><span class="stage-topic">Guess</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1"><span class="stage-role">Apply</span><span class="stage-topic">Yours</span></button>
             </div>
             <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <p class="takeaway"><strong>The dot is already on the line.</strong></p>
+            <p class="finding" data-finding hidden>The dot is already sitting on the line.</p>
             <h2 id="hook-title">Start without the symbol</h2>
             <p>Drag the slider and watch which side of center it uses.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
             <p class="takeaway"><strong>Sign is just a direction.</strong></p>
+            <p class="finding" data-finding hidden>A sign is only a direction from the center.</p>
             <h2 id="intuition-title">Say what the change means</h2>
             <p>Positive values sit to the right of the center tick. Negative values sit to the left.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
             <p class="takeaway"><strong>The words name the picture.</strong></p>
+            <p class="finding" data-finding hidden>The words name the dot and the center tick.</p>
             <h2 id="bridge-title">Give the parts their names</h2>
             <p>Tap a word under the line. The dot and the tick answer.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
             <p class="takeaway"><strong>The dot marks the value.</strong></p>
+            <p class="finding" data-finding hidden>Zero is the center tick, and the dot marks the value.</p>
             <h2 id="formal-title">State it carefully</h2>
             <p>Zero is the center tick. The picture is the whole statement.</p>
           </section>
           <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
-            <p class="takeaway"><strong>Guess before you look.</strong></p>
+            <p class="takeaway"><strong>A positive value sits on the right.</strong></p>
+            <p class="finding" data-finding hidden>A positive value sits on the right of zero.</p>
             <h2 id="predict-title">Ask for a guess</h2>
             <p>Answer one question, then the next.</p>
             <div class="predict-stepper" data-predict-stepper>
@@ -79,6 +100,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because the line is a ruler, and positive means the right-hand side of the center.</p>
@@ -92,6 +114,7 @@
                 <div class="row-actions">
                   <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
                 <p class="explain" data-explain hidden>Because zero is the center tick, so the dot sits on that mark.</p>
@@ -104,16 +127,38 @@
           </section>
           <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
             <p class="takeaway"><strong>Try it yourself: send the dot left.</strong></p>
+            <p class="finding" data-finding hidden>The same line can place the dot on the left on purpose.</p>
             <h2 id="transfer-title">Ask a cousin of the same question</h2>
             <p>Keep the line and put the dot on the left on purpose.</p>
             <aside class="recap" data-recap>
               <p>A sign is only a direction from the center.</p>
+            </aside>
+            <aside class="closure" data-closure>
+              <p class="synthesis" data-synthesis>A sign is only a direction from the center.</p>
+              <p class="closure-primary"><a class="btn btn-primary" data-next-concept href="../../concepts/bayes/">Next: When a yes is still probably no</a></p>
+              <ul class="related" data-related>
+                <li><a href="../../concepts/fourier/">Related: Circles that add up to a wave</a></li>
+                <li><a href="../../concepts/derivative/">Related: Steepness, and the area that brings you back</a></li>
+              </ul>
+              <p class="closure-secondary">
+                <a href="../../index.html">All explainers</a>
+                <button type="button" data-replay>Replay from Stage 1</button>
+              </p>
             </aside>
           </section>
           <aside class="trail" data-trail hidden>
             <p class="trail-kicker">So far</p>
             <ol data-trail-list></ol>
           </aside>
+          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
+            <summary>Symbol key</summary>
+            <p>x is the number. The place is where the dot sits, measured from the center tick at 0.</p>
+            <ul>
+              <li>x — the number</li>
+              <li>place — where the dot sits</li>
+              <li>0 — the center tick</li>
+            </ul>
+          </details>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
@@ -122,7 +167,7 @@
         <div class="instrument" id="instrument">
           <div class="instrument-head">
             <h2 class="instrument-title">The line</h2>
-            <p class="prompt" id="prompt">Drag the slider. The dot moves.</p>
+            <p class="prompt" id="prompt">The dot follows the value.</p>
           </div>
           <div class="canvas-frame">
             <canvas id="line" role="img" aria-label="A number line with a dot at 1.2."></canvas>
@@ -132,7 +177,7 @@
             <span class="success-badge" data-success hidden>You got it</span>
           </p>
           <div class="primary-control" data-primary>
-            <p class="hint-chip" data-hint>Drag the slider</p>
+            <p class="hint-chip" data-hint>Move the dot</p>
             <label class="slider">
               <span class="slider-row"><span>Value</span><output for="x">1.2</output></span>
               <input id="x" type="range" min="-2" max="2" step="0.1" value="1.2">
@@ -159,6 +204,9 @@
     </main>
     <footer class="footer">
       <p>Copy this folder to <code>concepts/&lt;id&gt;/</code> and follow <a href="../../harness/AUTHORING.md">AUTHORING.md</a>.</p>
+      <p>Progress stays in your browser; nothing is sent.</p>
+      <p><a href="../../index.html">All explainers</a></p>
+      <p class="for-authors" data-for-authors>For authors · <a href="../../harness/guide.html">Harness guide</a> · <a href="../../harness/SPEC.md">Specification</a> · <a href="../../harness/RUBRIC.md">Rubric</a></p>
     </footer>
   </div>
   <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>

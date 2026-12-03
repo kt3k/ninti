@@ -29,8 +29,8 @@ const prompts = {
   intuition: "Scrub the trail. Steepness collects on the lower graph.",
   bridge: "Tap the window, the slope, or the change.",
   formal: "Switch to Area. The shade and the height change match.",
-  predict: "Guess, then press Show me.",
-  transfer: "Set up the bell. Area is the change, not the height.",
+  predict: "The picture is the case this question asks about.",
+  transfer: "The bell’s area is the change, not the height.",
 };
 
 function trail() {
@@ -263,7 +263,6 @@ function render() {
   const [left] = tr.domain;
   const exact = tr.f(state.a) - tr.f(left);
   const approx = riemann(tr.fp, left, state.a, state.rects).sum;
-  document.getElementById("val-h").textContent = fmt(hWin, 3);
   document.getElementById("val-sec").textContent = fmt(secant, 3);
   document.getElementById("val-der").textContent = fmt(deriv, 3);
   document.getElementById("val-rie").textContent = fmt(approx, 3);

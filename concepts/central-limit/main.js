@@ -34,11 +34,11 @@ const state = {
 };
 
 const prompts = {
-  hook: "Draw one. A single draw copies the shape.",
+  hook: "A single draw copies the shape.",
   intuition: "Raise how many draws sit in each average.",
   bridge: "Tap the center, the width, or the average.",
   formal: "The curve is the claim. The bars are one experiment.",
-  predict: "Guess, then press Show me.",
+  predict: "The picture is the case this question asks about.",
   transfer: "Lopsided errors. Compare 10 with 40.",
 };
 
