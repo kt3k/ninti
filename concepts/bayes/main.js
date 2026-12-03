@@ -1,12 +1,14 @@
-import { clear, haloText } from "../../assets/js/draw.js";
+import { clear, haloText, labeledSplitBar } from "../../assets/js/draw.js";
 import { bayesCounts } from "../../assets/js/math.js";
 import {
   announce,
   bindRange,
-  fmtPct,
+  currentStage,
   hotTerm,
   ink,
+  markSuccess,
   onHotTerm,
+  onScenario,
   paintReveal,
   setupCanvas,
   stageReached,
@@ -48,12 +50,12 @@ const state = {
 };
 
 const prompts = {
-  hook: "Drag rarity. No test yet.",
+  hook: "Drag until only a handful are sick.",
   intuition: "Change the test. Read the count under the grid.",
-  bridge: "Hover a symbol. The grid answers.",
+  bridge: "Tap a word. The grid answers.",
   formal: "The fraction is the flag bar, written down.",
-  predict: "Guess before you show the case.",
-  transfer: "Switch the story to mail. Keep the sliders.",
+  predict: "Guess, then press Show me.",
+  transfer: "Switch the story to mail.",
 };
 
 function cellOf(index, counts) {
@@ -126,25 +128,17 @@ function drawPerson(ctx, x, y, size, cell, term) {
   ctx.restore();
 }
 
-function drawFlagBar(ctx, x, y, w, h, counts) {
+function drawFlagBar(ctx, x, y, w, counts) {
   const total = counts.positives;
-  ctx.fillStyle = "#efe8da";
-  ctx.fillRect(x, y, w, h);
   if (total === 0) {
-    haloText(ctx, "No flags yet", x + w / 2, y + h / 2, { size: 14, color: ink.soft });
+    haloText(ctx, "No flags yet", x + w / 2, y + 28, { size: 13, color: ink.soft });
     return;
   }
-  const tpW = (w * counts.tp) / total;
-  ctx.fillStyle = ink.teal;
-  ctx.fillRect(x, y, tpW, h);
-  ctx.fillStyle = ink.accent;
-  ctx.fillRect(x + tpW, y, w - tpW, h);
-  if (tpW > 52) {
-    haloText(ctx, `${counts.tp} true`, x + tpW / 2, y + h / 2, { size: 13, color: "#f7fffd" });
-  }
-  if (counts.fp > 0 && w - tpW > 52) {
-    haloText(ctx, `${counts.fp} false`, x + tpW + (w - tpW) / 2, y + h / 2, { size: 13, color: "#fff7f2" });
-  }
+  const parts = [];
+  if (counts.tp > 0) parts.push({ ratio: counts.tp / total, fill: ink.teal, label: `${counts.tp} true`, color: ink.ink });
+  if (counts.fp > 0) parts.push({ ratio: counts.fp / total, fill: ink.accent, label: `${counts.fp} false`, color: ink.ink });
+  if (!parts.length) return;
+  labeledSplitBar(ctx, x, y, w, 28, parts, "Among the flags");
 }
 
 function draw(ctx, { w, h }) {
@@ -153,7 +147,7 @@ function draw(ctx, { w, h }) {
   const showTest = stageReached("intuition");
   const term = hotTerm();
   const gap = w < 520 ? 4 : 6;
-  const barBlock = showTest ? 78 : 8;
+  const barBlock = showTest ? 72 : 8;
   const side = 18;
   const top = 16;
   const cell = Math.max(
@@ -176,18 +170,13 @@ function draw(ctx, { w, h }) {
     drawPerson(ctx, originX + c * (cell + gap), originY + r * (cell + gap), cell, painted, showTest ? term : term === "prior" || term === "priorNot" ? term : null);
   }
   if (showTest) {
-    const y = originY + gridH + 16;
-    const barX = side;
-    const barW = w - side * 2;
-    haloText(ctx, "Among the flags only", barX, y, { align: "left", size: 12, color: ink.soft, weight: 600 });
-    drawFlagBar(ctx, barX, y + 12, barW, 36, counts);
+    drawFlagBar(ctx, side, originY + gridH + 8, w - side * 2, counts);
   }
   paintReveal(ctx, w, h);
 }
 
 const canvas = document.getElementById("grid");
 const callout = document.getElementById("callout");
-const detail = document.getElementById("detail");
 const prompt = document.getElementById("prompt");
 
 function sentence(counts, nouns, showTest) {
@@ -196,38 +185,28 @@ function sentence(counts, nouns, showTest) {
     if (counts.sick === 1) return `1 of these ${counts.N} ${nouns.crowd} is ${nouns.group}.`;
     return `${counts.sick} of these ${counts.N} ${nouns.crowd} are ${nouns.group}.`;
   }
-  if (counts.positives === 0) return `The ${nouns.filter} flags nobody. There is nothing to update.`;
-  return `${counts.tp} of the ${counts.positives} ${nouns.flags} are right.`;
+  if (counts.positives === 0) return `The ${nouns.filter} flags nobody.`;
+  const verb = counts.tp === 1 ? "is" : "are";
+  return `${counts.tp} of ${counts.positives} ${nouns.flags} ${verb} truly ${nouns.group}.`;
 }
 
 let view;
 function render() {
   const nouns = nounsFor[state.scene];
   const counts = bayesCounts(state);
+  const stage = currentStage();
   const showTest = stageReached("intuition");
-  const bridge = stageReached("bridge");
   callout.textContent = sentence(counts, nouns, showTest);
-  if (!showTest) {
-    detail.textContent = "Filled dots are the group. Rings are everyone else. A test has not run.";
-  } else if (!bridge) {
-    detail.textContent = "A center dot means truly in the group. Fill means flagged. Flags without a dot are false alarms.";
-  } else {
-    detail.textContent = "Hover a symbol. The grid keeps the region that symbol names, and the bar under it is the posterior.";
-  }
-  prompt.textContent = prompts[document.documentElement.dataset.stage || "hook"] || prompts.hook;
+  prompt.textContent = prompts[stage] || prompts.hook;
   document.getElementById("prior-label").textContent = nouns.prior;
   document.getElementById("sens-label").textContent = nouns.sens;
   document.getElementById("fpr-label").textContent = nouns.fpr;
-  document.getElementById("leg-in-label").textContent = nouns.inLabel;
-  document.getElementById("leg-out-label").textContent = nouns.outLabel;
-  document.getElementById("leg-in").hidden = showTest;
-  document.getElementById("leg-out").hidden = showTest;
+  document.getElementById("in-read").textContent = String(counts.sick);
+  document.getElementById("out-read").textContent = String(counts.healthy);
   document.getElementById("n-tp").textContent = String(counts.tp);
   document.getElementById("n-fp").textContent = String(counts.fp);
-  document.getElementById("n-out").textContent = String(counts.healthy);
-  document.getElementById("n-post").textContent = counts.posterior === null ? "—" : fmtPct(counts.posterior, 1);
-  const label = `${callout.textContent} ${detail.textContent}`;
-  canvas.setAttribute("aria-label", label);
+  markSuccess(stage === "hook" && counts.sick <= 8);
+  canvas.setAttribute("aria-label", callout.textContent);
   view?.redraw();
 }
 
@@ -257,35 +236,64 @@ start(() => {
     },
   });
 
+  function setScene(scene) {
+    state.scene = scene;
+    document.querySelectorAll("[data-scene]").forEach((other) => {
+      other.setAttribute("aria-pressed", other.dataset.scene === scene ? "true" : "false");
+    });
+  }
+
   document.querySelectorAll("[data-scene]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.scene = btn.dataset.scene;
-      document.querySelectorAll("[data-scene]").forEach((other) => {
-        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
-      });
+      setScene(btn.dataset.scene);
       render();
       announce(state.scene === "spam" ? "Story switched to a spam filter." : "Story switched to a disease test.");
     });
   });
 
-  window.addEventListener("ninti:stage", render);
-  window.addEventListener("ninti:apply", (event) => {
-    const id = event.detail.id;
-    if (id === "rarity") {
-      prevalence.set(3);
-      sensitivity.set(95);
+  onScenario("rarity", {
+    setup: () => {
+      setScene("disease");
+      prevalence.set(20);
+      sensitivity.set(90);
       fpr.set(8);
-    } else if (id === "nofalse") {
+    },
+    reveal: () => {
+      setScene("disease");
+      prevalence.set(3);
+      sensitivity.set(90);
+      fpr.set(8);
+    },
+  });
+  onScenario("nofalse", {
+    setup: () => {
+      setScene("disease");
+      prevalence.set(12);
+      sensitivity.set(90);
+      fpr.set(10);
+    },
+    reveal: () => {
       prevalence.set(12);
       sensitivity.set(90);
       fpr.set(0);
-    } else if (id === "classic") {
+    },
+  });
+  onScenario("classic", {
+    setup: () => {
+      setScene("disease");
       prevalence.set(1);
       sensitivity.set(100);
       fpr.set(5);
-    }
-    announce("The grid is showing that case.");
+    },
+    reveal: () => {
+      setScene("disease");
+      prevalence.set(1);
+      sensitivity.set(100);
+      fpr.set(5);
+    },
   });
+
+  window.addEventListener("ninti:stage", render);
 
   render();
 });

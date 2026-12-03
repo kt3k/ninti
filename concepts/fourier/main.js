@@ -7,11 +7,14 @@ import {
 import {
   announce,
   bindRange,
+  currentStage,
   fmt,
   frameLoop,
   hotTerm,
   ink,
+  markSuccess,
   onHotTerm,
+  onScenario,
   paintReveal,
   prefersReducedMotion,
   setupCanvas,
@@ -31,12 +34,12 @@ const state = {
 };
 
 const prompts = {
-  hook: "Scrub time, or press play. One circle.",
-  intuition: "Add circles, or drag a bar in the spectrum.",
-  bridge: "Hover a symbol. The matching part lights up.",
-  formal: "Square, triangle, and saw are three different lists of sizes.",
-  predict: "Guess, then show the wave.",
-  transfer: "Build a hum plus a fifth. Or press Fifth.",
+  hook: "Press play, or scrub time.",
+  intuition: "Add circles, or drag a bar.",
+  bridge: "Tap a word. The matching part lights up.",
+  formal: "Square, triangle, and saw are three lists of sizes.",
+  predict: "Guess, then press Show me.",
+  transfer: "Build a hum plus a fifth.",
 };
 
 const layout = { bars: [], zeroY: 0, ampScale: 1, spectrumTop: 0 };
@@ -178,8 +181,8 @@ function draw(ctx, { w, h }) {
       ctx.strokeRect(bx - 1.5, markTop, Math.max(2, barW) + 3, markH);
     }
     ctx.restore();
-    haloText(ctx, String(n), bx + barW / 2, h - 10, {
-      size: 11,
+    haloText(ctx, String(n), bx + barW / 2, h - 12, {
+      size: 13,
       color: selected ? ink.ink : ink.soft,
       weight: selected ? 700 : 500,
     });
@@ -191,17 +194,21 @@ function draw(ctx, { w, h }) {
 }
 
 function render() {
-  const stage = document.documentElement.dataset.stage || "hook";
+  const stage = currentStage();
+  const height = valueAt(state.time);
   document.getElementById("prompt").textContent = prompts[stage] || prompts.hook;
-  document.getElementById("wave-now").textContent = fmt(valueAt(state.time), 2);
+  document.getElementById("wave-now").textContent = fmt(height, 2);
   document.getElementById("circle-now").textContent = String(state.count);
   document.getElementById("amp-now").textContent = fmt(state.coeffs[state.selected - 1], 2);
   document.getElementById("harm-name").textContent = String(state.selected);
-  document.getElementById("coeff-label").textContent = `Coefficient of harmonic ${state.selected}`;
-  document.getElementById("gibbs").hidden = !(stageReached("formal") && state.preset === "square" && state.count >= 7);
+  document.getElementById("coeff-label").textContent = `Size of circle ${state.selected}`;
+  document.getElementById("callout").textContent = state.count === 1
+    ? `One circle. The wave height is ${fmt(height, 2)}.`
+    : `${state.count} circles. The wave height is ${fmt(height, 2)}.`;
+  markSuccess(stage === "hook" && Math.abs(state.time - 0.8) > 0.35);
   canvas.setAttribute(
     "aria-label",
-    `${state.preset} wave using ${state.count} circles. Height now ${fmt(valueAt(state.time), 2)}. Harmonic ${state.selected} has coefficient ${fmt(state.coeffs[state.selected - 1], 2)}.`,
+    `${state.count} circles. Height now ${fmt(height, 2)}. Circle ${state.selected} has size ${fmt(state.coeffs[state.selected - 1], 2)}.`,
   );
   view?.redraw();
 }
@@ -328,13 +335,23 @@ start(() => {
     dragging = false;
   });
 
-  window.addEventListener("ninti:stage", render);
-  window.addEventListener("ninti:apply", (event) => {
-    const id = event.detail.id;
-    if (id === "even") applyPreset("square", 12);
-    if (id === "third") applyPreset("square", 3);
-    if (id === "smooth") applyPreset("triangle", 8);
+  onScenario("even", {
+    setup: () => applyPreset("square", 8),
+    reveal: () => {
+      applyPreset("square", 12);
+      selectHarmonic(2);
+    },
   });
+  onScenario("third", {
+    setup: () => applyPreset("sine", 1),
+    reveal: () => applyPreset("square", 3),
+  });
+  onScenario("smooth", {
+    setup: () => applyPreset("square", 6),
+    reveal: () => applyPreset("triangle", 6),
+  });
+
+  window.addEventListener("ninti:stage", render);
 
   render();
 });

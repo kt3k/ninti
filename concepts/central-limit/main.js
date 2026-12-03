@@ -9,11 +9,14 @@ import {
 import {
   announce,
   bindRange,
+  currentStage,
   fmt,
   frameLoop,
   hotTerm,
   ink,
+  markSuccess,
   onHotTerm,
+  onScenario,
   paintReveal,
   prefersReducedMotion,
   setupCanvas,
@@ -27,15 +30,16 @@ const state = {
   means: [],
   current: null,
   population: "bimodal",
+  compare: false,
 };
 
 const prompts = {
-  hook: "Draw one. Sample size is 1, so the histogram copies the shape.",
-  intuition: "Raise n. Watch the dots collapse to their average.",
-  bridge: "Hover μ, the width, or the average.",
-  formal: "The curve is the theorem. The bars are one experiment.",
-  predict: "Guess, then grow the pile.",
-  transfer: "Skewed errors. Compare 10 with 40.",
+  hook: "Draw one. A single draw copies the shape.",
+  intuition: "Raise how many draws sit in each average.",
+  bridge: "Tap the center, the width, or the average.",
+  formal: "The curve is the claim. The bars are one experiment.",
+  predict: "Guess, then press Show me.",
+  transfer: "Lopsided errors. Compare 10 with 40.",
 };
 
 const canvas = document.getElementById("bench");
@@ -85,26 +89,26 @@ function draw(ctx, { w, h }) {
   const model = dist();
   const maxW = Math.max(...state.weights, 1e-6);
 
-  haloText(ctx, "Population", geo.pad, 16, { align: "left", size: 12, color: ink.soft });
+  haloText(ctx, "The crowd", geo.pad, 16, { align: "left", size: 13, color: ink.soft });
   const base = geo.popTop + geo.popH - 10;
   for (let i = 0; i < geo.n; i++) {
     const bh = (state.weights[i] / maxW) * (geo.popH - 28);
     const x = geo.pad + i * geo.barW;
-    ctx.fillStyle = hot === "mean" ? ink.teal : "#1a7c82";
-    ctx.globalAlpha = !hot || hot === "mean" ? 1 : 0.35;
+    ctx.fillStyle = hot === "mean" || hot === "spread" ? ink.teal : "#1a7c82";
+    ctx.globalAlpha = !hot || hot === "mean" || hot === "spread" ? 1 : 0.35;
     ctx.fillRect(x + 2, base - bh, Math.max(2, geo.barW - 4), bh);
     grabHandle(ctx, x + geo.barW / 2, base - bh, { r: 4, color: "#1a7c82" });
   }
   ctx.globalAlpha = 1;
   ctx.strokeStyle = ink.teal;
-  ctx.lineWidth = hot === "mean" ? 2.4 : 1.3;
+  ctx.lineWidth = hot === "mean" || hot === "spread" ? 2.4 : 1.3;
   const mx = xOf(model.mean, geo);
   ctx.beginPath();
   ctx.moveTo(mx, geo.popTop);
   ctx.lineTo(mx, base);
   ctx.stroke();
 
-  haloText(ctx, "This sample", geo.pad, geo.sampTop - 10, { align: "left", size: 12, color: ink.soft });
+  haloText(ctx, "This sample", geo.pad, geo.sampTop - 10, { align: "left", size: 13, color: ink.soft });
   const mid = geo.sampTop + geo.sampH * 0.55;
   ctx.strokeStyle = "#ddd4c4";
   ctx.lineWidth = 1;
@@ -139,7 +143,7 @@ function draw(ctx, { w, h }) {
     haloText(ctx, "Draw a sample to see its dots collapse", w / 2, mid, { size: 13, color: ink.soft });
   }
 
-  haloText(ctx, "Averages so far", geo.pad, geo.histTop - 8, { align: "left", size: 12, color: ink.soft });
+  haloText(ctx, "Averages so far", geo.pad, geo.histTop - 8, { align: "left", size: 13, color: ink.soft });
   const min = -0.5;
   const max = geo.n - 0.5;
   const bins = 32;
@@ -216,14 +220,17 @@ function render() {
   const observed = sdOf(state.means);
   document.getElementById("obs-read").textContent = observed === null ? "need more" : fmt(observed, 3);
   const line = document.getElementById("se-line");
-  line.textContent = `At n = ${state.n}, theoretical width is ${fmt(se, 3)}. At n = ${state.n * 4}, it is ${fmt(se4, 3)} — half as wide.`;
-  const stage = document.documentElement.dataset.stage || "hook";
+  line.textContent = state.compare
+    ? `Width now is ${fmt(se, 3)}. At four times as many draws it would be ${fmt(se4, 3)}.`
+    : `The pile’s width is ${fmt(se, 3)}.`;
+  const stage = currentStage();
   document.getElementById("prompt").textContent = prompts[stage] || prompts.hook;
   const callout = document.getElementById("callout");
   if (!state.means.length) callout.textContent = state.n === 1 ? "No draws yet. One draw will copy the shape." : `No averages yet. Each one will use ${state.n} draws.`;
-  else if (state.n === 1) callout.textContent = `${state.means.length} single draws. The pile should still look like the population.`;
+  else if (state.n === 1) callout.textContent = `${state.means.length} single draws. The pile still looks like the crowd.`;
   else callout.textContent = `${state.means.length} averages of ${state.n}. The pile centers near ${fmt(model.mean, 2)}.`;
-  canvas.setAttribute("aria-label", `${callout.textContent} Population mean ${fmt(model.mean, 2)}. Width of the average ${fmt(se, 3)}.`);
+  markSuccess(stage === "hook" && state.means.length >= 16);
+  canvas.setAttribute("aria-label", `${callout.textContent} Center ${fmt(model.mean, 2)}. Width of the pile ${fmt(se, 3)}.`);
   view?.redraw();
 }
 
@@ -363,27 +370,38 @@ start(() => {
     painting = false;
   });
 
-  window.addEventListener("ninti:stage", render);
-  window.addEventListener("ninti:apply", (event) => {
-    const id = event.detail.id;
-    if (id === "narrow") {
-      setPopulation("bimodal");
-      nSlider.set(32);
-      addMany(160);
-    } else if (id === "skew") {
-      setPopulation("skew");
-      nSlider.set(30);
-      addMany(180);
-    } else if (id === "quadruple") {
-      nSlider.set(10);
-      announce("Width at this n is printed next to the width at four times the sample.");
-    }
+  function showQuestion(pop, n, many) {
+    state.compare = false;
+    if (pop) setPopulation(pop);
+    nSlider.set(n);
+    if (many) addMany(many);
+    else render();
+  }
+
+  onScenario("narrow", {
+    setup: () => showQuestion("bimodal", 4, 48),
+    reveal: () => showQuestion("bimodal", 32, 140),
+  });
+  onScenario("skew", {
+    setup: () => showQuestion("skew", 30, 80),
+    reveal: () => showQuestion("skew", 30, 160),
+  });
+  onScenario("quadruple", {
+    setup: () => showQuestion(null, 10, 40),
+    reveal: () => {
+      showQuestion(null, 40, 80);
+      state.compare = true;
+      render();
+    },
   });
 
+  window.addEventListener("ninti:stage", render);
+
   document.getElementById("factory").addEventListener("click", () => {
+    state.compare = true;
     setPopulation("skew");
     nSlider.set(10);
-    announce("Skewed factory errors. Compare the printed width at n = 10 with n = 40, then draw a pile at each.");
+    announce("Lopsided factory errors. Compare the width at 10 draws with the width at 40.");
   });
 
   render();

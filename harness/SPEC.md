@@ -64,27 +64,29 @@ The page is for someone who will touch it and then leave. The first screen has t
 
 ### Home
 
-The landing page is a row of concept cards, each with an inline SVG thumbnail, before any essay about the harness. A short title may sit above the cards. “How a page thinks” comes after the cards, in a compact disclosure (`details[data-philosophy]`). On a 1280×720 and a 1024×600 viewport, every card is fully above the fold.
+The landing page is a row of concept cards, each with an inline SVG thumbnail. A short title may sit above the cards. Each card leads with a plain-language question, then the concept name, then an everyday topic tag and a time cue (`~3 min · 6 steps`). Academic subject labels do not lead the card. “How a page thinks” and the harness guide sit in the footer (`details[data-philosophy]`), so they do not stand between a novice and the pictures. On a 1280×720 and a 1024×600 viewport, every card is fully above the fold.
 
 ### Concept page
 
-The top bar, kicker, title, and lede together stay short enough that the canvas and its primary control fit in the first viewport together, including 1024×600 and 1280×720. The primary control (`[data-primary]`) is the next sibling after the canvas frame or the canvas stack. Manipulating it changes the picture that is still on screen.
+The top bar, kicker, title, and lede together stay short enough that the canvas and its primary control fit in the first viewport together, including 1024×600 and 1280×720. Directly under the canvas, `[data-plain]` is one everyday sentence for the current state. A `[data-success]` cue inside that line appears when the learner hits the hook’s discovery goal. The primary control (`[data-primary]`) is the next sibling after that line. Manipulating it changes the picture that is still on screen.
+
+Stage 1 shows that primary control and at most two plain-English readouts. Extra presets, secondary sliders, and formal readouts use `data-from-stage` (visible from that stage on) or `data-stages` (visible only on the named stages). Rarely used controls, such as the raw entries of a 2×2 stretch, sit in a collapsed `details[data-more]` disclosure. Stage 1–2 readouts, tabs, and primary labels use everyday words: no Greek letters and no formal terms such as secant, posterior, epicycles, eigenvector, determinant, or matrix before stage 3. Stage tabs name a clear action. “Names” and “Rule” are not labels.
 
 The instrument is sticky and must not grow an internal scrollbar. Later stages add an equation and extra controls by shrinking the canvas inside `max-height: calc(100dvh - 16px)`, not by setting `overflow: auto` on the card. Nothing in the card, including the equation, is clipped.
 
-The six stage tabs share one row (`grid-template-columns: repeat(6, …)`). A meter (`[data-stage-meter]`) shows how far the learner is. Each stage panel is at most two short sentences, not counting the prediction forms.
+The six stage tabs share one row (`grid-template-columns: repeat(6, …)`). A meter (`[data-stage-meter]`) shows how far the learner is. Each stage opens with a bold takeaway of at most 12 words (`p.takeaway`), then at most two short sentences, not counting the prediction forms. The transfer takeaway is a “Try it yourself” goal, and the stage ends with a one-sentence recap card (`[data-recap]`).
 
 ### One question, then the next
 
-Predict challenges sit in `[data-predict-stepper]`. Only one `[data-predict]` form is visible. Previous and next question buttons move through the rest. Locking a guess, and showing the case, both call the reveal hook: the canvas frame gains `is-revealing`, and `paintReveal` washes the picture for a moment so the widget answers instead of sitting still.
+Predict challenges sit in `[data-predict-stepper]`. Only one `[data-predict]` form is visible. Previous and next question buttons move through the rest. When a question becomes active, its `setup` scenario puts the canvas into the picture the question asks about, before the learner guesses. Locking a guess, and the **Show me** button, both call that question’s `reveal` scenario. The explanation is one sentence that starts with “Because”. Stems stay in words the page has already made visible. The canvas frame gains `is-revealing`, and `paintReveal` washes the picture for a moment so the widget answers instead of sitting still.
 
 ### Opening state and affordances
 
-The widget opens on a populated picture. An empty placeholder, a blank histogram, or a control that does nothing visible is unfinished. Draggable canvases use `canvas-frame.is-drag` (grab cursor) and draw `grabHandle` on the point that moves. `[data-hint]` is a first-load chip on the primary control, with a pulse until the first gesture. Equation terms are visibly pressable (tint, underline, pointer). `[data-hover-hint]` says “Hover a term” until the first hover or focus.
+The widget opens on a populated picture. An empty placeholder, a blank histogram, or a control that does nothing visible is unfinished. Draggable canvases use `canvas-frame.is-drag` (grab cursor) and draw `grabHandle` on the point that moves. The grip is at least 22px across so the hit target is comfortable. `[data-hint]` is a first-load chip in normal flow inside the primary control, never floated over the slider or the card edge, with a pulse until the first gesture. Equation terms are visibly pressable (tint, underline, pointer). `[data-hover-hint]` says “Tap or hover a word” until the first hover, focus, or tap. Readout labels, stage tabs, hint chips, and gloss chips are at least 13px. Bar labels, including the flag bar, stay on the pixel grid and do not cover one another.
 
 ### One equation
 
-`[data-eq-slot]` is the only place an `.eq` may appear. It holds a bridge equation (`data-eq="bridge"`) and a formal equation (`data-eq="formal"`). The runtime shows the latest one the learner has reached, directly under the primary control, beside the canvas. The narration does not carry a second copy.
+`[data-eq-slot]` is the only place an `.eq` may appear. It holds a bridge equation (`data-eq="bridge"`) and a formal equation (`data-eq="formal"`). The runtime shows the latest one the learner has reached, directly under the primary control, beside the canvas. The narration does not carry a second copy. Each linked symbol carries `data-gloss` in everyday words. The runtime shows that gloss as a chip under the equation, visible without hovering, and both hover and tap light the matching part of the picture. A core equation stays within the symbols the learner has manipulated (at most six). Optional machinery, such as a trace-determinant quadratic or a square-wave `4/πn` rule, goes in a collapsed `details[data-deeper]` labeled “Go deeper”.
 
 ### Crisp labels
 
@@ -113,11 +115,13 @@ body[data-ninti="concept"][data-concept="id"]
         button[data-stage-next]
       div#instrument.instrument
         canvas frame or .stack
-        [data-primary]             (slider, Play, or Draw — immediately under the canvas)
+        [data-plain]               (one everyday sentence, with [data-success])
+        [data-primary]             (the single stage-1 control, immediately under that line)
         [data-eq-slot]
           .eq[data-eq="bridge"][data-reveal="bridge"]
           .eq[data-eq="formal"][data-reveal="formal"]
-        secondary controls, some [data-reveal="stage"]
+        secondary controls, gated with data-from-stage or data-stages
+        details[data-more] / details[data-deeper] when a control or formula is optional
   [data-live]
   script type="module" src="./main.js"
 ```
@@ -144,6 +148,8 @@ Stages that are not the hook start with the `hidden` attribute so a reader witho
 | `prefersReducedMotion()` | The operating-system motion preference |
 | `fmt` / `fmtPct` | Learner-facing numbers |
 | `ink` | Canvas colors aligned with the CSS tokens |
+| `onScenario(id, { setup, reveal })` | Run `setup` when that prediction becomes active, and `reveal` when the guess locks or Show me is pressed |
+| `markSuccess(on, label)` | Show or hide the hook’s “You got it” cue |
 | `revealState()` | The active guess or apply pulse, if any |
 | `paintReveal(ctx, w, h)` | Draw the reveal wash. Every concept `draw` calls it |
 

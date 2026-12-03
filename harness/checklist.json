@@ -6,6 +6,11 @@
   "minPrinciplesOnHome": 6,
   "maxSentencesPerStage": 2,
   "maxStageChars": 320,
+  "maxTakeawayWords": 12,
+  "maxHookReadouts": 2,
+  "maxHookRanges": 1,
+  "maxGlossWords": 8,
+  "maxCoreTerms": 6,
   "layoutViewports": [
     { "name": "laptop", "width": 1280, "height": 720 },
     { "name": "short", "width": 1024, "height": 600 }

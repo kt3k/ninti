@@ -1,10 +1,13 @@
 import { clear, haloText } from "../../assets/js/draw.js";
 import {
   bindRange,
+  currentStage,
   fmt,
   hotTerm,
   ink,
+  markSuccess,
   onHotTerm,
+  onScenario,
   paintReveal,
   setupCanvas,
   start,
@@ -17,9 +20,9 @@ let view;
 const prompts = {
   hook: "Drag the slider. The dot moves.",
   intuition: "Watch which side of the center tick the dot uses.",
-  bridge: "Hover x or the word place.",
-  formal: "The statement is the picture: the dot marks x.",
-  predict: "Guess, then show the case.",
+  bridge: "Tap the number or the place.",
+  formal: "The statement is the picture: the dot marks the number.",
+  predict: "Guess, then press Show me.",
   transfer: "Send the dot to the left on purpose.",
 };
 
@@ -43,7 +46,7 @@ function draw(ctx, { w, h }) {
     ctx.stroke();
   }
   const px = left + ((state.x + 2) / 4) * (right - left);
-  ctx.fillStyle = hot === "place" ? ink.teal : ink.ink;
+  ctx.fillStyle = hot === "place" || hot === "origin" ? ink.teal : ink.ink;
   ctx.beginPath();
   ctx.arc(px, mid, hot === "value" ? 9 : 7, 0, Math.PI * 2);
   ctx.fill();
@@ -52,10 +55,16 @@ function draw(ctx, { w, h }) {
 }
 
 function render() {
-  const stage = document.documentElement.dataset.stage || "hook";
+  const stage = currentStage();
+  const side = state.x < 0 ? "left" : state.x > 0 ? "right" : "on";
   document.getElementById("prompt").textContent = prompts[stage] || prompts.hook;
-  document.getElementById("callout").textContent = `The dot is at ${fmt(state.x, 1)}.`;
-  canvas.setAttribute("aria-label", `Number line. The dot is at ${fmt(state.x, 1)}.`);
+  const sentence = state.x === 0
+    ? "The dot is on the center tick."
+    : `The dot is at ${fmt(state.x, 1)}, on the ${side} of center.`;
+  document.getElementById("callout").textContent = sentence;
+  document.getElementById("place-read").textContent = fmt(state.x, 1);
+  markSuccess(stage === "hook" && state.x < 0);
+  canvas.setAttribute("aria-label", `Number line. ${sentence}`);
   view?.redraw();
 }
 
@@ -69,10 +78,14 @@ start(() => {
       render();
     },
   });
-  window.addEventListener("ninti:stage", render);
-  window.addEventListener("ninti:apply", (event) => {
-    if (event.detail.id === "sign") slider.set(1.5);
-    if (event.detail.id === "zero") slider.set(0);
+  onScenario("sign", {
+    setup: () => slider.set(0.4),
+    reveal: () => slider.set(1.5),
   });
+  onScenario("zero", {
+    setup: () => slider.set(1.2),
+    reveal: () => slider.set(0),
+  });
+  window.addEventListener("ninti:stage", render);
   render();
 });

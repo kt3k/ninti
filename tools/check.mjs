@@ -173,7 +173,7 @@ function checkConcept(entry) {
     if (!form.querySelector('button[type="submit"]')) fail(file, `predict ${index + 1} needs a submit button`);
   });
 
-  if (!dom.querySelector("[data-reveal]")) fail(file, "missing progressive disclosure");
+  if (!dom.querySelector("[data-reveal], [data-from-stage], [data-stages]")) fail(file, "missing progressive disclosure");
   if (!dom.querySelector("canvas[aria-label]")) fail(file, "canvas needs an aria-label");
   const ranges = dom.querySelectorAll('input[type="range"]');
   if (!ranges.length) fail(file, "missing a slider");
@@ -216,11 +216,16 @@ function checkConcept(entry) {
   if (instrument && primary) {
     const kids = [...instrument.childNodes].filter((node) => node.tagName);
     const frameAt = kids.findIndex((node) => node.querySelector?.("canvas") && node !== primary);
+    const plainAt = kids.findIndex((node) => marked(node, "data-plain"));
     const primaryAt = kids.findIndex((node) => node === primary || node.querySelector?.("[data-primary]"));
-    if (frameAt < 0 || primaryAt !== frameAt + 1) {
-      fail(file, "primary control must be the sibling immediately under the canvas");
+    if (frameAt < 0 || plainAt !== frameAt + 1) {
+      fail(file, "plain-language line must sit directly under the canvas");
+    }
+    if (primaryAt !== plainAt + 1) {
+      fail(file, "primary control must follow the plain-language line");
     }
   }
+  checkNovice(file, dom);
 
   if (!dom.querySelector("[data-predict-stepper]")) fail(file, "predict challenges must sit in a stepper");
   if (!dom.querySelector("[data-predict-next]")) fail(file, "missing next-question control");
@@ -238,13 +243,28 @@ function checkConcept(entry) {
   }
 }
 
+function marked(node, name) {
+  return Boolean(node && typeof node.hasAttribute === "function" && node.hasAttribute(name));
+}
+
+function hasAncestor(el, pred) {
+  let node = el;
+  while (node) {
+    if (pred(node)) return true;
+    node = node.parentNode;
+  }
+  return false;
+}
+
 function stageProse(panel) {
   if (!panel) return "";
   const chunks = [];
   for (const para of panel.querySelectorAll("p")) {
-    if (para.closest("[data-predict-stepper], [data-predict]")) continue;
+    if (hasAncestor(para, (node) => marked(node, "data-predict-stepper") || marked(node, "data-predict") || marked(node, "data-recap") || marked(node, "data-deeper") || marked(node, "data-more"))) {
+      continue;
+    }
     const kind = para.getAttribute("class") || "";
-    if (/\b(kicker|feedback|explain|predict-progress|hint-chip|hover-hint)\b/.test(kind)) continue;
+    if (/\b(kicker|feedback|explain|predict-progress|hint-chip|hover-hint|takeaway)\b/.test(kind)) continue;
     chunks.push(para.text.replace(/\s+/g, " ").trim());
   }
   return chunks.filter(Boolean).join(" ");
@@ -254,6 +274,133 @@ function sentenceCount(text) {
   const clean = text.replace(/\s+/g, " ").trim();
   if (!clean) return 0;
   return clean.split(/(?<=[.!?])\s+/).map((part) => part.trim()).filter(Boolean).length;
+}
+
+function wordCount(text) {
+  return text.replace(/\s+/g, " ").trim().split(" ").filter(Boolean).length;
+}
+
+const EARLY_JARGON =
+  /\b(secants?|posteriors?|epicycles?|eigenvectors?|eigenvalues?|determinants?|matri(?:x|ces)|coefficients?|harmonics?)\b|[ΣσλΛπΠµμ∆Δ√∫∑]/u;
+const VAGUE_TAB = /^(name|names|rule|state)$/i;
+const DENSE_FORMULA = /trace|\(det\)|4\s*\/\s*π|π\s*n|πn/i;
+
+function hiddenOnStage(el, stageName) {
+  const stageIndex = checklist.stages.indexOf(stageName);
+  let node = el;
+  while (node && typeof node.hasAttribute === "function") {
+    const stages = node.getAttribute("data-stages");
+    if (stages && !stages.trim().split(/\s+/).includes(stageName)) return true;
+    const from = node.getAttribute("data-from-stage") || node.getAttribute("data-reveal");
+    if (from) {
+      const fromIndex = checklist.stages.indexOf(from);
+      if (fromIndex > stageIndex) return true;
+    }
+    node = node.parentNode;
+  }
+  return false;
+}
+
+function visibleEarly(el) {
+  return !hiddenOnStage(el, "hook") || !hiddenOnStage(el, "intuition");
+}
+
+function checkNovice(file, dom) {
+  dom.querySelectorAll("[data-stage-tab]").forEach((tab) => {
+    const label = tab.text.trim();
+    if (VAGUE_TAB.test(label)) fail(file, `stage tab "${label}" is vague; use a plain action`);
+    if (EARLY_JARGON.test(label)) fail(file, `stage tab uses jargon before it is taught: ${label}`);
+  });
+
+  for (const stage of ["hook", "intuition"]) {
+    const panel = dom.querySelector(`[data-stage="${stage}"]`);
+    if (panel && EARLY_JARGON.test(panel.text)) {
+      fail(file, `${stage} uses formal jargon before stage 3`);
+    }
+  }
+
+  const instrument = dom.querySelector("#instrument");
+  if (instrument) {
+    const earlyBits = instrument.querySelectorAll(
+      ".instrument-title, .prompt, [data-plain], [data-hint], [data-hover-hint], .readout-item, .slider-row, .legend li, .seg button, .harm-picker, output, summary",
+    );
+    earlyBits.forEach((el) => {
+      if (!visibleEarly(el)) return;
+      if (EARLY_JARGON.test(el.text)) fail(file, `stage 1–2 control or readout uses jargon: ${el.text.trim().slice(0, 80)}`);
+    });
+    const hookReadouts = [...instrument.querySelectorAll(".readout-item")].filter((el) => !hiddenOnStage(el, "hook"));
+    if (hookReadouts.length > checklist.maxHookReadouts) {
+      fail(file, `stage 1 shows ${hookReadouts.length} readouts; keep ${checklist.maxHookReadouts}`);
+    }
+    const hookRanges = [...instrument.querySelectorAll('input[type="range"]')].filter((el) => !hiddenOnStage(el, "hook"));
+    if (hookRanges.length > checklist.maxHookRanges) {
+      fail(file, `stage 1 shows ${hookRanges.length} sliders; keep a single primary control`);
+    }
+    const extras = [...instrument.querySelectorAll('input[type="range"], .seg, .harm-picker, .control-grid, button')].filter(
+      (el) =>
+        !hasAncestor(el, (node) => marked(node, "data-primary") || marked(node, "data-eq-slot") || marked(node, "data-more") || marked(node, "data-deeper")) &&
+        !hiddenOnStage(el, "hook"),
+    );
+    if (extras.length) fail(file, "secondary controls must stay hidden until the stage that introduces them");
+  }
+
+  for (const id of ["a", "b", "c", "d"]) {
+    const input = dom.querySelector(`input#${id}[type="range"]`);
+    if (input && !hasAncestor(input, (node) => marked(node, "data-more"))) {
+      fail(file, "raw matrix sliders must sit inside a More disclosure");
+    }
+  }
+
+  for (const stage of checklist.stages) {
+    const panel = dom.querySelector(`[data-stage="${stage}"]`);
+    const first = [...(panel?.childNodes || [])].find((node) => node.tagName);
+    const firstClass = first?.getAttribute?.("class") || "";
+    if (!/\btakeaway\b/.test(firstClass)) {
+      fail(file, `${stage} needs a one-line takeaway as its first element`);
+    } else if (wordCount(first.text) > checklist.maxTakeawayWords) {
+      fail(file, `${stage} takeaway is ${wordCount(first.text)} words; keep it to ${checklist.maxTakeawayWords}`);
+    }
+  }
+
+  const transfer = dom.querySelector('[data-stage="transfer"]');
+  const transferTake = transfer?.querySelector(".takeaway")?.text || "";
+  if (!/try it yourself/i.test(transferTake)) {
+    fail(file, 'transfer takeaway must invite a "Try it yourself" goal');
+  }
+  const recap = transfer?.querySelector("[data-recap]");
+  if (!recap) fail(file, "transfer needs a one-sentence recap card");
+  else if (sentenceCount(recap.text) !== 1) fail(file, "recap card must be one sentence");
+
+  if (!dom.querySelector("[data-plain] [data-success]")) {
+    fail(file, "plain-language line needs a success cue");
+  }
+
+  dom.querySelectorAll("[data-eq-slot] .eq").forEach((eq) => {
+    if (hasAncestor(eq, (node) => marked(node, "data-deeper"))) return;
+    if (DENSE_FORMULA.test(eq.text)) fail(file, "optional formulas belong in a collapsed Go deeper disclosure");
+    const terms = eq.querySelectorAll("button.term");
+    if (terms.length > checklist.maxCoreTerms) {
+      fail(file, `core equation has ${terms.length} symbols; keep it to ${checklist.maxCoreTerms}`);
+    }
+    terms.forEach((btn) => {
+      const gloss = (btn.getAttribute("data-gloss") || "").trim();
+      if (!gloss) fail(file, `term ${btn.getAttribute("data-term") || "?"} needs a plain-word gloss`);
+      else if (EARLY_JARGON.test(gloss)) fail(file, `gloss must be everyday words: ${gloss}`);
+      else if (wordCount(gloss) > checklist.maxGlossWords) {
+        fail(file, `gloss is too long (${wordCount(gloss)} words): ${gloss}`);
+      }
+    });
+  });
+
+  dom.querySelectorAll("[data-predict]").forEach((form, index) => {
+    const stem = form.querySelector(".predict-q")?.text || "";
+    if (EARLY_JARGON.test(stem)) fail(file, `predict ${index + 1} stem uses unexplained jargon`);
+    const explain = (form.querySelector("[data-explain]")?.text || "").trim();
+    if (!explain.startsWith("Because")) fail(file, `predict ${index + 1} explanation must start with Because`);
+    if (sentenceCount(explain) !== 1) fail(file, `predict ${index + 1} Because line must be one sentence`);
+    const show = form.querySelector("[data-apply]");
+    if ((show?.text || "").trim() !== "Show me") fail(file, `predict ${index + 1} reveal button must say Show me`);
+  });
 }
 
 const home = loadHtml("index.html");
@@ -275,6 +422,29 @@ for (const concept of checklist.concepts) {
   const card = cards.find((anchor) => (anchor.getAttribute("href") || "").includes(concept.href));
   if (!card) fail(home.file, `home page has no card for ${concept.href}`);
   else if (!card.querySelector("svg")) fail(home.file, `card for ${concept.href} needs an SVG thumbnail`);
+  else {
+    const raw = card.toString();
+    const nameAt = raw.indexOf("card-name");
+    const hookAt = raw.indexOf("<h2");
+    if (!card.querySelector("h2") || !card.querySelector(".card-name") || hookAt < 0 || nameAt < 0 || hookAt > nameAt) {
+      fail(home.file, `card for ${concept.href} must lead with the question, then the concept name`);
+    }
+    const meta = card.querySelector(".card-meta")?.text || "";
+    if (!meta.includes("~3 min") || !meta.includes("6 steps")) {
+      fail(home.file, `card for ${concept.href} needs a ~3 min · 6 steps cue`);
+    }
+    if (/\b(linear algebra|analysis|calculus|statistics|epicycles?)\b/i.test(card.text)) {
+      fail(home.file, `card for ${concept.href} leads with an academic label`);
+    }
+  }
+}
+const footer = home.dom.querySelector("footer");
+const philosophy = home.dom.querySelector("[data-philosophy]");
+if (!philosophy || !hasAncestor(philosophy, (node) => String(node.tagName || "").toLowerCase() === "footer")) {
+  fail(home.file, "How a page thinks belongs in the footer");
+}
+if (!footer || ![...footer.querySelectorAll("a")].some((anchor) => (anchor.getAttribute("href") || "").includes("guide"))) {
+  fail(home.file, "harness guide link belongs in the footer");
 }
 for (const concept of checklist.concepts) {
   const link = home.dom.querySelectorAll("a").some((anchor) => (anchor.getAttribute("href") || "").includes(concept.href));
@@ -304,13 +474,28 @@ for (const block of instrumentBlocks) {
 if (!css.includes(".is-revealing") || !css.includes(".hint-chip") || !css.includes("button.term")) {
   fail(path.join(root, "assets/css/ninti.css"), "missing reveal, hint, or term affordance styles");
 }
+if (!/\.stage-tab\s*\{[^}]*font-size:\s*13px/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "stage tabs must be at least 13px");
+}
+if (!/\.readout-item span\s*\{[^}]*font-size:\s*13px/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "readout labels must be at least 13px");
+}
+if (!/\.hint-chip,[\s\S]{0,500}?font-size:\s*13px/.test(css) || /\.hint-chip,[\s\S]{0,500}?position:\s*absolute/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "hint chips must be in-flow and at least 13px");
+}
+if (!css.includes(".gloss-chip") || !css.includes(".plain-line") || !css.includes(".success-badge")) {
+  fail(path.join(root, "assets/css/ninti.css"), "missing gloss, plain-line, or success styles");
+}
 const runtime = fs.readFileSync(path.join(root, "assets/js/ninti.js"), "utf8");
-for (const token of ["revealState", "paintReveal", "data-predict-next", "data-stage-meter", "data-eq-slot"]) {
+for (const token of ["revealState", "paintReveal", "data-predict-next", "data-stage-meter", "data-eq-slot", "onScenario", "markSuccess", "data-from-stage", "eq-glosses"]) {
   if (!runtime.includes(token)) fail(path.join(root, "assets/js/ninti.js"), `runtime missing ${token}`);
 }
 const labels = fs.readFileSync(path.join(root, "assets/js/draw.js"), "utf8");
-if (!labels.includes("Math.round") || !labels.includes("function grabHandle") && !labels.includes("export function grabHandle")) {
+if (!labels.includes("Math.round") || !labels.includes("export function grabHandle")) {
   fail(path.join(root, "assets/js/draw.js"), "labels must snap to the device pixel grid and expose grabHandle");
+}
+if (!labels.includes("export function labeledSplitBar") || !labels.includes("Math.max(11")) {
+  fail(path.join(root, "assets/js/draw.js"), "bar labels must stay apart and drag handles need a comfortable hit target");
 }
 
 if (errors.length) {

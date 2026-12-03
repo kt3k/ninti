@@ -1,6 +1,6 @@
 # Ninti rubric
 
-Score each row 0, 1, or 2. A concept page is ready when every row that the checker can see is a 2, no row is a 0, and the total is at least 44 of 50. The home page is scored on rows 14, 15, 17, and 18.
+Score each row 0, 1, or 2. A concept page is ready when every row that the checker can see is a 2, no row is a 0, and the total is at least 56 of 62. The home page is scored on rows 14, 15, 17, 18, and 31.
 
 The automated check covers the rows marked “check”. The others are a human or reviewing-agent judgment. A passing checker does not excuse a 0 on a judgment row.
 
@@ -30,7 +30,13 @@ The automated check covers the rows marked “check”. The others are a human o
 | 22 | Concise stages | A stage is a long essay | One stage runs past two sentences | Every stage is at most two short sentences | check |
 | 23 | One prediction | All questions stack into a quiz wall | A stepper exists but several questions stay visible | One question is visible, then the next | check |
 | 24 | One equation | The formula is repeated in the text and under the picture | One formula is easy to miss or clipped by the card | A single slot beside the canvas shows the current equation, unclipped | check |
-| 25 | Live opening and affordances | The widget opens empty or blank | Something is drawn, but nothing invites a gesture | The opening state is populated, with a hint chip, grab handles on drags, and hoverable terms | check |
+| 25 | Live opening and affordances | The widget opens empty or blank | Something is drawn, but nothing invites a gesture | The opening state is populated, with an in-flow hint chip, grab handles on drags, and tappable terms | check |
+| 26 | Everyday words first | Stage 1 shows Greek letters or formal names | Most labels are plain, but a tab or readout is not | Stage 1–2 tabs, readouts, and primary labels use everyday words | check |
+| 27 | Stage-gated controls | The full cockpit is visible on arrival | Some extras are hidden, but stage 1 still shows several sliders or readouts | Stage 1 has one primary control and at most two readouts; the rest appear with `data-from-stage` or `data-stages` | check |
+| 28 | Visible gloss | Equation terms are only explained on hover | A gloss exists but is easy to miss | Every core symbol has an always-visible plain-word gloss, and tap or hover lights the picture | check |
+| 29 | One-line takeaway | A stage is a paragraph with no headline | A takeaway exists but runs long | Every stage opens with a bold takeaway of at most 12 words, then at most two sentences | check |
+| 30 | Prediction matches the picture | The question asks about a picture the canvas is not showing | The canvas updates only after the guess | The active question sets the canvas first, then Show me reveals it, with a one-line Because | check |
+| 31 | Novice landing card | The card leads with a field label or a math name | The question is present but easy to miss | The question leads, the concept name follows, with an everyday tag and a `~3 min · 6 steps` cue | check |
 
 ## How to score a judgment row
 
@@ -44,6 +50,6 @@ On transfer, change the nouns or the preset and answer the new question with the
 
 - No zeros.
 - Every “check” row is a 2. `npm run verify` is the evidence for those rows.
-- Total at least 44.
+- Total at least 56.
 
 A page at 28 with a 1 on formal honesty is not ready to teach. Raise that row before adding decoration.

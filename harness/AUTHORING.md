@@ -19,26 +19,26 @@ cp -R templates/concept concepts/<id>
 In `concepts/<id>/index.html`:
 
 - Set `data-concept`, the title, the kicker, the `h1`, and the lede.
-- Rename the six stage buttons so the labels are the learner’s verbs, not the internal ids. Keep the `data-stage-tab` values.
-- Replace the hook and intuition copy. Do not add `class="eq"` or `data-term` to those two panels. Every stage, including bridge and formal, is at most two short sentences. Do not put an `.eq` in the narration at all.
-- Write the bridge and formal equations once, inside `[data-eq-slot]` on the instrument. Each term is a `button.term` with `data-term`, a color class (`t-teal`, `t-blue`, `t-accent`, `t-gold`, `t-violet`, `t-green`), and an `aria-label` in words. Mark them `data-eq="bridge"` and `data-eq="formal"`.
-- Write at least two predict forms inside `[data-predict-stepper]`. Only the first is visible. The rest start with `hidden`. `data-answer` equals one radio `value`. Fill `data-correct`, `data-incorrect`, and `[data-explain]`.
-- Put the primary control in `[data-primary]`, immediately after the canvas. Add a `[data-hint]` chip there. Put spoilers (later sliders) on the instrument with `data-reveal`.
+- Rename the six stage buttons so the labels are clear actions a novice would recognize. Do not use “Names”, “Rule”, or “State”. Keep the `data-stage-tab` values.
+- Start every stage with `p.takeaway` of at most 12 words, then at most two short sentences. The transfer takeaway begins “Try it yourself”, and the stage ends with `[data-recap]` holding one sentence. Do not add `class="eq"` or `data-term` to the hook or intuition panels. Do not put an `.eq` in the narration at all. Hook and intuition copy, and every stage 1–2 label, stay in everyday words.
+- Write the bridge and formal equations once, inside `[data-eq-slot]` on the instrument. Each term is a `button.term` with `data-term`, `data-gloss` in at most eight everyday words, a color class (`t-teal`, `t-blue`, `t-accent`, `t-gold`, `t-violet`, `t-green`), and an `aria-label` in words. Mark them `data-eq="bridge"` and `data-eq="formal"`. Keep each core equation to the symbols the learner has manipulated. Put an optional extra formula in `details[data-deeper]` with the summary “Go deeper”.
+- Write at least two predict forms inside `[data-predict-stepper]`. Only the first is visible. The rest start with `hidden`. `data-answer` equals one radio `value`. Fill `data-correct`, `data-incorrect`, and `[data-explain]`. The explanation is one sentence starting with “Because”. The reveal button says “Show me”. Question stems do not use a term the page has not already shown in plain words.
+- Put `[data-plain]` directly under the canvas, with a `[data-success]` cue inside it. Put the primary control in `[data-primary]` immediately after that line. Add a `[data-hint]` chip there, in normal flow. Gate later controls with `data-from-stage` or `data-stages`, and tuck rare sliders in `details[data-more]`.
 
 In `main.js`:
 
 - Keep state in one object.
 - Draw from that state. Read `hotTerm()` inside the draw. Call `paintReveal(ctx, w, h)` at the end of every draw so a locked guess moves the picture.
 - Open on a populated state. If the canvas is draggable, add `is-drag` on the frame and draw `grabHandle` on the grip.
-- Call `onHotTerm` so a hover redraws.
+- Call `onHotTerm` so a hover or a tap redraws.
 - Use `stageReached` when the picture itself should change at a stage boundary, not only the controls.
-- Update the canvas `aria-label` when the meaningful state changes.
-- Handle `ninti:apply` for each `data-predict-id` by setting the instrument to the revealing case.
+- Update the canvas `aria-label` and the `[data-plain]` sentence when the meaningful state changes. Call `markSuccess` when the hook’s discovery goal is met.
+- Register `onScenario(id, { setup, reveal })` for each `data-predict-id`. `setup` runs when the question becomes active and must show the picture the question is about. `reveal` runs when the guess locks and when Show me is pressed.
 
 ## 3. Register the page
 
 - Add the concept to `harness/checklist.json`.
-- Add a card to `[data-concept-grid]` on `index.html`, above `[data-philosophy]`. The `href` is `concepts/<id>/`. Include an inline SVG thumbnail.
+- Add a card to `[data-concept-grid]` on `index.html`. The `href` is `concepts/<id>/`. Include an inline SVG thumbnail. The question is the `h2`, the concept name is `.card-name`, and `.card-meta` carries an everyday tag plus `~3 min · 6 steps`. Leave “How a page thinks” in the footer.
 - Add a link on `harness/guide.html`.
 
 Paths stay relative. Do not start an asset URL with `/`.

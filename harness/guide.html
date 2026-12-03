@@ -32,19 +32,19 @@
       <h2>What a page is</h2>
       <p>One mathematical idea. One instrument that stays on screen. Six stages of narration. The instrument is a canvas the learner can change. The narration tells them what to notice, then gives the change a name, then asks them to predict.</p>
       <ol class="anatomy">
-        <li><span class="num">1</span><div><h2>Hook</h2><p>A concrete picture and one or two controls. No equation and no symbolic term. The learner should be able to say what they see in ordinary words.</p></div></li>
+        <li><span class="num">1</span><div><h2>Hook</h2><p>A concrete picture, one control, and a one-line takeaway in everyday words. No equation and no formal name. A short “you got it” cue marks the discovery.</p></div></li>
         <li><span class="num">2</span><div><h2>Intuition</h2><p>The mechanism, still in words and in the picture. New controls may appear. The formal line stays hidden.</p></div></li>
-        <li><span class="num">3</span><div><h2>Bridge</h2><p>Symbols arrive once, in the equation beside the canvas. Hovering a term highlights that part. The narration does not repeat the formula.</p></div></li>
-        <li><span class="num">4</span><div><h2>Formal</h2><p>The definition or theorem, in a sentence a careful textbook would accept. The same equation slot swaps in the formal line.</p></div></li>
-        <li><span class="num">5</span><div><h2>Predict</h2><p>One question at a time. A guess is committed before the revealing configuration is applied, and the picture pulses when the guess locks in.</p></div></li>
-        <li><span class="num">6</span><div><h2>Transfer</h2><p>The same structure with different nouns, a different preset, or a new question. Understanding that only works on the example it was born in has not transferred.</p></div></li>
+        <li><span class="num">3</span><div><h2>Bridge</h2><p>Symbols arrive once, in the equation beside the canvas. Each symbol shows a plain-word gloss without hovering. Tap or hover highlights that part of the picture.</p></div></li>
+        <li><span class="num">4</span><div><h2>Formal</h2><p>The definition or theorem, in a sentence a careful textbook would accept. The same equation slot swaps in the formal line. Extra formulas stay under “Go deeper”.</p></div></li>
+        <li><span class="num">5</span><div><h2>Predict</h2><p>One question at a time. The canvas is already showing the case the question asks about. A guess locks in, Show me reveals it, and one Because sentence says why.</p></div></li>
+        <li><span class="num">6</span><div><h2>Transfer</h2><p>Try it yourself: the same structure with different nouns or a new preset, then a one-sentence recap. Understanding that only works on the example it was born in has not transferred.</p></div></li>
       </ol>
 
       <h2>Where the rules come from</h2>
       <p>Sweller’s cognitive load theory: spend the learner’s effort on the idea (intrinsic and germane), and refuse effort spent on a confusing layout (extraneous). Mayer’s multimedia principles show up as segmenting, signaling, and keeping a word next to the picture it names. Bruner’s path from action to image to symbol, and concreteness fading after Fyfe, McNeil, Son, and Goldstone, are the six stages. Paivio’s dual coding is the linked term. Chi’s ICAP framework is why a prediction beats another paragraph. Shneiderman’s direct manipulation is why a drag beats a table of inputs. Gigerenzer’s natural frequencies are why Bayes is a crowd. The Web Content Accessibility Guidelines are why none of that is mouse-only, color-only, or motion-only.</p>
 
       <h2>What the checker enforces</h2>
-      <p><code>npm run check</code> reads <a href="checklist.json">checklist.json</a> and refuses a concept page that skips a stage, puts an equation in the narration, stacks every prediction at once, writes more than two sentences in a stage, leaves a canvas unlabeled, or forgets to connect symbols to the picture. <code>npm test</code> checks the mathematics. <code>npm run smoke</code> opens every public page in Chrome. It fails on a console error, a blank canvas, a dead slider, a prediction that does not resolve, a nested scroller in the widget, a stage tab that wraps, or concept cards that sit below the fold.</p>
+      <p><code>npm run check</code> reads <a href="checklist.json">checklist.json</a> and refuses a concept page that skips a stage, puts an equation in the narration, stacks every prediction at once, writes more than two sentences in a stage, leaves a canvas unlabeled, shows jargon on the first two stages, or forgets a plain-word gloss. <code>npm test</code> checks the mathematics. <code>npm run smoke</code> opens every public page in Chrome. It fails on a console error, a blank canvas, a dead slider, a prediction that does not set up its picture, a nested scroller, a stage tab that wraps, overlapping hint chips, type under 13px, or concept cards that sit below the fold.</p>
 
       <h2>Open an explainer</h2>
       <ul>
