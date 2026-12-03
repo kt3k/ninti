@@ -7,20 +7,51 @@
 export const STAGES = ["hook", "intuition", "bridge", "formal", "predict", "transfer"];
 
 export const ink = {
-  paper: "#f3efe4",
-  paper2: "#e7e1d2",
-  ink: "#1d1a16",
+  paper: "#f4f0e6",
+  paper2: "#e7e1d4",
+  canvas: "#f7f3ea",
+  ink: "#1c1915",
   soft: "#5c564e",
-  line: "#d4ccbc",
+  line: "#ddd5c6",
   accent: "#b8431f",
   accentDeep: "#8e3014",
   teal: "#0e6d72",
+  tealWash: "#d5ebe8",
   blue: "#1d4e89",
-  green: "#2c6b45",
-  gold: "#7a560c",
-  violet: "#6b4c7a",
-  white: "#fffaf4",
+  green: "#1e5c40",
+  gold: "#9a5b10",
+  violet: "#3d4f63",
+  white: "#fbf8f2",
+  grid: "rgba(28, 25, 21, 0.12)",
 };
+
+const inkTokens = {
+  paper: "--paper",
+  paper2: "--paper-sunken",
+  canvas: "--paper-canvas",
+  ink: "--ink",
+  soft: "--soft",
+  line: "--line",
+  accent: "--accent",
+  accentDeep: "--accent-deep",
+  teal: "--teal",
+  tealWash: "--teal-wash",
+  blue: "--blue",
+  green: "--green",
+  gold: "--gold",
+  violet: "--violet",
+  white: "--paper-raised",
+  grid: "--grid",
+};
+
+/** Copy the shared CSS tokens onto `ink` so canvas code and the page match. */
+export function syncInk() {
+  const style = getComputedStyle(document.documentElement);
+  for (const [key, name] of Object.entries(inkTokens)) {
+    const value = style.getPropertyValue(name).trim();
+    if (value) ink[key] = value;
+  }
+}
 
 export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -244,12 +275,15 @@ function bindPredictForm(form) {
     runReveal(form);
     armReveal(detail);
     announce(feedback?.textContent || explain?.textContent || "");
+    refreshPredictChrome();
   });
   apply?.addEventListener("click", () => {
+    form.dataset.revealed = "true";
     const detail = { id: form.dataset.predictId || "", phase: "apply" };
     runReveal(form);
     form.dispatchEvent(new CustomEvent("ninti:apply", { bubbles: true, detail }));
     armReveal(detail);
+    refreshPredictChrome();
   });
 }
 
@@ -262,6 +296,116 @@ export function onScenario(id, hooks) {
 
 function visiblePredictForm() {
   return [...document.querySelectorAll("[data-predict]")].find((form) => !form.hidden) || null;
+}
+
+function shown(el) {
+  return Boolean(el) && !el.hidden && !el.closest("[hidden]");
+}
+
+function syncTrail(index) {
+  const narrative = document.querySelector(".narrative");
+  if (!narrative) return;
+  let host = narrative.querySelector("[data-trail]");
+  if (!host) {
+    host = document.createElement("aside");
+    host.className = "trail";
+    host.dataset.trail = "";
+    host.hidden = true;
+    host.innerHTML = '<p class="trail-kicker">So far</p><ol data-trail-list></ol>';
+    const actions = narrative.querySelector(".stage-actions");
+    if (actions) narrative.insertBefore(host, actions);
+    else narrative.appendChild(host);
+  }
+  const list = host.querySelector("[data-trail-list]");
+  if (!list) return;
+  const items = STAGES.slice(0, index)
+    .map((id) => document.querySelector(`[data-stage="${id}"] .takeaway`)?.textContent?.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  host.hidden = items.length === 0;
+  list.replaceChildren(
+    ...items.map((text) => {
+      const item = document.createElement("li");
+      item.textContent = text;
+      return item;
+    }),
+  );
+}
+
+function syncFormChrome(host) {
+  const group = [...host.querySelectorAll("[data-predict]")];
+  if (!group.length) return;
+  let index = group.findIndex((form) => !form.hidden);
+  if (index < 0) index = 0;
+  const form = group[index];
+  const resolved = form.dataset.resolved === "correct" || form.dataset.resolved === "incorrect";
+  const revealed = form.dataset.revealed === "true";
+  const isLast = index === group.length - 1;
+  const submit = form.querySelector('button[type="submit"]');
+  const apply = form.querySelector("[data-apply]");
+  const next = host.querySelector("[data-predict-next]");
+  const prev = host.querySelector("[data-predict-prev]");
+  const progress = host.querySelector("[data-predict-progress]");
+  if (submit) {
+    submit.hidden = resolved;
+    submit.classList.toggle("btn-primary", !resolved);
+    submit.classList.remove("is-quiet");
+  }
+  if (apply) {
+    const showApply = resolved && !revealed;
+    apply.hidden = !showApply;
+    apply.classList.toggle("btn-primary", showApply);
+    apply.classList.remove("is-quiet");
+  }
+  if (next) {
+    const showNext = revealed && !isLast;
+    next.hidden = !showNext;
+    next.classList.toggle("btn-primary", showNext);
+    if (showNext) next.classList.remove("is-quiet");
+    next.textContent = "Next question";
+  }
+  if (prev) prev.hidden = index === 0;
+  if (progress) {
+    const note = document.createElement("span");
+    note.className = "sr-only";
+    note.textContent = `Question ${index + 1} of ${group.length}`;
+    const dots = document.createElement("span");
+    dots.className = "predict-dots";
+    dots.setAttribute("aria-hidden", "true");
+    group.forEach((_, n) => {
+      const dot = document.createElement("span");
+      if (n === index) dot.className = "is-current";
+      else if (n < index) dot.className = "is-done";
+      dots.appendChild(dot);
+    });
+    progress.replaceChildren(note, dots);
+  }
+  const stageNext = document.querySelector("[data-stage-next]");
+  if (stageNext && currentStage() === "predict") {
+    const cont = revealed && isLast;
+    stageNext.classList.toggle("is-continue", cont);
+    stageNext.textContent = cont ? "Continue" : "Next stage";
+  }
+}
+
+function refreshPredictChrome() {
+  document.querySelectorAll("[data-predict-stepper]").forEach((host) => syncFormChrome(host));
+  syncPrimaryAction();
+}
+
+/** One rust button at a time. The predict card wins on that stage; Continue wins after the last reveal. */
+function syncPrimaryAction() {
+  const stageNext = document.querySelector("[data-stage-next]");
+  const onPredict = currentStage() === "predict";
+  document.querySelectorAll("#instrument .btn-primary").forEach((el) => {
+    el.classList.toggle("is-quiet", onPredict);
+  });
+  if (!stageNext) return;
+  const rivals = [...document.querySelectorAll(".btn-primary")].filter((el) => {
+    if (el === stageNext || el.classList.contains("is-quiet")) return false;
+    return shown(el);
+  });
+  const keep = stageNext.classList.contains("is-continue");
+  stageNext.classList.toggle("is-quiet", rivals.length > 0 && !keep);
 }
 
 function runSetup(form) {
@@ -297,7 +441,6 @@ export function initPredict(scope = document) {
     if (!group.length) return;
     let index = group.findIndex((form) => !form.hidden);
     if (index < 0) index = 0;
-    const progress = host.querySelector("[data-predict-progress]");
     const prev = host.querySelector("[data-predict-prev]");
     const next = host.querySelector("[data-predict-next]");
     const show = (nextIndex) => {
@@ -305,10 +448,9 @@ export function initPredict(scope = document) {
       group.forEach((form, n) => {
         form.hidden = n !== index;
       });
-      if (progress) progress.textContent = `Question ${index + 1} of ${group.length}`;
-      if (prev) prev.hidden = index === 0;
-      if (next) next.hidden = index === group.length - 1;
+      syncFormChrome(host);
       runSetup(group[index]);
+      syncPrimaryAction();
     };
     prev?.addEventListener("click", () => show(index - 1));
     next?.addEventListener("click", () => show(index + 1));
@@ -424,6 +566,7 @@ function showStage(id, { user, writeHash = true }) {
   if (prev) prev.hidden = index === 0;
   if (next) {
     next.hidden = false;
+    next.classList.remove("is-continue");
     next.textContent = index === STAGES.length - 1 ? "Back to the start" : "Next stage";
   }
   const count = doc.querySelector("[data-stage-count]");
@@ -432,7 +575,14 @@ function showStage(id, { user, writeHash = true }) {
   if (meter) meter.style.width = `${((index + 1) / STAGES.length) * 100}%`;
   syncEquations();
   syncHoverHints();
-  if (id === "predict") runSetup(visiblePredictForm());
+  syncTrail(index);
+  if (id === "predict") {
+    refreshPredictChrome();
+    runSetup(visiblePredictForm());
+  } else {
+    document.querySelector("[data-stage-next]")?.classList.remove("is-continue");
+    syncPrimaryAction();
+  }
   const hash = `#${id}`;
   if (writeHash && location.hash !== hash) history.replaceState(null, "", hash);
   window.dispatchEvent(
@@ -529,8 +679,17 @@ export function setupCanvas(canvas, draw) {
  */
 export function bindRange(input, { format, onInput } = {}) {
   const out = input.id ? document.querySelector(`output[for="${CSS.escape(input.id)}"]`) : null;
+  const paint = () => {
+    const min = Number(input.min);
+    const max = Number(input.max);
+    const value = Number(input.value);
+    const span = max - min;
+    const pct = span === 0 ? 0 : ((value - min) / span) * 100;
+    input.style.setProperty("--pct", `${Math.min(100, Math.max(0, pct))}%`);
+  };
   const apply = () => {
     const value = Number(input.value);
+    paint();
     if (out && format) out.textContent = format(value);
     onInput?.(value);
   };
@@ -569,6 +728,7 @@ export function frameLoop(fn) {
 
 export function start(setup) {
   const run = () => {
+    syncInk();
     setup();
     initPage();
     document.fonts?.ready?.then(() => {

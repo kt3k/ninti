@@ -1,5 +1,5 @@
 import { apply2, eigen2, signedAngle, signedScale } from "../../assets/js/math.js";
-import { arrow, clear, clipLine, grabHandle, haloText } from "../../assets/js/draw.js";
+import { clear, clipLine, drawArrow, drawLabel, grabHandle, layout as frame } from "../../assets/js/draw.js";
 import {
   announce,
   bindRange,
@@ -56,31 +56,28 @@ function describe() {
 }
 
 function draw(ctx, { w, h }) {
-  clear(ctx, w, h, "#f6f1e6");
+  clear(ctx, w, h);
   const hot = hotTerm();
   const info = describe();
   const { spec } = info;
+  const box = frame(w, h, { margin: Math.max(36, Math.min(52, Math.round(Math.min(w, h) * 0.1))) });
   const samples = [[1, 0], [0, 1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
   let reach = Math.max(1.4, state.length, info.outLen);
   for (const [x, y] of samples) {
     reach = Math.max(reach, Math.hypot(...apply2(state.a, state.b, state.c, state.d, x, y)));
   }
-  const unit = (Math.min(w, h) * 0.4) / reach;
-  const ox = w / 2;
-  const oy = h / 2;
+  const unit = (Math.min(box.innerW, box.innerH) * 0.42) / reach;
+  const ox = box.cx;
+  const oy = box.cy;
   layout.ox = ox;
   layout.oy = oy;
   layout.unit = unit;
   const to = (x, y) => [ox + x * unit, oy - y * unit];
 
   ctx.save();
-  ctx.beginPath();
-  ctx.rect(8, 8, w - 16, h - 16);
-  ctx.clip();
-
-  ctx.strokeStyle = "#e4dccb";
+  ctx.strokeStyle = ink.grid;
   ctx.lineWidth = 1;
-  for (let k = -5; k <= 5; k++) {
+  for (let k = -4; k <= 4; k++) {
     const [x0, y0] = to(k, -6);
     const [x1, y1] = to(k, 6);
     ctx.beginPath();
@@ -94,10 +91,13 @@ function draw(ctx, { w, h }) {
     ctx.lineTo(hx1, hy1);
     ctx.stroke();
   }
+  ctx.restore();
 
-  ctx.strokeStyle = hot === "matrix" ? ink.blue : "rgba(29, 78, 137, 0.45)";
-  ctx.lineWidth = hot === "matrix" ? 1.8 : 1.15;
-  for (let k = -4; k <= 4; k++) {
+  ctx.save();
+  ctx.globalAlpha = hot === "matrix" ? 0.55 : 0.2;
+  ctx.strokeStyle = ink.teal;
+  ctx.lineWidth = hot === "matrix" ? 1.6 : 1;
+  for (let k = -3; k <= 3; k++) {
     const p = apply2(state.a, state.b, state.c, state.d, k, -6);
     const q = apply2(state.a, state.b, state.c, state.d, k, 6);
     const s0 = to(p[0], p[1]);
@@ -115,11 +115,14 @@ function draw(ctx, { w, h }) {
     ctx.lineTo(t1[0], t1[1]);
     ctx.stroke();
   }
+  ctx.restore();
 
   const eigenLabels = [];
   if (stageReached("intuition")) {
-    ctx.strokeStyle = "rgba(29, 78, 137, 0.35)";
-    ctx.lineWidth = 1.25;
+    ctx.save();
+    ctx.strokeStyle = ink.ink;
+    ctx.globalAlpha = 0.28;
+    ctx.lineWidth = 1.15;
     ctx.beginPath();
     for (let i = 0; i <= 64; i++) {
       const t = (i / 64) * Math.PI * 2;
@@ -128,7 +131,8 @@ function draw(ctx, { w, h }) {
       else ctx.lineTo(p[0], p[1]);
     }
     ctx.stroke();
-    ctx.strokeStyle = ink.violet;
+    ctx.strokeStyle = ink.accent;
+    ctx.globalAlpha = 0.85;
     ctx.beginPath();
     for (let i = 0; i <= 64; i++) {
       const t = (i / 64) * Math.PI * 2;
@@ -138,35 +142,36 @@ function draw(ctx, { w, h }) {
       else ctx.lineTo(p[0], p[1]);
     }
     ctx.stroke();
+    ctx.restore();
 
     spec.real.forEach((pair, index) => {
-      const color = index === 0 ? ink.gold : ink.blue;
       const seg = clipLine(ox, oy, pair.v[0] * unit, -pair.v[1] * unit, w, h);
       if (!seg) return;
       ctx.save();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = hot === "lambda" ? 2.6 : 1.5;
-      ctx.setLineDash([5, 6]);
+      ctx.strokeStyle = ink.teal;
+      ctx.lineWidth = hot === "lambda" ? 2.4 : 1.5;
+      ctx.setLineDash(index === 0 ? [7, 5] : [2, 5]);
       ctx.globalAlpha = !hot || hot === "lambda" ? 1 : 0.35;
       ctx.beginPath();
       ctx.moveTo(seg[0][0], seg[0][1]);
       ctx.lineTo(seg[1][0], seg[1][1]);
       ctx.stroke();
       ctx.restore();
+      const reachPx = Math.min(box.innerW, box.innerH) * 0.36;
+      const lx = Math.min(box.right - 4, Math.max(box.left + 4, ox + pair.v[0] * reachPx));
+      const ly = Math.min(box.bottom - 4, Math.max(box.top + 4, oy - pair.v[1] * reachPx));
       eigenLabels.push({
         text: stageReached("bridge") ? `λ = ${fmt(pair.lambda, 2)}` : "no twist",
-        x: seg[1][0],
-        y: seg[1][1],
-        color,
+        x: lx,
+        y: ly,
       });
     });
   }
-  ctx.restore();
   for (const label of eigenLabels) {
-    haloText(ctx, label.text, label.x, label.y, {
+    drawLabel(ctx, label.text, label.x, label.y, {
       size: 13,
-      color: label.color,
-      align: label.x > w * 0.62 ? "right" : "left",
+      color: ink.teal,
+      align: "center",
     });
   }
 
@@ -178,7 +183,7 @@ function draw(ctx, { w, h }) {
   ctx.fillStyle = ink.ink;
   ctx.lineWidth = hot === "vector" ? 3.4 : 2.4;
   ctx.lineCap = "round";
-  arrow(ctx, ox, oy, tip[0], tip[1]);
+  drawArrow(ctx, ox, oy, tip[0], tip[1]);
   grabHandle(ctx, tip[0], tip[1], { r: 7, color: ink.ink });
   ctx.restore();
 
@@ -188,7 +193,7 @@ function draw(ctx, { w, h }) {
   ctx.fillStyle = ink.accent;
   ctx.lineWidth = hot === "lambda" ? 3.4 : 2.4;
   ctx.lineCap = "round";
-  arrow(ctx, ox, oy, image[0], image[1]);
+  drawArrow(ctx, ox, oy, image[0], image[1]);
   ctx.restore();
 
   if (info.outLen > 0.08 && info.twist > 0.04) {
@@ -202,7 +207,7 @@ function draw(ctx, { w, h }) {
   }
 
   if (stageReached("intuition") && spec.real.length === 0) {
-    haloText(ctx, "Every arrow turns", w / 2, 28, { size: 14, color: ink.accentDeep });
+    drawLabel(ctx, "Every arrow turns", w / 2, box.top, { size: 13, color: ink.accentDeep });
   }
   paintReveal(ctx, w, h);
 }

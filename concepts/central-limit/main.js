@@ -1,4 +1,4 @@
-import { clear, grabHandle, haloText } from "../../assets/js/draw.js";
+import { clear, drawLabel, grabHandle } from "../../assets/js/draw.js";
 import {
   distribution,
   normalPdf,
@@ -83,21 +83,21 @@ function trim() {
 }
 
 function draw(ctx, { w, h }) {
-  clear(ctx, w, h, "#f6f1e6");
+  clear(ctx, w, h);
   const hot = hotTerm();
   const geo = geometry(w, h);
   const model = dist();
   const maxW = Math.max(...state.weights, 1e-6);
 
-  haloText(ctx, "The crowd", geo.pad, 16, { align: "left", size: 13, color: ink.soft });
+  drawLabel(ctx, "The crowd", geo.pad, 16, { align: "left", size: 13, color: ink.soft });
   const base = geo.popTop + geo.popH - 10;
   for (let i = 0; i < geo.n; i++) {
     const bh = (state.weights[i] / maxW) * (geo.popH - 28);
     const x = geo.pad + i * geo.barW;
-    ctx.fillStyle = hot === "mean" || hot === "spread" ? ink.teal : "#1a7c82";
+    ctx.fillStyle = ink.teal;
     ctx.globalAlpha = !hot || hot === "mean" || hot === "spread" ? 1 : 0.35;
     ctx.fillRect(x + 2, base - bh, Math.max(2, geo.barW - 4), bh);
-    grabHandle(ctx, x + geo.barW / 2, base - bh, { r: 4, color: "#1a7c82" });
+    grabHandle(ctx, x + geo.barW / 2, base - bh, { quiet: true, color: ink.teal });
   }
   ctx.globalAlpha = 1;
   ctx.strokeStyle = ink.teal;
@@ -108,9 +108,9 @@ function draw(ctx, { w, h }) {
   ctx.lineTo(mx, base);
   ctx.stroke();
 
-  haloText(ctx, "This sample", geo.pad, geo.sampTop - 10, { align: "left", size: 13, color: ink.soft });
+  drawLabel(ctx, "This sample", geo.pad, geo.sampTop - 10, { align: "left", size: 13, color: ink.soft });
   const mid = geo.sampTop + geo.sampH * 0.55;
-  ctx.strokeStyle = "#ddd4c4";
+  ctx.strokeStyle = ink.grid;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(geo.pad, mid);
@@ -140,10 +140,10 @@ function draw(ctx, { w, h }) {
     ctx.fill();
     ctx.globalAlpha = 1;
   } else {
-    haloText(ctx, "Draw a sample to see its dots collapse", w / 2, mid, { size: 13, color: ink.soft });
+    drawLabel(ctx, "Draw a sample to see its dots collapse", w / 2, mid, { size: 13, color: ink.soft });
   }
 
-  haloText(ctx, "Averages so far", geo.pad, geo.histTop - 8, { align: "left", size: 13, color: ink.soft });
+  drawLabel(ctx, "Averages so far", geo.pad, geo.histTop - 8, { align: "left", size: 13, color: ink.soft });
   const min = -0.5;
   const max = geo.n - 0.5;
   const bins = 32;
@@ -177,7 +177,7 @@ function draw(ctx, { w, h }) {
     const x0 = plotX(min + i * binWidth);
     const x1 = plotX(min + (i + 1) * binWidth);
     const bh = (count / maxCount) * (histH - 8);
-    ctx.fillStyle = "#c4a15a";
+    ctx.fillStyle = ink.accent;
     ctx.fillRect(x0 + 1, geo.histBot - bh, Math.max(1, x1 - x0 - 2), bh);
   });
   ctx.globalAlpha = 1;
@@ -185,7 +185,7 @@ function draw(ctx, { w, h }) {
   if (showCurve) {
     ctx.save();
     ctx.globalAlpha = !hot || hot === "width" || hot === "mean" ? 1 : 0.25;
-    ctx.strokeStyle = ink.violet;
+    ctx.strokeStyle = ink.ink;
     ctx.lineWidth = hot === "width" ? 3 : 2;
     ctx.beginPath();
     curve.forEach((y, i) => {
@@ -198,7 +198,7 @@ function draw(ctx, { w, h }) {
     ctx.stroke();
     ctx.restore();
   } else if (!state.means.length) {
-    haloText(ctx, "Your averages will pile up here", w / 2, (geo.histTop + geo.histBot) / 2, { size: 13, color: ink.soft });
+    drawLabel(ctx, "Your averages will pile up here", w / 2, (geo.histTop + geo.histBot) / 2, { size: 13, color: ink.soft });
   }
 
   ctx.strokeStyle = ink.teal;

@@ -1,4 +1,4 @@
-import { clear, haloText } from "../../assets/js/draw.js";
+import { clear, drawAxis, drawLabel, layout as frame } from "../../assets/js/draw.js";
 import { TRAILS, mapLogWindow, riemann } from "../../assets/js/math.js";
 import {
   announce,
@@ -98,16 +98,8 @@ function strokeFn(ctx, map, fn, color, width) {
 }
 
 function axes(ctx, map, w, h) {
-  ctx.save();
-  ctx.strokeStyle = "#ddd4c4";
-  ctx.lineWidth = 1;
   const y0 = map.y(0);
-  ctx.beginPath();
-  ctx.moveTo(12, y0);
-  ctx.lineTo(w - 12, y0);
-  ctx.stroke();
-  ctx.restore();
-  void h;
+  drawAxis(ctx, frame(w, h, { margin: 12 }), { y: y0, yAxis: false, color: ink.grid });
 }
 
 const graph = document.getElementById("graph");
@@ -116,14 +108,14 @@ const lower = document.getElementById("lower");
 let views;
 
 function drawGraph(ctx, { w, h }) {
-  clear(ctx, w, h, "#f6f1e6");
+  clear(ctx, w, h);
   const tr = trail();
   const hot = hotTerm();
   const hWin = windowH();
   const [d0, d1] = tr.domain;
   const ys = samples(tr.f, d0, d1);
   const [yMin, yMax] = rangeOf(ys, 0.22);
-  const map = plotter(d0, d1, yMin, yMax, w, h, { l: 16, r: 16, t: 16, b: 16 });
+  const map = plotter(d0, d1, yMin, yMax, w, h, { l: 18, r: 16, t: 22, b: 14 });
   axes(ctx, map, w, h);
   const dim = hot && hot !== "slope" && hot !== "change" && hot !== "window";
   ctx.save();
@@ -137,7 +129,7 @@ function drawGraph(ctx, { w, h }) {
   const yEnd = tr.f(x1);
   ctx.save();
   ctx.globalAlpha = !hot || hot === "window" || hot === "slope" || hot === "change" ? 1 : 0.25;
-  ctx.strokeStyle = hot === "window" ? ink.gold : ink.accent;
+  ctx.strokeStyle = hot === "window" ? ink.accentDeep : ink.accent;
   ctx.fillStyle = ctx.strokeStyle;
   ctx.lineWidth = hot === "slope" || hot === "window" ? 2.6 : 1.8;
   ctx.beginPath();
@@ -183,19 +175,19 @@ function drawGraph(ctx, { w, h }) {
     ctx.lineTo(map.x(state.a), map.y(yRight));
     ctx.stroke();
     ctx.restore();
-    haloText(ctx, `Δ = ${fmt(yRight - yLeft, 2)}`, map.x(state.a), map.y(Math.max(yLeft, yRight)) - 12, {
-      size: 12,
+    drawLabel(ctx, `Δ = ${fmt(yRight - yLeft, 2)}`, map.x(state.a), map.y(Math.max(yLeft, yRight)) - 12, {
+      size: 13,
       color: ink.accentDeep,
       align: "right",
     });
   }
 
-  haloText(ctx, tr.name, 18, 18, { align: "left", size: 12, color: ink.soft });
+  drawLabel(ctx, tr.name, 14, 12, { align: "left", size: 13, color: ink.soft });
   paintReveal(ctx, w, h);
 }
 
 function drawZoom(ctx, { w, h }) {
-  clear(ctx, w, h, "#f3ecdf");
+  clear(ctx, w, h, ink.paper2);
   const tr = trail();
   const hot = hotTerm();
   const hWin = Math.max(windowH(), 1e-4);
@@ -219,12 +211,12 @@ function drawZoom(ctx, { w, h }) {
   ctx.lineTo(map.x(x1), map.y(tr.f(x1)));
   ctx.stroke();
   ctx.restore();
-  haloText(ctx, "Zoomed window", 12, 12, { align: "left", size: 12, color: ink.soft });
+  drawLabel(ctx, "Zoomed window", 12, 11, { align: "left", size: 13, color: ink.soft });
   paintReveal(ctx, w, h);
 }
 
 function drawLower(ctx, { w, h }) {
-  clear(ctx, w, h, "#f6f1e6");
+  clear(ctx, w, h);
   const tr = trail();
   const hot = hotTerm();
   const [d0, d1] = tr.domain;
@@ -233,7 +225,7 @@ function drawLower(ctx, { w, h }) {
   const map = plotter(d0, d1, yMin, yMax, w, h, { l: 16, r: 16, t: 20, b: 12 });
   axes(ctx, map, w, h);
   const label = state.mode === "area" ? "Steepness, with signed area" : "Steepness along the trail";
-  haloText(ctx, label, 16, 12, { align: "left", size: 12, color: ink.soft });
+  drawLabel(ctx, label, 14, 12, { align: "left", size: 13, color: ink.soft });
 
   if (state.mode === "area") {
     const { rects } = riemann(tr.fp, d0, state.a, state.rects);

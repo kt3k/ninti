@@ -104,7 +104,7 @@
                   <label><input type="radio" name="axes" value="none"> nowhere, because every arrow turns</label>
                 </div>
                 <div class="row-actions">
-                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
@@ -118,7 +118,7 @@
                   <label><input type="radio" name="rotate" value="all"> every direction</label>
                 </div>
                 <div class="row-actions">
-                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
@@ -132,7 +132,7 @@
                   <label><input type="radio" name="double" value="swap"> move, while the stretch stays</label>
                 </div>
                 <div class="row-actions">
-                  <button type="submit" class="btn btn-primary">Lock in a guess</button>
+                  <button type="submit" class="btn btn-primary">Check</button>
                   <button type="button" class="btn" data-apply hidden>Show me</button>
                 </div>
                 <p class="feedback" data-feedback hidden></p>
@@ -152,6 +152,10 @@
               <p>The arrows that survive are the ones a stretch will not turn.</p>
             </aside>
           </section>
+          <aside class="trail" data-trail hidden>
+            <p class="trail-kicker">So far</p>
+            <ol data-trail-list></ol>
+          </aside>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
@@ -194,9 +198,9 @@
             </div>
           </div>
           <ul class="legend">
-            <li><span class="swatch" style="--swatch:#1d1a16"></span> Your arrow</li>
-            <li><span class="swatch" style="--swatch:#b8431f"></span> Where it goes</li>
-            <li data-from-stage="intuition" hidden><span class="swatch" style="--swatch:#7a560c"></span> Directions that do not twist</li>
+            <li><span class="swatch" style="--swatch:var(--ink)"></span> Your arrow</li>
+            <li><span class="swatch" style="--swatch:var(--accent)"></span> Where it goes</li>
+            <li data-from-stage="intuition" hidden><span class="swatch" style="--swatch:var(--teal)"></span> Directions that do not twist</li>
           </ul>
           <div class="readout">
             <div class="readout-item" id="twist-card"><span>Twist</span><strong id="twist-read">—</strong></div>

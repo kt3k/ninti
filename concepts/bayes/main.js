@@ -1,4 +1,4 @@
-import { clear, haloText, labeledSplitBar } from "../../assets/js/draw.js";
+import { clear, drawLabel, labeledSplitBar, layout } from "../../assets/js/draw.js";
 import { bayesCounts } from "../../assets/js/math.js";
 import {
   announce,
@@ -105,10 +105,10 @@ function drawPerson(ctx, x, y, size, cell, term) {
     ctx.fillStyle = cell.sick ? ink.teal : ink.accent;
     ctx.fill();
   } else {
-    ctx.fillStyle = cell.sick ? "#d7eeea" : "#efe8da";
+    ctx.fillStyle = cell.sick ? ink.tealWash : ink.canvas;
     ctx.fill();
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = cell.sick ? ink.teal : "#c4baa8";
+    ctx.strokeStyle = cell.sick ? ink.teal : ink.line;
     ctx.stroke();
   }
   if (cell.sick) {
@@ -131,7 +131,7 @@ function drawPerson(ctx, x, y, size, cell, term) {
 function drawFlagBar(ctx, x, y, w, counts) {
   const total = counts.positives;
   if (total === 0) {
-    haloText(ctx, "No flags yet", x + w / 2, y + 28, { size: 13, color: ink.soft });
+    drawLabel(ctx, "No flags yet", x + w / 2, y + 28, { size: 13, color: ink.soft });
     return;
   }
   const parts = [];
@@ -142,26 +142,20 @@ function drawFlagBar(ctx, x, y, w, counts) {
 }
 
 function draw(ctx, { w, h }) {
-  clear(ctx, w, h, "#f6f1e6");
+  clear(ctx, w, h);
   const counts = bayesCounts(state);
   const showTest = stageReached("intuition");
   const term = hotTerm();
-  const gap = w < 520 ? 4 : 6;
-  const barBlock = showTest ? 72 : 8;
-  const side = 18;
-  const top = 16;
-  const cell = Math.max(
-    1,
-    Math.min(
-      (w - side * 2 - gap * 9) / 10,
-      (h - top - barBlock - gap * 9 - 8) / 10,
-    ),
-  );
+  const box = layout(w, h, { margin: Math.max(14, Math.min(22, Math.round(Math.min(w, h) * 0.04))) });
+  const barBlock = showTest ? 70 : 0;
+  const availW = box.innerW;
+  const availH = Math.max(20, box.innerH - barBlock);
+  const gap = Math.max(3, Math.min(7, availW * 0.012));
+  const cell = Math.max(2, Math.min((availW - gap * 9) / 10, (availH - gap * 9) / 10));
   const gridW = cell * 10 + gap * 9;
   const gridH = cell * 10 + gap * 9;
-  const blockH = gridH + (showTest ? 74 : 0);
-  const originX = (w - gridW) / 2;
-  const originY = Math.max(top, (h - blockH) / 2);
+  const originX = box.left + (availW - gridW) / 2;
+  const originY = box.top + (availH - gridH) / 2;
   for (let i = 0; i < 100; i++) {
     const r = Math.floor(i / 10);
     const c = i % 10;
@@ -170,7 +164,7 @@ function draw(ctx, { w, h }) {
     drawPerson(ctx, originX + c * (cell + gap), originY + r * (cell + gap), cell, painted, showTest ? term : term === "prior" || term === "priorNot" ? term : null);
   }
   if (showTest) {
-    drawFlagBar(ctx, side, originY + gridH + 8, w - side * 2, counts);
+    drawFlagBar(ctx, box.left, originY + gridH + 10, box.innerW, counts);
   }
   paintReveal(ctx, w, h);
 }

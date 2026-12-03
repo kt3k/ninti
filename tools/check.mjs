@@ -497,6 +497,46 @@ if (!labels.includes("Math.round") || !labels.includes("export function grabHand
 if (!labels.includes("export function labeledSplitBar") || !labels.includes("Math.max(11")) {
   fail(path.join(root, "assets/js/draw.js"), "bar labels must stay apart and drag handles need a comfortable hit target");
 }
+for (const name of ["drawLabel", "drawAxis", "drawArrow", "layout"]) {
+  if (!labels.includes(`export function ${name}`)) {
+    fail(path.join(root, "assets/js/draw.js"), `missing shared helper ${name}`);
+  }
+}
+if (!labels.includes("getComputedStyle") || !labels.includes("--paper-canvas") || !labels.includes("--grid")) {
+  fail(path.join(root, "assets/js/draw.js"), "canvas helpers must read the shared CSS tokens");
+}
+if (!/clamp\(\s*2rem\s*,\s*4vw\s*,\s*3rem\s*\)/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "display headings must use clamp(2rem, 4vw, 3rem)");
+}
+if (!css.includes("grid-template-columns: minmax(0, 5fr) minmax(0, 7fr)")) {
+  fail(path.join(root, "assets/css/ninti.css"), "concept shell must use a 5/7 split");
+}
+if (!/width:\s*min\(\s*(?:11[2-9]\d|1200)px/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "desktop container must be 1120–1200px wide");
+}
+if (!/appearance:\s*none/.test(css) || !css.includes("--pct") || !css.includes("tabular-nums")) {
+  fail(path.join(root, "assets/css/ninti.css"), "sliders need a custom track and readouts need tabular figures");
+}
+if (!css.includes(".takeaway") || !/border-left:\s*2px solid var\(--accent\)/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "the stage takeaway must read as a pull-quote");
+}
+const conceptPages = [
+  ...checklist.concepts.map((entry) => path.join(entry.href, "index.html")),
+  "templates/concept/index.html",
+];
+for (const rel of conceptPages) {
+  const html = fs.readFileSync(path.join(root, rel), "utf8");
+  const styles = html.match(/<style[\s\S]*?<\/style>/gi) || [];
+  for (const block of styles) {
+    if (!/\[data-stage\]\s*\{\s*display:\s*block\s*!important\s*\}/.test(block)) {
+      fail(path.join(root, rel), "page-specific CSS is not allowed; put shared rules in ninti.css");
+    }
+  }
+  const sheets = [...html.matchAll(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi)].map((match) => match[0]);
+  if (sheets.some((sheet) => !sheet.includes("ninti.css"))) {
+    fail(path.join(root, rel), "page-specific stylesheet");
+  }
+}
 
 if (errors.length) {
   console.error(`Ninti check failed with ${errors.length} problem${errors.length === 1 ? "" : "s"}:\n`);
