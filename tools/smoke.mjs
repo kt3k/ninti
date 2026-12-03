@@ -513,6 +513,233 @@ async function informationPass(page) {
   seen.stop();
 }
 
+function settleScroll(page) {
+  return page.evaluate(() => new Promise((resolve) => {
+    let last = window.scrollY;
+    let stable = 0;
+    const tick = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 0.5) stable += 1;
+      else stable = 0;
+      last = y;
+      if (stable >= 6) resolve();
+      else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }));
+}
+
+async function mobilePass(page) {
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const concepts = pages.filter((entry) => entry.concept);
+
+  const homeWatch = watch(page);
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: "networkidle0" });
+  await page.evaluate(() => document.fonts.ready);
+  const home = await page.evaluate(() => {
+    const columns = getComputedStyle(document.querySelector(".concept-grid")).gridTemplateColumns
+      .split(" ")
+      .filter(Boolean);
+    const cards = [...document.querySelectorAll("[data-concept-card]")].map((card) => card.getBoundingClientRect());
+    const stacked = cards.every((box, index) => {
+      if (index === 0) return true;
+      return box.top >= cards[index - 1].bottom - 1 && Math.abs(box.left - cards[0].left) < 2;
+    });
+    const targets = [...document.querySelectorAll("footer a, .philosophy summary")].map((el) => ({
+      text: el.textContent.trim().slice(0, 40),
+      height: el.getBoundingClientRect().height,
+    }));
+    return {
+      columns: columns.length,
+      stacked,
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+      targets,
+    };
+  });
+  if (home.overflow) note("390 home: horizontal overflow");
+  if (home.columns !== 1 || !home.stacked) note(`390 home: landing grid is not one column (${home.columns})`);
+  for (const target of home.targets) {
+    if (target.height < 44) note(`390 home: ${target.text || "footer control"} is ${Math.round(target.height)}px tall`);
+  }
+  await page.screenshot({ path: path.join(shotDir, "home-mobile.png"), fullPage: true });
+  for (const error of homeWatch.errors) note(`390 home: ${error}`);
+  homeWatch.stop();
+
+  for (const item of concepts) {
+    const seen = watch(page);
+    await page.goto(`http://127.0.0.1:${port}${item.path}`, { waitUntil: "networkidle0" });
+    await page.evaluate(() => document.fonts.ready);
+    const hook = await page.evaluate(() => {
+      const heightOf = (el) => (el ? el.getBoundingClientRect().height : 0);
+      const shown = (el) => el && !el.hidden && el.getClientRects().length > 0;
+      const items = [...document.querySelectorAll(".readout-item")];
+      const visible = items.filter(shown);
+      const borders = visible.map((el) => ({
+        left: parseFloat(getComputedStyle(el).borderLeftWidth) || 0,
+        right: parseFloat(getComputedStyle(el).borderRightWidth) || 0,
+      }));
+      const readoutOk = visible.length > 0 && borders.every((edge, index) => {
+        return edge.right === 0 && (index === 0 ? edge.left === 0 : edge.left >= 1);
+      }) && items.filter((el) => el.hidden).every((el) => getComputedStyle(el).display === "none" && el.getClientRects().length === 0);
+      const footer = [...document.querySelectorAll("footer a")].filter(shown).map((el) => heightOf(el));
+      const primaryEl = [...document.querySelectorAll(".btn-primary")].find(shown);
+      const summary = heightOf(document.querySelector("[data-concept-switcher] summary"));
+      const range = [...document.querySelectorAll("#instrument input[type=range]")].find(shown) || null;
+      const thumb = range ? parseFloat(getComputedStyle(range, "::-webkit-slider-thumb").width) || 0 : 0;
+      const touch = [...document.querySelectorAll("canvas")].map((canvas) => {
+        const drag = Boolean(canvas.closest(".canvas-frame")?.classList.contains("is-drag"));
+        return { id: canvas.id, drag, action: getComputedStyle(canvas).touchAction };
+      });
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+        readoutOk,
+        visibleReadouts: visible.length,
+        footer,
+        primary: heightOf(primaryEl),
+        summary,
+        range: range ? heightOf(range) : 44,
+        thumb: range ? thumb : 28,
+        touch,
+      };
+    });
+    if (hook.overflow) note(`390 ${item.name}: horizontal overflow`);
+    if (!hook.readoutOk) note(`390 ${item.name}: readout has an empty cell or a trailing divider`);
+    if (hook.primary < 44) note(`390 ${item.name}: primary button is ${Math.round(hook.primary)}px tall`);
+    if (hook.summary < 44) note(`390 ${item.name}: concept switcher is ${Math.round(hook.summary)}px tall`);
+    if (hook.range < 44) note(`390 ${item.name}: range input is ${Math.round(hook.range)}px tall`);
+    if (hook.thumb < 28) note(`390 ${item.name}: slider thumb is ${Math.round(hook.thumb)}px`);
+    if (hook.footer.some((height) => height < 44)) note(`390 ${item.name}: a footer link is under 44px`);
+    for (const canvas of hook.touch) {
+      const expect = canvas.drag ? "none" : "pan-y";
+      if (canvas.action !== expect) {
+        note(`390 ${item.name}: canvas ${canvas.id || "figure"} touch-action is ${canvas.action}, expected ${expect}`);
+      }
+    }
+    const links = await page.evaluate(() => {
+      const host = document.querySelector("[data-concept-switcher]");
+      host.open = true;
+      return [...host.querySelectorAll("a")].map((el) => el.getBoundingClientRect().height);
+    });
+    if (links.length < 5 || links.some((height) => height < 44)) {
+      note(`390 ${item.name}: concept switcher links are under 44px`);
+    }
+    await page.evaluate(() => {
+      document.querySelector("[data-concept-switcher]").open = false;
+    });
+
+    if (item.name === "bayes") {
+      await page.evaluate(() => document.querySelector('[data-stage-tab="formal"]').click());
+      await settleScroll(page);
+      await page.evaluate(() => {
+        const input = document.getElementById("fpr");
+        const top = input.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo(0, Math.max(0, top - window.innerHeight + 140));
+      });
+      await settleScroll(page);
+      const stuck = await page.evaluate(() => {
+        const frame = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+        const input = document.getElementById("fpr");
+        const fr = frame.getBoundingClientRect();
+        const ir = input.getBoundingClientRect();
+        return {
+          canvasTop: fr.top,
+          canvasBottom: fr.bottom,
+          sliderTop: ir.top,
+          sliderBottom: ir.bottom,
+          vh: window.innerHeight,
+        };
+      });
+      const canvasHeld = stuck.canvasTop >= -2 && stuck.canvasTop < 24 && stuck.canvasBottom > 80;
+      const sliderHeld = stuck.sliderTop < stuck.vh && stuck.sliderBottom > 0 && stuck.sliderTop >= stuck.canvasBottom - 8;
+      if (!canvasHeld || !sliderHeld) {
+        note(`390 bayes: canvas left the viewport while a lower slider was in view (${JSON.stringify(stuck)})`);
+      }
+      await page.evaluate(() => document.querySelector('[data-stage-tab="bridge"]').click());
+      await settleScroll(page);
+      const placed = await page.evaluate(() => {
+        const key = document.querySelector("[data-symbol-key]");
+        const slot = document.querySelector("[data-eq-slot]");
+        const instrument = document.querySelector("#instrument");
+        const kr = key.getBoundingClientRect();
+        const sr = slot.getBoundingClientRect();
+        const switcher = document.querySelector("[data-concept-switcher]");
+        const frame = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+        return {
+          inside: instrument.contains(key) && !key.hidden,
+          gap: Math.round(kr.top - sr.bottom),
+          below: kr.top >= sr.top,
+          switcherZ: parseInt(getComputedStyle(switcher).zIndex, 10) || 0,
+          frameZ: parseInt(getComputedStyle(frame).zIndex, 10) || 0,
+        };
+      });
+      if (!placed.inside || !placed.below || placed.gap < -2 || placed.gap > 80) {
+        note(`390 bayes: symbol key is not directly under the equation (${JSON.stringify(placed)})`);
+      }
+      if (!(placed.switcherZ > placed.frameZ)) note("390 bayes: concept switcher can sit under the sticky canvas");
+      await page.evaluate(() => {
+        document.body.style.paddingBottom = "1400px";
+        const nav = document.querySelector("[data-stage-nav]");
+        window.scrollTo(0, nav.getBoundingClientRect().top + window.scrollY + 120);
+      });
+      await settleScroll(page);
+      const below = await page.evaluate(() => document.querySelector("[data-stage-nav]").getBoundingClientRect().top);
+      if (below >= -20) note(`390 bayes: could not scroll below the stepper (${Math.round(below)})`);
+      await page.evaluate(() => document.querySelector("[data-stage-next]").click());
+      await settleScroll(page);
+      const returned = await page.evaluate(() => document.querySelector("[data-stage-nav]").getBoundingClientRect().top);
+      if (returned < -2 || returned >= 40) note(`390 bayes: stage change left the page below the stepper (${Math.round(returned)})`);
+      await page.evaluate(() => {
+        document.querySelector('[data-stage-tab="formal"]').click();
+      });
+      await settleScroll(page);
+      await page.evaluate(() => {
+        const link = document.querySelector("[data-trail] a[data-trail-stage]");
+        link.click();
+      });
+      await settleScroll(page);
+      const trailed = await page.evaluate(() => document.querySelector("[data-stage-nav]").getBoundingClientRect().top);
+      if (trailed < -2 || trailed >= 40) note(`390 bayes: So-far link left the page below the stepper (${Math.round(trailed)})`);
+      await page.evaluate(() => {
+        const nav = document.querySelector("[data-stage-nav]");
+        window.scrollTo(0, nav.getBoundingClientRect().top + window.scrollY + 120);
+      });
+      await settleScroll(page);
+      await page.evaluate(() => document.querySelector("[data-replay]").click());
+      await settleScroll(page);
+      const replayed = await page.evaluate(() => {
+        const result = {
+          hook: !document.querySelector('[data-stage="hook"]').hidden,
+          top: document.querySelector("[data-stage-nav]").getBoundingClientRect().top,
+        };
+        document.body.style.paddingBottom = "";
+        return result;
+      });
+      if (!replayed.hook || replayed.top < -2 || replayed.top >= 40) {
+        note(`390 bayes: replay did not return to the stepper (${JSON.stringify(replayed)})`);
+      }
+    }
+
+    if (item.name === "fourier") {
+      await page.evaluate(() => document.querySelector('[data-stage-tab="intuition"]').click());
+      const picker = await page.evaluate(() => {
+        const host = document.querySelector(".harm-picker");
+        const columns = getComputedStyle(host).gridTemplateColumns.split(" ").filter(Boolean);
+        const buttons = [...host.querySelectorAll("button")].map((el) => el.getBoundingClientRect().height);
+        return { columns: columns.length, count: buttons.length, short: buttons.some((height) => height < 44) };
+      });
+      if (picker.columns !== 6 || picker.count !== 12 || picker.short) {
+        note(`390 fourier: harmonic picker is not 2 rows of 6 at 44px (${JSON.stringify(picker)})`);
+      }
+    }
+
+    await page.screenshot({ path: path.join(shotDir, `${item.name}-mobile.png`) });
+    for (const error of seen.errors) note(`390 ${item.name}: ${error}`);
+    seen.stop();
+  }
+}
+
 try {
   await waitForServer();
   const browser = await puppeteer.launch({
@@ -524,21 +751,7 @@ try {
   await page.setViewport({ width: 1280, height: 800, deviceScaleFactor: 1 });
   for (const item of pages) await exercise(page, item);
 
-  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
-  for (const item of [pages[0], pages[2], pages[3]]) {
-    const errors = [];
-    const onError = (error) => errors.push(error.message);
-    page.on("pageerror", onError);
-    await page.goto(`http://127.0.0.1:${port}${item.path}`, { waitUntil: "networkidle0" });
-    await page.evaluate(() => document.fonts.ready);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2,
-    );
-    if (overflow) note(`${item.name} mobile: horizontal overflow`);
-    await page.screenshot({ path: path.join(shotDir, `${item.name}-mobile.png`) });
-    page.off("pageerror", onError);
-    for (const error of errors) note(`${item.name} mobile: ${error}`);
-  }
+  await mobilePass(page);
   for (const viewport of checklist.layoutViewports) await layoutPass(page, viewport);
   await informationPass(page);
 

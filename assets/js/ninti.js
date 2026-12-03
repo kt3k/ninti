@@ -613,6 +613,16 @@ function initAffordances(scope = document) {
   });
 }
 
+function scrollStageIntoView() {
+  const anchor = document.querySelector("[data-stage-nav]");
+  if (!anchor) return;
+  if (anchor.getBoundingClientRect().top >= -1) return;
+  anchor.scrollIntoView({
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
 function showStage(id, { user, writeHash = true }) {
   if (!STAGES.includes(id)) id = STAGES[0];
   const doc = document;
@@ -673,8 +683,9 @@ function showStage(id, { user, writeHash = true }) {
     announce(`${count?.textContent || ""}. ${label}`);
     if (heading) {
       heading.setAttribute("tabindex", "-1");
-      heading.focus({ preventScroll: false });
+      heading.focus({ preventScroll: true });
     }
+    scrollStageIntoView();
   }
 }
 
