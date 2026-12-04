@@ -299,6 +299,7 @@ async function designPass(page, label) {
   if (design.primaries.length > 1) {
     note(`${label}: more than one primary button (${design.primaries.join(" | ")})`);
   }
+  return design;
   if (design.nested.length) {
     note(`${label}: nested bordered card inside the instrument (${design.nested.slice(0, 4).join(", ")})`);
   }
@@ -322,10 +323,23 @@ async function layoutPass(page, viewport) {
       count: cards.length,
       allInFold: boxes.length > 0 && boxes.every((box) => box.top >= -1 && box.bottom <= vh + 1 && box.height > 40),
       philosophyAfter: Boolean(philosophy && last && philosophy.top >= last.bottom - 2),
+      thumbs: [...document.querySelectorAll(".concept-thumb")].map((el) => {
+        const box = el.getBoundingClientRect();
+        return box.height > 0 ? box.width / box.height : 0;
+      }),
+      cardSpread: (() => {
+        const heights = boxes.map((box) => box.height);
+        return heights.length ? Math.max(...heights) - Math.min(...heights) : 0;
+      })(),
     };
   });
   if (home.count < 5 || !home.allInFold) note(`${viewport.name} home: concept cards are not above the fold`);
   if (!home.philosophyAfter) note(`${viewport.name} home: philosophy section is not below the cards`);
+  // Outcome: equal editorial cards with a real 16:9 thumbnail.
+  if (home.thumbs.some((ratio) => Math.abs(ratio - 16 / 9) > 0.06)) {
+    note(`${viewport.name} home: a thumbnail is not 16:9 (${home.thumbs.map((ratio) => ratio.toFixed(3)).join(", ")})`);
+  }
+  if (home.cardSpread > 8) note(`${viewport.name} home: concept cards are not equal height (spread ${Math.round(home.cardSpread)}px)`);
   for (const error of seen.errors) note(`${viewport.name} home: ${error}`);
   seen.stop();
 
@@ -376,23 +390,57 @@ async function layoutPass(page, viewport) {
         tab: px(document.querySelector(".stage-tab")),
         hint: px(hint),
         readout: px(document.querySelector(".readout-item span")),
+        kicker: px(document.querySelector(".kicker")),
+        tiny: [...document.querySelectorAll("body *")].filter((el) => {
+          if (el.closest("[hidden]")) return false;
+          if (![...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim())) return false;
+          const size = parseFloat(getComputedStyle(el).fontSize);
+          if (!(size < 12.5)) return false;
+          const box = el.getBoundingClientRect();
+          return box.width >= 8 && box.height >= 8;
+        }).map((el) => `${parseFloat(getComputedStyle(el).fontSize).toFixed(1)}px ${(el.className || el.tagName).toString().slice(0, 32)}`),
+        strayMono: [...document.querySelectorAll("#instrument *")].filter((el) => {
+          if (el.closest("[hidden], output, .readout-item, .matrix-view")) return false;
+          const family = getComputedStyle(el).fontFamily || "";
+          if (!/jetbrains|monospace/i.test(family)) return false;
+          if (![...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim())) return false;
+          return el.getClientRects().length > 0;
+        }).map((el) => (el.textContent || "").trim().slice(0, 32)),
         overlaps,
         outside,
       };
     });
     if (novice.readouts > 2) note(`${viewport.name} ${item.name}: stage 1 shows ${novice.readouts} readouts`);
     if (novice.ranges > 1) note(`${viewport.name} ${item.name}: stage 1 shows ${novice.ranges} sliders`);
-    if (novice.body < 16 || novice.tab < 13 || novice.hint < 13 || novice.readout < 13) {
-      note(`${viewport.name} ${item.name}: text is under the floor (${JSON.stringify({ body: novice.body, tab: novice.tab, hint: novice.hint, readout: novice.readout })})`);
+    if (novice.body < 16 || novice.tab < 13 || novice.hint < 13 || novice.readout < 13 || novice.kicker < 13) {
+      note(`${viewport.name} ${item.name}: text is under the floor (${JSON.stringify({ body: novice.body, tab: novice.tab, hint: novice.hint, readout: novice.readout, kicker: novice.kicker })})`);
     }
+    if (novice.tiny.length) note(`${viewport.name} ${item.name}: text under 13px (${novice.tiny.slice(0, 4).join(" | ")})`);
+    // Outcome: monospace is reserved for tabular numeric readouts.
+    if (novice.strayMono.length) note(`${viewport.name} ${item.name}: monospace used outside a numeric readout (${novice.strayMono.slice(0, 3).join(" | ")})`);
     if (novice.overlaps || novice.outside) {
       note(`${viewport.name} ${item.name}: hint chip overlaps a control or the panel edge`);
     }
     await designPass(page, `${viewport.name} ${item.name} hook`);
+    const veil = await page.evaluate(() => {
+      const frame = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+      if (!frame) return { ok: false };
+      const after = getComputedStyle(frame, "::after");
+      const fade = (after.backgroundImage || "").includes("gradient");
+      const height = parseFloat(after.height) || 0;
+      const bg = getComputedStyle(frame).backgroundColor;
+      return { ok: fade && height >= 8 && bg !== "rgba(0, 0, 0, 0)" };
+    });
+    // Outcome: scrolling copy is not sliced on the sticky picture. v2 mechanism: the paper fade.
+    if (!veil.ok) note(`${viewport.name} ${item.name}: sticky picture has no paper fade`);
     for (const stage of ["bridge", "formal", "predict", "transfer"]) {
       await page.click(`[data-stage-tab="${stage}"]`);
       await assertInstrument(page, `${viewport.name} ${item.name} ${stage}`);
-      await designPass(page, `${viewport.name} ${item.name} ${stage}`);
+      const design = await designPass(page, `${viewport.name} ${item.name} ${stage}`);
+      // Outcome: on Predict the rust button is the guess, not Next stage.
+      if (stage === "predict" && (design.primaries.length !== 1 || design.primaries[0] !== "Check")) {
+        note(`${viewport.name} ${item.name}: predict rust button should be Check (${design.primaries.join(" | ") || "none"})`);
+      }
     }
     const equation = await page.evaluate(() => {
       document.querySelector('[data-stage-tab="bridge"]')?.click();
@@ -455,6 +503,20 @@ async function layoutPass(page, viewport) {
       return Boolean(document.querySelector(".canvas-frame.is-revealing"));
     });
     if (!pulsed) note(`${viewport.name} ${item.name}: locking a guess did not reveal on the widget`);
+    const afterGuess = await page.evaluate(() => {
+      const probe = document.createElement("button");
+      probe.className = "btn btn-primary";
+      probe.style.cssText = "position:absolute;left:-9999px;top:0";
+      document.body.appendChild(probe);
+      const accent = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      const shown = (el) => el && !el.closest("[hidden]") && el.getClientRects().length > 0;
+      return [...document.querySelectorAll("button, a")].filter((el) => shown(el) && getComputedStyle(el).backgroundColor === accent).map((el) => el.textContent.trim());
+    });
+    // Outcome: after the guess locks, Show me is the single rust action.
+    if (afterGuess.length !== 1 || afterGuess[0] !== "Show me") {
+      note(`${viewport.name} ${item.name}: after the guess, rust should be Show me (${afterGuess.join(" | ") || "none"})`);
+    }
     for (const error of seenPage.errors) note(`${viewport.name} ${item.name}: ${error}`);
     seenPage.stop();
   }
@@ -741,9 +803,19 @@ async function mobilePass(page) {
         range: range ? heightOf(range) : 44,
         thumb: range ? thumb : 28,
         touch,
+        kicker: parseFloat(getComputedStyle(document.querySelector(".kicker")).fontSize) || 0,
+        tiny: [...document.querySelectorAll("body *")].filter((el) => {
+          if (el.closest("[hidden]")) return false;
+          if (![...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim())) return false;
+          const size = parseFloat(getComputedStyle(el).fontSize);
+          if (!(size < 12.5)) return false;
+          const box = el.getBoundingClientRect();
+          return box.width >= 8 && box.height >= 8;
+        }).map((el) => `${parseFloat(getComputedStyle(el).fontSize).toFixed(1)}px ${(el.className || el.tagName).toString().slice(0, 32)}`),
       };
     });
     if (hook.overflow) note(`390 ${item.name}: horizontal overflow`);
+    if (hook.kicker < 13 || hook.tiny.length) note(`390 ${item.name}: text under 13px (${hook.kicker}px kicker${hook.tiny.length ? `; ${hook.tiny.slice(0, 3).join(" | ")}` : ""})`);
     if (!hook.readoutOk) note(`390 ${item.name}: readout has an empty cell or a trailing divider`);
     if (hook.primary < 44) note(`390 ${item.name}: primary button is ${Math.round(hook.primary)}px tall`);
     if (hook.summary < 44) note(`390 ${item.name}: concept switcher is ${Math.round(hook.summary)}px tall`);

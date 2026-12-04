@@ -189,6 +189,8 @@ Judge the craft at 1280×720 and 1024×600. Recheck 390×844 when a visual chang
 
 Pull request #5, originally the third of the five lenses in pull requests #3 through #7. The checker requires the fluid display size, the single canvas-first column, the container width, `appearance: none` sliders, `--pct`, `tabular-nums`, and the pull-quote rule. It rejects a second stylesheet. Smoke rejects a nested card border, an unstyled slider, a second rust primary button, and type under 13px. The 5/7 split that pull request first required is a v1 mechanism. Generation v2 replaced it, and the checker now requires the column.
 
+The first Lens 2 pass on the v2 studio found the compact header kicker at 11.5px, the concept title level with the takeaway on a short screen, and rust used for labels, the hint dot, and the selected step as well as the action. On Predict the rust button was Next stage, while Check was quiet. On Apply, Play or Draw one and the Next link were both rust. The sticky picture cut scrolling text on a 1px hairline. Landing thumbnails were capped below 16:9. The kicker is now 13px and quiet, the title sits above the takeaway, one button is rust and on Predict it is the guess, the picture fades into the page, stage prose stays within 40rem, and the thumbnails are 16:9.
+
 ## Lens 3 — Information Architecture (IA) Expert
 
 The learner always knows where they are, what this stage is for, and where to go when the page ends. Authors and learners do not share a header.

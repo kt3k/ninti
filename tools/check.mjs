@@ -928,6 +928,29 @@ if (!/appearance:\s*none/.test(css) || !css.includes("--pct") || !css.includes("
 if (!css.includes(".takeaway") || !/border-left:\s*2px solid var\(--accent\)/.test(css)) {
   fail(path.join(root, "assets/css/ninti.css"), "the stage takeaway must read as a pull-quote");
 }
+// Outcome: learner-facing labels stay readable. The compact header kicker is 13px, not a sub-floor size.
+if (!/body\[data-ninti="concept"\] \.kicker\s*\{[^}]*font-size:\s*13px/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "the concept kicker must be at least 13px");
+}
+// Outcome: rust is the one action. Kickers are quiet labels.
+if (/\.kicker\s*\{[^}]*color:\s*var\(--accent/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "kickers are quiet labels, not rust");
+}
+// Outcome: stage sentences stay a comfortable measure. v2 mechanism: prose caps at 40rem under the full-bleed picture.
+if (!/\.prose\s*\{[^}]*max-width:\s*40rem/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "stage prose needs a 40rem measure");
+}
+// Outcome: text scrolling under the sticky picture is not sliced on a hairline. v2 mechanism: a paper fade.
+if (!/\.instrument > \.canvas-frame::after/.test(css) || !/linear-gradient\(to bottom, var\(--paper-canvas\), transparent\)/.test(css) || !css.includes("picture-veil")) {
+  fail(path.join(root, "assets/css/ninti.css"), "the sticky picture needs a paper fade that lengthens as the page scrolls");
+}
+// Outcome: landing thumbnails keep a 16:9 frame. A short viewport must not crush that ratio.
+if (!/\.concept-thumb\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*9/.test(css) || /concept-thumb\s*\{[^}]*max-height:\s*(?:13vh|min\(148px)/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "landing thumbnails must stay 16:9");
+}
+if (!runtime.includes("data-next-concept") || !/continueBtn/.test(runtime)) {
+  fail(path.join(root, "assets/js/ninti.js"), "one rust button: Predict, Continue, the instrument action, or the closure Next");
+}
 const conceptPages = [
   ...pages.map((entry) => path.join(entry.href, "index.html")),
   "templates/concept/index.html",
