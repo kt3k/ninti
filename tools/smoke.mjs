@@ -85,6 +85,25 @@ async function exercise(page, item) {
   const response = await page.goto(`http://127.0.0.1:${port}${item.path}`, { waitUntil: "networkidle0" });
   if (!response || response.status() !== 200) note(`${item.name}: HTTP ${response?.status()}`);
   await page.evaluate(() => document.fonts.ready);
+  if (item.concept || item.name === "home") {
+    const named = await page.evaluate(() => {
+      const h1 = document.querySelector("h1")?.textContent.trim() || "";
+      const authors = document.querySelector("[data-for-authors]")?.innerText || "";
+      const learner = document.body.innerText.replace(authors, "");
+      return {
+        h1,
+        title: document.title.trim(),
+        stageNum: /\bstage\s+\d/i.test(learner),
+        harness: /\b(harness|template|rubric)\b/i.test(learner),
+      };
+    });
+    if (named.title !== `${named.h1} — Ninti`) {
+      note(`${item.name}: title does not match the h1 (${named.title})`);
+    }
+    if (named.stageNum || named.harness) {
+      note(`${item.name}: learner copy uses an author word`);
+    }
+  }
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2,
   );
@@ -514,13 +533,26 @@ async function informationPass(page) {
     const top = document.querySelector("header.topbar")?.innerText || "";
     const crumb = (document.querySelector("[data-breadcrumb]")?.innerText || "").toLowerCase();
     const switcher = document.querySelector("details[data-concept-switcher]");
+    const marker = getComputedStyle(switcher?.querySelector("summary"), "::after");
     const roles = [...document.querySelectorAll(".stage-role")].map((el) => el.textContent.trim());
-    return { harness: /\bHarness\b/.test(top), crumb, links: switcher ? switcher.querySelectorAll("a").length : 0, roles };
+    const count = document.querySelector("[data-stage-count]")?.textContent.trim() || "";
+    return {
+      harness: /\bHarness\b/.test(top),
+      crumb,
+      links: switcher ? switcher.querySelectorAll("a").length : 0,
+      roles,
+      marker: (parseFloat(marker.width) || 0) > 0 && (parseFloat(marker.height) || 0) > 0,
+      count,
+      home: document.querySelector("a.brand")?.getAttribute("aria-label") || "",
+    };
   });
   if (way.harness) note("bayes: Harness is in the learner header");
   if (!way.crumb.includes("ninti") || !way.crumb.includes("probability") || !way.crumb.includes("1 of 5")) {
     note(`bayes: breadcrumb is wrong (${way.crumb})`);
   }
+  if (way.home !== "Ninti, home") note(`bayes: home link is unnamed (${way.home})`);
+  if (!way.marker) note("bayes: concept switcher has no disclosure marker");
+  if (way.count !== "Step 1 of 6") note(`bayes: step count is ${way.count}`);
   if (way.links < 5) note("bayes: concept switcher is missing");
   if (way.roles.join(",") !== "Notice,Explore,Name,Connect,Predict,Apply") {
     note(`bayes: stage roles are ${way.roles.join(",")}`);
@@ -545,15 +577,44 @@ async function informationPass(page) {
   const back = await page.$eval('section[data-stage="hook"]', (el) => !el.hidden);
   if (!back) note("bayes: an earlier step did not open");
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
-  const resume = await page.$eval('[data-concept-slug="bayes"] [data-card-progress]', (el) => ({
-    hidden: el.hidden,
-    text: el.textContent.trim(),
+  const resume = await page.$eval('[data-concept-slug="bayes"]', (el) => ({
+    hidden: el.querySelector("[data-card-progress]").hidden,
+    text: el.querySelector("[data-card-progress]").textContent.trim(),
+    href: el.getAttribute("href") || "",
   }));
-  if (resume.hidden || resume.text !== "Resume stage 4") note(`home: bayes progress is ${JSON.stringify(resume)}`);
+  if (resume.hidden || resume.text !== "Resume · Connect" || !resume.href.includes("#formal")) {
+    note(`home: bayes progress is ${JSON.stringify(resume)}`);
+  }
+  await page.click('[data-concept-slug="bayes"]');
+  const resumePlaced = await waitForStep(page, "formal");
+  const resumed = await page.evaluate(() => {
+    const canvas = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+    const take = document.querySelector('section[data-stage="formal"] .takeaway');
+    const cr = canvas.getBoundingClientRect();
+    const tr = take.getBoundingClientRect();
+    return {
+      hash: location.hash,
+      stage: document.documentElement.dataset.stage,
+      canvasTop: cr.top,
+      canvasBottom: cr.bottom,
+      takeTop: tr.top,
+      takeBottom: tr.bottom,
+      vh: window.innerHeight,
+    };
+  });
+  const picture = resumed.canvasTop < resumed.vh && resumed.canvasBottom > 40;
+  const idea = resumed.takeTop >= resumed.canvasBottom - 12 && resumed.takeBottom <= resumed.vh + 2;
+  if (!resumePlaced || resumed.hash !== "#formal" || resumed.stage !== "formal" || !picture || !idea) {
+    note(`home: Resume did not open Connect with the picture (${JSON.stringify(resumed)})`);
+  }
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
   await page.goto(`http://127.0.0.1:${port}/concepts/bayes/#transfer`, { waitUntil: "networkidle0" });
+  const endingPlaced = await waitForStep(page, "transfer");
   const closure = await page.evaluate(() => {
     const block = document.querySelector("[data-closure]");
     const next = block?.querySelector("[data-next-concept]");
+    const canvas = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+    const take = document.querySelector('section[data-stage="transfer"] .takeaway');
     return {
       shown: Boolean(block) && !block.closest("[hidden]"),
       next: next?.getAttribute("href") || "",
@@ -562,14 +623,40 @@ async function informationPass(page) {
       related: block?.querySelectorAll("[data-related] a").length || 0,
       replay: block?.querySelector("[data-replay]")?.textContent.trim() || "",
       synthesis: block?.querySelector("[data-synthesis]")?.textContent.trim() || "",
+      finished: block?.querySelector("[data-done]")?.textContent.trim() || "",
       noLog: !document.querySelector("[data-trail]"),
+      canvasTop: canvas?.getBoundingClientRect().top ?? null,
+      canvasBottom: canvas?.getBoundingClientRect().bottom ?? null,
+      takeTop: take?.getBoundingClientRect().top ?? null,
+      takeBottom: take?.getBoundingClientRect().bottom ?? null,
+      vh: window.innerHeight,
     };
   });
   if (!closure.shown || !closure.next.includes("central-limit") || !closure.nextText.startsWith("Next:")) {
     note(`bayes: stage 6 next link failed (${JSON.stringify(closure)})`);
   }
-  if (!closure.all || closure.related < 2 || closure.replay !== "Replay from Stage 1" || !closure.synthesis || !closure.noLog) {
+  if (!closure.all || closure.related < 2 || closure.replay !== "Replay from the start" || !closure.synthesis || !closure.noLog || closure.finished !== "You finished this explainer.") {
     note(`bayes: stage 6 closure is incomplete (${JSON.stringify(closure)})`);
+  }
+  const endingPicture = closure.canvasTop != null && closure.canvasTop < closure.vh && closure.canvasBottom > 40;
+  const endingIdea = closure.takeTop != null && closure.takeTop >= closure.canvasBottom - 12 && closure.takeBottom <= closure.vh + 2;
+  if (!endingPlaced || !endingPicture || !endingIdea) {
+    note(`bayes: stage 6 deep link hid the picture (${JSON.stringify(closure)})`);
+  }
+  await page.goto(`http://127.0.0.1:${port}/concepts/fourier/#transfer`, { waitUntil: "networkidle0" });
+  const last = await page.evaluate(() => {
+    const block = document.querySelector("[data-closure]");
+    const next = block?.querySelector("[data-next-concept]");
+    const library = [...(block?.querySelectorAll("a") || [])].find((anchor) => anchor.textContent.includes("All explainers"));
+    return {
+      nextText: next?.textContent.trim() || "",
+      nextHref: next?.getAttribute("href") || "",
+      primary: library?.classList.contains("btn-primary") || false,
+      loopPrimary: next?.classList.contains("btn-primary") || false,
+    };
+  });
+  if (!last.nextText.startsWith("Start again:") || !last.nextHref.includes("bayes") || !last.primary || last.loopPrimary) {
+    note(`fourier: the last concept does not return to the library (${JSON.stringify(last)})`);
   }
   await page.evaluate(() => document.querySelector("[data-replay]").click());
   const replayed = await page.$eval('section[data-stage="hook"]', (el) => !el.hidden);
@@ -611,6 +698,20 @@ async function stageStaysWithPicture(page, label) {
   if (!picture || !idea || !tail) {
     note(`${label}: stage idea is not on screen with the picture (${JSON.stringify(view)})`);
   }
+}
+
+function waitForStep(page, stage) {
+  return page.waitForFunction((id) => {
+    const canvas = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+    const panel = document.querySelector(`section[data-stage="${id}"]`);
+    const take = panel?.querySelector(".takeaway");
+    if (!canvas || !take || panel.hidden || location.hash !== `#${id}`) return false;
+    const cr = canvas.getBoundingClientRect();
+    const tr = take.getBoundingClientRect();
+    const picture = cr.top < window.innerHeight && cr.bottom > 40;
+    const idea = tr.top >= cr.bottom - 12 && tr.bottom <= window.innerHeight + 2;
+    return picture && idea;
+  }, { timeout: 3000 }, stage).then(() => true).catch(() => false);
 }
 
 function settleScroll(page) {

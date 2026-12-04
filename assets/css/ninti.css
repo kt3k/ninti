@@ -273,6 +273,20 @@ img, svg { max-width: 100%; }
   align-items: center;
 }
 .concept-switcher summary::-webkit-details-marker { display: none; }
+/* v2: the position is a disclosure. The marker is how a learner knows it opens. */
+.concept-switcher summary::after {
+  content: "";
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-0.12em);
+  flex: 0 0 auto;
+}
+.concept-switcher[open] summary::after {
+  transform: rotate(225deg) translateY(-0.05em);
+}
 .concept-switcher ul {
   position: absolute;
   right: 0;
@@ -696,6 +710,10 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 .readout-item.is-eigen strong { color: var(--teal); }
 
 .stage-nav { margin-bottom: 16px; scroll-margin-top: 12px; }
+/* A #step link must land the idea under the sticky picture, not beneath it. */
+.narrative [data-stage] {
+  scroll-margin-top: calc(clamp(180px, 40vh, 380px) + 16px);
+}
 .stage-count {
   position: absolute;
   width: 1px;
@@ -1279,6 +1297,13 @@ html.has-hot-term [data-term].is-hot {
   display: grid;
   gap: 10px;
 }
+.done {
+  margin: 0;
+  color: var(--teal);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
 .synthesis {
   margin: 0;
   padding: 0.05rem 0 0.05rem 0.8rem;
@@ -1561,6 +1586,9 @@ body[data-ninti="concept"] .footer { margin-top: 18px; }
     min-height: 96px;
     background: var(--paper-canvas);
     box-shadow: none;
+  }
+  .narrative [data-stage] {
+    scroll-margin-top: calc(min(200px, 32dvh) + 16px);
   }
 }
 

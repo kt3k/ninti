@@ -6,6 +6,7 @@
  * Pages call start(setup). This file does not touch the DOM until start() or
  * paintCardProgress() runs.
  */
+import { stageRoles } from "./manifest.js";
 
 export const PROGRESS_KEY = "ninti-progress";
 
@@ -337,21 +338,35 @@ function writeProgress(index) {
   }
 }
 
-/** Paint "Resume stage N" or "Completed ✓" on landing cards from local progress. */
+/**
+ * Paint local progress on a landing card.
+ * Resume names the step's role and opens that step. Completed opens the start.
+ * Outcome: the label and the destination agree. Nothing is sent off the browser.
+ */
 export function paintCardProgress(root = document) {
   const all = readProgress();
   root.querySelectorAll("[data-concept-card]").forEach((card) => {
     const slug = card.getAttribute("data-concept-slug") || "";
     const slot = card.querySelector("[data-card-progress]");
     if (!slot) return;
+    const base = (card.getAttribute("href") || "").split("#")[0];
     const rec = all[slug];
     if (!rec || !rec.stage) {
       slot.hidden = true;
       slot.textContent = "";
+      if (base) card.setAttribute("href", base);
       return;
     }
     slot.hidden = false;
-    slot.textContent = rec.completed ? "Completed ✓" : `Resume stage ${rec.stage}`;
+    if (rec.completed) {
+      slot.textContent = "Completed ✓";
+      card.setAttribute("href", base);
+      return;
+    }
+    const index = Math.min(STAGES.length, Math.max(1, Number(rec.stage) || 1)) - 1;
+    const role = stageRoles[index]?.role || "Notice";
+    slot.textContent = `Resume · ${role}`;
+    card.setAttribute("href", `${base}#${STAGES[index]}`);
   });
 }
 
@@ -649,7 +664,7 @@ function showStage(id, { user, writeHash = true }) {
     if (!last) next.textContent = "Next stage";
   }
   const count = doc.querySelector("[data-stage-count]");
-  if (count) count.textContent = `Stage ${index + 1} of ${STAGES.length}`;
+  if (count) count.textContent = `Step ${index + 1} of ${STAGES.length}`;
   syncEquations();
   syncHoverHints();
   writeProgress(index);
@@ -712,7 +727,27 @@ export function initPage() {
   mountGlosses(document);
   const fromHash = location.hash.replace("#", "");
   const deepLink = STAGES.includes(fromHash);
-  showStage(deepLink ? fromHash : STAGES[0], { user: false, writeHash: deepLink });
+  if (deepLink) {
+    // Drop the hash until the picture is placed, so the browser does not
+    // scroll the step underneath the sticky canvas. Outcome: the saved step
+    // opens with its picture.
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    history.replaceState(null, "", `${location.pathname}${location.search}`);
+  }
+  showStage(deepLink ? fromHash : STAGES[0], { user: false, writeHash: false });
+  if (deepLink) {
+    const place = () => scrollStageIntoView();
+    const restore = () => {
+      place();
+      const hash = `#${fromHash}`;
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+      requestAnimationFrame(place);
+    };
+    window.addEventListener("load", () => {
+      place();
+      setTimeout(restore, 0);
+    }, { once: true });
+  }
 }
 
 /**

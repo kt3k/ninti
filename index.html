@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ninti — mathematics you can touch before you name</title>
-  <meta name="description" content="Ninti is a harness for interactive pages that teach mathematics the way understanding actually forms: a picture you can change, then the symbols for what you just saw.">
+  <title>See the idea before the symbol. — Ninti</title>
+  <meta name="description" content="See the idea before the symbol. Five pictures you can move, in order. Start with the first.">
   <meta name="theme-color" content="#f4f0e6">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/ninti.css">
@@ -13,7 +13,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="./">
+      <a class="brand" href="./" aria-label="Ninti, home">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#1c1915"/>
           <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f4f0e6" stroke-width="1.6"/>
@@ -31,7 +31,7 @@
         <p class="lede">Five pictures you can move. The notation arrives only to name what you just changed.</p>
       </header>
 
-      <div class="concept-grid" data-concept-grid>
+      <nav class="concept-grid" data-concept-grid aria-label="Explainers">
         <a class="concept-card" data-concept-card data-concept-slug="bayes" href="concepts/bayes/">
                   <svg class="concept-thumb" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                     <rect width="320" height="180" fill="#f7f3ea"/>
@@ -130,7 +130,7 @@
                   <p class="card-meta">Signals · Builds on waves · <span class="card-time">~6 min</span></p>
                   <p class="card-progress" data-card-progress hidden></p>
                 </a>
-      </div>
+      </nav>
     </main>
 
     <footer class="footer">
