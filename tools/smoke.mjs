@@ -2,6 +2,11 @@
  * Load every public page in headless Chrome.
  * Fails on console errors, broken requests, overflow, a blank canvas,
  * or a stage / slider / prediction control that does not respond.
+ *
+ * Console errors, overflow, and a blank or unresponsive picture are outcome
+ * checks and stay. Assertions about the v1 shell (six tabs, one prediction
+ * card, the sticky phone canvas) are current-generation checks. Replace them
+ * only when harness/PROCESS.md’s clean-slate round promotes a new shell.
  */
 import fs from "node:fs";
 import path from "node:path";

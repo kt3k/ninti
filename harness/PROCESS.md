@@ -2,7 +2,7 @@
 
 This is the development harness: the repeatable way a review changes Ninti. `SPEC.md` is the contract a page must meet. `RUBRIC.md` is the score. `AUTHORING.md` is the order of work for a new concept. This file is the order of work for changing the harness itself.
 
-The first five lenses landed in pull requests #3 through #7. Each one inspected the rendered pages, wrote the lesson into the shared harness, regenerated every public page, and left automated checks behind so the next lens could not undo it. A later lens uses the same loop.
+The first five lenses landed in pull requests #3 through #7. Each one inspected the rendered pages, wrote the lesson into the shared harness, regenerated every public page, and left automated checks behind so the next lens could not undo it. A later lens uses the same loop. The five lenses improve the current shell. Preventing structural lock-in, below, says when that shell itself may be replaced.
 
 Language of the repository is English. Reviews, prompts, commits, and the pages they produce stay in English.
 
@@ -13,7 +13,7 @@ Four invariants hold on every round. A review that breaks one of them is not fin
 1. **Look at the rendered page.** The round opens the built site in a browser and uses it. Screenshots of the first screen, and a pass through the live controls, are the evidence. Reading `main.js` is not a review.
 2. **Change the shared harness.** A fix lands in `harness/`, `assets/`, `templates/concept/`, or `tools/`. The concept pages are output. They do not grow a private stylesheet, a one-off rule, or a DOM patch that the template would not also grow.
 3. **Regenerate every public page.** `index.html` and every concept page are rewritten from the updated template and the shared assets. The noscript rule that reveals stages is the only `<style>` block a page may carry.
-4. **Ratchet the lesson.** A qualitative finding becomes an assertion in `npm run check`, `npm test`, or `npm run smoke` before the round merges. `npm run verify` runs all three. A later round inherits the earlier lenses’ checks and must leave them green, with zero console errors.
+4. **Ratchet the lesson.** A qualitative finding becomes an assertion in `npm run check`, `npm test`, or `npm run smoke` before the round merges. `npm run verify` runs all three. Classify the assertion as an outcome or as a current-generation mechanism, as Preventing structural lock-in describes. Outcome checks stay green across a redesign. A mechanism check is replaced only when a clean-slate round promotes a new shell.
 
 A defect that appears on two pages, or that the next concept copied from `templates/concept/` would inherit, is a harness defect. A misspelled word on one stage is copy. If a second page would need the same sentence, the sentence belongs in the template and the checker.
 
@@ -55,7 +55,7 @@ Update the contract and the implementation together.
 
 - `SPEC.md` gains the rule. `RUBRIC.md` gains a row. A row the checker can see is marked `check`. A row only a reader can judge stays `judgment`.
 - `assets/css/ninti.css`, `assets/js/ninti.js`, `assets/js/draw.js`, `assets/js/manifest.js`, and `templates/concept/` implement the rule once.
-- `tools/check.mjs` and `tools/smoke.mjs` assert it. Mathematical facts go in `assets/js/math.js` and `tools/math.test.mjs`.
+- `tools/check.mjs` and `tools/smoke.mjs` assert it. A comment on the assertion names the outcome it protects. A mechanism assertion is also marked with its generation (`v1` today). Mathematical facts go in `assets/js/math.js` and `tools/math.test.mjs`.
 - `harness/guide.html` stays the short version of the same contract.
 
 ### 4. Regenerate the pages
@@ -243,7 +243,54 @@ A few lenses that fit this loop when someone is ready to run them:
 | Localization | Read every learner string against one locale contract. The repository is English today, and the checker rejects a non-English script. | Strings that today are copied per page move into the manifest or the template, with a check that a new concept cannot invent a second wording for a shared control. |
 | Educator, classroom | Project a page, reset progress, and see whether a room can finish in the minutes the card promises. | A visible reset for `ninti-progress`, and a rubric row for whether the minute cue matches a full pass. |
 
-Write the pass line into `SPEC.md` and `RUBRIC.md` in the same round that writes the check. Then regenerate the pages.
+Write the pass line into `SPEC.md` and `RUBRIC.md` in the same round that writes the check. Then regenerate the pages. Replacing a mechanism check is a clean-slate promotion, described next, and it is done in the open.
+
+## Preventing structural lock-in
+
+The five lenses improve one shell. They can also freeze it. A check that once protected a learner can later protect a widget the learner no longer needs. This section is how a round tells those apart, and how a later round may replace the shell.
+
+### Outcomes and mechanisms
+
+An **outcome** is a learning or interaction result the next shell still has to deliver. A **mechanism** is the current interface hypothesis for delivering it. The v1 shell is six numbered stages, a 5/7 split, a “So far” trail, a three-choice prediction card, and a sticky canvas on a phone. Those are mechanisms. They are a strong hypothesis. A better architecture is allowed to beat them.
+
+| Outcome, kept permanently | What the learner gets | v1 mechanism that currently delivers it |
+| --- | --- | --- |
+| Immediate interaction above the fold | A picture and a way to change it are on the first screen, at 1280×720, 1024×600, and 390×844 | `[data-primary]` under the canvas; landing cards before the philosophy |
+| Everyday words before formal notation | The opening stages use words a novice already has | The stage 1–2 label ban; always-visible glosses |
+| Cause and effect stay paired | The gesture and the picture answer each other, and a guess precedes the reveal | One instrument, `onScenario`, `paintReveal`, one equation slot |
+| No dead ends | The page opens populated, and the last stage offers a way onward | Hint chip, grab handle, closure card, manifest `next` |
+| Touch ergonomics | A target can be hit. The page does not overflow or trap scroll | 44px floor, `touch-action`, sticky canvas |
+| Quiet, honest runtime | The console stays empty. The sentence matches the figure. The page is English and static | `npm test`, the console watcher, the script and language scans |
+
+The middle column is the ratchet. The right column is the current generation.
+
+`tools/check.mjs` and `tools/smoke.mjs` follow four rules.
+
+- An assertion that protects an outcome stays. A redesign keeps the assertion, or rewrites the selector so the same outcome is still tested. Removing it so a new shell can pass fails the round.
+- An assertion that protects a mechanism is commented with its generation: `v1` today. Treat these existing assertions as v1 until a clean-slate round replaces them: exactly six stage tabs, `minmax(0, 5fr) minmax(0, 7fr)`, the “So far” trail, one prediction card, the sticky canvas below 820px, the symbol key under the equation, the breadcrumb, and the closure card.
+- A lens round leaves a `v1` check in place. A clean-slate round replaces one only in the same change that promotes a new shell, and only after that shell beats v1 on the outcomes. The replacement comment names the new generation.
+- A new check uses the same split. When the selector is a widget, the comment names the outcome the widget serves. `npm run verify` remains the gate. Zero console errors are an outcome.
+
+### Clean-slate round
+
+Run one after a full pass of the five lenses. Run one whenever a new concept has to be bent to fit the template.
+
+1. Set the current HTML, CSS, and six-stage shell aside. Keep the cognitive contract in `SPEC.md` and the outcome list above. Leave the concept’s mathematics in `assets/js/math.js`.
+2. Hand a prototype pass the outcomes only, plus one representative concept. Bayes is the default: the crowd, the test, and the count are already concrete.
+3. Build two or three base architectures that do not share a shell. Three worth building: scrollytelling, a full-bleed canvas with a few floating controls, and a puzzle-first dialogue in which the picture answers one question at a time.
+4. Open the prototypes and the current site side by side in the browser. Walk all five lenses. Lens 1 still means 1280×720, 1024×600, and 390×844, with a screenshot of each first screen.
+5. Promote a prototype to the next generation only when it beats v1 on the outcomes. A tie keeps v1. A win becomes the shared harness: one shell, every public page regenerated from it, outcome checks preserved, mechanism checks rewritten and marked with the new generation.
+
+The harness-first rule still applies to the winner. A prototype that is better only as a single page stays a prototype.
+
+### Subtraction review
+
+Run this after the five lenses, and again before a clean-slate round starts. Read the rendered pages and ask two questions.
+
+- If half the chrome had to go — the stepper, the “So far” rail, the breadcrumbs, the symbol key, the closure card — what still causes the understanding, and what is scaffolding the lenses accumulated?
+- Is any concept being bent so it will fit the shared template?
+
+A mechanism that fails the first question is removed in the shared harness. The outcome it was serving stays, with a check that still enforces it. When the second answer is yes, that concept is the one the clean-slate round prototypes.
 
 ## Review prompt
 
@@ -305,6 +352,53 @@ Every earlier lens’s checks and this lens’s new checks must pass,
 with zero console errors, before merging to main.
 ```
 
+## Clean-slate and subtraction prompt
+
+Copy this prompt after a full five-lens cycle, or when a new concept is being forced into the current shell. It sits beside the lens prompt above. Fill the bracketed lines.
+
+```text
+You are reconsidering the base harness of Ninti, not polishing the current shell.
+Read harness/SPEC.md and harness/PROCESS.md first. Write English only.
+The cognitive outcomes are fixed. The v1 shell is a hypothesis.
+
+Trigger: [after lenses 1–5, or the concept that no longer fits]
+Representative concept: [Bayes, unless another idea is the one being bent]
+
+Outcomes to protect, on 1280×720, 1024×600, and 390×844:
+- Immediate interaction above the fold
+- Everyday words before formal notation
+- Cause and effect visibly paired, with a guess before the reveal
+- No dead ends
+- Touch ergonomics
+- Zero console errors, English throughout, mathematics that matches the sentence
+
+Subtraction review. Open the current site with `npm run serve`.
+If half the chrome had to go (stepper, So far rail, breadcrumbs, symbol key,
+closure card), what still causes the understanding, and what is accumulated
+scaffolding? Is any concept distorted to fit the shared template?
+Name each element you would cut, and the outcome that must survive the cut.
+
+Clean slate. Set the current HTML, CSS, and six-stage shell aside.
+Using only the outcomes and the representative concept, prototype 2 or 3
+architectures that do not share a shell. Build at least two of:
+- scrollytelling
+- a full-bleed canvas with a few floating controls
+- a puzzle-first dialogue in which the picture answers one question at a time
+
+Compare them with the current harness in the browser, through all five lenses.
+Lens 1 inspects 1280×720, 1024×600, and 390×844. Screenshot every first screen.
+Promote a prototype to the next generation only when it beats v1 on the outcomes.
+A tie keeps v1.
+
+If you promote one:
+- It becomes the single shared harness. Regenerate every public page from it.
+- Keep or retarget every outcome check in tools/check.mjs and tools/smoke.mjs.
+- Replace v1 mechanism checks in the same change, and mark the new ones with
+  the new generation.
+- Run `npm run verify`. Outcome checks and the new mechanism checks pass,
+  with zero console errors, before merging to main.
+```
+
 ## Where a round writes
 
 | Path | Role |
@@ -320,4 +414,4 @@ with zero console errors, before merging to main.
 | `index.html`, `concepts/<id>/` | Regenerated output |
 | `tools/check.mjs`, `tools/smoke.mjs`, `tools/math.test.mjs` | The ratchet |
 
-A page is ready for the next lens when `npm run verify` is green, the new lens’s pass line holds on the rendered site, and no earlier lens’s check was weakened to get there.
+A page is ready for the next lens when `npm run verify` is green, the new lens’s pass line holds on the rendered site, and no outcome check was weakened to get there. A mechanism check changes only when a clean-slate round promotes a new shell.

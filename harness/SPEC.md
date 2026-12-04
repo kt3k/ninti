@@ -6,6 +6,8 @@ The harness exists so a human author and an automated author produce the same ki
 
 Language of the repository is English. Mathematical symbols are part of English mathematical prose. Learner-facing text, comments, documentation, and interface copy stay in English.
 
+Two kinds of rule sit in this file. The cognitive contract is the enduring part: a picture before the name, one demand at a time, a guess before the reveal. The layout contract and the page anatomy are the current shell. `PROCESS.md` says which is which. Outcome checks in `tools/check.mjs` and `tools/smoke.mjs` stay across a redesign. Mechanism checks are the current generation, and a clean-slate round may replace them when a new shell beats this one on the outcomes.
+
 ## Cognitive contract
 
 These are design constraints, not slogans. A page that violates one of them is unfinished even if the mathematics is correct.
