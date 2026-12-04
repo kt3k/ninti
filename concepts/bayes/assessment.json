@@ -1,0 +1,59 @@
+{
+  "concept": "bayes",
+  "title": "Bayes' theorem",
+  "maxScore": 8,
+  "questions": [
+    {
+      "id": "flagged-chance",
+      "kind": "predict",
+      "prompt": "There are 100 people. 1 is sick. A test flags that sick person, and it also flags 5 healthy people. You are one of the people the test flagged. About what is the chance you are the sick one?",
+      "choices": ["about 95%", "about 1 in 6", "about 1 in 100", "about 50%"],
+      "answer": "about 1 in 6"
+    },
+    {
+      "id": "accuracy-swap",
+      "kind": "misconception",
+      "prompt": "A test that is 90% accurate means a positive result is about 90% likely to be right.",
+      "choices": ["True", "False"],
+      "answer": "False"
+    },
+    {
+      "id": "rare-majority",
+      "kind": "predict",
+      "prompt": "There are 1000 people. 10 are sick. A test flags all 10 sick people, and it flags about 50 healthy people. Of the people the test flags, most are:",
+      "choices": ["sick", "healthy"],
+      "answer": "healthy"
+    },
+    {
+      "id": "common-majority",
+      "kind": "predict",
+      "prompt": "There are 100 people. 50 are sick. A test flags 45 of the sick people and 5 of the healthy people. Of the people the test flags, most are:",
+      "choices": ["sick", "healthy"],
+      "answer": "sick"
+    },
+    {
+      "id": "spam-pile",
+      "kind": "predict",
+      "prompt": "There are 100 messages. 5 are spam. A filter flags those 5 spam messages and also flags 10 real messages. A message in the spam folder is:",
+      "choices": ["probably spam", "probably real mail"],
+      "answer": "probably real mail"
+    },
+    {
+      "id": "why",
+      "kind": "explain",
+      "prompt": "Why can a careful test's yes still usually be a healthy person? Answer in one or two sentences.",
+      "rubric": {
+        "2": "Says the healthy group is large enough that the false flags outnumber the true flags, or gives an equivalent count.",
+        "1": "Mentions false alarms or an imperfect test, and does not mention how large the healthy group is.",
+        "0": "Says a careful yes means the person is probably sick, or only restates that the test is accurate."
+      }
+    },
+    {
+      "id": "new-count",
+      "kind": "predict",
+      "prompt": "There are 100 people. 20 are sick. A test flags 15 of the sick people and 8 of the healthy people. Of the flagged people, the sick ones are:",
+      "choices": ["15 of 23", "20 of 100", "8 of 23", "90%"],
+      "answer": "15 of 23"
+    }
+  ]
+}

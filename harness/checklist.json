@@ -1,45 +1,12 @@
 {
-  "stages": ["hook", "intuition", "bridge", "formal", "predict", "transfer"],
-  "minPredictChallenges": 2,
-  "minDistinctTerms": 3,
-  "minTermNodes": 4,
-  "minPrinciplesOnHome": 6,
-  "maxSentencesPerStage": 2,
-  "maxStageChars": 320,
-  "maxTakeawayWords": 12,
-  "maxHookReadouts": 2,
-  "maxHookRanges": 1,
-  "maxGlossWords": 8,
-  "maxCoreTerms": 6,
-  "layoutViewports": [
+  "minFontPx": 13,
+  "minTouchPx": 44,
+  "minContrast": 4.5,
+  "minContrastLarge": 3,
+  "largeFontPx": 24,
+  "viewports": [
     { "name": "laptop", "width": 1280, "height": 720 },
-    { "name": "short", "width": 1024, "height": 600 }
-  ],
-  "concepts": [
-    {
-      "id": "bayes",
-      "href": "concepts/bayes/",
-      "title": "When a yes is still probably no"
-    },
-    {
-      "id": "central-limit",
-      "href": "concepts/central-limit/",
-      "title": "Averages forget the shape you started with"
-    },
-    {
-      "id": "derivative",
-      "href": "concepts/derivative/",
-      "title": "Steepness, and the area that brings you back"
-    },
-    {
-      "id": "eigenvectors",
-      "href": "concepts/eigenvectors/",
-      "title": "Arrows a transform will not turn"
-    },
-    {
-      "id": "fourier",
-      "href": "concepts/fourier/",
-      "title": "Circles that add up to a wave"
-    }
+    { "name": "short", "width": 1024, "height": 600 },
+    { "name": "phone", "width": 390, "height": 844 }
   ]
 }

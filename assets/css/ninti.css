@@ -1,8 +1,8 @@
-/* Ninti design system
-   Warm paper, ink, teal for primary data, rust for the one accent action.
-   Fraunces for titles, pull-quotes, and equations.
-   Source Sans 3 for interface text.
-   JetBrains Mono only for numeric readouts.
+/* Optional visual kit for the landing page, the harness guide, and the
+   legacy concept pages. Generation v2, the canvas-first studio, is retired.
+   A new concept page does not link this file and does not inherit its layout.
+   The rules below stay so the older pages still render and still clear the
+   universal gates (contrast, type size, 44px targets).
 */
 
 @font-face {
@@ -1064,6 +1064,14 @@ html.has-hot-term [data-term].is-hot {
   text-wrap: balance;
 }
 .concept-card p { margin: 0; }
+.concept-card .card-status {
+  order: 6;
+  margin-top: 6px;
+  color: var(--accent-deep);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
 .concept-card .card-meta {
   order: 5;
   margin-top: auto;
@@ -1073,7 +1081,7 @@ html.has-hot-term [data-term].is-hot {
 }
 .card-time { white-space: nowrap; }
 .concept-card .card-progress {
-  order: 6;
+  order: 7;
   color: var(--teal);
   font-size: 13px;
   font-weight: 700;
@@ -1455,7 +1463,9 @@ body[data-ninti="concept"] .footer { margin-top: 18px; }
   .footer a {
     display: inline-flex;
     align-items: center;
-    padding: 0.45rem 0.2rem;
+    justify-content: center;
+    min-width: 44px;
+    padding: 0.45rem 0.55rem;
   }
   .concept-switcher summary,
   .more summary,
@@ -1468,6 +1478,11 @@ body[data-ninti="concept"] .footer { margin-top: 18px; }
     min-height: 44px;
     padding-top: 4px;
     padding-bottom: 4px;
+  }
+  .topbar-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
   .for-authors {
     display: flex;

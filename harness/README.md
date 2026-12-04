@@ -1,13 +1,17 @@
 # Harness
 
-The files in this directory are the contract for a Ninti page, and the process for changing that contract. Learner-facing pages are generated from the template and the shared assets. They are not edited as one-off layouts.
+The harness is a design process for one concept at a time. It does not supply a page layout. Two concepts may look and behave nothing alike. That difference is intended.
 
-- [Guide](guide.html) — the short version, meant to be read in the browser
-- [Specification](SPEC.md) — the cognitive contract and the page anatomy
-- [Rubric](RUBRIC.md) — what “done” means, including the rows a checker cannot see
-- [Authoring](AUTHORING.md) — the order of work for a new concept
-- [Process](PROCESS.md) — the four-lens loop for improving the harness
+A concept is finished when a simulated novice, who did not know the idea, can answer questions they could not answer before, and when the page clears the universal gates in `npm run verify`. Matching a previous page is not a goal.
 
-`PROCESS.md` is the development harness. A review looks at the rendered pages, writes the lesson into the shared files, regenerates every public page, and leaves the lesson in `npm run verify`. Lens 1 inspects PC (1280×720 and 1024×600) and mobile (390×844), and it passes only when both sub-checklists pass at all three sizes. The current shell is the v2 canvas-first studio, promoted by a clean-slate round after the original five passes in pull requests #3 through #7. Those passes are now a four-lens cycle: pull requests #3 and #4 are Lens 1. Outcome checks stay. Mechanism checks are marked as that generation.
+- [Process](PROCESS.md) — analysis, divergence, build, measured selection
+- [Specification](SPEC.md) — what every page owes a learner, and the retired v2 studio
+- [Rubric](RUBRIC.md) — four learner-perspective judges, and structural lock-in
+- [Learner protocol](LEARNER.md) — the simulated naive learner: prompts, scoring, how to run it
+- [Playbook](PLAYBOOK.md) — which approaches worked for which kinds of concepts. Reference, not a template
+- [Authoring](AUTHORING.md) — the files a concept folder contains
+- [Guide](guide.html) — the short version, read in the browser
 
-Shared presentation and behavior live in `assets/`. The copyable page lives in `templates/concept/`. The checker, the math tests, and the browser smoke test live in `tools/`.
+Shared code under `assets/` is an optional kit (canvas sizing, drawing, input, progress, tested math). A page may ignore it. The landing page `index.html` is the only required shared surface. It lists `assets/js/manifest.js`. Each concept page carries a link back to all explainers.
+
+`templates/concept/` is gone. Do not recreate it.
