@@ -1,4 +1,4 @@
-import { clear, drawLabel, grabHandle } from "../../assets/js/draw.js";
+import { clear, drawLabel, fitBands, grabHandle } from "../../assets/js/draw.js";
 import {
   distribution,
   normalPdf,
@@ -58,15 +58,29 @@ function dist() {
 
 function geometry(w, h) {
   const n = state.weights.length;
-  const pad = 18;
-  const popTop = 34;
-  const popH = Math.max(96, Math.round(h * 0.3));
-  const sampTop = popTop + popH + 26;
-  const sampH = Math.max(64, Math.round(h * 0.16));
-  const histTop = sampTop + sampH + 24;
-  const histBot = h - 14;
+  const pad = Math.max(12, Math.min(18, Math.round(w * 0.05)));
+  // Shared bands stay inside the frame the harness actually gives the canvas.
+  const bands = fitBands(h, [
+    { key: "pop", weight: 5 },
+    { key: "samp", weight: 2.4 },
+    { key: "hist", weight: 3.4 },
+  ]);
   const innerW = w - pad * 2;
-  return { n, pad, popTop, popH, sampTop, sampH, histTop, histBot, innerW, barW: innerW / n };
+  return {
+    n,
+    pad,
+    innerW,
+    barW: innerW / n,
+    popTop: bands.pop.top,
+    popH: bands.pop.height,
+    sampTop: bands.samp.top,
+    sampH: bands.samp.height,
+    histTop: bands.hist.top,
+    histBot: bands.hist.bottom,
+    popLabel: bands.pop.label + 10,
+    sampLabel: bands.samp.label + 10,
+    histLabel: bands.hist.label + 10,
+  };
 }
 
 function xOf(value, geo) {
@@ -89,10 +103,11 @@ function draw(ctx, { w, h }) {
   const model = dist();
   const maxW = Math.max(...state.weights, 1e-6);
 
-  drawLabel(ctx, "The crowd", geo.pad, 16, { align: "left", size: 13, color: ink.soft });
-  const base = geo.popTop + geo.popH - 10;
+  drawLabel(ctx, "The crowd", geo.pad, geo.popLabel, { align: "left", size: 13, color: ink.soft });
+  const base = geo.popTop + geo.popH - 8;
+  const room = Math.max(8, geo.popH - 14);
   for (let i = 0; i < geo.n; i++) {
-    const bh = (state.weights[i] / maxW) * (geo.popH - 28);
+    const bh = (state.weights[i] / maxW) * room;
     const x = geo.pad + i * geo.barW;
     ctx.fillStyle = ink.teal;
     ctx.globalAlpha = !hot || hot === "mean" || hot === "spread" ? 1 : 0.35;
@@ -108,7 +123,7 @@ function draw(ctx, { w, h }) {
   ctx.lineTo(mx, base);
   ctx.stroke();
 
-  drawLabel(ctx, "This sample", geo.pad, geo.sampTop - 10, { align: "left", size: 13, color: ink.soft });
+  drawLabel(ctx, "This sample", geo.pad, geo.sampLabel, { align: "left", size: 13, color: ink.soft });
   const mid = geo.sampTop + geo.sampH * 0.55;
   ctx.strokeStyle = ink.grid;
   ctx.lineWidth = 1;
@@ -143,7 +158,7 @@ function draw(ctx, { w, h }) {
     drawLabel(ctx, "Draw a sample to see its dots collapse", w / 2, mid, { size: 13, color: ink.soft });
   }
 
-  drawLabel(ctx, "Averages so far", geo.pad, geo.histTop - 8, { align: "left", size: 13, color: ink.soft });
+  drawLabel(ctx, "Averages so far", geo.pad, geo.histLabel, { align: "left", size: 13, color: ink.soft });
   const min = -0.5;
   const max = geo.n - 0.5;
   const bins = 32;

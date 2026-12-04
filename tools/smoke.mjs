@@ -748,7 +748,7 @@ async function mobilePass(page) {
       if (index === 0) return true;
       return box.top >= cards[index - 1].bottom - 1 && Math.abs(box.left - cards[0].left) < 2;
     });
-    const targets = [...document.querySelectorAll("footer a, .philosophy summary")].map((el) => ({
+    const targets = [...document.querySelectorAll("footer a, .philosophy summary, .brand")].map((el) => ({
       text: el.textContent.trim().slice(0, 40),
       height: el.getBoundingClientRect().height,
     }));
@@ -949,6 +949,88 @@ async function mobilePass(page) {
       if (picker.columns !== 6 || picker.count !== 12 || picker.short) {
         note(`390 fourier: harmonic picker is not 2 rows of 6 at 44px (${JSON.stringify(picker)})`);
       }
+    }
+
+    // Outcome: a vertical swipe on a slider is not captured as a value change.
+    const sliderTouch = await page.evaluate(() => {
+      const shown = (el) => el && !el.closest("[hidden]") && el.getClientRects().length > 0;
+      return [...document.querySelectorAll("input[type=range]")].filter(shown).map((el) => ({
+        id: el.id,
+        touch: getComputedStyle(el).touchAction,
+      }));
+    });
+    if (sliderTouch.some((entry) => entry.touch !== "pan-y")) {
+      note(`390 ${item.name}: a slider touch-action is not pan-y (${JSON.stringify(sliderTouch)})`);
+    }
+
+    await page.evaluate(() => document.querySelector('[data-stage-tab="predict"]').click());
+    await settleScroll(page);
+    const predictFit = await page.evaluate(() => {
+      const check = document.querySelector("[data-predict]:not([hidden]) .row-actions");
+      const labels = [...document.querySelectorAll("[data-predict]:not([hidden]) .choices label")];
+      const box = check?.getBoundingClientRect();
+      const canvas = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+      const plain = document.querySelector("[data-plain]");
+      const fade = canvas ? parseFloat(getComputedStyle(canvas, "::after").height) || 0 : 0;
+      return {
+        checkBottom: box ? Math.round(box.bottom) : null,
+        vh: window.innerHeight,
+        shortChoice: labels.some((el) => el.getBoundingClientRect().height < 44),
+        canvasBottom: canvas ? Math.round(canvas.getBoundingClientRect().bottom) : null,
+        plainTop: plain ? Math.round(plain.getBoundingClientRect().top) : null,
+        fade: Math.round(fade),
+      };
+    });
+    if (predictFit.checkBottom == null || predictFit.checkBottom > predictFit.vh - 4) {
+      note(`390 ${item.name}: Check is clipped (${JSON.stringify(predictFit)})`);
+    }
+    if (predictFit.shortChoice) note(`390 ${item.name}: a prediction choice is under 44px`);
+    // The sentence under the picture starts clear of the phone veil.
+    const takeTop = await page.evaluate(() => {
+      const take = document.querySelector("section[data-stage]:not([hidden]) .takeaway");
+      return take ? Math.round(take.getBoundingClientRect().top) : null;
+    });
+    const veilEnd = (predictFit.canvasBottom ?? 0) + Math.max(0, (predictFit.fade || 0) - 20);
+    if (takeTop != null && predictFit.canvasBottom != null && takeTop < predictFit.canvasBottom - 4) {
+      note(`390 ${item.name}: the takeaway slid under the picture (${takeTop} < ${predictFit.canvasBottom})`);
+    }
+    if (
+      predictFit.plainTop != null &&
+      predictFit.canvasBottom != null &&
+      predictFit.plainTop >= predictFit.canvasBottom - 2 &&
+      predictFit.plainTop < veilEnd - 2
+    ) {
+      note(`390 ${item.name}: the plain sentence sits inside the paper fade (${JSON.stringify({ ...predictFit, takeTop })})`);
+    }
+
+    if (item.name === "derivative") {
+      await page.evaluate(() => document.querySelector('[data-stage-tab="intuition"]').click());
+      await settleScroll(page);
+      const panels = await page.evaluate(() => {
+        return [...document.querySelectorAll("#instrument canvas")].filter((el) => !el.closest("[hidden]")).map((el) => ({
+          id: el.id,
+          h: Math.round(el.getBoundingClientRect().height),
+        }));
+      });
+      if (panels.length < 3 || panels.some((panel) => panel.h < 80)) {
+        note(`390 derivative: a stacked panel is too short to read (${JSON.stringify(panels)})`);
+      }
+    }
+
+    await page.evaluate(() => document.querySelector('[data-stage-tab="transfer"]').click());
+    await settleScroll(page);
+    const closureFit = await page.evaluate(() => {
+      const next = document.querySelector("[data-closure] .closure-primary .btn");
+      const replay = document.querySelector("[data-replay]");
+      const height = (el) => (el && !el.closest("[hidden]") ? el.getBoundingClientRect().height : 44);
+      return {
+        next: Math.round(height(next)),
+        replay: Math.round(height(replay)),
+        display: next ? getComputedStyle(next).display : "",
+      };
+    });
+    if (closureFit.next < 44 || closureFit.replay < 44) {
+      note(`390 ${item.name}: a closure control is under 44px (${JSON.stringify(closureFit)})`);
     }
 
     await page.screenshot({ path: path.join(shotDir, `${item.name}-mobile.png`) });

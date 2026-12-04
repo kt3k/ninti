@@ -999,6 +999,26 @@ if (!/@media\s*\(\s*max-width:\s*820px\s*\)[\s\S]*?position:\s*sticky/.test(css)
 if (!css.includes("touch-action: none") || !css.includes("touch-action: pan-y")) {
   fail(path.join(root, "assets/css/ninti.css"), "drag canvases need touch-action none and the others pan-y");
 }
+// Outcome: a vertical swipe on a slider scrolls the page. The value still tracks a horizontal drag.
+if (!/input\[type="range"\]\s*\{[^}]*touch-action:\s*pan-y/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "range inputs need touch-action pan-y so a vertical swipe can scroll");
+}
+// Outcome: closure links are anchors. min-height only applies once .btn is a flex box.
+if (!/\.btn\s*\{[^}]*display:\s*inline-flex/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "buttons need inline-flex so an anchor target can reach 44px");
+}
+// Outcome: the phone fade must not swallow the sentence under the picture. Desk keeps the 40px veil.
+if (!/keyframes picture-veil-phone[\s\S]{0,240}height:\s*20px/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "the phone paper fade should stop at 20px so the sentence stays readable");
+}
+if (!/@media\s*\(\s*max-width:\s*640px\s*\)[\s\S]*?\.brand\s*\{[^}]*min-height:\s*44px/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "the home mark needs a 44px target on a phone");
+}
+// Outcome: a short canvas still shows every band. v2 mechanism: fitBands.
+const crowd = fs.readFileSync(path.join(root, "concepts/central-limit/main.js"), "utf8");
+if (!labels.includes("export function fitBands") || !crowd.includes("fitBands(")) {
+  fail(path.join(root, "assets/js/draw.js"), "canvas bands must be fitted with fitBands so the last caption stays inside");
+}
 if (!/\.eq\s*\{[^}]*font-size:\s*clamp\(/.test(css)) {
   fail(path.join(root, "assets/css/ninti.css"), "equations need a fluid clamp() size");
 }

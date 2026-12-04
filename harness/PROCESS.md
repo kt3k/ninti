@@ -237,6 +237,8 @@ The phone already survived Lens 1’s friction and jargon pass. This lens makes 
 
 Pull request #7, originally the fifth of the five lenses in pull requests #3 through #7. The stylesheet carries the 44px floor, the single-column landing grid, the sticky phone canvas, `touch-action`, and the fluid equation size. Smoke at 390×844 rejects horizontal overflow, a multi-column landing grid, a short target, a stray readout divider, a symbol key left below the stage buttons, and a stage change that leaves the learner mid-page.
 
+The v2 studio pass found the phone rules still missing their targets. A closure Next link is an anchor, so a `min-height` on `.btn` did nothing until the anchor became a flex box. The 40px desk veil covered the sentence under the picture on a phone, and at 1024×600 it covered the takeaway while Check sat past the fold. A three-band canvas used minimum heights that no longer fit the frame, so the last caption was clipped. The shared fix is a 20px phone veil, a stage scroll that clears the veil and keeps Check on screen, `touch-action: pan-y` on sliders, a stack that gives each panel a minimum height, and `fitBands` for captions that share one canvas.
+
 ## A later lens
 
 Lens 5 and after use the same five steps and the same harness-first rule. Name the persona, name the viewport, write the pass criteria, then change the shared harness. Add the new assertions beside the ones already in `npm run verify`. A new lens that needs an earlier check relaxed has not found a fix yet.
