@@ -78,7 +78,7 @@ function draw(ctx, { w, h }) {
   ctx.lineTo(waveX + waveW, oy);
   ctx.stroke();
 
-  const dimWave = hot && hot !== "wave" && hot !== "time";
+  const dimWave = hot && hot !== "wave" && hot !== "time" && hot !== "sum" && hot !== "wiggle";
   ctx.save();
   ctx.globalAlpha = dimWave ? 0.28 : 1;
   ctx.strokeStyle = ink.ink;
@@ -107,7 +107,7 @@ function draw(ctx, { w, h }) {
     const nx = x + mag * scale * Math.cos(ang);
     const ny = y - mag * scale * Math.sin(ang);
     const selected = n === state.selected;
-    const emphasize = !hot || hot === "wave" || hot === "time" || (hot === "harmonic" && selected) || hot === "amplitude";
+    const emphasize = !hot || hot === "wave" || hot === "time" || hot === "sum" || hot === "wiggle" || (hot === "harmonic" && selected) || hot === "amplitude";
     ctx.save();
     ctx.globalAlpha = emphasize ? 1 : 0.18;
     ctx.strokeStyle = selected ? ink.teal : ink.soft;

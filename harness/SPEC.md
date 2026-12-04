@@ -72,11 +72,11 @@ The landing page is a row of concept cards, each with an inline SVG thumbnail, i
 
 This is the v2 canvas-first studio. The v1 shell was a 5/7 split: a left column of breadcrumb, display title, six dual-line steps, a meter, a pull-quote, a second heading, and a paragraph, beside a card that also carried a title, a prompt, and a shrinking picture. That card’s height budget (`100dvh - 540px`) collapsed the picture to a strip at 1024×600. v2 puts the picture first, in one column, and deletes the chrome that did not teach.
 
-The learner header is one bar: the Ninti mark (the way home), a kicker `Domain · short label`, the `h1`, and a concept switcher whose summary is the position, such as `1 of 5`. There is no second breadcrumb trail. The harness link does not sit in that header. A single lede sentence sits under the bar. The bar, the lede, the canvas, and `[data-primary]` fit in the first viewport together at 1024×600 and 1280×720. Directly under the canvas, `[data-plain]` is one everyday sentence for the current state. A `[data-success]` cue inside that line appears when the learner hits the hook’s discovery goal. The primary control (`[data-primary]`) is the next sibling after that line. Manipulating it changes the picture that is still on screen. The instrument is not a bordered card and does not scroll inside itself. The page scrolls. The equation is never clipped.
+The learner header is one bar: the Ninti mark (the way home), a kicker `Domain · short label`, the `h1`, and a concept switcher whose summary is the position, such as `1 of 5`. There is no second breadcrumb trail. The harness link does not sit in that header. A single lede sentence sits under the bar. It names the picture. It does not state the result the picture is about to show. The bar, the lede, the canvas, and `[data-primary]` fit in the first viewport together at 1024×600 and 1280×720. Directly under the canvas, `[data-plain]` is one everyday sentence for the current state. A `[data-success]` cue inside that line appears when the learner hits the hook’s discovery goal. The primary control (`[data-primary]`) is the next sibling after that line. The stage panel (`.narrative`) is the next sibling after that control: the six steps, the current takeaway, and the active question. The equation, the symbol line, readouts that grow, and later controls follow the stage. Revealing them cannot push the idea or the question off the screen. Manipulating the primary control changes the picture that is still on screen. The canvas is sticky at every width, so the picture stays while the learner reads the stage. The instrument is not a bordered card and does not scroll inside itself. The page scrolls. The equation is never clipped.
 
 Stage 1 shows that primary control and at most two plain-English readouts. Extra presets, secondary sliders, and formal readouts use `data-from-stage` (visible from that stage on) or `data-stages` (visible only on the named stages). Rarely used controls, such as the raw entries of a 2×2 stretch, sit in a collapsed `details[data-more]` disclosure. Stage 1–2 readouts, tabs, and primary labels use everyday words: no Greek letters and no formal terms such as secant, posterior, epicycles, eigenvector, determinant, or matrix before stage 3. Stage tabs name a clear action. “Names” and “Rule” are not labels.
 
-The six steps share one row (`grid-template-columns: repeat(6, …)`). The visible word is the role: Notice, Explore, Name, Connect, Predict, Apply. The page’s topic stays in the button for assistive tech and is not a second printed line. A visited step shows a check. The selected step’s underline is the progress; there is no separate meter and no “So far” log. Each stage opens with a pull-quote takeaway of at most 12 words (`p.takeaway`), then at most two short sentences, not counting the prediction forms. The stage `h2` is the accessible name of the panel and is not a second headline on screen. Each stage also has one learned finding (`[data-finding]`), an insight rather than an instruction, kept for the author and the checker. The transfer takeaway is a “Try it yourself” goal, and the stage ends with a one-sentence recap (`[data-recap]`) and a closure (`[data-closure]`): a one-sentence synthesis, `Next: <title>`, two or three Related links, All explainers, and Replay from Stage 1. A one-line symbol definition (`[data-symbol-key]`) sits in the instrument, directly under the equation, from stage 3 on. It is not a disclosure and it does not repeat the gloss chips as a bullet list. Bayes defines H and D and shows `P(H|D)` beside `P(D)`. Changing stage, including Next, Previous, a step, and Replay, brings the picture back when the page has moved past it. On viewports up to 820px the canvas stays sticky and short so a slider below it does not scroll the picture away. Dragged canvases use `touch-action: none`; canvases without a pointer drag use `pan-y`. A dense picker such as the twelve circle sizes wraps to six columns on a narrow screen.
+The six steps share one row (`grid-template-columns: repeat(6, …)`). The visible word is the role: Notice, Explore, Name, Connect, Predict, Apply. The page’s topic stays in the button for assistive tech and is not a second printed line. A visited step shows a check. The selected step’s underline is the progress; there is no separate meter and no “So far” log. Each stage opens with a pull-quote takeaway of at most 12 words (`p.takeaway`), then at most two short sentences, not counting the prediction forms. The stage `h2` is the accessible name of the panel and is not a second headline on screen. Each stage also has one learned finding (`[data-finding]`), an insight rather than an instruction, kept for the author and the checker. The transfer takeaway is a “Try it yourself” goal, and the stage ends with a one-sentence recap (`[data-recap]`) and a closure (`[data-closure]`): a one-sentence synthesis, `Next: <title>`, two or three Related links, All explainers, and Replay from Stage 1. A one-line symbol definition (`[data-symbol-key]`) sits in the instrument, directly under the equation, from stage 3 on. It is not a disclosure and it does not repeat the gloss chips as a bullet list. Bayes defines H and D and shows `P(H|D)` beside `P(D)`. Changing stage, including Next, Previous, a step, and Replay, brings the current takeaway — and, on Predict, the question and its Check button — back under the picture. The picture stays on screen. On viewports up to 820px the canvas stays sticky and short so a slider below it does not scroll the picture away. Dragged canvases use `touch-action: none`; canvases without a pointer drag use `pan-y`. A dense picker such as the twelve circle sizes wraps to six columns on a narrow screen.
 
 ### One question, then the next
 
@@ -88,7 +88,7 @@ The widget opens on a populated picture. An empty placeholder, a blank histogram
 
 ### One equation
 
-`[data-eq-slot]` is the only place an `.eq` may appear. It holds a bridge equation (`data-eq="bridge"`) and a formal equation (`data-eq="formal"`). The runtime shows the latest one the learner has reached, directly under the primary control, beside the canvas. The narration does not carry a second copy. Each linked symbol carries `data-gloss` in everyday words. The runtime shows that gloss as a chip under the equation, visible without hovering, and both hover and tap light the matching part of the picture. A core equation stays within the symbols the learner has manipulated (at most six). Optional machinery, such as a trace-determinant quadratic or a square-wave `4/πn` rule, goes in a collapsed `details[data-deeper]` labeled “Go deeper”.
+`[data-eq-slot]` is the only place an `.eq` may appear. It holds a bridge equation (`data-eq="bridge"`) and a formal equation (`data-eq="formal"`). The runtime shows the latest one the learner has reached, immediately after the current stage. The narration does not carry a second copy. Each linked symbol carries `data-gloss` in everyday words. The runtime shows that gloss on the symbol itself, visible without hovering, and both hover and tap light the matching part of the picture. A glyph the learner can see — a sum, a root, a sine — is part of a glossed symbol. Punctuation such as `=`, `+`, and parentheses is not. A core equation stays within the symbols the learner has manipulated (at most six). Optional machinery, such as a trace-determinant quadratic or a square-wave `4/πn` rule, goes in a collapsed `details[data-deeper]` labeled “Go deeper”.
 
 ### Crisp labels
 
@@ -108,23 +108,23 @@ body[data-ninti="concept"][data-concept="id"]
     p.lede                          (one sentence)
     div.shell                       (one column; the picture is first)
       div#instrument.instrument
-        canvas frame or .stack
+        canvas frame or .stack      (sticky, so the picture stays with the stage)
         [data-plain]                (one everyday sentence, with [data-success])
         [data-primary]              (the single stage-1 control, immediately under that line)
-        [data-eq-slot]
+        div.narrative               (next sibling: steps, takeaway, and the active question)
+          nav[data-stage-nav]
+            div.tablist
+              button[data-stage-tab="hook|intuition|bridge|formal|predict|transfer"]
+          section[data-stage="…"]   (takeaway, then at most two short sentences)
+          div[data-predict-stepper] (inside the predict section, one form visible)
+          button[data-stage-prev]
+          button[data-stage-next]
+        [data-eq-slot]              (after the stage, so it cannot bury the question)
           .eq[data-eq="bridge"]
           .eq[data-eq="formal"]
         p[data-symbol-key]          (one line, from stage 3; not a disclosure)
         secondary controls, gated with data-from-stage or data-stages
         details[data-more] / details[data-deeper] when a control or formula is optional
-      div.narrative
-        nav[data-stage-nav]
-          div.tablist
-            button[data-stage-tab="hook|intuition|bridge|formal|predict|transfer"]
-        section[data-stage="…"]     (takeaway, then at most two short sentences)
-        div[data-predict-stepper]   (inside the predict section, one form visible)
-        button[data-stage-prev]
-        button[data-stage-next]
   [data-live]
   script type="module" src="./main.js"
 ```
