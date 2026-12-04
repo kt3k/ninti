@@ -6,6 +6,8 @@ The harness exists so a human author and an automated author produce the same ki
 
 Language of the repository is English. Mathematical symbols are part of English mathematical prose. Learner-facing text, comments, documentation, and interface copy stay in English.
 
+Two kinds of rule sit in this file. The cognitive contract is the enduring part: a picture before the name, one demand at a time, a guess before the reveal. The layout contract and the page anatomy are the current shell. `PROCESS.md` says which is which. Outcome checks in `tools/check.mjs` and `tools/smoke.mjs` stay across a redesign. Mechanism checks are the current generation, and a clean-slate round may replace them when a new shell beats this one on the outcomes.
+
 ## Cognitive contract
 
 These are design constraints, not slogans. A page that violates one of them is unfinished even if the mathematics is correct.
@@ -64,7 +66,7 @@ The page is for someone who will touch it and then leave. The first screen has t
 
 ### Home
 
-The landing page is a row of concept cards, each with an inline SVG thumbnail, in the order of `assets/js/manifest.js`. Below 540px the row becomes one column so a card keeps a readable measure. A short title may sit above the cards. Each card leads with a plain-language question, then the concept name. A domain eyebrow carries the sequence number, and the first card wears “Start here”. The meta line is `Domain · level or prerequisite · ~N min`, and the minutes may differ by concept. Academic subject names do not lead the question. “How a page thinks” sits in the footer (`details[data-philosophy]`). Harness guide, specification, and rubric sit in a separate “For authors” row. The privacy note says progress stays in the browser. On a 1280×720 and a 1024×600 viewport, every card is fully above the fold. A card shows “Resume stage N” or “Completed ✓” from `localStorage` key `ninti-progress` when this browser has opened that concept.
+The landing page is a row of concept cards, each with an inline SVG thumbnail, in the order of `assets/js/manifest.js`. Below 540px the row becomes one column so a card keeps a readable measure. A short title may sit above the cards. Each card leads with a plain-language question, then the concept name. A domain eyebrow carries the sequence number, and the first card wears “Start here”. The meta line is `Domain · level or prerequisite · ~N min`, and the minutes may differ by concept. Academic subject names do not lead the question. “How a page thinks” sits in the footer (`details[data-philosophy]`). Harness guide, specification, rubric, and the development process sit in a separate “For authors” row. The privacy note says progress stays in the browser. On a 1280×720 and a 1024×600 viewport, every card is fully above the fold. A card shows “Resume stage N” or “Completed ✓” from `localStorage` key `ninti-progress` when this browser has opened that concept.
 
 ### Concept page
 

@@ -1,6 +1,11 @@
 /**
  * Structural, accessibility, and cognitive-harness checks.
  * Exits 1 on any failure. Prints one line per problem.
+ *
+ * Outcome checks stay across a redesign. Mechanism checks are the current
+ * generation (v1) and are replaced only when a clean-slate round in
+ * harness/PROCESS.md promotes a new shell. A comment on a mechanism
+ * assertion names that generation and the outcome it serves.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -39,6 +44,8 @@ const required = [
   "harness/SPEC.md",
   "harness/RUBRIC.md",
   "harness/AUTHORING.md",
+  "harness/PROCESS.md",
+  "harness/README.md",
   "harness/checklist.json",
   "harness/guide.html",
   "templates/concept/index.html",

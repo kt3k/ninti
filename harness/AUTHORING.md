@@ -1,6 +1,6 @@
 # Authoring a Ninti page
 
-Use this when you are adding a concept, whether you are a person or an agent. The specification in `SPEC.md` is the contract. This file is the order of work.
+Use this when you are adding a concept, whether you are a person or an agent. The specification in `SPEC.md` is the contract. This file is the order of work. To change the harness after a review, follow `PROCESS.md`.
 
 ## 1. Pick one idea
 
@@ -39,7 +39,7 @@ In `main.js`:
 ## 3. Register the page
 
 - Add the concept to `assets/js/manifest.js` and to `harness/checklist.json` in that order. `next` and `related` must be real slugs.
-- Add a card to `[data-concept-grid]` on `index.html`, in manifest order. The `href` is `concepts/<id>/`. Include a 16:9 inline SVG thumbnail and `data-concept-slug`. In source order the question is the `h2`, then `.card-name` (concept name plus a `.card-tag` for the everyday topic). `.card-domain` carries the number, the domain, and “Start here” on the first concept. `.card-meta` is `Domain · level · ~N min`. Leave “How a page thinks” in the footer, and put the harness links in `[data-for-authors]`.
+- Add a card to `[data-concept-grid]` on `index.html`, in manifest order. The `href` is `concepts/<id>/`. Include a 16:9 inline SVG thumbnail and `data-concept-slug`. In source order the question is the `h2`, then `.card-name` (concept name plus a `.card-tag` for the everyday topic). `.card-domain` carries the number, the domain, and “Start here” on the first concept. `.card-meta` is `Domain · level · ~N min`. Leave “How a page thinks” in the footer, and put the harness links in `[data-for-authors]`: the guide, the specification, the rubric, and `PROCESS.md`.
 - Add a link on `harness/guide.html`.
 
 Paths stay relative. Do not start an asset URL with `/`.

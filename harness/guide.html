@@ -27,7 +27,7 @@
     <main id="main" class="doc">
       <p class="kicker">For authors and agents</p>
       <h1>Build a page the way understanding arrives</h1>
-      <p class="lede">This is the short guide. The contract lives in the repository as <a href="SPEC.md">SPEC.md</a>, the scores in <a href="RUBRIC.md">RUBRIC.md</a>, and the steps in <a href="AUTHORING.md">AUTHORING.md</a>.</p>
+      <p class="lede">This is the short guide. The contract lives in the repository as <a href="SPEC.md">SPEC.md</a>, the scores in <a href="RUBRIC.md">RUBRIC.md</a>, the steps in <a href="AUTHORING.md">AUTHORING.md</a>, and the improvement loop in <a href="PROCESS.md">PROCESS.md</a>.</p>
 
       <h2>What a page is</h2>
       <p>One mathematical idea. One instrument that stays on screen. Six stages of narration. The instrument is a canvas the learner can change. The narration tells them what to notice, then gives the change a name, then asks them to predict.</p>
@@ -46,6 +46,9 @@
       <h2>What the checker enforces</h2>
       <p><code>npm run check</code> reads <a href="checklist.json">checklist.json</a> and refuses a concept page that skips a stage, puts an equation in the narration, stacks every prediction at once, writes more than two sentences in a stage, leaves a canvas unlabeled, shows jargon on the first two stages, forgets a plain-word gloss, or adds a page-specific stylesheet. <code>npm test</code> checks the mathematics. <code>npm run smoke</code> opens every public page in Chrome. It fails on a console error, a blank canvas, a dead slider, a prediction that does not set up its picture, a nested scroller, a nested card border, an unstyled slider, two rust primary buttons, a stage tab that wraps, overlapping hint chips, type under 13px, or concept cards that sit below the fold. At 390×844 it also rejects horizontal overflow, a two-column landing grid, touch targets under 44px, a stray readout divider, a symbol key left below the stage buttons, and a stage change that leaves the learner mid-page.</p>
 
+      <h2>How the harness changes</h2>
+      <p>A review looks at the rendered pages through one lens, changes the shared harness, and regenerates every page. The loop, the five lenses, and the prompt for the next round are in <a href="PROCESS.md">PROCESS.md</a>. Lens 1 reads the first screen at 1280×720, 1024×600, and 390×844. All three sizes are required.</p>
+
       <h2>Open an explainer</h2>
       <ul>
         <li><a href="../concepts/bayes/">When a yes is still probably no</a></li>
@@ -56,7 +59,7 @@
       </ul>
     </main>
     <footer class="footer">
-      <p><a href="../index.html">All explainers</a> · <a href="SPEC.md">Full specification</a></p>
+      <p><a href="../index.html">All explainers</a> · <a href="SPEC.md">Full specification</a> · <a href="PROCESS.md">Process</a></p>
     </footer>
   </div>
 </body>
