@@ -299,11 +299,11 @@ async function designPass(page, label) {
   if (design.primaries.length > 1) {
     note(`${label}: more than one primary button (${design.primaries.join(" | ")})`);
   }
-  return design;
   if (design.nested.length) {
     note(`${label}: nested bordered card inside the instrument (${design.nested.slice(0, 4).join(", ")})`);
   }
   if (!design.slider.ok) note(`${label}: slider is not the shared styled control (${JSON.stringify(design.slider)})`);
+  return design;
 }
 
 async function layoutPass(page, viewport) {
@@ -971,7 +971,9 @@ async function mobilePass(page) {
       const box = check?.getBoundingClientRect();
       const canvas = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
       const plain = document.querySelector("[data-plain]");
-      const fade = canvas ? parseFloat(getComputedStyle(canvas, "::after").height) || 0 : 0;
+      const after = canvas ? getComputedStyle(canvas, "::after") : null;
+      const fade = after ? parseFloat(after.height) || 0 : 0;
+      const fadeBottom = after ? parseFloat(after.bottom) : 0;
       return {
         checkBottom: box ? Math.round(box.bottom) : null,
         vh: window.innerHeight,
@@ -979,26 +981,32 @@ async function mobilePass(page) {
         canvasBottom: canvas ? Math.round(canvas.getBoundingClientRect().bottom) : null,
         plainTop: plain ? Math.round(plain.getBoundingClientRect().top) : null,
         fade: Math.round(fade),
+        fadeBottom: Math.round(fadeBottom),
       };
     });
     if (predictFit.checkBottom == null || predictFit.checkBottom > predictFit.vh - 4) {
       note(`390 ${item.name}: Check is clipped (${JSON.stringify(predictFit)})`);
     }
     if (predictFit.shortChoice) note(`390 ${item.name}: a prediction choice is under 44px`);
-    // The sentence under the picture starts clear of the phone veil.
+    // Outcome: the sentence under the picture starts below the sticky box. The fade stays inside that box.
     const takeTop = await page.evaluate(() => {
       const take = document.querySelector("section[data-stage]:not([hidden]) .takeaway");
       return take ? Math.round(take.getBoundingClientRect().top) : null;
     });
-    const veilEnd = (predictFit.canvasBottom ?? 0) + Math.max(0, (predictFit.fade || 0) - 20);
     if (takeTop != null && predictFit.canvasBottom != null && takeTop < predictFit.canvasBottom - 4) {
       note(`390 ${item.name}: the takeaway slid under the picture (${takeTop} < ${predictFit.canvasBottom})`);
     }
+    // A hanging fade covers the sentence that is still sitting under the picture.
+    // Once that sentence has scrolled under the sticky box, the fade inside the box dissolves it.
+    if (predictFit.fadeBottom < 0) {
+      note(`390 ${item.name}: the paper fade hangs over the next line (${JSON.stringify(predictFit)})`);
+    }
+    const veilEnd = (predictFit.canvasBottom ?? 0) + Math.max(0, -predictFit.fadeBottom);
     if (
       predictFit.plainTop != null &&
       predictFit.canvasBottom != null &&
       predictFit.plainTop >= predictFit.canvasBottom - 2 &&
-      predictFit.plainTop < veilEnd - 2
+      predictFit.plainTop < veilEnd - 1
     ) {
       note(`390 ${item.name}: the plain sentence sits inside the paper fade (${JSON.stringify({ ...predictFit, takeTop })})`);
     }

@@ -276,7 +276,7 @@ The middle column is the ratchet. The right column is the current generation.
 `tools/check.mjs` and `tools/smoke.mjs` follow four rules.
 
 - An assertion that protects an outcome stays. A redesign keeps the assertion, or rewrites the selector so the same outcome is still tested. Removing it so a new shell can pass fails the round.
-- An assertion that protects a mechanism is commented with its generation: `v2` today. The v2 mechanisms are the single canvas-first column, six single-word steps on one row, the symbol line under the equation, one prediction at a time, the sticky phone canvas, the compact header (`Ninti`, domain, title, `1 of 5`), and the closure. The v1 mechanisms this generation replaced are listed under Generation v2.
+- An assertion that protects a mechanism is commented with its generation: `v2` today. The v2 mechanisms are the single canvas-first column, six single-word steps on one row, the symbol line under the equation, one prediction at a time, one sticky picture, the compact header (`Ninti`, domain, title, `1 of 5`), and the closure. The v1 mechanisms this generation replaced are listed under Generation v2.
 - A lens round leaves a `v1` check in place. A clean-slate round replaces one only in the same change that promotes a new shell, and only after that shell beats v1 on the outcomes. The replacement comment names the new generation.
 - A new check uses the same split. When the selector is a widget, the comment names the outcome the widget serves. `npm run verify` remains the gate. Zero console errors are an outcome.
 
@@ -326,6 +326,35 @@ Subtracted from the shared harness, and the outcome that still holds:
 | Bordered instrument card, and the rule that the card must be shorter than the viewport | The rule is why the picture shrank | No nested scroller. The equation is not clipped. The page scrolls |
 
 The cognitive path is unchanged: hook, intuition, bridge, formal, predict, transfer. What changed is the chrome around that path.
+
+## Round 5 — structural lock-in prevention
+
+Run after the v2 four-lens cycle (pull requests #11 through #14), on the rendered site at 1280×720, 1024×600, and 390×844. The question was whether those lenses had patched around a flaw in the column, or whether the column still holds once the patches are simplified.
+
+### What the cycle had accumulated
+
+The picture was already sticky at every width. Text sliding under it was sliced on the canvas edge, so a paper fade was added. The fade was then animated with scroll: 8px at rest, 40px hanging *below* the box on a desk, and a second keyframe of 20px on a phone because the 40px hang covered the sentence. `scrollStageIntoView` read that hang and ran again on later frames, because scrolling changed the fade, which changed how far the takeaway had to sit. At `max-height: 640px` the picture was shrunk again so the takeaway and Check could fit under the 40px hang at 1024×600. A further query at 820×700px shortened it once more. The phone rule repeated `position: sticky`, which the base rule already set. None of that is a learner outcome. The outcomes are: the picture stays with the idea, the sentence under it is readable, and Check is on screen.
+
+The same pass removed v1 rules that no longer match any markup: the breadcrumb trail, the instrument card header, the progress meter, the “So far” trail, and the symbol-key disclosure. Two smoke assertions (a nested card border, and an unstyled slider) sat after a `return` and never ran. They run again.
+
+Rubric rows 32, 33, and 35 all mention the picture and the fade. They stay separate. Row 32 is whether the idea stays with the picture. Row 33 is the craft of one rust action and an unsliced line. Row 35 is whether a phone can finish. Merging them would drop a guarantee to keep the point total tidy.
+
+### Clean-slate verdict
+
+v2 stays. The column is sound. The four-lens cycle had not found a better shell. It had found a knot in one mechanism: a fade that lived outside the sticky box, so height, scroll, and the fade kept correcting each other.
+
+The alternatives from the v2 promotion were opened against the same three screens again:
+
+| Alternative | Why it still loses |
+| --- | --- |
+| Scrollytelling | The gesture and the picture separate as the page moves. Cause and effect, and the sticky pairing on a phone, get worse. |
+| Full-bleed canvas with floating controls | The controls cover the Bayes grid. The people are the data. Predictions and the equation need a second layer. |
+| Puzzle-first dialogue | One question at a time is already how Predict works. Making that the whole page hides the live opening, the six-step path, and the equation the learner has just learned to read. |
+| A return to two columns | This is the shell v2 beat. At 1024×600 the picture is the thing that loses. |
+
+What changed inside v2: the fade is 16px of padding inside the sticky box, at every width. The picture height is one formula (`clamp(168px, calc(100vh - 400px), 360px)`), capped at about 240px up to 820px. A stage change scrolls to that height, then looks again on the next two frames so a wrapping line still leaves Check on screen. It no longer reads a fade that grows as you scroll. The 640px height query, the 820×700 query, and the second veil keyframe are gone.
+
+One budget fact remains, and it is not a reason to change shells. At 1024×600 a three-band stack shares the picture’s height, so each band is shorter than a single canvas. Giving every band 80px and still showing Check does not fit in 600px. Turning the bands sideways would be a different figure, and it does not beat the studio on the other outcomes. On a phone the stack is as tall as its panels, because the screen is tall enough.
 
 ## Review prompt
 

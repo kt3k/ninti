@@ -1,6 +1,6 @@
 /**
  * Canonical concept manifest.
- * Landing order, breadcrumbs, the concept switcher, and Stage 6 onward links
+ * Landing order, the concept switcher, and Stage 6 onward links
  * all read this list. Slugs must match concepts/<slug>/.
  */
 
