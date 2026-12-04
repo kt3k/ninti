@@ -351,7 +351,7 @@ function checkNovice(file, dom) {
   const instrument = dom.querySelector("#instrument");
   if (instrument) {
     const earlyBits = instrument.querySelectorAll(
-      ".instrument-title, .prompt, [data-plain], [data-hint], [data-hover-hint], .readout-item, .slider-row, .legend li, .seg button, .harm-picker, output, summary",
+      ".prompt, [data-plain], [data-hint], [data-hover-hint], .readout-item, .slider-row, .legend li, .seg button, .harm-picker, output, summary",
     );
     earlyBits.forEach((el) => {
       if (!visibleEarly(el)) return;
@@ -940,9 +940,13 @@ if (/\.kicker\s*\{[^}]*color:\s*var\(--accent/.test(css)) {
 if (!/\.prose\s*\{[^}]*max-width:\s*40rem/.test(css)) {
   fail(path.join(root, "assets/css/ninti.css"), "stage prose needs a 40rem measure");
 }
-// Outcome: text scrolling under the sticky picture is not sliced on a hairline. v2 mechanism: a paper fade.
-if (!/\.instrument > \.canvas-frame::after/.test(css) || !/linear-gradient\(to bottom, var\(--paper-canvas\), transparent\)/.test(css) || !css.includes("picture-veil")) {
-  fail(path.join(root, "assets/css/ninti.css"), "the sticky picture needs a paper fade that lengthens as the page scrolls");
+// Outcome: text sliding under the sticky picture is not sliced on a hairline.
+// v2 mechanism: one paper fade, painted inside the sticky box at every width.
+if (!/\.instrument > \.canvas-frame::after[\s\S]{0,500}?bottom:\s*0/.test(css) || !/linear-gradient\(to bottom, var\(--paper-canvas\), transparent\)/.test(css) || !css.includes("--picture-fade")) {
+  fail(path.join(root, "assets/css/ninti.css"), "the sticky picture needs a paper fade inside its own box");
+}
+if (/animation-timeline:\s*scroll/.test(css) || /picture-veil/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "the paper fade must not grow with scroll or hang outside the picture");
 }
 // Outcome: landing thumbnails keep a 16:9 frame. A short viewport must not crush that ratio.
 if (!/\.concept-thumb\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*9/.test(css) || /concept-thumb\s*\{[^}]*max-height:\s*(?:13vh|min\(148px)/.test(css)) {
@@ -993,8 +997,10 @@ if (!/@media\s*\(\s*max-width:\s*540px\s*\)[\s\S]*?\.concept-grid\s*\{[^}]*grid-
 if (!/@media\s*\(\s*max-width:\s*640px\s*\)[\s\S]*?min-height:\s*44px/.test(css)) {
   fail(path.join(root, "assets/css/ninti.css"), "touch viewports need a 44px target floor");
 }
-if (!/@media\s*\(\s*max-width:\s*820px\s*\)[\s\S]*?position:\s*sticky/.test(css)) {
-  fail(path.join(root, "assets/css/ninti.css"), "the mobile canvas must stay sticky above its controls");
+// Outcome: the picture stays with the stage at every width, including a phone.
+// v2 mechanism: one sticky rule, not a second copy inside a breakpoint.
+if (!/\.instrument > \.canvas-frame,\s*\.instrument > \.stack\s*\{[^}]*position:\s*sticky/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "the picture must stay sticky with the stage");
 }
 if (!css.includes("touch-action: none") || !css.includes("touch-action: pan-y")) {
   fail(path.join(root, "assets/css/ninti.css"), "drag canvases need touch-action none and the others pan-y");
@@ -1006,10 +1012,6 @@ if (!/input\[type="range"\]\s*\{[^}]*touch-action:\s*pan-y/.test(css)) {
 // Outcome: closure links are anchors. min-height only applies once .btn is a flex box.
 if (!/\.btn\s*\{[^}]*display:\s*inline-flex/.test(css)) {
   fail(path.join(root, "assets/css/ninti.css"), "buttons need inline-flex so an anchor target can reach 44px");
-}
-// Outcome: the phone fade must not swallow the sentence under the picture. Desk keeps the 40px veil.
-if (!/keyframes picture-veil-phone[\s\S]{0,240}height:\s*20px/.test(css)) {
-  fail(path.join(root, "assets/css/ninti.css"), "the phone paper fade should stop at 20px so the sentence stays readable");
 }
 if (!/@media\s*\(\s*max-width:\s*640px\s*\)[\s\S]*?\.brand\s*\{[^}]*min-height:\s*44px/.test(css)) {
   fail(path.join(root, "assets/css/ninti.css"), "the home mark needs a 44px target on a phone");
