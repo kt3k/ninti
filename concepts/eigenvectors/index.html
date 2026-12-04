@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eigenvectors — Ninti</title>
-  <meta name="description" content="Drag an arrow through a stretch and hunt for the directions that do not twist.">
+  <title>Arrows a transform will not turn — Ninti</title>
+  <meta name="description" content="Arrows a transform will not turn. Drag an arrow through a stretch and hunt for the directions that stay.">
   <meta name="theme-color" content="#f3efe4">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/ninti.css">
@@ -13,7 +13,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="topbar" data-breadcrumb>
-      <a class="brand" href="../../index.html">
+      <a class="brand" href="../../index.html" aria-label="Ninti, home">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#1d1a16"/>
           <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
@@ -25,8 +25,8 @@
         <p class="kicker">Linear algebra · Arrows that stretch</p>
         <h1>Arrows a transform will not turn</h1>
       </div>
-      <details class="concept-switcher" data-concept-switcher aria-label="All concepts">
-        <summary>4 of 5</summary>
+      <details class="concept-switcher" data-concept-switcher>
+        <summary><span class="sr-only">Concepts, </span>4 of 5</summary>
         <ul>
           <li><a href="../bayes/">1. When a yes is still probably no</a></li>
           <li><a href="../central-limit/">2. Averages forget the shape you started with</a></li>
@@ -56,9 +56,9 @@
             </label>
           </div>
           <div class="narrative">
-          <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
-            <p class="stage-count" data-stage-count>Stage 1 of 6</p>
-            <div class="tablist" role="tablist" aria-label="Stages">
+          <nav class="stage-nav" id="stages" data-stage-nav aria-label="Steps">
+            <p class="stage-count" data-stage-count>Step 1 of 6</p>
+            <div class="tablist" role="tablist" aria-label="Steps">
               <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true"><span class="stage-role">Notice</span><span class="stage-topic">Drag</span></button>
               <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1"><span class="stage-role">Explore</span><span class="stage-topic">Lines</span></button>
               <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1"><span class="stage-role">Name</span><span class="stage-topic">Words</span></button>
@@ -184,6 +184,7 @@
               <p>The arrows that survive are the ones a stretch will not turn.</p>
             </aside>
             <aside class="closure" data-closure>
+              <p class="done" data-done>You finished this explainer.</p>
               <p class="synthesis" data-synthesis>The arrows that survive a stretch are the ones it will not turn.</p>
               <p class="closure-primary"><a class="btn btn-primary" data-next-concept href="../fourier/">Next: Circles that add up to a wave</a></p>
               <ul class="related" data-related>
@@ -192,7 +193,7 @@
               </ul>
               <p class="closure-secondary">
                 <a href="../../index.html">All explainers</a>
-                <button type="button" data-replay>Replay from Stage 1</button>
+                <button type="button" data-replay>Replay from the start</button>
               </p>
             </aside>
           </section>

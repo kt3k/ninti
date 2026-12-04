@@ -200,17 +200,17 @@ Read the landing sequence, the learner header, and Stage 6 at 1280×720. The sam
 ### Pass
 
 - `assets/js/manifest.js` is the only list of concepts: slug, domain, order, level, minutes, next, related, synthesis, and stage topics. Landing order, breadcrumbs, the concept switcher, and Stage 6 links are generated from it and checked against it.
-- The learner header is `Ninti › Domain › Title`, a position such as `1 of 5`, and a concept switcher. The word Harness is not in that header.
-- Stage tabs use one role set: Notice, Explore, Name, Connect, Predict, Apply. The page’s topic sits under the role. A visited stage shows a check.
-- Each stage has one `[data-finding]`, an insight rather than an instruction, kept for the author and the checker. There is no “So far” log. The last stage ends with `[data-closure]`: the synthesis, **Next**, related concepts, All explainers, and Replay from Stage 1.
+- The learner header is the Ninti mark (named as the way home), `Domain · short label`, the title, a position such as `1 of 5`, and a concept switcher with a disclosure marker. The word Harness is not in that header. The document title repeats the `h1`.
+- Stage tabs use one role set: Notice, Explore, Name, Connect, Predict, Apply. The page’s topic stays in the accessible name. A visited stage shows a check. The count says Step, not Stage.
+- Each stage has one `[data-finding]`, an insight rather than an instruction, kept for the author and the checker. There is no “So far” log. The last stage ends with `[data-closure]`: “You finished this explainer.”, the synthesis, **Next** (or **Start again** when the manifest next wraps, with All explainers as the primary link), related concepts, All explainers, and Replay from the start.
 - **Check** locks the guess. **Show me** reveals it. The cue in `[data-action-cue]` names the button that is on screen and sits in that button’s row. A control’s label is not repeated in the prompt or the heading.
 - `[data-symbol-key]` sits in the instrument, directly under the equation, from stage 3 on.
-- Landing cards follow the manifest. The first card wears “Start here”. The meta line is `Domain · level · ~N min`. Progress stored in this browser shows “Resume stage N” or “Completed ✓”, and the note says “Progress stays in your browser; nothing is sent.”
+- Landing cards follow the manifest. The first card wears “Start here”. The meta line is `Domain · level · ~N min`. Progress stored in this browser shows “Resume · {role}” and opens that step, or “Completed ✓”, and the note says “Progress stays in your browser; nothing is sent.” Learner copy does not say harness, template, rubric, or a numbered stage.
 - Guide, specification, rubric, and this process sit in the footer row `[data-for-authors]`, apart from the learner note.
 
 ### What this lens encodes
 
-Pull request #6, originally the fourth of the five lenses in pull requests #3 through #7. `assets/js/manifest.js`, `assets/js/home.js`, and the information-architecture checks in `tools/check.mjs`: manifest order, closure, breadcrumb, switcher, stage roles, non-imperative findings, the symbol key’s position, and the author row. Smoke checks local progress, Stage 6’s next and replay links, and a learner header with no Harness link. The “So far” trail that pull request included is a v1 mechanism. Generation v2 removed it. The finding sentence and the closure remain.
+Pull request #6, originally the fourth of the five lenses in pull requests #3 through #7. `assets/js/manifest.js`, `assets/js/home.js`, and the information-architecture checks in `tools/check.mjs`: manifest order, closure, breadcrumb, switcher, stage roles, non-imperative findings, the symbol key’s position, and the author row. Smoke checks local progress, Stage 6’s next and replay links, and a learner header with no Harness link. The “So far” trail that pull request included is a v1 mechanism. Generation v2 removed it. The finding sentence and the closure remain. The v2 pass of this lens keeps that closure and makes the path honest: Resume names the role and opens that step, the count says Step, replay says “Replay from the start”, the ending says you finished, and a wrap back to an earlier concept says Start again with the library as the primary way out.
 
 ## Lens 4 — Mobile UI Designer
 
