@@ -2,7 +2,7 @@
 
 This is the development harness: the repeatable way a review changes Ninti. `SPEC.md` is the contract a page must meet. `RUBRIC.md` is the score. `AUTHORING.md` is the order of work for a new concept. This file is the order of work for changing the harness itself.
 
-The first five lenses landed in pull requests #3 through #7. Each one inspected the rendered pages, wrote the lesson into the shared harness, regenerated every public page, and left automated checks behind so the next lens could not undo it. A later lens uses the same loop. The five lenses improve the current shell. Preventing structural lock-in, below, says when that shell itself may be replaced.
+The review cycle is four lenses. Pull requests #3 through #7 were the first passes, and they were written as five lenses. Pull requests #3 and #4 were originally run as separate passes — interaction friction, then novice vocabulary — and are now consolidated into Lens 1. Pull request #5 is Lens 2, pull request #6 is Lens 3, and pull request #7 is Lens 4. Each pass inspected the rendered pages, wrote the lesson into the shared harness, regenerated every public page, and left automated checks behind so the next lens could not undo it. A later lens uses the same loop. The four lenses improve the current shell. Preventing structural lock-in, below, says when that shell itself may be replaced.
 
 Language of the repository is English. Reviews, prompts, commits, and the pages they produce stay in English.
 
@@ -27,13 +27,13 @@ Serve the site (`npm run serve`) and open `http://127.0.0.1:4173/`. Walk the lan
 
 The viewports the suite already knows are:
 
-| Name | Size | Where it lives |
-| --- | --- | --- |
-| `laptop` | 1280×720 | `layoutViewports` in `harness/checklist.json` |
-| `short` | 1024×600 | `layoutViewports` in `harness/checklist.json` |
-| phone | 390×844 | the mobile pass in `tools/smoke.mjs` |
+| Name | Size | Form factor | Where it lives |
+| --- | --- | --- | --- |
+| `laptop` | 1280×720 | PC, desktop | `layoutViewports` in `harness/checklist.json` |
+| `short` | 1024×600 | PC, compact laptop | `layoutViewports` in `harness/checklist.json` |
+| phone | 390×844 | Mobile | the mobile pass in `tools/smoke.mjs` |
 
-Lens 1 uses all three. The section for that lens says so, and the review prompt repeats it. A later lens names the size it is judging, and it rechecks these three when a change can move the first screen.
+Lens 1 uses all three, on PC and on mobile, and it scores both of its sub-checklists at each size. The section for that lens says so, and the review prompt repeats it. A later lens names the size it is judging, and it rechecks these three when a change can move the first screen.
 
 Record concrete evidence: what was on screen, what you touched, what the picture did, and any console error.
 
@@ -55,7 +55,7 @@ Update the contract and the implementation together.
 
 - `SPEC.md` gains the rule. `RUBRIC.md` gains a row. A row the checker can see is marked `check`. A row only a reader can judge stays `judgment`.
 - `assets/css/ninti.css`, `assets/js/ninti.js`, `assets/js/draw.js`, `assets/js/manifest.js`, and `templates/concept/` implement the rule once.
-- `tools/check.mjs` and `tools/smoke.mjs` assert it. A comment on the assertion names the outcome it protects. A mechanism assertion is also marked with its generation (`v1` today). Mathematical facts go in `assets/js/math.js` and `tools/math.test.mjs`.
+- `tools/check.mjs` and `tools/smoke.mjs` assert it. A comment on the assertion names the outcome it protects. A mechanism assertion is also marked with its generation (`v2` today). Mathematical facts go in `assets/js/math.js` and `tools/math.test.mjs`.
 - `harness/guide.html` stays the short version of the same contract.
 
 ### 4. Regenerate the pages
@@ -81,110 +81,113 @@ A green checker does not replace the browser pass in step 1. A screenshot does n
 
 Each lens builds on a page the previous lens has already made true, and the checker keeps that truth. Reordering them thrashes: a later lens would restyle or rename controls that an earlier lens then has to move again.
 
-1. **Engagement first, on a desk and on a phone.** A bored person who never touches the page learns nothing. Lens 1 makes the first screen touchable at 1280×720, 1024×600, and 390×844. The phone is part of this lens. Leaving it for Lens 5 would ship a first screen that only works on a desk.
-2. **Words second.** Lens 2 gives that touch a novice vocabulary and withholds the rest of the cockpit. Scaffolding comes before visual polish, so the designer is not decorating jargon.
-3. **Craft third.** Lens 3 sets type, the 5/7 shell, one card, one accent, and the shared canvas helpers. The anatomy is stable, so the visual system is applied once.
-4. **Structure fourth.** Lens 4 gives the set of pages one manifest, one set of stage roles, and a real ending. Wayfinding uses roles the visual system already knows how to draw.
-5. **Touch fit last.** Lens 5 finishes 390×844 as a touch interface: 44px targets, a sticky canvas paired with its slider, fluid equations, scroll restoration. Lens 1 already required the phone to be engaging. Lens 5 applies the touch rules to components whose names and roles are no longer moving.
+The low-attention reader used to be split across two lenses. Pull requests #3 and #4 ran that reader as two passes. They are one persona, so they are now Lens 1, with two sub-checklists. Friction is scored first inside the lens. The jargon checklist is part of the same pass, so interaction work cannot crowd the novice checks out.
 
-Lens 1’s phone question is “can you start?”. Lens 5’s phone question is “can you finish comfortably?”. Both are required. They are not the same pass.
+1. **Engagement and words first, on a desk and on a phone.** A bored person who never touches the page learns nothing, and a person with no vocabulary for the field cannot use a label that is already the theorem. Lens 1 makes the first screen touchable at 1280×720, 1024×600, and 390×844, and it requires everyday words before formal notation. The phone is part of this lens. Leaving the opening for Lens 4 would ship a first screen that only works on a desk, or only for someone who already knows the words.
+2. **Craft second.** Lens 2 sets type, one accent, and the shared canvas helpers. The opening is already stable, so the visual system is applied once. Pull request #5 did this work while the shell was still the 5/7 card. Generation v2 replaced that split. The craft outcomes remain with this lens.
+3. **Structure third.** Lens 3 gives the set of pages one manifest, one set of stage roles, and a real ending. Wayfinding uses roles the visual system already knows how to draw.
+4. **Touch fit last.** Lens 4 finishes 390×844 as a touch interface: 44px targets, a sticky canvas paired with its slider, fluid equations, scroll restoration. Lens 1 already required the phone to be engaging and readable in everyday words. Lens 4 applies the touch rules to components whose names and roles are no longer moving.
 
-## Lens 1 — Low-attention, easily bored
+Lens 1’s phone question is “can you start, in words you already have?”. Lens 4’s phone question is “can you finish comfortably?”. Both are required. They are not the same pass.
 
-The reader will touch the page and then leave. The first screen has to offer that touch. A prose wall, a card that scrolls inside the page, or a widget that opens blank fails the lens on a desk and on a phone alike.
+## Lens 1 — Low-Attention + Complete Math Novice
+
+The reader will touch the page and then leave, and they have no vocabulary for the field. The first screen has to offer that touch, in everyday words. A prose wall, a card that scrolls inside the page, a widget that opens blank, or a formal term before the picture has earned it fails the lens on a desk and on a phone alike.
+
+The two jobs stay in one lens because they are one persona. They stay two sub-checklists so a friction fix cannot end the round before the novice checks are scored. Score checklist A, then checklist B, at every viewport. One failed cell fails the lens.
 
 ### Viewports
 
-Inspect all three sizes, in this order, on the landing page and on every concept page. Screenshot the first screen at each size, then use the primary control. All three sizes are required.
+Inspect PC and mobile, in this order, on the landing page and on every concept page. Screenshot the first screen at each size, then use the primary control, then read stages 1 and 2. All three sizes are required for both sub-checklists.
 
 | Size | Form factor | What Lens 1 asks there |
 | --- | --- | --- |
-| 1280×720 | Desktop | The concept cards, and on a concept page the canvas together with `[data-primary]`, sit in the first screen. |
-| 1024×600 | Compact laptop | The same first screen still fits when the height is tight. |
-| 390×844 | Phone | The picture is in the first screen. The primary control is the next thing under it. No paragraph stands between them, and the instrument does not trap scroll. |
+| 1280×720 | PC, desktop | Both sub-checklists. The concept cards, and on a concept page the canvas together with `[data-primary]`, sit in the first screen. Labels, readouts, and the equation gloss are large enough to judge. |
+| 1024×600 | PC, compact laptop | Both sub-checklists. The same first screen still fits when the height is tight. A newly revealed control does not push the picture off that screen. |
+| 390×844 | Mobile, phone | Both sub-checklists. The picture is in the first screen. The primary control is the next thing under it. No paragraph stands between them, and the instrument does not trap scroll. Early-stage words are still everyday words at this size. |
 
 On the phone, “above the fold” means the canvas is in the opening view and `[data-primary]` sits directly under it. The sticky canvas keeps the picture on screen while that control is used. The learner does not scroll through copy to find either one.
 
-These three sizes are the Lens 1 viewport specification. Later lenses may look harder at one of them. None of them may drop a size from this list.
+These three sizes are the Lens 1 viewport specification. Later lenses may look harder at one of them. None of them may drop a size from this list, and none of them may drop a sub-checklist.
 
-### Checklist
-
-Score every row at every viewport. One failed cell fails the lens.
+### Checklist A. Interaction Friction
 
 | Check | 1280×720 | 1024×600 | 390×844 |
 | --- | --- | --- | --- |
-| An interactive affordance is above the fold | Required | Required | Required |
-| No prose wall before the picture | Required | Required | Required |
-| No nested scrolling inside the instrument | Required | Required | Required |
-| One prediction is visible, then the next | Required | Required | Required |
-| The canvas opens on a populated picture | Required | Required | Required |
+| Immediate interactive affordance above the fold, on PC and on the phone | Required | Required | Required |
+| Zero prose walls | Required | Required | Required |
+| Zero nested scrolling | Required | Required | Required |
+| Live initial state | Required | Required | Required |
+| Single-step prediction flow | Required | Required | Required |
 
-### Pass
+Pass:
 
 - Landing cards are fully above the fold at 1280×720 and 1024×600. At 390×844 the landing is a single column, and the first card is on screen with no philosophy essay in front of it.
-- On every concept page, at all three sizes, the canvas and `[data-primary]` are the opening interaction: together in the first viewport on the laptop sizes, and as a sticky picture with the control immediately under it on the phone.
-- The hook shows that primary control and a populated picture. Hint chips sit in normal flow.
-- One `[data-predict]` form is visible. Locking a guess runs `paintReveal` on the widget that is already on screen.
+- On every concept page, at all three sizes, the canvas and `[data-primary]` are the opening interaction: together in the first viewport on the PC sizes, and as a sticky picture with the control immediately under it on the phone.
+- The hook shows that primary control and a populated picture. Hint chips sit in normal flow. The canvas opens live, on a picture that already has something in it. An empty placeholder fails the lens.
+- One `[data-predict]` form is visible. Locking a guess runs `paintReveal` on the widget that is already on screen. The next question appears only after that one.
 - The console stays empty at every size.
+
+### Checklist B. Jargon & Prerequisite Scaffolding
+
+| Check | 1280×720 | 1024×600 | 390×844 |
+| --- | --- | --- | --- |
+| Everyday words before formal notation in early stages | Required | Required | Required |
+| Stage-gated controls and readouts | Required | Required | Required |
+| Always-visible plain-word equation glosses | Required | Required | Required |
+| Takeaways of at most 12 words | Required | Required | Required |
+| Live canvas scenario setup before predictions | Required | Required | Required |
+
+Pass:
+
+- Stage 1–2 tabs, readouts, and the primary label use everyday words. No Greek letters and no formal terms (secant, posterior, epicycles, eigenvector, determinant, matrix) before stage 3.
+- Stage 1 shows one primary control and at most two readouts. Everything else uses `data-from-stage` or `data-stages`. Rare controls sit in `details[data-more]`. A control that appears later does not push the picture off the first screen that checklist A just cleared, at any of the three sizes.
+- Every core symbol has `data-gloss` in at most eight everyday words, visible without hovering. Tap or hover lights the picture.
+- Every stage opens with `p.takeaway` of at most 12 words, then at most two sentences.
+- The active prediction’s `setup` scenario paints the case on the live canvas before the guess. **Show me** reveals it. The explanation is one sentence that starts with “Because”.
+- The landing card leads with the question, then the concept name, with a domain, a level, and that concept’s own minute cue.
 
 ### What this lens encodes
 
-Pull request #3 wrote the engagement contract into the harness and regenerated every page. Rubric rows 18–25 are the score.
+Pull requests #3 and #4 were originally run as separate passes, the first and second of the five lenses in pull requests #3 through #7. They are now this one lens. Rubric rows 18–25 are the friction score. Rubric rows 26–31 are the jargon score.
+
+Pull request #3 wrote the engagement contract into the harness and regenerated every page.
 
 - Thumbnail cards precede `details[data-philosophy]`.
 - `[data-primary]` is the sibling under the plain-language line. Smoke checks that pair at `laptop` and `short`.
 - The instrument fits the viewport and does not set `overflow: auto`. The equation is not clipped.
-- Six stage tabs share one row, with `[data-stage-meter]`.
+- Six stage tabs share one row. Pull request #3 also added `[data-stage-meter]`. Generation v2 removed the meter. The selected step’s underline is the progress.
 - A stage is at most two short sentences.
 - `[data-predict-stepper]` shows one question.
 - `[data-eq-slot]` is the only place an `.eq` may live.
 - The opening draw is populated. Drags use `grabHandle`. Terms are visibly pressable. `setupCanvas` follows `devicePixelRatio`, capped at 2.
 
-The phone rows in the checklist are part of this lens, including on the first round. A miss found at 390×844 is fixed in the shared harness and added to the 390×844 smoke pass before merge. Touch targets, sticky pairing, and `clamp()` stay with Lens 5. Whether a learner can start on a phone stays with Lens 1.
+Pull request #4 wrote the novice contract. `onScenario`, `markSuccess`, `[data-plain]`, `[data-success]`, and `details[data-deeper]` for optional machinery. The checker rejects early jargon, a long gloss, a takeaway past 12 words, a stage-1 cockpit, and a Because line that is missing or longer than one sentence.
 
-## Lens 2 — Low-attention, and new to the mathematics
+The phone rows in both checklists are part of this lens, including on the first round. A miss found at 390×844 is fixed in the shared harness and added to the 390×844 smoke pass before merge. Touch targets, sticky pairing, and `clamp()` stay with Lens 4. Whether a learner can start on a phone, and whether the opening words are everyday words, stays with Lens 1.
 
-The same reader, with no vocabulary for the field. Everyday words come before jargon. The cockpit arrives when the stage needs it.
-
-### Viewports
-
-Read stages 1 and 2 at 1280×720 and 1024×600, where labels, readouts, and the equation gloss are large enough to judge. Recheck 390×844 so a newly revealed control does not push the picture off the first screen that Lens 1 just cleared.
-
-### Pass
-
-- Stage 1–2 tabs, readouts, and the primary label use everyday words. No Greek letters and no formal terms (secant, posterior, epicycles, eigenvector, determinant, matrix) before stage 3.
-- Stage 1 shows one primary control and at most two readouts. Everything else uses `data-from-stage` or `data-stages`. Rare controls sit in `details[data-more]`.
-- Every core symbol has `data-gloss` in at most eight everyday words, visible without hovering. Tap or hover lights the picture.
-- Every stage opens with `p.takeaway` of at most 12 words, then at most two sentences.
-- The active prediction’s `setup` scenario paints the case before the guess. **Show me** reveals it. The explanation is one sentence that starts with “Because”.
-- The landing card leads with the question, then the concept name, with a domain, a level, and that concept’s own minute cue.
-
-### What this lens encodes
-
-Pull request #4. Rubric rows 26–31. `onScenario`, `markSuccess`, `[data-plain]`, `[data-success]`, and `details[data-deeper]` for optional machinery. The checker rejects early jargon, a long gloss, a takeaway past 12 words, a stage-1 cockpit, and a Because line that is missing or longer than one sentence.
-
-## Lens 3 — Visual and interaction design
+## Lens 2 — Visual & Interaction Designer
 
 The page should look like one editorial object. Hierarchy, alignment, and a single accent do the work that extra boxes and extra colors would fake.
 
 ### Viewports
 
-Judge the craft at 1280×720 and 1024×600, where the 5/7 shell is on screen. Both sit above the 900px breakpoint that stacks the shell.
+Judge the craft at 1280×720 and 1024×600. Recheck 390×844 when a visual change can move the first screen. Lens 1’s three sizes, and both of its sub-checklists, still have to pass.
 
 ### Pass
 
 - Display headings use `clamp(2rem, 4vw, 3rem)`. Body text stays 17px on a 1.55 line. Takeaways read as serif pull-quotes with a rust rule. JetBrains Mono is reserved for numeric readouts, with `tabular-nums`. Labels, tabs, chips, and glosses stay at least 13px.
-- The concept shell is `minmax(0, 5fr) minmax(0, 7fr)` inside a container 1120–1200px wide. The “So far” trail fills the narrative column as stages advance.
-- The instrument is the only bordered surface. The canvas is full-bleed on the paper tint. Readouts are a hairline stat row. A card does not sit inside a card.
+- The concept shell is one canvas-first column inside a container 1120–1200px wide. Pull request #5 required `minmax(0, 5fr) minmax(0, 7fr)` and a “So far” trail in the narrative column. Generation v2 replaced that split. A current pass does not restore it.
+- The canvas is full-bleed on the paper tint. Readouts are a hairline stat row. A card does not sit inside a card. The instrument is not a second bordered card.
 - Rust (`--accent`) is the single primary action. Equation terms use colored underlines, and the gloss is always visible. Sliders are custom-styled: accent fill, focus halo, label left, tabular value right.
 - `drawLabel`, `drawAxis`, `drawArrow`, and `layout` read the CSS tokens. Grid lines are hairlines at about 12% ink. Labels stay inside the frame.
 - The landing page is an equal-height editorial grid. Each card is a 16:9 thumbnail in the shared palette, the question, then the name and the meta line.
 
 ### What this lens encodes
 
-Pull request #5. The checker requires the fluid display size, the 5/7 split, the container width, `appearance: none` sliders, `--pct`, `tabular-nums`, and the pull-quote rule. It rejects a second stylesheet. Smoke rejects a nested card border, an unstyled slider, a second rust primary button, and type under 13px.
+Pull request #5, originally the third of the five lenses in pull requests #3 through #7. The checker requires the fluid display size, the single canvas-first column, the container width, `appearance: none` sliders, `--pct`, `tabular-nums`, and the pull-quote rule. It rejects a second stylesheet. Smoke rejects a nested card border, an unstyled slider, a second rust primary button, and type under 13px. The 5/7 split that pull request first required is a v1 mechanism. Generation v2 replaced it, and the checker now requires the column.
 
-## Lens 4 — Information architecture
+## Lens 3 — Information Architecture (IA) Expert
 
 The learner always knows where they are, what this stage is for, and where to go when the page ends. Authors and learners do not share a header.
 
@@ -197,7 +200,7 @@ Read the landing sequence, the learner header, and Stage 6 at 1280×720. The sam
 - `assets/js/manifest.js` is the only list of concepts: slug, domain, order, level, minutes, next, related, synthesis, and stage topics. Landing order, breadcrumbs, the concept switcher, and Stage 6 links are generated from it and checked against it.
 - The learner header is `Ninti › Domain › Title`, a position such as `1 of 5`, and a concept switcher. The word Harness is not in that header.
 - Stage tabs use one role set: Notice, Explore, Name, Connect, Predict, Apply. The page’s topic sits under the role. A visited stage shows a check.
-- Each stage has one `[data-finding]`, an insight rather than an instruction. `[data-trail]` links back to those findings. On the last stage the trail gives way to `[data-closure]`: the synthesis, **Next**, related concepts, All explainers, and Replay from Stage 1.
+- Each stage has one `[data-finding]`, an insight rather than an instruction, kept for the author and the checker. There is no “So far” log. The last stage ends with `[data-closure]`: the synthesis, **Next**, related concepts, All explainers, and Replay from Stage 1.
 - **Check** locks the guess. **Show me** reveals it. The cue in `[data-action-cue]` names the button that is on screen and sits in that button’s row. A control’s label is not repeated in the prompt or the heading.
 - `[data-symbol-key]` sits in the instrument, directly under the equation, from stage 3 on.
 - Landing cards follow the manifest. The first card wears “Start here”. The meta line is `Domain · level · ~N min`. Progress stored in this browser shows “Resume stage N” or “Completed ✓”, and the note says “Progress stays in your browser; nothing is sent.”
@@ -205,15 +208,15 @@ Read the landing sequence, the learner header, and Stage 6 at 1280×720. The sam
 
 ### What this lens encodes
 
-Pull request #6. `assets/js/manifest.js`, `assets/js/home.js`, and the information-architecture checks in `tools/check.mjs`: manifest order, closure, breadcrumb, switcher, stage roles, non-imperative findings, the symbol key’s position, and the author row. Smoke checks local progress, Stage 6’s next and replay links, and a learner header with no Harness link.
+Pull request #6, originally the fourth of the five lenses in pull requests #3 through #7. `assets/js/manifest.js`, `assets/js/home.js`, and the information-architecture checks in `tools/check.mjs`: manifest order, closure, breadcrumb, switcher, stage roles, non-imperative findings, the symbol key’s position, and the author row. Smoke checks local progress, Stage 6’s next and replay links, and a learner header with no Harness link. The “So far” trail that pull request included is a v1 mechanism. Generation v2 removed it. The finding sentence and the closure remain.
 
-## Lens 5 — Mobile touch
+## Lens 4 — Mobile UI Designer
 
-The phone already survived Lens 1’s engagement pass. This lens makes the same page comfortable to operate at 390×844.
+The phone already survived Lens 1’s friction and jargon pass. This lens makes the same page comfortable to operate at 390×844.
 
 ### Viewports
 
-390×844, with touch. Recheck 1280×720 and 1024×600 after the stylesheet changes so a touch rule does not crush the desk layout. Lens 1’s three-size checklist still has to pass.
+390×844, with touch. Recheck 1280×720 and 1024×600 after the stylesheet changes so a touch rule does not crush the desk layout. Lens 1’s three-size checklist, both sub-checklists, still has to pass.
 
 ### Pass
 
@@ -222,17 +225,17 @@ The phone already survived Lens 1’s engagement pass. This lens makes the same 
 - Hidden readout cells are `display: none`. Hairlines are drawn only between cells that are visible. No stray empty stat cell.
 - Up to 820px the canvas stays sticky, short, and on a paper backdrop, so a slider below it does not scroll the picture away. The concept switcher stacks above that canvas.
 - Equation type uses `clamp()` and stays inside the card. Gloss chips wrap in a tidy grid, and on a phone each chip is a 44px target. The symbol key sits in the instrument, directly under the equation.
-- Next, Previous, a stage tab, a So-far link, and Replay scroll the stepper back into view when the page has moved past it.
+- Next, Previous, a stage tab, and Replay scroll the picture back into view when the page has moved past it.
 - A dense picker, such as Fourier’s twelve circle sizes, wraps to two rows of six. Dragged canvases use `touch-action: none`. Canvases without a pointer drag use `pan-y`.
 - The console stays empty. There is no horizontal overflow.
 
 ### What this lens encodes
 
-Pull request #7. The stylesheet carries the 44px floor, the single-column landing grid, the sticky phone canvas, `touch-action`, and the fluid equation size. Smoke at 390×844 rejects horizontal overflow, a multi-column landing grid, a short target, a stray readout divider, a symbol key left below the stage buttons, and a stage change that leaves the learner mid-page.
+Pull request #7, originally the fifth of the five lenses in pull requests #3 through #7. The stylesheet carries the 44px floor, the single-column landing grid, the sticky phone canvas, `touch-action`, and the fluid equation size. Smoke at 390×844 rejects horizontal overflow, a multi-column landing grid, a short target, a stray readout divider, a symbol key left below the stage buttons, and a stage change that leaves the learner mid-page.
 
 ## A later lens
 
-Lens 6 and after use the same five steps and the same harness-first rule. Name the persona, name the viewport, write the pass criteria, then change the shared harness. Add the new assertions beside the ones already in `npm run verify`. A new lens that needs an earlier check relaxed has not found a fix yet.
+Lens 5 and after use the same five steps and the same harness-first rule. Name the persona, name the viewport, write the pass criteria, then change the shared harness. Add the new assertions beside the ones already in `npm run verify`. A new lens that needs an earlier check relaxed has not found a fix yet.
 
 A few lenses that fit this loop when someone is ready to run them:
 
@@ -247,7 +250,7 @@ Write the pass line into `SPEC.md` and `RUBRIC.md` in the same round that writes
 
 ## Preventing structural lock-in
 
-The five lenses improve one shell. They can also freeze it. A check that once protected a learner can later protect a widget the learner no longer needs. This section is how a round tells those apart, and how a later round may replace the shell.
+The four lenses improve one shell. They can also freeze it. A check that once protected a learner can later protect a widget the learner no longer needs. This section is how a round tells those apart, and how a later round may replace the shell.
 
 ### Outcomes and mechanisms
 
@@ -273,19 +276,19 @@ The middle column is the ratchet. The right column is the current generation.
 
 ### Clean-slate round
 
-Run one after a full pass of the five lenses. Run one whenever a new concept has to be bent to fit the template.
+Run one after a full four-lens cycle. Run one whenever a new concept has to be bent to fit the template.
 
 1. Set the current HTML, CSS, and six-stage shell aside. Keep the cognitive contract in `SPEC.md` and the outcome list above. Leave the concept’s mathematics in `assets/js/math.js`.
 2. Hand a prototype pass the outcomes only, plus one representative concept. Bayes is the default: the crowd, the test, and the count are already concrete.
 3. Build two or three base architectures that do not share a shell. Three worth building: scrollytelling, a full-bleed canvas with a few floating controls, and a puzzle-first dialogue in which the picture answers one question at a time.
-4. Open the prototypes and the current site side by side in the browser. Walk all five lenses. Lens 1 still means 1280×720, 1024×600, and 390×844, with a screenshot of each first screen.
+4. Open the prototypes and the current site side by side in the browser. Walk all four lenses. Lens 1 still means 1280×720, 1024×600, and 390×844, with a screenshot of each first screen, and both of its sub-checklists.
 5. Promote a prototype to the next generation only when it beats v1 on the outcomes. A tie keeps v1. A win becomes the shared harness: one shell, every public page regenerated from it, outcome checks preserved, mechanism checks rewritten and marked with the new generation.
 
 The harness-first rule still applies to the winner. A prototype that is better only as a single page stays a prototype.
 
 ### Subtraction review
 
-Run this after the five lenses, and again before a clean-slate round starts. Read the rendered pages and ask two questions.
+Run this after a full four-lens cycle, and again before a clean-slate round starts. Read the rendered pages and ask two questions.
 
 - If half the chrome had to go — the stepper, the “So far” rail, the breadcrumbs, the symbol key, the closure card — what still causes the understanding, and what is scaffolding the lenses accumulated?
 - Is any concept being bent so it will fit the shared template?
@@ -320,40 +323,54 @@ The cognitive path is unchanged: hook, intuition, bridge, formal, predict, trans
 
 ## Review prompt
 
-Copy this prompt to run a round. Fill the bracketed lines. Leave the Lens 1 viewport rule as it stands even when the round is a later lens: if the change can move the first screen, those three sizes are inspected again.
+Copy this prompt to run a round. Fill the bracketed lines. Leave the Lens 1 viewport rule as it stands even when the round is a later lens: if the change can move the first screen, those three sizes are inspected again, and both Lens 1 sub-checklists are scored.
 
 ```text
 You are reviewing Ninti, the static harness in this repository.
 Read harness/SPEC.md, harness/RUBRIC.md, harness/AUTHORING.md, and harness/PROCESS.md first.
 Write English only.
 
-Lens: [1, 2, 3, 4, 5, or a new name]
+Lens: [1, 2, 3, 4, or a new name]
 Persona: [who you are while you read]
 Round: [what this pass is trying to learn]
 
 Viewports:
-- If the lens is Lens 1, inspect all three sizes, in this order, on the landing
+- If the lens is Lens 1, inspect PC and mobile, in this order, on the landing
   page and on every concept page. Screenshot the first screen at each size, then
-  use the primary control. The lens passes only when 1280×720, 1024×600,
-  and 390×844 have all been inspected and every checklist cell passes.
-    1. Desktop, 1280×720
-    2. Compact laptop, 1024×600
-    3. Phone, 390×844
+  use the primary control, then read stages 1 and 2. The lens passes only when
+  1280×720, 1024×600, and 390×844 have all been inspected and every cell in
+  both sub-checklists passes.
+    1. PC, desktop, 1280×720
+    2. PC, compact laptop, 1024×600
+    3. Mobile, phone, 390×844
 - If the lens is later, use the viewport that persona section names, and repeat
   the three Lens 1 sizes whenever the change can move the first screen.
 
-Lens 1 checklist. Score every cell pass or fail. One failed cell fails the lens.
+Lens 1 is two sub-checklists. Score A, then B. One failed cell fails the lens.
+Do not stop after friction. Checklist B is part of the same pass.
 
-| Check                                              | 1280×720 | 1024×600 | 390×844 |
-| -------------------------------------------------- | -------- | -------- | ------- |
-| Immediate interactive affordance above the fold   |          |          |         |
-| Zero prose walls before the picture                |          |          |         |
-| Zero nested scrolling inside the instrument        |          |          |         |
-| One prediction visible, then the next              |          |          |         |
-| Opening picture already populated                  |          |          |         |
+Checklist A. Interaction Friction.
+
+| Check                                                      | 1280×720 | 1024×600 | 390×844 |
+| ---------------------------------------------------------- | -------- | -------- | ------- |
+| Immediate interactive affordance above the fold           |          |          |         |
+| Zero prose walls                                           |          |          |         |
+| Zero nested scrolling                                      |          |          |         |
+| Live initial state                                         |          |          |         |
+| Single-step prediction flow                                |          |          |         |
 
 On 390×844, "above the fold" means the canvas is in the first screen and the
 primary control is directly under it, with no paragraph between them.
+
+Checklist B. Jargon & Prerequisite Scaffolding.
+
+| Check                                                      | 1280×720 | 1024×600 | 390×844 |
+| ---------------------------------------------------------- | -------- | -------- | ------- |
+| Everyday words before formal notation in early stages      |          |          |         |
+| Stage-gated controls and readouts                          |          |          |         |
+| Always-visible plain-word equation glosses                 |          |          |         |
+| Takeaways of at most 12 words                              |          |          |         |
+| Live canvas scenario setup before predictions              |          |          |         |
 
 Step 1. Inspect the built pages in a browser.
 Serve with `npm run serve` and open http://127.0.0.1:4173/ .
@@ -380,14 +397,14 @@ with zero console errors, before merging to main.
 
 ## Clean-slate and subtraction prompt
 
-Copy this prompt after a full five-lens cycle, or when a new concept is being forced into the current shell. It sits beside the lens prompt above. Fill the bracketed lines.
+Copy this prompt after a full four-lens cycle, or when a new concept is being forced into the current shell. It sits beside the lens prompt above. Fill the bracketed lines.
 
 ```text
 You are reconsidering the base harness of Ninti, not polishing the current shell.
 Read harness/SPEC.md and harness/PROCESS.md first. Write English only.
 The cognitive outcomes are fixed. The v1 shell is a hypothesis.
 
-Trigger: [after lenses 1–5, or the concept that no longer fits]
+Trigger: [after a full four-lens cycle, or the concept that no longer fits]
 Representative concept: [Bayes, unless another idea is the one being bent]
 
 Outcomes to protect, on 1280×720, 1024×600, and 390×844:
@@ -411,8 +428,9 @@ architectures that do not share a shell. Build at least two of:
 - a full-bleed canvas with a few floating controls
 - a puzzle-first dialogue in which the picture answers one question at a time
 
-Compare them with the current harness in the browser, through all five lenses.
-Lens 1 inspects 1280×720, 1024×600, and 390×844. Screenshot every first screen.
+Compare them with the current harness in the browser, through all four lenses.
+Lens 1 inspects 1280×720, 1024×600, and 390×844, and scores both sub-checklists.
+Screenshot every first screen.
 Promote a prototype to the next generation only when it beats v1 on the outcomes.
 A tie keeps v1.
 
