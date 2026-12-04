@@ -1,7 +1,8 @@
 /**
  * Ninti runtime.
  * Stages, term linking, predict-then-reveal, canvas sizing, accessible sliders,
- * the "So far" trail, and per-concept progress stored only in this browser.
+ * and per-concept progress stored only in this browser.
+ * v2 does not build a "So far" log. Visited steps on the rail are the way back.
  * Pages call start(setup). This file does not touch the DOM until start() or
  * paintCardProgress() runs.
  */
@@ -135,6 +136,11 @@ export function initSync(scope = document) {
     if (!el) return;
     const next = event.relatedTarget?.closest?.("[data-term]");
     if (next && next.dataset.term === el.dataset.term) return;
+    const focused = document.activeElement?.closest?.("[data-term]");
+    if (focused) {
+      setHot(focused.dataset.term);
+      return;
+    }
     setHot(lockedTerm);
   });
   scope.addEventListener("click", (event) => {
@@ -347,49 +353,6 @@ export function paintCardProgress(root = document) {
     slot.hidden = false;
     slot.textContent = rec.completed ? "Completed ✓" : `Resume stage ${rec.stage}`;
   });
-}
-
-function syncTrail(index) {
-  const narrative = document.querySelector(".narrative");
-  if (!narrative) return;
-  let host = narrative.querySelector("[data-trail]");
-  if (!host) {
-    host = document.createElement("aside");
-    host.className = "trail";
-    host.dataset.trail = "";
-    host.hidden = true;
-    host.innerHTML = '<p class="trail-kicker">So far</p><ol data-trail-list></ol>';
-    const actions = narrative.querySelector(".stage-actions");
-    if (actions) narrative.insertBefore(host, actions);
-    else narrative.appendChild(host);
-  }
-  const list = host.querySelector("[data-trail-list]");
-  if (!list) return;
-  const last = index === STAGES.length - 1;
-  const items = last
-    ? []
-    : STAGES.slice(0, index)
-        .map((id) => {
-          const text = document
-            .querySelector(`[data-stage="${id}"] [data-finding]`)
-            ?.textContent?.replace(/\s+/g, " ")
-            .trim();
-          return text ? { id, text } : null;
-        })
-        .filter(Boolean);
-  host.hidden = items.length === 0;
-  host.classList.toggle("is-collapsed", last);
-  list.replaceChildren(
-    ...items.map(({ id, text }) => {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = `#${id}`;
-      link.dataset.trailStage = id;
-      link.textContent = text;
-      item.appendChild(link);
-      return item;
-    }),
-  );
 }
 
 function syncFormChrome(host) {
@@ -613,10 +576,12 @@ function initAffordances(scope = document) {
   });
 }
 
+/** Bring the picture back when a stage change happens below the fold. */
 function scrollStageIntoView() {
-  const anchor = document.querySelector("[data-stage-nav]");
+  const anchor = document.querySelector("#instrument") || document.querySelector("[data-stage-nav]");
   if (!anchor) return;
-  if (anchor.getBoundingClientRect().top >= -1) return;
+  const top = anchor.getBoundingClientRect().top;
+  if (top >= -1 && top < 48) return;
   anchor.scrollIntoView({
     behavior: prefersReducedMotion() ? "auto" : "smooth",
     block: "start",
@@ -659,11 +624,8 @@ function showStage(id, { user, writeHash = true }) {
   }
   const count = doc.querySelector("[data-stage-count]");
   if (count) count.textContent = `Stage ${index + 1} of ${STAGES.length}`;
-  const meter = doc.querySelector("[data-stage-meter]");
-  if (meter) meter.style.width = `${((index + 1) / STAGES.length) * 100}%`;
   syncEquations();
   syncHoverHints();
-  syncTrail(index);
   writeProgress(index);
   if (id === "predict") {
     refreshPredictChrome();
@@ -678,9 +640,9 @@ function showStage(id, { user, writeHash = true }) {
     new CustomEvent("ninti:stage", { detail: { id, index, user: Boolean(user) } }),
   );
   if (user) {
-    const heading = doc.querySelector(`[data-stage="${id}"] h2`);
+    const heading = doc.querySelector(`[data-stage="${id}"] .takeaway`);
     const label = heading?.textContent?.trim() || id;
-    announce(`${count?.textContent || ""}. ${label}`);
+    announce(`${count?.textContent || ""}. ${label}`.replace(/\s+/g, " ").trim());
     if (heading) {
       heading.setAttribute("tabindex", "-1");
       heading.focus({ preventScroll: true });
@@ -713,12 +675,6 @@ export function initPage() {
     event.preventDefault();
     showStage(STAGES[next], { user: true });
     document.querySelector(`[data-stage-tab="${STAGES[next]}"]`)?.focus();
-  });
-  document.querySelector("[data-trail]")?.addEventListener("click", (event) => {
-    const link = event.target.closest?.("[data-trail-stage]");
-    if (!link) return;
-    event.preventDefault();
-    showStage(link.dataset.trailStage, { user: true });
   });
   document.querySelector("[data-replay]")?.addEventListener("click", () => {
     showStage(STAGES[0], { user: true });

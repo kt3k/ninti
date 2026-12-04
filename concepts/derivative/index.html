@@ -12,7 +12,7 @@
 <body data-ninti="concept" data-concept="derivative" data-area="calculus">
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
-    <header class="topbar">
+    <header class="topbar" data-breadcrumb>
       <a class="brand" href="../../index.html">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#1d1a16"/>
@@ -21,16 +21,12 @@
         </svg>
         Ninti
       </a>
-      <nav class="crumbs" data-breadcrumb aria-label="Breadcrumb">
-        <ol>
-          <li><a href="../../index.html">Ninti</a></li>
-          <li>Calculus</li>
-          <li aria-current="page">Steepness, and the area that brings you back</li>
-        </ol>
-        <p class="crumb-pos">3 of 5</p>
-      </nav>
-      <details class="concept-switcher" data-concept-switcher>
-        <summary>Concepts</summary>
+      <div class="title-lockup">
+        <p class="kicker">Calculus · How steep a curve is</p>
+        <h1>Steepness, and the area that brings you back</h1>
+      </div>
+      <details class="concept-switcher" data-concept-switcher aria-label="All concepts">
+        <summary>3 of 5</summary>
         <ul>
           <li><a href="../bayes/">1. When a yes is still probably no</a></li>
           <li><a href="../central-limit/">2. Averages forget the shape you started with</a></li>
@@ -41,12 +37,76 @@
       </details>
     </header>
     <main id="main">
-      <header class="page-intro">
-        <p class="kicker">How steep a curve is</p>
-        <h1>Steepness, and the area that brings you back</h1>
-        <p class="lede">The curve is a trail of elevation. Seen closely enough, that trail is a straight line, and the area under its steepness is the change in height.</p>
-      </header>
+      <p class="lede">The curve is a trail of elevation. Seen closely enough, that trail is a straight line, and the area under its steepness is the change in height.</p>
       <div class="shell">
+        <div class="instrument" id="instrument">
+          <p class="prompt sr-only" id="prompt">Slide the window until the zoom looks straight.</p>
+          <div class="stack">
+            <div class="canvas-frame">
+              <canvas id="graph" role="img" aria-label="Elevation along the trail, with a line across the window."></canvas>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="zoom" role="img" aria-label="The window, magnified. As it shrinks, the trail straightens."></canvas>
+            </div>
+            <div class="canvas-frame" data-from-stage="intuition" hidden>
+              <canvas id="lower" role="img" aria-label="Steepness along the trail."></canvas>
+            </div>
+          </div>
+          <p class="plain-line" data-plain>
+            <span id="callout">The window still covers a bend in the trail.</span>
+            <span class="success-badge" data-success hidden>You got it</span>
+          </p>
+          <div class="primary-control" data-primary>
+            <p class="hint-chip" data-hint>Narrow the zoom</p>
+            <label class="slider" id="window-control">
+              <span class="slider-row"><span>Window width</span><output for="hwin">—</output></span>
+              <input id="hwin" type="range" min="0" max="100" step="1" value="8">
+            </label>
+          </div>
+          <div class="eq-slot" data-eq-slot>
+            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
+            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="Steepness here is about the height change divided by the window width.">
+              <button type="button" class="term t-teal" data-term="slope" data-gloss="steepness here" aria-label="steepness here">f′(a)</button>
+              <span class="op">≈</span>
+              <span class="frac">
+                <span class="num"><button type="button" class="term t-accent" data-term="change" data-gloss="height change" aria-label="height change">f(a+h)−f(a)</button></span>
+                <span class="den"><button type="button" class="term t-gold" data-term="window" data-gloss="window width" aria-label="window width">h</button></span>
+              </span>
+            </div>
+            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="Area under the steepness equals the change in height.">
+              <button type="button" class="term t-violet" data-term="area" data-gloss="area under steepness" aria-label="area under steepness">∫ f′</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-accent" data-term="change" data-gloss="height change" aria-label="height change">f(b)−f(a)</button>
+            </div>
+          </div>
+          <p class="symbol-line" data-symbol-key data-from-stage="bridge" hidden>The trail is the curve of elevation. f′(a) is the steepness at one place, and h is the width of the window around it.</p>
+          <div class="readout">
+            <div class="readout-item"><span>Line slope</span><strong id="val-sec">—</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>Steepness here</span><strong id="val-der">—</strong></div>
+            <div class="readout-item" data-from-stage="formal" hidden><span>Boxes</span><strong id="val-rie">—</strong></div>
+            <div class="readout-item" data-from-stage="formal" hidden><span>Exact change</span><strong id="val-net">—</strong></div>
+          </div>
+          <div class="controls">
+            <label class="slider" data-from-stage="intuition" hidden>
+              <span class="slider-row"><span id="place-label">Place on the trail</span><output for="place">1</output></span>
+              <input id="place" type="range" min="0" max="6.2832" step="0.01" value="1">
+            </label>
+            <div class="seg" role="group" aria-label="Trail" data-from-stage="transfer" hidden>
+              <button type="button" data-trail="sine" aria-pressed="true">Wave</button>
+              <button type="button" data-trail="roller" aria-pressed="false">Roller coaster</button>
+              <button type="button" data-trail="bump" aria-pressed="false">Bell hill</button>
+            </div>
+            <div class="seg" role="group" aria-label="Instrument mode" data-from-stage="formal" hidden>
+              <button type="button" data-mode="slope" aria-pressed="true">Steepness</button>
+              <button type="button" data-mode="area" aria-pressed="false">Area</button>
+            </div>
+            <label class="slider" id="rect-control" data-from-stage="formal" hidden>
+              <span class="slider-row"><span>How many boxes</span><output for="rects">8</output></span>
+              <input id="rects" type="range" min="2" max="48" step="1" value="8">
+            </label>
+          </div>
+        </div>
+
         <div class="narrative">
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
@@ -58,7 +118,6 @@
               <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1"><span class="stage-role">Predict</span><span class="stage-topic">Guess</span></button>
               <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1"><span class="stage-role">Apply</span><span class="stage-topic">Hills</span></button>
             </div>
-            <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <p class="takeaway"><strong>Close up, the trail is straight.</strong></p>
@@ -171,85 +230,7 @@
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
           </div>
         </div>
-        <div class="instrument" id="instrument">
-          <div class="instrument-head">
-            <h2 class="instrument-title" id="instrument-title">The trail</h2>
-            <p class="prompt" id="prompt">Slide the window until the zoom looks straight.</p>
-          </div>
-          <div class="stack">
-            <div class="canvas-frame">
-              <canvas id="graph" role="img" aria-label="Elevation along the trail, with a line across the window."></canvas>
-            </div>
-            <div class="canvas-frame">
-              <canvas id="zoom" role="img" aria-label="The window, magnified. As it shrinks, the trail straightens."></canvas>
-            </div>
-            <div class="canvas-frame" data-from-stage="intuition" hidden>
-              <canvas id="lower" role="img" aria-label="Steepness along the trail."></canvas>
-            </div>
-          </div>
-          <p class="plain-line" data-plain>
-            <span id="callout">The window still covers a bend in the trail.</span>
-            <span class="success-badge" data-success hidden>You got it</span>
-          </p>
-          <div class="primary-control" data-primary>
-            <p class="hint-chip" data-hint>Narrow the zoom</p>
-            <label class="slider" id="window-control">
-              <span class="slider-row"><span>Window width</span><output for="hwin">—</output></span>
-              <input id="hwin" type="range" min="0" max="100" step="1" value="8">
-            </label>
-          </div>
-          <div class="eq-slot" data-eq-slot>
-            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
-            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="Steepness here is about the height change divided by the window width.">
-              <button type="button" class="term t-teal" data-term="slope" data-gloss="steepness here" aria-label="steepness here">f′(a)</button>
-              <span class="op">≈</span>
-              <span class="frac">
-                <span class="num"><button type="button" class="term t-accent" data-term="change" data-gloss="height change" aria-label="height change">f(a+h)−f(a)</button></span>
-                <span class="den"><button type="button" class="term t-gold" data-term="window" data-gloss="window width" aria-label="window width">h</button></span>
-              </span>
-            </div>
-            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="Area under the steepness equals the change in height.">
-              <button type="button" class="term t-violet" data-term="area" data-gloss="area under steepness" aria-label="area under steepness">∫ f′</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-accent" data-term="change" data-gloss="height change" aria-label="height change">f(b)−f(a)</button>
-            </div>
-          </div>
-          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
-            <summary>Symbol key</summary>
-            <p>The trail is the curve of elevation. f′(a) is the steepness at one place, and h is the width of the window around it.</p>
-            <ul>
-              <li>f′(a) — steepness here</li>
-              <li>h — window width</li>
-              <li>f(a+h)−f(a) — height change</li>
-              <li>∫ f′ — area under steepness</li>
-            </ul>
-          </details>
-          <div class="readout">
-            <div class="readout-item"><span>Line slope</span><strong id="val-sec">—</strong></div>
-            <div class="readout-item" data-from-stage="intuition" hidden><span>Steepness here</span><strong id="val-der">—</strong></div>
-            <div class="readout-item" data-from-stage="formal" hidden><span>Boxes</span><strong id="val-rie">—</strong></div>
-            <div class="readout-item" data-from-stage="formal" hidden><span>Exact change</span><strong id="val-net">—</strong></div>
-          </div>
-          <div class="controls">
-            <label class="slider" data-from-stage="intuition" hidden>
-              <span class="slider-row"><span id="place-label">Place on the trail</span><output for="place">1</output></span>
-              <input id="place" type="range" min="0" max="6.2832" step="0.01" value="1">
-            </label>
-            <div class="seg" role="group" aria-label="Trail" data-from-stage="transfer" hidden>
-              <button type="button" data-trail="sine" aria-pressed="true">Wave</button>
-              <button type="button" data-trail="roller" aria-pressed="false">Roller coaster</button>
-              <button type="button" data-trail="bump" aria-pressed="false">Bell hill</button>
-            </div>
-            <div class="seg" role="group" aria-label="Instrument mode" data-from-stage="formal" hidden>
-              <button type="button" data-mode="slope" aria-pressed="true">Steepness</button>
-              <button type="button" data-mode="area" aria-pressed="false">Area</button>
-            </div>
-            <label class="slider" id="rect-control" data-from-stage="formal" hidden>
-              <span class="slider-row"><span>How many boxes</span><output for="rects">8</output></span>
-              <input id="rects" type="range" min="2" max="48" step="1" value="8">
-            </label>
-          </div>
-        </div>
+        
       </div>
     </main>
     <footer class="footer">

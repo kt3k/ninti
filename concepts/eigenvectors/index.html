@@ -12,7 +12,7 @@
 <body data-ninti="concept" data-concept="eigenvectors" data-area="linear-algebra">
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
-    <header class="topbar">
+    <header class="topbar" data-breadcrumb>
       <a class="brand" href="../../index.html">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#1d1a16"/>
@@ -21,16 +21,12 @@
         </svg>
         Ninti
       </a>
-      <nav class="crumbs" data-breadcrumb aria-label="Breadcrumb">
-        <ol>
-          <li><a href="../../index.html">Ninti</a></li>
-          <li>Linear algebra</li>
-          <li aria-current="page">Arrows a transform will not turn</li>
-        </ol>
-        <p class="crumb-pos">4 of 5</p>
-      </nav>
-      <details class="concept-switcher" data-concept-switcher>
-        <summary>Concepts</summary>
+      <div class="title-lockup">
+        <p class="kicker">Linear algebra · Arrows that stretch</p>
+        <h1>Arrows a transform will not turn</h1>
+      </div>
+      <details class="concept-switcher" data-concept-switcher aria-label="All concepts">
+        <summary>4 of 5</summary>
         <ul>
           <li><a href="../bayes/">1. When a yes is still probably no</a></li>
           <li><a href="../central-limit/">2. Averages forget the shape you started with</a></li>
@@ -41,12 +37,67 @@
       </details>
     </header>
     <main id="main">
-      <header class="page-intro">
-        <p class="kicker">Arrows that stretch</p>
-        <h1>Arrows a transform will not turn</h1>
-        <p class="lede">Most arrows twist. A few only stretch. Drag until the red arrow lies on the black one.</p>
-      </header>
+      <p class="lede">Most arrows twist. A few only stretch. Drag until the red arrow lies on the black one.</p>
       <div class="shell">
+        <div class="instrument" id="instrument">
+          <p class="prompt sr-only" id="prompt">Turn your arrow until the two arrows line up.</p>
+          <div class="canvas-frame is-drag">
+            <canvas id="plane" role="img" aria-label="A stretch of the plane. Drag the black arrow. The red arrow is where it goes."></canvas>
+          </div>
+          <p class="plain-line" data-plain>
+            <span id="callout">The red arrow is turned off the black one.</span>
+            <span class="success-badge" data-success hidden>You got it</span>
+          </p>
+          <div class="primary-control" data-primary>
+            <p class="hint-chip" data-hint>Drag the arrow</p>
+            <label class="slider">
+              <span class="slider-row"><span>Arrow direction</span><output for="angle">38°</output></span>
+              <input id="angle" type="range" min="0" max="359" step="1" value="38">
+            </label>
+          </div>
+          <div class="eq-slot" data-eq-slot>
+            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
+            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="The stretch of your arrow equals the stretch amount times the same arrow.">
+              <button type="button" class="term t-blue" data-term="matrix" data-gloss="the stretch" aria-label="the stretch">A</button>
+              <button type="button" class="term t-ink" data-term="vector" data-gloss="your arrow" aria-label="your arrow">v</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-accent" data-term="lambda" data-gloss="how much it stretches" aria-label="how much it stretches">λ</button>
+              <button type="button" class="term t-ink" data-term="vector" data-gloss="your arrow" aria-label="your arrow">v</button>
+            </div>
+            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="The stretch of your arrow equals the stretch amount times the same arrow, and the arrow is not zero.">
+              <button type="button" class="term t-blue" data-term="matrix" data-gloss="the stretch" aria-label="the stretch">A</button>
+              <button type="button" class="term t-ink" data-term="vector" data-gloss="your arrow" aria-label="your arrow">v</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-accent" data-term="lambda" data-gloss="how much it stretches" aria-label="how much it stretches">λ</button>
+              <button type="button" class="term t-ink" data-term="vector" data-gloss="your arrow" aria-label="your arrow">v</button>
+            </div>
+          </div>
+          <p class="symbol-line" data-symbol-key data-from-stage="bridge" hidden>A is the stretch. v is your arrow. λ is how much that arrow stretches when it stays on its line.</p>
+          <ul class="legend">
+            <li><span class="swatch" style="--swatch:var(--ink)"></span> Your arrow</li>
+            <li><span class="swatch" style="--swatch:var(--accent)"></span> Where it goes</li>
+            <li data-from-stage="intuition" hidden><span class="swatch" style="--swatch:var(--teal)"></span> Directions that do not twist</li>
+          </ul>
+          <div class="readout">
+            <div class="readout-item" id="twist-card"><span>Twist</span><strong id="twist-read">—</strong></div>
+            <div class="readout-item"><span>Stretch along it</span><strong id="scale-read">—</strong></div>
+            <div class="readout-item" data-from-stage="bridge" hidden><span>Stretch numbers</span><strong id="lambda-read">—</strong></div>
+            <div class="readout-item" data-from-stage="formal" hidden><span>Area scale</span><strong id="det-read">—</strong></div>
+          </div>
+          <p class="detail" id="matrix-label" data-from-stage="bridge" hidden>The four numbers</p>
+          <div class="matrix-view" id="matrix-view" data-from-stage="bridge" hidden aria-hidden="true"></div>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Preset stretch" data-from-stage="intuition" hidden>
+              <button type="button" data-matrix="2,0,0,0.5" aria-pressed="true">Stretch</button>
+              <button type="button" data-matrix="1,0.85,0,1" aria-pressed="false">Slide</button>
+              <button type="button" data-matrix="0,-1,1,0" aria-pressed="false">Turn 90°</button>
+              <button type="button" data-matrix="0,1,1,0" aria-pressed="false">Reflect</button>
+              <button type="button" data-matrix="1.5,0,0,-0.8" aria-pressed="false">Saddle</button>
+              <button type="button" data-matrix="1.6,0.7,0.7,1.1" aria-pressed="false">Tilt</button>
+            </div>
+          </div>
+        </div>
+
         <div class="narrative">
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
@@ -58,7 +109,6 @@
               <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1"><span class="stage-role">Predict</span><span class="stage-topic">Guess</span></button>
               <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1"><span class="stage-role">Apply</span><span class="stage-topic">Flip</span></button>
             </div>
-            <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <p class="takeaway"><strong>Some arrows only stretch.</strong></p>
@@ -189,84 +239,12 @@
               </p>
             </aside>
           </section>
-          <aside class="trail" data-trail hidden>
-            <p class="trail-kicker">So far</p>
-            <ol data-trail-list></ol>
-          </aside>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
           </div>
         </div>
-        <div class="instrument" id="instrument">
-          <div class="instrument-head">
-            <h2 class="instrument-title">The arrows</h2>
-            <p class="prompt" id="prompt">Turn your arrow until the two arrows line up.</p>
-          </div>
-          <div class="canvas-frame is-drag">
-            <canvas id="plane" role="img" aria-label="A stretch of the plane. Drag the black arrow. The red arrow is where it goes."></canvas>
-          </div>
-          <p class="plain-line" data-plain>
-            <span id="callout">The red arrow is turned off the black one.</span>
-            <span class="success-badge" data-success hidden>You got it</span>
-          </p>
-          <div class="primary-control" data-primary>
-            <p class="hint-chip" data-hint>Drag the arrow</p>
-            <label class="slider">
-              <span class="slider-row"><span>Arrow direction</span><output for="angle">38°</output></span>
-              <input id="angle" type="range" min="0" max="359" step="1" value="38">
-            </label>
-          </div>
-          <div class="eq-slot" data-eq-slot>
-            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
-            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="The stretch of your arrow equals the stretch amount times the same arrow.">
-              <button type="button" class="term t-blue" data-term="matrix" data-gloss="the stretch" aria-label="the stretch">A</button>
-              <button type="button" class="term t-ink" data-term="vector" data-gloss="your arrow" aria-label="your arrow">v</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-accent" data-term="lambda" data-gloss="how much it stretches" aria-label="how much it stretches">λ</button>
-              <button type="button" class="term t-ink" data-term="vector" data-gloss="your arrow" aria-label="your arrow">v</button>
-            </div>
-            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="The stretch of your arrow equals the stretch amount times the same arrow, and the arrow is not zero.">
-              <button type="button" class="term t-blue" data-term="matrix" data-gloss="the stretch" aria-label="the stretch">A</button>
-              <button type="button" class="term t-ink" data-term="vector" data-gloss="your arrow" aria-label="your arrow">v</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-accent" data-term="lambda" data-gloss="how much it stretches" aria-label="how much it stretches">λ</button>
-              <button type="button" class="term t-ink" data-term="vector" data-gloss="your arrow" aria-label="your arrow">v</button>
-            </div>
-          </div>
-          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
-            <summary>Symbol key</summary>
-            <p>A is the stretch. v is your arrow. λ is how much that arrow stretches when it stays on its line.</p>
-            <ul>
-              <li>A — the stretch</li>
-              <li>v — your arrow</li>
-              <li>λ — how much it stretches</li>
-            </ul>
-          </details>
-          <ul class="legend">
-            <li><span class="swatch" style="--swatch:var(--ink)"></span> Your arrow</li>
-            <li><span class="swatch" style="--swatch:var(--accent)"></span> Where it goes</li>
-            <li data-from-stage="intuition" hidden><span class="swatch" style="--swatch:var(--teal)"></span> Directions that do not twist</li>
-          </ul>
-          <div class="readout">
-            <div class="readout-item" id="twist-card"><span>Twist</span><strong id="twist-read">—</strong></div>
-            <div class="readout-item"><span>Stretch along it</span><strong id="scale-read">—</strong></div>
-            <div class="readout-item" data-from-stage="bridge" hidden><span>Stretch numbers</span><strong id="lambda-read">—</strong></div>
-            <div class="readout-item" data-from-stage="formal" hidden><span>Area scale</span><strong id="det-read">—</strong></div>
-          </div>
-          <p class="detail" id="matrix-label" data-from-stage="bridge" hidden>The four numbers</p>
-          <div class="matrix-view" id="matrix-view" data-from-stage="bridge" hidden aria-hidden="true"></div>
-          <div class="controls">
-            <div class="seg" role="group" aria-label="Preset stretch" data-from-stage="intuition" hidden>
-              <button type="button" data-matrix="2,0,0,0.5" aria-pressed="true">Stretch</button>
-              <button type="button" data-matrix="1,0.85,0,1" aria-pressed="false">Slide</button>
-              <button type="button" data-matrix="0,-1,1,0" aria-pressed="false">Turn 90°</button>
-              <button type="button" data-matrix="0,1,1,0" aria-pressed="false">Reflect</button>
-              <button type="button" data-matrix="1.5,0,0,-0.8" aria-pressed="false">Saddle</button>
-              <button type="button" data-matrix="1.6,0.7,0.7,1.1" aria-pressed="false">Tilt</button>
-            </div>
-          </div>
-        </div>
+        
       </div>
     </main>
     <footer class="footer">

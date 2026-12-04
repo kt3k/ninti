@@ -12,7 +12,7 @@
 <body data-ninti="concept" data-concept="fourier" data-area="analysis">
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
-    <header class="topbar">
+    <header class="topbar" data-breadcrumb>
       <a class="brand" href="../../index.html">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#1d1a16"/>
@@ -21,16 +21,12 @@
         </svg>
         Ninti
       </a>
-      <nav class="crumbs" data-breadcrumb aria-label="Breadcrumb">
-        <ol>
-          <li><a href="../../index.html">Ninti</a></li>
-          <li>Signals</li>
-          <li aria-current="page">Circles that add up to a wave</li>
-        </ol>
-        <p class="crumb-pos">5 of 5</p>
-      </nav>
-      <details class="concept-switcher" data-concept-switcher>
-        <summary>Concepts</summary>
+      <div class="title-lockup">
+        <p class="kicker">Signals · Waves from circles</p>
+        <h1>Circles that add up to a wave</h1>
+      </div>
+      <details class="concept-switcher" data-concept-switcher aria-label="All concepts">
+        <summary>5 of 5</summary>
         <ul>
           <li><a href="../bayes/">1. When a yes is still probably no</a></li>
           <li><a href="../central-limit/">2. Averages forget the shape you started with</a></li>
@@ -41,12 +37,90 @@
       </details>
     </header>
     <main id="main">
-      <header class="page-intro">
-        <p class="kicker">Waves from circles</p>
-        <h1>Circles that add up to a wave</h1>
-        <p class="lede">One circle draws a pure tone. More circles, smaller and faster, draw almost any repeating shape.</p>
-      </header>
+      <p class="lede">One circle draws a pure tone. More circles, smaller and faster, draw almost any repeating shape.</p>
       <div class="shell">
+        <div class="instrument" id="instrument">
+          <p class="prompt sr-only" id="prompt">Scrub around the cycle.</p>
+          <div class="canvas-frame is-drag">
+            <canvas id="wave" role="img" aria-label="One circle tracing a smooth wave, with sizes below."></canvas>
+          </div>
+          <p class="plain-line" data-plain>
+            <span id="callout">The tip’s height is the wave on the right.</span>
+            <span class="success-badge" data-success hidden>You got it</span>
+          </p>
+          <div class="primary-control" data-primary>
+            <p class="hint-chip" data-hint>Start the drawing</p>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary" id="play" aria-pressed="false">Play</button>
+            </div>
+            <label class="slider">
+              <span class="slider-row"><span>Time around the cycle</span><output for="time">13%</output></span>
+              <input id="time" type="range" min="0" max="6.2832" step="0.001" value="0.8">
+            </label>
+          </div>
+          <div class="eq-slot" data-eq-slot>
+            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
+            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="The wave equals the circle sizes added through time.">
+              <button type="button" class="term t-ink" data-term="wave" data-gloss="the wave" aria-label="the wave">f(t)</button>
+              <span class="op">=</span>
+              <span class="op">Σ</span>
+              <button type="button" class="term t-teal" data-term="amplitude" data-gloss="circle size" aria-label="circle size">A<sub>n</sub></button>
+              <span class="op">sin(</span>
+              <button type="button" class="term t-gold" data-term="harmonic" data-gloss="which circle" aria-label="which circle">n</button>
+              <button type="button" class="term t-blue" data-term="time" data-gloss="the moment" aria-label="the moment">t</button>
+              <span class="op">)</span>
+            </div>
+            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="The wave is the first circle plus the later circles.">
+              <button type="button" class="term t-ink" data-term="wave" data-gloss="the wave" aria-label="the wave">f(t)</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-teal" data-term="amplitude" data-gloss="circle size" aria-label="circle size">A<sub>n</sub></button>
+              <span class="op">sin(</span>
+              <button type="button" class="term t-gold" data-term="harmonic" data-gloss="which circle" aria-label="which circle">n</button>
+              <button type="button" class="term t-blue" data-term="time" data-gloss="the moment" aria-label="the moment">t</button>
+              <span class="op">)</span>
+            </div>
+          </div>
+          <p class="symbol-line" data-symbol-key data-from-stage="bridge" hidden>f(t) is the wave at one moment. An is that circle’s size, n is which circle, and t is the moment.</p>
+          <div class="readout">
+            <div class="readout-item"><span>Height now</span><strong id="wave-now">0</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>Circles in use</span><strong id="circle-now">1</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>Chosen size</span><strong id="amp-now">1</strong></div>
+          </div>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Preset wave" data-from-stage="intuition" hidden>
+              <button type="button" data-preset="sine" aria-pressed="true">Sine</button>
+              <button type="button" data-preset="square" aria-pressed="false">Square</button>
+              <button type="button" data-preset="triangle" aria-pressed="false">Triangle</button>
+              <button type="button" data-preset="saw" aria-pressed="false">Saw</button>
+              <button type="button" data-preset="fifth" aria-pressed="false">Fifth</button>
+            </div>
+            <div class="control-pair" data-from-stage="intuition" hidden>
+              <label class="slider">
+                <span class="slider-row"><span>How many circles</span><output for="count">1</output></span>
+                <input id="count" type="range" min="1" max="12" step="1" value="1">
+              </label>
+              <label class="slider">
+                <span class="slider-row"><span id="coeff-label">Size of this circle</span><output for="coeff">1</output></span>
+                <input id="coeff" type="range" min="-1.6" max="1.6" step="0.01" value="1" aria-label="Size of the selected circle">
+              </label>
+            </div>
+            <div class="harm-picker" data-from-stage="intuition" hidden role="group" aria-label="Which circle">
+              <button type="button" class="btn" data-harmonic="1" aria-pressed="true">1</button>
+              <button type="button" class="btn" data-harmonic="2" aria-pressed="false">2</button>
+              <button type="button" class="btn" data-harmonic="3" aria-pressed="false">3</button>
+              <button type="button" class="btn" data-harmonic="4" aria-pressed="false">4</button>
+              <button type="button" class="btn" data-harmonic="5" aria-pressed="false">5</button>
+              <button type="button" class="btn" data-harmonic="6" aria-pressed="false">6</button>
+              <button type="button" class="btn" data-harmonic="7" aria-pressed="false">7</button>
+              <button type="button" class="btn" data-harmonic="8" aria-pressed="false">8</button>
+              <button type="button" class="btn" data-harmonic="9" aria-pressed="false">9</button>
+              <button type="button" class="btn" data-harmonic="10" aria-pressed="false">10</button>
+              <button type="button" class="btn" data-harmonic="11" aria-pressed="false">11</button>
+              <button type="button" class="btn" data-harmonic="12" aria-pressed="false">12</button>
+            </div>
+          </div>
+        </div>
+
         <div class="narrative">
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
@@ -58,7 +132,6 @@
               <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1"><span class="stage-role">Predict</span><span class="stage-topic">Guess</span></button>
               <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1"><span class="stage-role">Apply</span><span class="stage-topic">Build</span></button>
             </div>
-            <div class="stage-meter" aria-hidden="true"><span data-stage-meter></span></div>
           </nav>
           <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
             <p class="takeaway"><strong>One circle draws a smooth wave.</strong></p>
@@ -168,108 +241,12 @@
               </p>
             </aside>
           </section>
-          <aside class="trail" data-trail hidden>
-            <p class="trail-kicker">So far</p>
-            <ol data-trail-list></ol>
-          </aside>
           <div class="stage-actions">
             <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
           </div>
         </div>
-        <div class="instrument" id="instrument">
-          <div class="instrument-head">
-            <h2 class="instrument-title">Circles and a wave</h2>
-            <p class="prompt" id="prompt">Scrub around the cycle.</p>
-          </div>
-          <div class="canvas-frame is-drag">
-            <canvas id="wave" role="img" aria-label="One circle tracing a smooth wave, with sizes below."></canvas>
-          </div>
-          <p class="plain-line" data-plain>
-            <span id="callout">The tip’s height is the wave on the right.</span>
-            <span class="success-badge" data-success hidden>You got it</span>
-          </p>
-          <div class="primary-control" data-primary>
-            <p class="hint-chip" data-hint>Start the drawing</p>
-            <div class="row-actions">
-              <button type="button" class="btn btn-primary" id="play" aria-pressed="false">Play</button>
-            </div>
-            <label class="slider">
-              <span class="slider-row"><span>Time around the cycle</span><output for="time">13%</output></span>
-              <input id="time" type="range" min="0" max="6.2832" step="0.001" value="0.8">
-            </label>
-          </div>
-          <div class="eq-slot" data-eq-slot>
-            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
-            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="The wave equals the circle sizes added through time.">
-              <button type="button" class="term t-ink" data-term="wave" data-gloss="the wave" aria-label="the wave">f(t)</button>
-              <span class="op">=</span>
-              <span class="op">Σ</span>
-              <button type="button" class="term t-teal" data-term="amplitude" data-gloss="circle size" aria-label="circle size">A<sub>n</sub></button>
-              <span class="op">sin(</span>
-              <button type="button" class="term t-gold" data-term="harmonic" data-gloss="which circle" aria-label="which circle">n</button>
-              <button type="button" class="term t-blue" data-term="time" data-gloss="the moment" aria-label="the moment">t</button>
-              <span class="op">)</span>
-            </div>
-            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="The wave is the first circle plus the later circles.">
-              <button type="button" class="term t-ink" data-term="wave" data-gloss="the wave" aria-label="the wave">f(t)</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-teal" data-term="amplitude" data-gloss="circle size" aria-label="circle size">A<sub>n</sub></button>
-              <span class="op">sin(</span>
-              <button type="button" class="term t-gold" data-term="harmonic" data-gloss="which circle" aria-label="which circle">n</button>
-              <button type="button" class="term t-blue" data-term="time" data-gloss="the moment" aria-label="the moment">t</button>
-              <span class="op">)</span>
-            </div>
-          </div>
-          <details class="symbol-key" data-symbol-key data-from-stage="bridge" hidden>
-            <summary>Symbol key</summary>
-            <p>f(t) is the wave at one moment. A<sub>n</sub> is that circle’s size, n is which circle, and t is the moment.</p>
-            <ul>
-              <li>f(t) — the wave</li>
-              <li>A<sub>n</sub> — circle size</li>
-              <li>n — which circle</li>
-              <li>t — the moment</li>
-            </ul>
-          </details>
-          <div class="readout">
-            <div class="readout-item"><span>Height now</span><strong id="wave-now">0</strong></div>
-            <div class="readout-item" data-from-stage="intuition" hidden><span>Circles in use</span><strong id="circle-now">1</strong></div>
-            <div class="readout-item" data-from-stage="intuition" hidden><span>Chosen size</span><strong id="amp-now">1</strong></div>
-          </div>
-          <div class="controls">
-            <div class="seg" role="group" aria-label="Preset wave" data-from-stage="intuition" hidden>
-              <button type="button" data-preset="sine" aria-pressed="true">Sine</button>
-              <button type="button" data-preset="square" aria-pressed="false">Square</button>
-              <button type="button" data-preset="triangle" aria-pressed="false">Triangle</button>
-              <button type="button" data-preset="saw" aria-pressed="false">Saw</button>
-              <button type="button" data-preset="fifth" aria-pressed="false">Fifth</button>
-            </div>
-            <div class="control-pair" data-from-stage="intuition" hidden>
-              <label class="slider">
-                <span class="slider-row"><span>How many circles</span><output for="count">1</output></span>
-                <input id="count" type="range" min="1" max="12" step="1" value="1">
-              </label>
-              <label class="slider">
-                <span class="slider-row"><span id="coeff-label">Size of this circle</span><output for="coeff">1</output></span>
-                <input id="coeff" type="range" min="-1.6" max="1.6" step="0.01" value="1" aria-label="Size of the selected circle">
-              </label>
-            </div>
-            <div class="harm-picker" data-from-stage="intuition" hidden role="group" aria-label="Which circle">
-              <button type="button" class="btn" data-harmonic="1" aria-pressed="true">1</button>
-              <button type="button" class="btn" data-harmonic="2" aria-pressed="false">2</button>
-              <button type="button" class="btn" data-harmonic="3" aria-pressed="false">3</button>
-              <button type="button" class="btn" data-harmonic="4" aria-pressed="false">4</button>
-              <button type="button" class="btn" data-harmonic="5" aria-pressed="false">5</button>
-              <button type="button" class="btn" data-harmonic="6" aria-pressed="false">6</button>
-              <button type="button" class="btn" data-harmonic="7" aria-pressed="false">7</button>
-              <button type="button" class="btn" data-harmonic="8" aria-pressed="false">8</button>
-              <button type="button" class="btn" data-harmonic="9" aria-pressed="false">9</button>
-              <button type="button" class="btn" data-harmonic="10" aria-pressed="false">10</button>
-              <button type="button" class="btn" data-harmonic="11" aria-pressed="false">11</button>
-              <button type="button" class="btn" data-harmonic="12" aria-pressed="false">12</button>
-            </div>
-          </div>
-        </div>
+        
       </div>
     </main>
     <footer class="footer">
