@@ -113,7 +113,7 @@ async function exercise(page, item) {
   if (blank) note(`${item.name}: canvas looks blank`);
 
   await page.click('[data-stage-tab="bridge"]');
-  const hookHidden = await page.$eval('[data-stage="hook"]', (el) => el.hidden);
+  const hookHidden = await page.$eval('section[data-stage="hook"]', (el) => el.hidden);
   const bridgeOpen = await page.$eval('[data-stage="bridge"]', (el) => !el.hidden);
   if (!hookHidden || !bridgeOpen) note(`${item.name}: stage switch failed`);
 
@@ -238,7 +238,9 @@ async function designPass(page, label) {
     probe.remove();
     const primaries = [...document.querySelectorAll("button")].filter((el) => shown(el) && getComputedStyle(el).backgroundColor === accent).map((el) => el.textContent.trim().slice(0, 32));
     const nested = [...document.querySelectorAll("#instrument *")].filter((el) => {
-      if (!shown(el) || el.matches("button, input, select, textarea, .seg, .harm-picker")) return false;
+      // The stage panel lives in the instrument so the idea stays with the picture.
+      // Its question card is not a second instrument.
+      if (!shown(el) || el.closest(".narrative") || el.matches("button, input, select, textarea, .seg, .harm-picker")) return false;
       const style = getComputedStyle(el);
       const sides = ["Top", "Right", "Bottom", "Left"].filter((side) => {
         return parseFloat(style[`border${side}Width`]) >= 1 && style[`border${side}Style`] !== "none";
@@ -386,17 +388,26 @@ async function layoutPass(page, viewport) {
     if (!equation.ok) note(`${viewport.name} ${item.name}: equation is missing or clipped (${JSON.stringify(equation)})`);
     const gloss = await page.evaluate(() => {
       const chip = document.querySelector(".eq.is-live .gloss-chip");
-      if (!chip || chip.getClientRects().length === 0) return { ok: false, reason: "missing" };
+      const term = chip?.closest("button.term");
+      if (!chip || !term || chip.getClientRects().length === 0) return { ok: false, reason: "missing" };
       const size = parseFloat(getComputedStyle(chip).fontSize);
+      const chipBox = chip.getBoundingClientRect();
+      const termBox = term.getBoundingClientRect();
+      const onSymbol = chipBox.top >= termBox.top - 1 && chipBox.left >= termBox.left - 2 && chipBox.right <= termBox.right + 2;
       chip.click();
       return {
-        ok: size >= 13 && document.documentElement.dataset.hotTerm === chip.dataset.term,
+        ok: size >= 13 && onSymbol && document.documentElement.dataset.hotTerm === term.dataset.term,
         size,
+        onSymbol,
         hot: document.documentElement.dataset.hotTerm || "",
+        term: term.dataset.term,
       };
     });
-    if (!gloss.ok) note(`${viewport.name} ${item.name}: equation gloss is not visible or tappable (${JSON.stringify(gloss)})`);
-    await page.click('[data-stage-tab="predict"]');
+    if (!gloss.ok) note(`${viewport.name} ${item.name}: equation gloss is not on its symbol or not tappable (${JSON.stringify(gloss)})`);
+    await page.evaluate((stage) => document.querySelector(`[data-stage-tab="${stage}"]`).click(), "intuition");
+    await stageStaysWithPicture(page, `${viewport.name} ${item.name} intuition`);
+    await page.evaluate((stage) => document.querySelector(`[data-stage-tab="${stage}"]`).click(), "predict");
+    await stageStaysWithPicture(page, `${viewport.name} ${item.name} predict`);
     const stepped = await page.evaluate(() => {
       const forms = [...document.querySelectorAll("[data-predict]")];
       const visible = () => forms.filter((form) => !form.hidden).map((form) => form.dataset.predictId);
@@ -469,7 +480,7 @@ async function informationPass(page) {
   if (visited < 2) note(`bayes: visited stages are not marked (${visited})`);
   await page.click('[data-stage-tab="formal"]');
   await page.click('[data-stage-tab="hook"]');
-  const back = await page.$eval('[data-stage="hook"]', (el) => !el.hidden);
+  const back = await page.$eval('section[data-stage="hook"]', (el) => !el.hidden);
   if (!back) note("bayes: an earlier step did not open");
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
   const resume = await page.$eval('[data-concept-slug="bayes"] [data-card-progress]', (el) => ({
@@ -498,14 +509,46 @@ async function informationPass(page) {
   if (!closure.all || closure.related < 2 || closure.replay !== "Replay from Stage 1" || !closure.synthesis || !closure.noLog) {
     note(`bayes: stage 6 closure is incomplete (${JSON.stringify(closure)})`);
   }
-  await page.click("[data-replay]");
-  const replayed = await page.$eval('[data-stage="hook"]', (el) => !el.hidden);
+  await page.evaluate(() => document.querySelector("[data-replay]").click());
+  const replayed = await page.$eval('section[data-stage="hook"]', (el) => !el.hidden);
   if (!replayed) note("bayes: replay did not return to stage 1");
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
   const done = await page.$eval('[data-concept-slug="bayes"] [data-card-progress]', (el) => el.textContent.trim());
   if (done !== "Completed ✓") note(`home: bayes card should read Completed ✓ (${done})`);
   for (const error of seen.errors) note(`ia: ${error}`);
   seen.stop();
+}
+
+async function stageStaysWithPicture(page, label) {
+  await settleScroll(page);
+  const view = await page.evaluate(() => {
+    const panel = document.querySelector("section[data-stage]:not([hidden])");
+    const canvas = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+    const take = panel?.querySelector(".takeaway");
+    const sentence = [...(panel?.children || [])].find(
+      (el) => el.tagName === "P" && !el.classList.contains("takeaway") && !el.classList.contains("finding"),
+    );
+    const actions = panel?.querySelector("[data-predict]:not([hidden]) .row-actions");
+    const focus = actions || sentence || take;
+    const box = (el) => (el ? el.getBoundingClientRect() : null);
+    const cr = box(canvas);
+    const tr = box(take);
+    const fr = box(focus);
+    return {
+      canvasTop: cr ? Math.round(cr.top) : null,
+      canvasBottom: cr ? Math.round(cr.bottom) : null,
+      takeTop: tr ? Math.round(tr.top) : null,
+      takeBottom: tr ? Math.round(tr.bottom) : null,
+      focusBottom: fr ? Math.round(fr.bottom) : null,
+      vh: window.innerHeight,
+    };
+  });
+  const picture = view.canvasTop != null && view.canvasTop < view.vh && view.canvasBottom > 40;
+  const idea = view.takeTop != null && view.takeTop >= (view.canvasBottom ?? 0) - 12 && view.takeBottom <= view.vh + 2;
+  const tail = view.focusBottom != null && view.focusBottom <= view.vh + 2;
+  if (!picture || !idea || !tail) {
+    note(`${label}: stage idea is not on screen with the picture (${JSON.stringify(view)})`);
+  }
 }
 
 function settleScroll(page) {
@@ -683,7 +726,10 @@ async function mobilePass(page) {
       if (below >= -20) note(`390 bayes: could not scroll the picture off (${Math.round(below)})`);
       await page.evaluate(() => document.querySelector("[data-stage-next]").click());
       await settleScroll(page);
-      const returned = await page.evaluate(() => document.querySelector("#instrument").getBoundingClientRect().top);
+      const returned = await page.evaluate(() => {
+        const frame = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+        return frame.getBoundingClientRect().top;
+      });
       if (returned < -2 || returned >= 48) note(`390 bayes: stage change left the picture off screen (${Math.round(returned)})`);
       await page.evaluate(() => {
         const frame = document.querySelector("#instrument");
@@ -693,8 +739,8 @@ async function mobilePass(page) {
       await page.evaluate(() => document.querySelector('[data-stage-tab="hook"]').click());
       await settleScroll(page);
       const trailed = await page.evaluate(() => ({
-        hook: !document.querySelector('[data-stage="hook"]').hidden,
-        top: document.querySelector("#instrument").getBoundingClientRect().top,
+        hook: !document.querySelector('section[data-stage="hook"]').hidden,
+        top: document.querySelector("#instrument > .canvas-frame, #instrument > .stack").getBoundingClientRect().top,
       }));
       if (!trailed.hook || trailed.top < -2 || trailed.top >= 48) {
         note(`390 bayes: an earlier step did not bring the picture back (${JSON.stringify(trailed)})`);
@@ -708,8 +754,8 @@ async function mobilePass(page) {
       await settleScroll(page);
       const replayed = await page.evaluate(() => {
         const result = {
-          hook: !document.querySelector('[data-stage="hook"]').hidden,
-          top: document.querySelector("#instrument").getBoundingClientRect().top,
+          hook: !document.querySelector('section[data-stage="hook"]').hidden,
+          top: document.querySelector("#instrument > .canvas-frame, #instrument > .stack").getBoundingClientRect().top,
         };
         document.body.style.paddingBottom = "";
         return result;

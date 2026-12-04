@@ -240,6 +240,17 @@ function checkConcept(entry) {
     if (primaryAt !== plainAt + 1) {
       fail(file, "primary control must follow the plain-language line");
     }
+    // Outcome: the current idea stays with the picture. Later controls cannot bury it.
+    // v2 mechanism: .narrative is the next sibling after [data-primary].
+    const narrative = primary.nextElementSibling;
+    const narrativeClass = narrative?.getAttribute?.("class") || "";
+    if (!/\bnarrative\b/.test(narrativeClass)) {
+      fail(file, "the stage panel must follow the primary control, before the equation and later controls");
+    }
+  }
+  const lede = dom.querySelector("p.lede")?.text || "";
+  if (sentenceCount(lede) !== 1) {
+    fail(file, "the lede above the picture must be one sentence");
   }
   checkNovice(file, dom);
 
@@ -299,6 +310,7 @@ function wordCount(text) {
 
 const EARLY_JARGON =
   /\b(secants?|posteriors?|epicycles?|eigenvectors?|eigenvalues?|determinants?|matri(?:x|ces)|coefficients?|harmonics?)\b|[ΣσλΛπΠµμ∆Δ√∫∑]/u;
+const BARE_SYMBOL = /[Σ∑√∫λΛπΠµμσ∆Δ¬]|\bsin\b|\bcos\b/u;
 const VAGUE_TAB = /^(name|names|rule|state)$/i;
 const DENSE_FORMULA = /trace|\(det\)|4\s*\/\s*π|π\s*n|πn/i;
 
@@ -345,17 +357,22 @@ function checkNovice(file, dom) {
       if (!visibleEarly(el)) return;
       if (EARLY_JARGON.test(el.text)) fail(file, `stage 1–2 control or readout uses jargon: ${el.text.trim().slice(0, 80)}`);
     });
-    const hookReadouts = [...instrument.querySelectorAll(".readout-item")].filter((el) => !hiddenOnStage(el, "hook"));
+    const onHook = (el) => {
+      if (hiddenOnStage(el, "hook")) return false;
+      const panel = el.closest?.("[data-stage]");
+      return !panel || panel.getAttribute("data-stage") === "hook";
+    };
+    const hookReadouts = [...instrument.querySelectorAll(".readout-item")].filter(onHook);
     if (hookReadouts.length > checklist.maxHookReadouts) {
       fail(file, `stage 1 shows ${hookReadouts.length} readouts; keep ${checklist.maxHookReadouts}`);
     }
-    const hookRanges = [...instrument.querySelectorAll('input[type="range"]')].filter((el) => !hiddenOnStage(el, "hook"));
+    const hookRanges = [...instrument.querySelectorAll('input[type="range"]')].filter(onHook);
     if (hookRanges.length > checklist.maxHookRanges) {
       fail(file, `stage 1 shows ${hookRanges.length} sliders; keep a single primary control`);
     }
     const extras = [...instrument.querySelectorAll('input[type="range"], .seg, .harm-picker, .control-grid, button')].filter(
       (el) =>
-        !hasAncestor(el, (node) => marked(node, "data-primary") || marked(node, "data-eq-slot") || marked(node, "data-more") || marked(node, "data-deeper")) &&
+        !hasAncestor(el, (node) => marked(node, "data-primary") || marked(node, "data-eq-slot") || marked(node, "data-more") || marked(node, "data-deeper") || /\bnarrative\b/.test(node.getAttribute?.("class") || "")) &&
         !hiddenOnStage(el, "hook"),
     );
     if (extras.length) fail(file, "secondary controls must stay hidden until the stage that introduces them");
@@ -407,6 +424,16 @@ function checkNovice(file, dom) {
         fail(file, `gloss is too long (${wordCount(gloss)} words): ${gloss}`);
       }
     });
+    // Outcome: a sum, a root, or a sine is not left unexplained beside the glossed symbols.
+    let residue = eq.text;
+    for (const btn of eq.querySelectorAll("button.term")) {
+      const token = btn.text;
+      const at = residue.indexOf(token);
+      if (at >= 0) residue = `${residue.slice(0, at)}${residue.slice(at + token.length)}`;
+    }
+    if (BARE_SYMBOL.test(residue)) {
+      fail(file, `equation leaves a symbol without a plain-word gloss: ${residue.replace(/\s+/g, " ").trim()}`);
+    }
   });
 
   dom.querySelectorAll("[data-predict]").forEach((form, index) => {
@@ -474,7 +501,7 @@ function controlLabels(dom, stageName) {
   const labels = [];
   const take = (el) => {
     if (!el || !visibleOnStage(el, stageName)) return;
-    if (el.closest?.("[data-eq-slot]") || el.closest?.("[data-predict]") || el.closest?.(".stage-actions")) return;
+    if (el.closest?.("[data-eq-slot]") || el.closest?.("[data-predict]") || el.closest?.(".stage-actions") || el.closest?.(".narrative")) return;
     const text = el.text.replace(/\s+/g, " ").trim();
     if (text) labels.push(text);
   };
@@ -777,7 +804,7 @@ if (!css.includes(".gloss-chip") || !css.includes(".plain-line") || !css.include
   fail(path.join(root, "assets/css/ninti.css"), "missing gloss, plain-line, or success styles");
 }
 const runtime = fs.readFileSync(path.join(root, "assets/js/ninti.js"), "utf8");
-for (const token of ["revealState", "paintReveal", "data-predict-next", "data-eq-slot", "onScenario", "markSuccess", "data-from-stage", "eq-glosses", "data-replay", "is-visited", "ninti-progress", "paintCardProgress", "scrollStageIntoView"]) {
+for (const token of ["revealState", "paintReveal", "data-predict-next", "data-eq-slot", "onScenario", "markSuccess", "data-from-stage", "gloss-chip", "data-replay", "is-visited", "ninti-progress", "paintCardProgress", "scrollStageIntoView"]) {
   if (!runtime.includes(token)) fail(path.join(root, "assets/js/ninti.js"), `runtime missing ${token}`);
 }
 const labels = fs.readFileSync(path.join(root, "assets/js/draw.js"), "utf8");

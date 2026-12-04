@@ -37,7 +37,7 @@
       </details>
     </header>
     <main id="main">
-      <p class="lede">One sentence on what the learner will see. Keep the formula out of this line.</p>
+      <p class="lede">One sentence on what the learner will see, with the formula left out.</p>
       <div class="shell">
         <div class="instrument" id="instrument">
           <p class="prompt sr-only" id="prompt">The dot follows the value.</p>
@@ -55,26 +55,7 @@
               <input id="x" type="range" min="-2" max="2" step="0.1" value="1.2">
             </label>
           </div>
-          <div class="eq-slot" data-eq-slot>
-            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
-            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="The value equals where the dot sits.">
-              <button type="button" class="term t-ink" data-term="value" data-gloss="the number" aria-label="the number">x</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-teal" data-term="place" data-gloss="where the dot sits" aria-label="where the dot sits">place</button>
-            </div>
-            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="The number is measured from the center tick.">
-              <button type="button" class="term t-ink" data-term="value" data-gloss="the number" aria-label="the number">x</button>
-              <span class="op">from</span>
-              <button type="button" class="term t-gold" data-term="origin" data-gloss="the center tick" aria-label="the center tick">0</button>
-            </div>
-          </div>
-          <p class="symbol-line" data-symbol-key data-from-stage="bridge" hidden>x is the number. The place is where the dot sits, measured from the center tick at 0.</p>
-          <div class="readout">
-            <div class="readout-item"><span>Place</span><strong id="place-read">1.2</strong></div>
-          </div>
-        </div>
-
-        <div class="narrative">
+          <div class="narrative">
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
@@ -177,6 +158,25 @@
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
           </div>
         </div>
+          <div class="eq-slot" data-eq-slot>
+            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
+            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="The value equals where the dot sits.">
+              <button type="button" class="term t-ink" data-term="value" data-gloss="the number" aria-label="the number">x</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-teal" data-term="place" data-gloss="where the dot sits" aria-label="where the dot sits">place</button>
+            </div>
+            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="The number is measured from the center tick.">
+              <button type="button" class="term t-ink" data-term="value" data-gloss="the number" aria-label="the number">x</button>
+              <span class="op">from</span>
+              <button type="button" class="term t-gold" data-term="origin" data-gloss="the center tick" aria-label="the center tick">0</button>
+            </div>
+          </div>
+          <p class="symbol-line" data-symbol-key data-from-stage="bridge" hidden>x is the number. The place is where the dot sits, measured from the center tick at 0.</p>
+          <div class="readout">
+            <div class="readout-item"><span>Place</span><strong id="place-read">1.2</strong></div>
+          </div>
+        </div>
+
         
       </div>
     </main>

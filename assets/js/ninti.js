@@ -490,29 +490,22 @@ export function initPredict(scope = document) {
 }
 
 function mountGlosses(scope = document) {
+  // Outcome: the plain word sits on the symbol it names, not in a detached row.
   scope.querySelectorAll("[data-eq-slot] .eq").forEach((eq) => {
     if (eq.closest("[data-deeper]")) return;
-    if (eq.querySelector(":scope > .eq-glosses")) return;
-    const row = document.createElement("span");
-    row.className = "eq-glosses";
-    const seen = new Set();
     eq.querySelectorAll("button.term[data-gloss]").forEach((btn) => {
-      const term = btn.dataset.term;
+      if (btn.querySelector(".gloss-chip")) return;
       const gloss = btn.dataset.gloss?.trim();
-      if (!term || !gloss || seen.has(term)) return;
-      seen.add(term);
-      const chip = document.createElement("button");
-      chip.type = "button";
+      if (!gloss) return;
+      const mark = document.createElement("span");
+      mark.className = "term-mark";
+      while (btn.firstChild) mark.appendChild(btn.firstChild);
+      btn.appendChild(mark);
+      const chip = document.createElement("span");
       chip.className = "gloss-chip";
-      const tone = [...btn.classList].find((name) => name.startsWith("t-"));
-      if (tone) chip.classList.add(tone);
-      chip.dataset.term = term;
       chip.textContent = gloss;
-      chip.setAttribute("aria-label", gloss);
-      chip.setAttribute("aria-pressed", "false");
-      row.appendChild(chip);
+      btn.appendChild(chip);
     });
-    if (row.childElementCount) eq.appendChild(row);
   });
 }
 
@@ -576,15 +569,37 @@ function initAffordances(scope = document) {
   });
 }
 
-/** Bring the picture back when a stage change happens below the fold. */
+/**
+ * Keep the current idea with the picture.
+ * Outcome: a stage change does not leave the takeaway or the active question
+ * below the fold. The canvas stays sticky, so the picture remains while the
+ * stage panel sits just under it.
+ */
 function scrollStageIntoView() {
-  const anchor = document.querySelector("#instrument") || document.querySelector("[data-stage-nav]");
-  if (!anchor) return;
-  const top = anchor.getBoundingClientRect().top;
-  if (top >= -1 && top < 48) return;
-  anchor.scrollIntoView({
+  const panel = document.querySelector("section[data-stage]:not([hidden])");
+  const narrative = panel?.closest(".narrative");
+  const canvas = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
+  if (!narrative || !panel) return;
+  const canvasH = canvas ? canvas.getBoundingClientRect().height : 0;
+  const floor = canvasH + 8;
+  const take = panel.querySelector(".takeaway") || narrative;
+  const question = panel.querySelector("[data-predict]:not([hidden]) .row-actions");
+  const sentence = [...panel.children].find(
+    (el) => el.tagName === "P" && !el.classList.contains("takeaway") && !el.classList.contains("finding"),
+  );
+  const tail = question || sentence || take;
+  const takeTop = take.getBoundingClientRect().top;
+  const tailBottom = tail.getBoundingClientRect().bottom;
+  const viewBottom = window.innerHeight - 8;
+  const minScroll = tailBottom - viewBottom;
+  const maxScroll = takeTop - floor;
+  let delta = 0;
+  if (takeTop < floor - 2) delta = takeTop - floor;
+  else if (minScroll > 2) delta = Math.min(minScroll, Math.max(0, maxScroll));
+  if (Math.abs(delta) < 2) return;
+  window.scrollBy({
+    top: delta,
     behavior: prefersReducedMotion() ? "auto" : "smooth",
-    block: "start",
   });
 }
 

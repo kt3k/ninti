@@ -37,7 +37,7 @@
       </details>
     </header>
     <main id="main">
-      <p class="lede">A careful test can be wrong most of the times it says yes. The reason is a count you can see.</p>
+      <p class="lede">A careful test can be wrong most of the times it says yes.</p>
       <div class="shell">
         <div class="instrument" id="instrument">
           <p class="prompt sr-only" id="prompt">Drag until only a handful are sick.</p>
@@ -55,59 +55,7 @@
               <input id="prev" type="range" min="0" max="60" step="1" value="12">
             </label>
           </div>
-          <div class="eq-slot" data-eq-slot>
-            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
-            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="Chance a yes is real, from how common the cases are and how often the test catches them, over the share of all yeses.">
-              <button type="button" class="term t-violet" data-term="posterior" data-gloss="chance a yes is real" aria-label="chance a yes is real">P(H|D)</button>
-              <span class="op">=</span>
-              <span class="frac">
-                <span class="num">
-                  <button type="button" class="term t-teal" data-term="likelihood" data-gloss="share of real cases caught" aria-label="share of real cases caught">P(D|H)</button>
-                  <button type="button" class="term t-blue" data-term="prior" data-gloss="how common real cases are" aria-label="how common real cases are">P(H)</button>
-                </span>
-                <span class="den">
-                  <button type="button" class="term t-accent" data-term="evidence" data-gloss="share of all yeses" aria-label="share of all yeses">P(D)</button>
-                </span>
-              </span>
-            </div>
-            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="All yeses are the caught real cases plus the flagged outsiders.">
-              <button type="button" class="term t-accent" data-term="evidence" data-gloss="share of all yeses" aria-label="share of all yeses">P(D)</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-teal" data-term="likelihood" data-gloss="share of real cases caught" aria-label="share of real cases caught">P(D|H)</button>
-              <button type="button" class="term t-blue" data-term="prior" data-gloss="how common real cases are" aria-label="how common real cases are">P(H)</button>
-              <span class="op">+</span>
-              <button type="button" class="term t-gold" data-term="falsePositive" data-gloss="share of outsiders flagged" aria-label="share of outsiders flagged">P(D|¬H)</button>
-              <button type="button" class="term t-green" data-term="priorNot" data-gloss="share of outsiders" aria-label="share of outsiders">P(¬H)</button>
-            </div>
-          </div>
-          <p class="symbol-line" data-symbol-key data-from-stage="bridge" hidden>H is the case you are testing, such as being sick. D is the data, a yes from the test. P(H|D) is the chance a yes is real, shown beside P(D), the share of all yeses.</p>
-          <div class="readout">
-            <div class="readout-item"><span id="in-label">Sick people</span><strong id="in-read">12</strong></div>
-            <div class="readout-item"><span id="out-label">Healthy people</span><strong id="out-read">88</strong></div>
-            <div class="readout-item" data-from-stage="intuition" hidden><span>True flags</span><strong id="n-tp">11</strong></div>
-            <div class="readout-item" data-from-stage="intuition" hidden><span>False alarms</span><strong id="n-fp">9</strong></div>
-          </div>
-          <ul class="legend" data-from-stage="intuition" hidden>
-            <li><span class="swatch" style="--swatch:var(--teal)"></span> <span id="legend-in">Flagged and sick</span></li>
-            <li><span class="swatch" style="--swatch:var(--accent)"></span> <span id="legend-out">Flagged and healthy</span></li>
-          </ul>
-          <div class="controls">
-            <label class="slider" data-from-stage="intuition" hidden>
-              <span class="slider-row"><span id="sens-label">Share of sick people the test catches</span><output for="sens">90%</output></span>
-              <input id="sens" type="range" min="0" max="100" step="1" value="90">
-            </label>
-            <label class="slider" data-from-stage="intuition" hidden>
-              <span class="slider-row"><span id="fpr-label">Share of healthy people the test flags</span><output for="fpr">10%</output></span>
-              <input id="fpr" type="range" min="0" max="40" step="1" value="10">
-            </label>
-            <div class="seg" role="group" aria-label="Story" data-from-stage="transfer" hidden>
-              <button type="button" data-scene="disease" aria-pressed="true">Disease test</button>
-              <button type="button" data-scene="spam" aria-pressed="false">Spam filter</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="narrative">
+          <div class="narrative">
           <nav class="stage-nav" id="stages" data-stage-nav aria-label="Guided stages">
             <p class="stage-count" data-stage-count>Stage 1 of 6</p>
             <div class="tablist" role="tablist" aria-label="Stages">
@@ -228,6 +176,58 @@
             <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
           </div>
         </div>
+          <div class="eq-slot" data-eq-slot>
+            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
+            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="Chance a yes is real, from how common the cases are and how often the test catches them, over the share of all yeses.">
+              <button type="button" class="term t-violet" data-term="posterior" data-gloss="chance a yes is real" aria-label="chance a yes is real">P(H|D)</button>
+              <span class="op">=</span>
+              <span class="frac">
+                <span class="num">
+                  <button type="button" class="term t-teal" data-term="likelihood" data-gloss="share of real cases caught" aria-label="share of real cases caught">P(D|H)</button>
+                  <button type="button" class="term t-blue" data-term="prior" data-gloss="how common real cases are" aria-label="how common real cases are">P(H)</button>
+                </span>
+                <span class="den">
+                  <button type="button" class="term t-accent" data-term="evidence" data-gloss="share of all yeses" aria-label="share of all yeses">P(D)</button>
+                </span>
+              </span>
+            </div>
+            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="All yeses are the caught real cases plus the flagged outsiders.">
+              <button type="button" class="term t-accent" data-term="evidence" data-gloss="share of all yeses" aria-label="share of all yeses">P(D)</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-teal" data-term="likelihood" data-gloss="share of real cases caught" aria-label="share of real cases caught">P(D|H)</button>
+              <button type="button" class="term t-blue" data-term="prior" data-gloss="how common real cases are" aria-label="how common real cases are">P(H)</button>
+              <span class="op">+</span>
+              <button type="button" class="term t-gold" data-term="falsePositive" data-gloss="share of outsiders flagged" aria-label="share of outsiders flagged">P(D|¬H)</button>
+              <button type="button" class="term t-green" data-term="priorNot" data-gloss="share of outsiders" aria-label="share of outsiders">P(¬H)</button>
+            </div>
+          </div>
+          <p class="symbol-line" data-symbol-key data-from-stage="bridge" hidden>H is the case you are testing, such as being sick. D is the data, a yes from the test. P(H|D) is the chance a yes is real, shown beside P(D), the share of all yeses.</p>
+          <div class="readout">
+            <div class="readout-item"><span id="in-label">Sick people</span><strong id="in-read">12</strong></div>
+            <div class="readout-item"><span id="out-label">Healthy people</span><strong id="out-read">88</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>True flags</span><strong id="n-tp">11</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>False alarms</span><strong id="n-fp">9</strong></div>
+          </div>
+          <ul class="legend" data-from-stage="intuition" hidden>
+            <li><span class="swatch" style="--swatch:var(--teal)"></span> <span id="legend-in">Flagged and sick</span></li>
+            <li><span class="swatch" style="--swatch:var(--accent)"></span> <span id="legend-out">Flagged and healthy</span></li>
+          </ul>
+          <div class="controls">
+            <label class="slider" data-from-stage="intuition" hidden>
+              <span class="slider-row"><span id="sens-label">Share of sick people the test catches</span><output for="sens">90%</output></span>
+              <input id="sens" type="range" min="0" max="100" step="1" value="90">
+            </label>
+            <label class="slider" data-from-stage="intuition" hidden>
+              <span class="slider-row"><span id="fpr-label">Share of healthy people the test flags</span><output for="fpr">10%</output></span>
+              <input id="fpr" type="range" min="0" max="40" step="1" value="10">
+            </label>
+            <div class="seg" role="group" aria-label="Story" data-from-stage="transfer" hidden>
+              <button type="button" data-scene="disease" aria-pressed="true">Disease test</button>
+              <button type="button" data-scene="spam" aria-pressed="false">Spam filter</button>
+            </div>
+          </div>
+        </div>
+
         
       </div>
     </main>

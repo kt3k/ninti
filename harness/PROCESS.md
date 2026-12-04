@@ -166,6 +166,8 @@ Pull request #4 wrote the novice contract. `onScenario`, `markSuccess`, `[data-p
 
 The phone rows in both checklists are part of this lens, including on the first round. A miss found at 390×844 is fixed in the shared harness and added to the 390×844 smoke pass before merge. Touch targets, sticky pairing, and `clamp()` stay with Lens 4. Whether a learner can start on a phone, and whether the opening words are everyday words, stays with Lens 1.
 
+The first Lens 1 pass on the v2 studio found three harness misses. From stage 2 on, the takeaway and the prediction sat below controls that appear later, at 1280×720, 1024×600, and 390×844. Gloss chips stretched across the card, away from their symbols, and Σ, √, and sin had no plain-word gloss. Every lede was more than one sentence, and the derivative lede stated the result. The stage panel now follows the primary control, the canvas stays sticky, a stage change brings the idea back under the picture, and each visible symbol carries its gloss.
+
 ## Lens 2 — Visual & Interaction Designer
 
 The page should look like one editorial object. Hierarchy, alignment, and a single accent do the work that extra boxes and extra colors would fake.
