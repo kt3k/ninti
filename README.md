@@ -43,7 +43,7 @@ Open `http://127.0.0.1:4173/`. The landing page links every explainer. The same 
 - `assets/js/ninti.js` — stages, linked terms, predictions, canvas sizing, sliders, and browser-only progress
 - `assets/js/math.js` — pure functions shared with the tests
 
-A concept page is six stages (`hook`, `intuition`, `bridge`, `formal`, `predict`, `transfer`) beside one instrument. The hook has no equation. The equation lives once, beside the canvas. Symbols highlight the part of the figure they name. Predictions arrive one at a time, and a guess is locked in before the revealing case is shown.
+A concept page is a canvas-first studio. The picture and its control lead. Six stages (`hook`, `intuition`, `bridge`, `formal`, `predict`, `transfer`) follow as one row of steps and one idea at a time. The hook has no equation. The equation lives once, under the control. Symbols highlight the part of the figure they name. Predictions arrive one at a time, and a guess is locked in before the revealing case is shown.
 
 ## Verify
 

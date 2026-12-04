@@ -202,8 +202,8 @@ function checkConcept(entry) {
   if (!dom.querySelector("[data-live]")) fail(file, "missing polite live region");
   if (!text.includes('lang="en"')) fail(file, "language attribute missing from source");
 
-  const meter = dom.querySelector("[data-stage-meter]");
-  if (!meter) fail(file, "missing stage progress meter");
+  // v2 mechanism: the selected step is the progress. The v1 meter bar is gone.
+  // Outcome: the learner can see which of the six steps is current.
   if (!dom.querySelector(".tablist")) fail(file, "missing stage tablist");
 
   for (const stage of checklist.stages) {
@@ -518,7 +518,7 @@ function checkInformationArchitecture(file, dom, entry, scriptText) {
   for (const stage of checklist.stages) {
     const finding = dom.querySelector(`[data-stage="${stage}"] [data-finding]`);
     const text = finding?.text.replace(/\s+/g, " ").trim() || "";
-    if (!text) fail(file, `${stage} needs a learned finding for the So far trail`);
+    if (!text) fail(file, `${stage} needs one learned finding`);
     else if (IMPERATIVE_FINDING.test(text)) fail(file, `${stage} finding is an instruction, not an insight: ${text}`);
     else if (sentenceCount(text) !== 1) fail(file, `${stage} finding must be one sentence`);
   }
@@ -777,7 +777,7 @@ if (!css.includes(".gloss-chip") || !css.includes(".plain-line") || !css.include
   fail(path.join(root, "assets/css/ninti.css"), "missing gloss, plain-line, or success styles");
 }
 const runtime = fs.readFileSync(path.join(root, "assets/js/ninti.js"), "utf8");
-for (const token of ["revealState", "paintReveal", "data-predict-next", "data-stage-meter", "data-eq-slot", "onScenario", "markSuccess", "data-from-stage", "eq-glosses", "data-trail-stage", "data-replay", "is-visited", "ninti-progress", "paintCardProgress", "scrollStageIntoView"]) {
+for (const token of ["revealState", "paintReveal", "data-predict-next", "data-eq-slot", "onScenario", "markSuccess", "data-from-stage", "eq-glosses", "data-replay", "is-visited", "ninti-progress", "paintCardProgress", "scrollStageIntoView"]) {
   if (!runtime.includes(token)) fail(path.join(root, "assets/js/ninti.js"), `runtime missing ${token}`);
 }
 const labels = fs.readFileSync(path.join(root, "assets/js/draw.js"), "utf8");
@@ -798,8 +798,10 @@ if (!labels.includes("getComputedStyle") || !labels.includes("--paper-canvas") |
 if (!/clamp\(\s*2rem\s*,\s*4vw\s*,\s*3rem\s*\)/.test(css)) {
   fail(path.join(root, "assets/css/ninti.css"), "display headings must use clamp(2rem, 4vw, 3rem)");
 }
-if (!css.includes("grid-template-columns: minmax(0, 5fr) minmax(0, 7fr)")) {
-  fail(path.join(root, "assets/css/ninti.css"), "concept shell must use a 5/7 split");
+// v2 mechanism: one column, picture first. Replaces the v1 5/7 split.
+// Outcome: the gesture and the picture stay in one reading order.
+if (!/\.shell\s*\{[^}]*flex-direction:\s*column/.test(css)) {
+  fail(path.join(root, "assets/css/ninti.css"), "concept shell must be a single canvas-first column");
 }
 if (!/width:\s*min\(\s*(?:11[2-9]\d|1200)px/.test(css)) {
   fail(path.join(root, "assets/css/ninti.css"), "desktop container must be 1120–1200px wide");
@@ -840,8 +842,8 @@ manifestConcepts.forEach((concept, index) => {
     fail(guide.file, `guide concept list must follow the manifest, missing ${concept.slug} at ${index + 1}`);
   }
 });
-if (!css.includes(".crumbs") || !css.includes(".concept-switcher") || !css.includes(".closure") || !css.includes(".card-domain") || !css.includes(".for-authors") || !css.includes(".stage-role")) {
-  fail(path.join(root, "assets/css/ninti.css"), "missing wayfinding, closure, or domain styles");
+if (!css.includes(".title-lockup") || !css.includes(".concept-switcher") || !css.includes(".closure") || !css.includes(".card-domain") || !css.includes(".for-authors") || !css.includes(".stage-role") || !css.includes(".symbol-line")) {
+  fail(path.join(root, "assets/css/ninti.css"), "missing wayfinding, closure, or symbol-line styles");
 }
 if (!/@media\s*\(\s*max-width:\s*540px\s*\)[\s\S]*?\.concept-grid\s*\{[^}]*grid-template-columns:\s*1fr/.test(css)) {
   fail(path.join(root, "assets/css/ninti.css"), "landing cards must stack in one column below 540px");

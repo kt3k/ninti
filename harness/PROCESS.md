@@ -251,15 +251,15 @@ The five lenses improve one shell. They can also freeze it. A check that once pr
 
 ### Outcomes and mechanisms
 
-An **outcome** is a learning or interaction result the next shell still has to deliver. A **mechanism** is the current interface hypothesis for delivering it. The v1 shell is six numbered stages, a 5/7 split, a “So far” trail, a three-choice prediction card, and a sticky canvas on a phone. Those are mechanisms. They are a strong hypothesis. A better architecture is allowed to beat them.
+An **outcome** is a learning or interaction result the next shell still has to deliver. A **mechanism** is the current interface hypothesis for delivering it. The v1 shell was six numbered stages in a 5/7 split, a “So far” trail, a meter, a symbol-key disclosure, and a card that shrank the picture to fit the viewport. v2, recorded below, replaced that shell. A later architecture is allowed to beat v2 on the same outcomes.
 
-| Outcome, kept permanently | What the learner gets | v1 mechanism that currently delivers it |
+| Outcome, kept permanently | What the learner gets | v2 mechanism that currently delivers it |
 | --- | --- | --- |
-| Immediate interaction above the fold | A picture and a way to change it are on the first screen, at 1280×720, 1024×600, and 390×844 | `[data-primary]` under the canvas; landing cards before the philosophy |
-| Everyday words before formal notation | The opening stages use words a novice already has | The stage 1–2 label ban; always-visible glosses |
+| Immediate interaction above the fold | A picture and a way to change it are on the first screen, at 1280×720, 1024×600, and 390×844 | Canvas-first column; `[data-primary]` under the plain line; landing cards before the philosophy |
+| Everyday words before formal notation | The opening stages use words a novice already has | The stage 1–2 label ban; always-visible glosses; one symbol line instead of a key |
 | Cause and effect stay paired | The gesture and the picture answer each other, and a guess precedes the reveal | One instrument, `onScenario`, `paintReveal`, one equation slot |
-| No dead ends | The page opens populated, and the last stage offers a way onward | Hint chip, grab handle, closure card, manifest `next` |
-| Touch ergonomics | A target can be hit. The page does not overflow or trap scroll | 44px floor, `touch-action`, sticky canvas |
+| No dead ends | The page opens populated, and the last stage offers a way onward | Hint chip, grab handle, visited steps, closure, manifest `next` |
+| Touch ergonomics | A target can be hit. The page does not overflow or trap scroll | 44px floor, `touch-action`, sticky canvas on a phone |
 | Quiet, honest runtime | The console stays empty. The sentence matches the figure. The page is English and static | `npm test`, the console watcher, the script and language scans |
 
 The middle column is the ratchet. The right column is the current generation.
@@ -267,7 +267,7 @@ The middle column is the ratchet. The right column is the current generation.
 `tools/check.mjs` and `tools/smoke.mjs` follow four rules.
 
 - An assertion that protects an outcome stays. A redesign keeps the assertion, or rewrites the selector so the same outcome is still tested. Removing it so a new shell can pass fails the round.
-- An assertion that protects a mechanism is commented with its generation: `v1` today. Treat these existing assertions as v1 until a clean-slate round replaces them: exactly six stage tabs, `minmax(0, 5fr) minmax(0, 7fr)`, the “So far” trail, one prediction card, the sticky canvas below 820px, the symbol key under the equation, the breadcrumb, and the closure card.
+- An assertion that protects a mechanism is commented with its generation: `v2` today. The v2 mechanisms are the single canvas-first column, six single-word steps on one row, the symbol line under the equation, one prediction at a time, the sticky phone canvas, the compact header (`Ninti`, domain, title, `1 of 5`), and the closure. The v1 mechanisms this generation replaced are listed under Generation v2.
 - A lens round leaves a `v1` check in place. A clean-slate round replaces one only in the same change that promotes a new shell, and only after that shell beats v1 on the outcomes. The replacement comment names the new generation.
 - A new check uses the same split. When the selector is a widget, the comment names the outcome the widget serves. `npm run verify` remains the gate. Zero console errors are an outcome.
 
@@ -291,6 +291,32 @@ Run this after the five lenses, and again before a clean-slate round starts. Rea
 - Is any concept being bent so it will fit the shared template?
 
 A mechanism that fails the first question is removed in the shared harness. The outcome it was serving stays, with a check that still enforces it. When the second answer is yes, that concept is the one the clean-slate round prototypes.
+
+## Generation v2 — canvas-first studio
+
+Promoted after the five-lens cycle, on Bayes, at 1280×720, 1024×600, and 390×844. v1 did not tie. At 1024×600 the crowd was a strip, because the card’s height was `calc(100dvh - 540px)` after a left column had already spent the screen on chrome.
+
+Three architectures were set against that screen:
+
+| Architecture | What happened to the outcomes |
+| --- | --- |
+| v1 narrative-instrument, the 5/7 card | The picture, the sentence, and the gesture were in different columns. The same idea was a title, a lede, a dual-line step, a pull-quote, a heading, a paragraph, a card title, and a prompt. At 1024×600 the picture lost. |
+| Unified overlay | A prompt and a slider floating on the Bayes grid cover the people, which are the data. Cause and effect get worse. Predictions and the equation have nowhere to sit without a second layer. Not promoted. |
+| Streamlined 5/7 | Fewer labels in the same two columns. The height budget is still the card, so the picture stays starved at 1024×600. A tie at best. Not promoted. |
+| Canvas-first studio | One column. The picture is first and stays large enough to read at all three sizes. The plain sentence and the one control sit directly under it. One takeaway follows. Six single-word steps replace the dual-line rail, the meter, and the “So far” log. Promoted. |
+
+Subtracted from the shared harness, and the outcome that still holds:
+
+| Removed | Why it was scaffolding | Outcome that remains |
+| --- | --- | --- |
+| Breadcrumb trail beside the brand, the title, and “1 of 5” | Three wayfinding systems for five pages. The brand already says Ninti. | Header still carries Ninti, the domain, the title, and the position |
+| Display-size `h1`, the second stage `h2`, the card title, and the visible prompt | Four headlines for one idea | The `h1` names the page. The takeaway is the idea of the moment. `#prompt` stays for assistive tech |
+| Topic printed under every step, and the progress meter | A second line and a second progress widget. The selected step already shows the place | Six roles on one row. The topic remains in the accessible name. Visited steps show a check |
+| “So far” log | A growing repeat of lines the learner just read | Previous, Next, and any earlier step. The finding sentence stays in the source |
+| Symbol-key disclosure and its bullet list | The gloss chips already name every symbol | One sentence under the equation. Bayes still defines H, D, `P(H|D)`, and `P(D)` |
+| Bordered instrument card, and the rule that the card must be shorter than the viewport | The rule is why the picture shrank | No nested scroller. The equation is not clipped. The page scrolls |
+
+The cognitive path is unchanged: hook, intuition, bridge, formal, predict, transfer. What changed is the chrome around that path.
 
 ## Review prompt
 

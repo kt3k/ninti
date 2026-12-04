@@ -70,13 +70,13 @@ The landing page is a row of concept cards, each with an inline SVG thumbnail, i
 
 ### Concept page
 
-The learner header is a breadcrumb `Ninti › Domain › Title` with a position such as `1 of 5`, plus a `<details>` concept switcher. The harness link does not sit in that header. The top bar, kicker, title, and lede together stay short enough that the canvas and its primary control fit in the first viewport together, including 1024×600 and 1280×720. Directly under the canvas, `[data-plain]` is one everyday sentence for the current state. A `[data-success]` cue inside that line appears when the learner hits the hook’s discovery goal. The primary control (`[data-primary]`) is the next sibling after that line. Manipulating it changes the picture that is still on screen.
+This is the v2 canvas-first studio. The v1 shell was a 5/7 split: a left column of breadcrumb, display title, six dual-line steps, a meter, a pull-quote, a second heading, and a paragraph, beside a card that also carried a title, a prompt, and a shrinking picture. That card’s height budget (`100dvh - 540px`) collapsed the picture to a strip at 1024×600. v2 puts the picture first, in one column, and deletes the chrome that did not teach.
+
+The learner header is one bar: the Ninti mark (the way home), a kicker `Domain · short label`, the `h1`, and a concept switcher whose summary is the position, such as `1 of 5`. There is no second breadcrumb trail. The harness link does not sit in that header. A single lede sentence sits under the bar. The bar, the lede, the canvas, and `[data-primary]` fit in the first viewport together at 1024×600 and 1280×720. Directly under the canvas, `[data-plain]` is one everyday sentence for the current state. A `[data-success]` cue inside that line appears when the learner hits the hook’s discovery goal. The primary control (`[data-primary]`) is the next sibling after that line. Manipulating it changes the picture that is still on screen. The instrument is not a bordered card and does not scroll inside itself. The page scrolls. The equation is never clipped.
 
 Stage 1 shows that primary control and at most two plain-English readouts. Extra presets, secondary sliders, and formal readouts use `data-from-stage` (visible from that stage on) or `data-stages` (visible only on the named stages). Rarely used controls, such as the raw entries of a 2×2 stretch, sit in a collapsed `details[data-more]` disclosure. Stage 1–2 readouts, tabs, and primary labels use everyday words: no Greek letters and no formal terms such as secant, posterior, epicycles, eigenvector, determinant, or matrix before stage 3. Stage tabs name a clear action. “Names” and “Rule” are not labels.
 
-The instrument is sticky and must not grow an internal scrollbar. Later stages add an equation and extra controls by shrinking the canvas inside `max-height: calc(100dvh - 16px)`, not by setting `overflow: auto` on the card. Nothing in the card, including the equation, is clipped.
-
-The six stage tabs share one row (`grid-template-columns: repeat(6, …)`), drawn as a numbered stepper. The role is fixed: Notice, Explore, Name, Connect, Predict, Apply. The page’s own topic sits under that role. A visited stage shows a check. A meter (`[data-stage-meter]`) is the stepper’s progress track. Each stage opens with a pull-quote takeaway of at most 12 words (`p.takeaway`), then at most two short sentences, not counting the prediction forms. Each stage also has one learned finding (`[data-finding]`), an insight rather than an instruction. A “So far” trail (`[data-trail]`) lists those findings as links back to their stages. On the last stage the trail gives way to the closure. The transfer takeaway is a “Try it yourself” goal, and the stage ends with a one-sentence recap (`[data-recap]`) and a closure (`[data-closure]`): a one-sentence synthesis, `Next: <title>`, two or three Related links, All explainers, and Replay from Stage 1. A symbol key (`[data-symbol-key]`) sits in the instrument, directly under the equation, from stage 3 on. Bayes defines H and D and shows `P(H|D)` beside `P(D)`. Changing stage, including Next, Previous, a So-far link, and Replay, scrolls the stepper back into view when the page has moved past it. On viewports up to 820px the canvas stays sticky and short so a slider below it does not scroll the picture away. Dragged canvases use `touch-action: none`; canvases without a pointer drag use `pan-y`. A dense picker such as the twelve circle sizes wraps to six columns on a narrow screen.
+The six steps share one row (`grid-template-columns: repeat(6, …)`). The visible word is the role: Notice, Explore, Name, Connect, Predict, Apply. The page’s topic stays in the button for assistive tech and is not a second printed line. A visited step shows a check. The selected step’s underline is the progress; there is no separate meter and no “So far” log. Each stage opens with a pull-quote takeaway of at most 12 words (`p.takeaway`), then at most two short sentences, not counting the prediction forms. The stage `h2` is the accessible name of the panel and is not a second headline on screen. Each stage also has one learned finding (`[data-finding]`), an insight rather than an instruction, kept for the author and the checker. The transfer takeaway is a “Try it yourself” goal, and the stage ends with a one-sentence recap (`[data-recap]`) and a closure (`[data-closure]`): a one-sentence synthesis, `Next: <title>`, two or three Related links, All explainers, and Replay from Stage 1. A one-line symbol definition (`[data-symbol-key]`) sits in the instrument, directly under the equation, from stage 3 on. It is not a disclosure and it does not repeat the gloss chips as a bullet list. Bayes defines H and D and shows `P(H|D)` beside `P(D)`. Changing stage, including Next, Previous, a step, and Replay, brings the picture back when the page has moved past it. On viewports up to 820px the canvas stays sticky and short so a slider below it does not scroll the picture away. Dragged canvases use `touch-action: none`; canvases without a pointer drag use `pan-y`. A dense picker such as the twelve circle sizes wraps to six columns on a narrow screen.
 
 ### One question, then the next
 
@@ -98,32 +98,33 @@ The widget opens on a populated picture. An empty placeholder, a blank histogram
 
 ```text
 body[data-ninti="concept"][data-concept="id"]
-  header.topbar
-  main#main
-    header.page-intro
-      p.kicker
+  header.topbar[data-breadcrumb]
+    a.brand                         (Ninti, links home)
+    div.title-lockup
+      p.kicker                      (Domain · short label)
       h1
-      p.lede
-    div.shell
-      div.narrative
-        nav[data-stage-nav]
-          p[data-stage-count]
-          div.tablist
-            button[data-stage-tab="hook|intuition|bridge|formal|predict|transfer"]
-          div.stage-meter > span[data-stage-meter]
-        section[data-stage="…"]   (at most two short sentences)
-        div[data-predict-stepper]  (inside the predict section, one form visible)
-        button[data-stage-prev]
-        button[data-stage-next]
+    details[data-concept-switcher]  (summary is “1 of 5”)
+  main#main
+    p.lede                          (one sentence)
+    div.shell                       (one column; the picture is first)
       div#instrument.instrument
         canvas frame or .stack
-        [data-plain]               (one everyday sentence, with [data-success])
-        [data-primary]             (the single stage-1 control, immediately under that line)
+        [data-plain]                (one everyday sentence, with [data-success])
+        [data-primary]              (the single stage-1 control, immediately under that line)
         [data-eq-slot]
-          .eq[data-eq="bridge"][data-reveal="bridge"]
-          .eq[data-eq="formal"][data-reveal="formal"]
+          .eq[data-eq="bridge"]
+          .eq[data-eq="formal"]
+        p[data-symbol-key]          (one line, from stage 3; not a disclosure)
         secondary controls, gated with data-from-stage or data-stages
         details[data-more] / details[data-deeper] when a control or formula is optional
+      div.narrative
+        nav[data-stage-nav]
+          div.tablist
+            button[data-stage-tab="hook|intuition|bridge|formal|predict|transfer"]
+        section[data-stage="…"]     (takeaway, then at most two short sentences)
+        div[data-predict-stepper]   (inside the predict section, one form visible)
+        button[data-stage-prev]
+        button[data-stage-next]
   [data-live]
   script type="module" src="./main.js"
 ```
@@ -161,7 +162,7 @@ A page script calls `onHotTerm` and redraws. The structural checker requires tha
 
 ## Visual system
 
-The surface is warm paper (`--paper`) and ink (`--ink`). Teal (`--teal`) is the primary data color. Rust (`--accent`) is the contrast data color and the single primary action. Fraunces carries titles, pull-quotes, and equations. Source Sans 3 carries interface text at 16–17px. JetBrains Mono is reserved for numeric readouts, with `tabular-nums`. Term underlines use `--teal`, `--blue`, `--accent`, `--gold`, `--violet`, and `--green` through the classes `t-teal`, `t-blue`, `t-accent`, `t-gold`, `t-violet`, and `t-green`. The instrument card is the only bordered surface. Sliders, the stage stepper, segmented controls, and the prediction card are shared components. Do not add a second theme or a page-specific stylesheet.
+The surface is warm paper (`--paper`) and ink (`--ink`). Teal (`--teal`) is the primary data color. Rust (`--accent`) is the contrast data color and the single primary action. Fraunces carries titles, pull-quotes, and equations. Source Sans 3 carries interface text at 16–17px. JetBrains Mono is reserved for numeric readouts, with `tabular-nums`. Term underlines use `--teal`, `--blue`, `--accent`, `--gold`, `--violet`, and `--green` through the classes `t-teal`, `t-blue`, `t-accent`, `t-gold`, `t-violet`, and `t-green`. The picture sits on the paper. It is not wrapped in a second card. Sliders, the step rail, segmented controls, and the prediction form are shared components. Do not add a second theme or a page-specific stylesheet.
 
 Figures are calm: a curve, the object the learner is dragging, and one comparison. Grid lines are hairlines at about 12% ink. Chartjunk, gradients used as decoration, and a legend that repeats every color without a noun are extraneous load. Canvas helpers (`layout`, `drawLabel`, `drawAxis`, `drawArrow`) read the same CSS tokens and keep labels inside the frame.
 
@@ -195,7 +196,7 @@ npm run verify
 
 - `npm run check` is the structural, accessibility, and harness checker.
 - `npm test` is the mathematical unit tests.
-- `npm run smoke` serves the site and drives Chrome through every public page. It checks the layout contract at 1280×720 and 1024×600: cards above the fold, canvas and primary control together in the first viewport, no nested scroll in the instrument, six tabs on one row, one prediction visible, the live equation inside the card, a reveal pulse, a canvas sized for `devicePixelRatio`, and zero console errors. At 390×844 it also checks for horizontal overflow, a single-column landing grid, 44px touch targets, readout dividers only between visible cells, the symbol key under the equation, and a stage change that returns to the stepper.
+- `npm run smoke` serves the site and drives Chrome through every public page. It checks the layout contract at 1280×720 and 1024×600: cards above the fold, canvas and primary control together in the first viewport, no nested scroll in the instrument, six steps on one row, one prediction visible, the live equation inside the instrument, a reveal pulse, a canvas sized for `devicePixelRatio`, and zero console errors. At 390×844 it also checks for horizontal overflow, a single-column landing grid, 44px touch targets, readout dividers only between visible cells, the symbol line under the equation, and a stage change that brings the picture back.
 
 `npm run serve` starts a zero-dependency static server for reading the pages. Open `http://127.0.0.1:4173/`.
 

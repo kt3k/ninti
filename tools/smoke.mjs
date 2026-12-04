@@ -4,9 +4,10 @@
  * or a stage / slider / prediction control that does not respond.
  *
  * Console errors, overflow, and a blank or unresponsive picture are outcome
- * checks and stay. Assertions about the v1 shell (six tabs, one prediction
- * card, the sticky phone canvas) are current-generation checks. Replace them
- * only when harness/PROCESS.md’s clean-slate round promotes a new shell.
+ * checks and stay. Assertions about the v2 canvas-first studio (one column,
+ * a six-step rail, the symbol line under the equation, the sticky phone
+ * canvas) are the current generation. They replace the v1 card, meter, and
+ * "So far" log.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -204,8 +205,6 @@ async function assertInstrument(page, label) {
     const ir = instrument.getBoundingClientRect();
     const tabs = [...document.querySelectorAll("[data-stage-tab]")];
     const tops = tabs.map((tab) => Math.round(tab.getBoundingClientRect().top));
-    const meter = document.querySelector("[data-stage-meter]");
-    const meterBox = meter.getBoundingClientRect();
     return {
       overflow: style.overflowY,
       scrollGap: instrument.scrollHeight - instrument.clientHeight,
@@ -217,16 +216,14 @@ async function assertInstrument(page, label) {
       primaryBottom: pr.bottom,
       frameHeight: fr.height,
       tabTops: tops,
-      meterWidth: meterBox.width,
       plainTop: document.querySelector("[data-plain]")?.getBoundingClientRect().top ?? -1,
       plainBottom: document.querySelector("[data-plain]")?.getBoundingClientRect().bottom ?? -1,
     };
   });
   if (fit.overflow === "auto" || fit.overflow === "scroll") note(`${label}: instrument is a nested scroller`);
   if (fit.scrollGap > 4 && fit.overflow !== "visible") note(`${label}: instrument clips or scrolls (${fit.scrollGap}px)`);
-  if (fit.height > fit.viewport - 4) note(`${label}: instrument taller than the viewport (${Math.round(fit.height)} > ${fit.viewport})`);
-  if (new Set(fit.tabTops).size !== 1 || fit.tabTops.length !== 6) note(`${label}: stage tabs are not on one row`);
-  if (fit.meterWidth < 8) note(`${label}: stage meter is not visible`);
+  // v2 mechanism: six single-word steps share one row. Outcome: wayfinding without a second column.
+  if (new Set(fit.tabTops).size !== 1 || fit.tabTops.length !== 6) note(`${label}: stage steps are not on one row`);
   return fit;
 }
 
@@ -442,13 +439,13 @@ async function informationPass(page) {
   await page.evaluate(() => document.fonts.ready);
   const way = await page.evaluate(() => {
     const top = document.querySelector("header.topbar")?.innerText || "";
-    const crumb = document.querySelector("[data-breadcrumb]")?.innerText || "";
+    const crumb = (document.querySelector("[data-breadcrumb]")?.innerText || "").toLowerCase();
     const switcher = document.querySelector("details[data-concept-switcher]");
     const roles = [...document.querySelectorAll(".stage-role")].map((el) => el.textContent.trim());
     return { harness: /\bHarness\b/.test(top), crumb, links: switcher ? switcher.querySelectorAll("a").length : 0, roles };
   });
   if (way.harness) note("bayes: Harness is in the learner header");
-  if (!way.crumb.includes("Ninti") || !way.crumb.includes("Probability") || !way.crumb.includes("1 of 5")) {
+  if (!way.crumb.includes("ninti") || !way.crumb.includes("probability") || !way.crumb.includes("1 of 5")) {
     note(`bayes: breadcrumb is wrong (${way.crumb})`);
   }
   if (way.links < 5) note("bayes: concept switcher is missing");
@@ -456,31 +453,24 @@ async function informationPass(page) {
     note(`bayes: stage roles are ${way.roles.join(",")}`);
   }
   await page.click('[data-stage-tab="bridge"]');
-  await page.click("[data-symbol-key] summary");
   const key = await page.evaluate(() => {
     const el = document.querySelector("[data-symbol-key]");
-    return { open: Boolean(el?.open), hidden: Boolean(el?.hidden), text: el?.textContent || "" };
+    const box = el?.getBoundingClientRect();
+    return {
+      hidden: Boolean(el?.hidden),
+      shown: Boolean(box && box.height > 8 && box.width > 8),
+      text: el?.textContent || "",
+    };
   });
-  if (key.hidden || !key.open || !key.text.includes("H is") || !key.text.includes("D is") || !key.text.includes("P(H|D)") || !key.text.includes("P(D)")) {
-    note("bayes: symbol key is not reachable with H, D, P(H|D), and P(D)");
+  if (key.hidden || !key.shown || !key.text.includes("H is") || !key.text.includes("D is") || !key.text.includes("P(H|D)") || !key.text.includes("P(D)")) {
+    note(`bayes: symbol line is not visible with H, D, P(H|D), and P(D) (${JSON.stringify(key)})`);
   }
   const visited = await page.$$eval(".stage-tab.is-visited", (els) => els.length);
   if (visited < 2) note(`bayes: visited stages are not marked (${visited})`);
   await page.click('[data-stage-tab="formal"]');
-  const trail = await page.evaluate(() => {
-    return [...document.querySelectorAll("[data-trail] a[data-trail-stage]")].map((link) => ({
-      href: link.getAttribute("href") || "",
-      text: link.textContent.trim(),
-    }));
-  });
-  const imperative = /^(guess|drag|press|draw|switch|try|tap|set|slide|make|look|answer|add|choose|build|raise|scrub|use|show|click|hover|pick|turn|keep|send|put|move|watch|open|play)\b/i;
-  if (trail.length < 3 || trail.some((item) => imperative.test(item.text) || !item.href.startsWith("#"))) {
-    note(`bayes: So far trail is not linked insights (${JSON.stringify(trail)})`);
-  } else {
-    await page.click(`[data-trail-stage="${trail[0].href.slice(1)}"]`);
-    const back = await page.$eval('[data-stage="hook"]', (el) => !el.hidden);
-    if (!back) note("bayes: So far link did not open that stage");
-  }
+  await page.click('[data-stage-tab="hook"]');
+  const back = await page.$eval('[data-stage="hook"]', (el) => !el.hidden);
+  if (!back) note("bayes: an earlier step did not open");
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0" });
   const resume = await page.$eval('[data-concept-slug="bayes"] [data-card-progress]', (el) => ({
     hidden: el.hidden,
@@ -499,13 +489,13 @@ async function informationPass(page) {
       related: block?.querySelectorAll("[data-related] a").length || 0,
       replay: block?.querySelector("[data-replay]")?.textContent.trim() || "",
       synthesis: block?.querySelector("[data-synthesis]")?.textContent.trim() || "",
-      trailHidden: document.querySelector("[data-trail]")?.hidden ?? true,
+      noLog: !document.querySelector("[data-trail]"),
     };
   });
   if (!closure.shown || !closure.next.includes("central-limit") || !closure.nextText.startsWith("Next:")) {
     note(`bayes: stage 6 next link failed (${JSON.stringify(closure)})`);
   }
-  if (!closure.all || closure.related < 2 || closure.replay !== "Replay from Stage 1" || !closure.synthesis || !closure.trailHidden) {
+  if (!closure.all || closure.related < 2 || closure.replay !== "Replay from Stage 1" || !closure.synthesis || !closure.noLog) {
     note(`bayes: stage 6 closure is incomplete (${JSON.stringify(closure)})`);
   }
   await page.click("[data-replay]");
@@ -680,35 +670,38 @@ async function mobilePass(page) {
         };
       });
       if (!placed.inside || !placed.below || placed.gap < -2 || placed.gap > 80) {
-        note(`390 bayes: symbol key is not directly under the equation (${JSON.stringify(placed)})`);
+        note(`390 bayes: symbol line is not directly under the equation (${JSON.stringify(placed)})`);
       }
       if (!(placed.switcherZ > placed.frameZ)) note("390 bayes: concept switcher can sit under the sticky canvas");
       await page.evaluate(() => {
         document.body.style.paddingBottom = "1400px";
-        const nav = document.querySelector("[data-stage-nav]");
-        window.scrollTo(0, nav.getBoundingClientRect().top + window.scrollY + 120);
+        const frame = document.querySelector("#instrument");
+        window.scrollTo(0, frame.getBoundingClientRect().top + window.scrollY + 320);
       });
       await settleScroll(page);
-      const below = await page.evaluate(() => document.querySelector("[data-stage-nav]").getBoundingClientRect().top);
-      if (below >= -20) note(`390 bayes: could not scroll below the stepper (${Math.round(below)})`);
+      const below = await page.evaluate(() => document.querySelector("#instrument").getBoundingClientRect().top);
+      if (below >= -20) note(`390 bayes: could not scroll the picture off (${Math.round(below)})`);
       await page.evaluate(() => document.querySelector("[data-stage-next]").click());
       await settleScroll(page);
-      const returned = await page.evaluate(() => document.querySelector("[data-stage-nav]").getBoundingClientRect().top);
-      if (returned < -2 || returned >= 40) note(`390 bayes: stage change left the page below the stepper (${Math.round(returned)})`);
+      const returned = await page.evaluate(() => document.querySelector("#instrument").getBoundingClientRect().top);
+      if (returned < -2 || returned >= 48) note(`390 bayes: stage change left the picture off screen (${Math.round(returned)})`);
       await page.evaluate(() => {
-        document.querySelector('[data-stage-tab="formal"]').click();
+        const frame = document.querySelector("#instrument");
+        window.scrollTo(0, frame.getBoundingClientRect().top + window.scrollY + 320);
       });
       await settleScroll(page);
-      await page.evaluate(() => {
-        const link = document.querySelector("[data-trail] a[data-trail-stage]");
-        link.click();
-      });
+      await page.evaluate(() => document.querySelector('[data-stage-tab="hook"]').click());
       await settleScroll(page);
-      const trailed = await page.evaluate(() => document.querySelector("[data-stage-nav]").getBoundingClientRect().top);
-      if (trailed < -2 || trailed >= 40) note(`390 bayes: So-far link left the page below the stepper (${Math.round(trailed)})`);
+      const trailed = await page.evaluate(() => ({
+        hook: !document.querySelector('[data-stage="hook"]').hidden,
+        top: document.querySelector("#instrument").getBoundingClientRect().top,
+      }));
+      if (!trailed.hook || trailed.top < -2 || trailed.top >= 48) {
+        note(`390 bayes: an earlier step did not bring the picture back (${JSON.stringify(trailed)})`);
+      }
       await page.evaluate(() => {
-        const nav = document.querySelector("[data-stage-nav]");
-        window.scrollTo(0, nav.getBoundingClientRect().top + window.scrollY + 120);
+        const frame = document.querySelector("#instrument");
+        window.scrollTo(0, frame.getBoundingClientRect().top + window.scrollY + 320);
       });
       await settleScroll(page);
       await page.evaluate(() => document.querySelector("[data-replay]").click());
@@ -716,13 +709,13 @@ async function mobilePass(page) {
       const replayed = await page.evaluate(() => {
         const result = {
           hook: !document.querySelector('[data-stage="hook"]').hidden,
-          top: document.querySelector("[data-stage-nav]").getBoundingClientRect().top,
+          top: document.querySelector("#instrument").getBoundingClientRect().top,
         };
         document.body.style.paddingBottom = "";
         return result;
       });
-      if (!replayed.hook || replayed.top < -2 || replayed.top >= 40) {
-        note(`390 bayes: replay did not return to the stepper (${JSON.stringify(replayed)})`);
+      if (!replayed.hook || replayed.top < -2 || replayed.top >= 48) {
+        note(`390 bayes: replay did not return to the picture (${JSON.stringify(replayed)})`);
       }
     }
 
