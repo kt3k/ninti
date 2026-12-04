@@ -423,20 +423,30 @@ function refreshPredictChrome() {
   syncPrimaryAction();
 }
 
-/** One rust button at a time. The predict card wins on that stage; Continue wins after the last reveal. */
+/**
+ * One rust button. Outcome: the accent is the action the learner should take.
+ * On Predict that is Check, then Show me, then Next question. Continue wins
+ * after the last reveal. Otherwise the instrument action (Play, Draw one)
+ * wins, and the closure's Next link is rust only when it is the only action.
+ */
 function syncPrimaryAction() {
   const stageNext = document.querySelector("[data-stage-next]");
+  const closureNext = document.querySelector("[data-next-concept]");
   const onPredict = currentStage() === "predict";
-  document.querySelectorAll("#instrument .btn-primary").forEach((el) => {
-    el.classList.toggle("is-quiet", onPredict);
+  const predictAction = onPredict
+    ? [...document.querySelectorAll("[data-predict-stepper] .btn-primary")].find((el) => shown(el))
+    : null;
+  const instrumentAction = [...document.querySelectorAll("[data-primary] .btn-primary")].find((el) => shown(el));
+  const continueBtn = stageNext?.classList.contains("is-continue") && shown(stageNext) ? stageNext : null;
+  let winner = null;
+  if (continueBtn) winner = continueBtn;
+  else if (predictAction) winner = predictAction;
+  else if (instrumentAction) winner = instrumentAction;
+  else if (stageNext && shown(stageNext)) winner = stageNext;
+  else if (closureNext && shown(closureNext)) winner = closureNext;
+  document.querySelectorAll(".btn-primary").forEach((el) => {
+    el.classList.toggle("is-quiet", shown(el) && el !== winner);
   });
-  if (!stageNext) return;
-  const rivals = [...document.querySelectorAll(".btn-primary")].filter((el) => {
-    if (el === stageNext || el.classList.contains("is-quiet")) return false;
-    return shown(el);
-  });
-  const keep = stageNext.classList.contains("is-continue");
-  stageNext.classList.toggle("is-quiet", rivals.length > 0 && !keep);
 }
 
 function runSetup(form) {
@@ -581,7 +591,8 @@ function scrollStageIntoView() {
   const canvas = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
   if (!narrative || !panel) return;
   const canvasH = canvas ? canvas.getBoundingClientRect().height : 0;
-  const floor = canvasH + 8;
+  // Clear the 8px paper fade under the sticky picture so the takeaway is not veiled.
+  const floor = canvasH + 12;
   const take = panel.querySelector(".takeaway") || narrative;
   const question = panel.querySelector("[data-predict]:not([hidden]) .row-actions");
   const sentence = [...panel.children].find(
