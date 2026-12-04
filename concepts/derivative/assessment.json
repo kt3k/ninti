@@ -1,0 +1,59 @@
+{
+  "concept": "derivative",
+  "title": "The derivative",
+  "maxScore": 8,
+  "questions": [
+    {
+      "id": "always-bent",
+      "kind": "misconception",
+      "prompt": "No matter how close you look, a smooth trail still looks bent.",
+      "choices": ["True", "False"],
+      "answer": "False"
+    },
+    {
+      "id": "crest",
+      "kind": "predict",
+      "prompt": "At the top of a smooth hill, the steepness is:",
+      "choices": ["level, about zero", "as steep as the hill ever gets", "undefined", "the same as in the valley"],
+      "answer": "level, about zero"
+    },
+    {
+      "id": "area",
+      "kind": "predict",
+      "prompt": "The signed area under the steepness, with downhill counted as negative, equals:",
+      "choices": ["the height at the end minus the height at the start", "the height at the start", "always zero", "the length of the trail"],
+      "answer": "the height at the end minus the height at the start"
+    },
+    {
+      "id": "cancel",
+      "kind": "predict",
+      "prompt": "You walk up a hill and then down by the same height. The signed area under the steepness is:",
+      "choices": ["about zero", "large and positive", "the distance you walked", "the steepest slope on the hill"],
+      "answer": "about zero"
+    },
+    {
+      "id": "wide",
+      "kind": "predict",
+      "prompt": "A wide window laid across a hill shows:",
+      "choices": ["an average slope, not the steepness at one point", "exactly the steepness at the crest", "always zero", "a slope steeper than every point on the hill"],
+      "answer": "an average slope, not the steepness at one point"
+    },
+    {
+      "id": "kink",
+      "kind": "predict",
+      "prompt": "A trail with a sharp corner, looked at very close:",
+      "choices": ["still shows the corner", "becomes a smooth hill", "becomes a circle", "has steepness zero everywhere"],
+      "answer": "still shows the corner"
+    },
+    {
+      "id": "why",
+      "kind": "explain",
+      "prompt": "Why does a smooth trail look straight when you look very close? Answer in one or two sentences.",
+      "rubric": {
+        "2": "Says a smooth trail has no corner, so a short enough piece is a straight plank, and that plank's slope is the steepness there.",
+        "1": "Says it looks straighter up close, without saying why a short piece is straight.",
+        "0": "Says a smooth trail looks bent at every zoom, or that the top of a hill is the steepest point."
+      }
+    }
+  ]
+}

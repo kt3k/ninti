@@ -9,16 +9,18 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import puppeteer from "puppeteer-core";
+import { htmlPages } from "./pages.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = 4181;
-const pages = [
-  ["room", "/concepts/bayes/candidates/room/"],
-  ["letter", "/concepts/bayes/candidates/letter/"],
-  ["build", "/concepts/bayes/candidates/build/"],
-  ["studio", "/concepts/bayes/candidates/studio/"],
-  ["live", "/concepts/bayes/"],
-];
+const only = new Set(process.argv.slice(2));
+const pages = htmlPages(root)
+  .filter((item) => item.rel.includes("/candidates/") && item.rel.endsWith("/index.html"))
+  .filter((item) => only.size === 0 || [...only].some((slug) => item.rel.startsWith(`concepts/${slug}/`)))
+  .map((item) => [
+    item.rel.replace(/^concepts\//, "").replace(/\/index\.html$/, "").replaceAll("/", "-"),
+    item.url,
+  ]);
 
 const chrome = [
   "/usr/bin/google-chrome-stable",

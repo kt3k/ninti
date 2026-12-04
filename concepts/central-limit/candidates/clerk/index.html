@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Averages forget the shape you started with — Ninti</title>
+  <meta name="description" content="A clerk's receipts: one wild day, then the averages of many days.">
+  <meta name="theme-color" content="#f6f3ee">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e7e2da; color: #241c16; font-family: "JetBrains Mono", monospace; font-size: 16px; line-height: 1.55; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #241c16; color: #e7e2da; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    main { width: min(520px, calc(100% - 28px)); margin: 0 auto 40px; }
+    .back { color: #241c16; font-weight: 600; min-height: 48px; display: inline-flex; align-items: center; }
+    h1 { font-size: 1.6rem; line-height: 1.25; }
+    .slip { background: #fff; padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    button { font: inherit; min-height: 48px; max-width: 100%; padding: 8px 12px; border: 2px solid #241c16; background: #fff; cursor: pointer; }
+    :focus-visible { outline: 3px solid #241c16; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <h1>Averages forget the shape you started with</h1>
+    <article class="slip" data-scene="0">
+      <p>RECEIPT 1</p>
+      <p>One draw: 0. The usual day. The pile of single days sits on the left.</p>
+      <p>This slip does not say what an average of many days does.</p>
+      <p><button type="button" data-goto="1">Close out the month</button></p>
+    </article>
+    <article class="slip" data-scene="1" hidden>
+      <p>The average of many draws does not keep the shape of the crowd.</p>
+      <p>This crowd is piled on the left. One single draw keeps that shape. An average of 40 does not.</p>
+      <p>Averages of 30 draws pile up in a bell around the middle. Highs and lows inside one average cancel, so the average sits near the crowd's center. Many such averages make a bell.</p>
+      <p>The center of that bell is the center of the original crowd.</p>
+      <p>Using 40 draws in each average, instead of 5, makes the bell thinner around the center.</p>
+      <p>The draws have to be independent, with a finite spread. The crowd does not have to be a bell already.</p>
+      <p><button type="button" data-goto="0">Back to one receipt</button></p>
+    </article>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

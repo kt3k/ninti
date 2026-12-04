@@ -4,263 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circles that add up to a wave — Ninti</title>
-  <meta name="description" content="Circles that add up to a wave. Drag their sizes and watch the shape change.">
-  <meta name="theme-color" content="#f3efe4">
+  <meta name="description" content="A stack of spinning circles draws a repeating wave. Odd circles make the square.">
+  <meta name="theme-color" content="#12181c">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/css/ninti.css">
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url("../../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #12181c; color: #f3efe4; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #f3efe4; color: #12181c; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    main { width: min(1080px, calc(100% - 28px)); margin: 0 auto 40px; }
+    .back { color: #f3efe4; font-weight: 600; display: inline-flex; align-items: center; min-height: 48px; }
+    .kicker { letter-spacing: 0.08em; text-transform: uppercase; font-size: 16px; color: #e7a23a; margin: 8px 0; }
+    h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.1; margin: 0 0 10px; }
+    .lesson p { margin: 0 0 8px; max-width: 40rem; }
+    .bench { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.7fr); gap: 16px; margin-top: 12px; }
+    canvas { width: 100%; height: 320px; display: block; background: #1c242b; border: 2px solid #e7a23a; }
+    button, input[type="range"] { font: inherit; }
+    button { min-height: 48px; min-width: 48px; padding: 8px 12px; border: 2px solid #f3efe4; background: transparent; color: #f3efe4; cursor: pointer; }
+    button[aria-pressed="true"] { background: #e7a23a; color: #12181c; border-color: #e7a23a; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    label { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 16px; }
+    label input { grid-column: 1 / -1; height: 48px; width: 100%; accent-color: #e7a23a; }
+    output { font-family: "JetBrains Mono", monospace; }
+    :focus-visible { outline: 3px solid #e7a23a; outline-offset: 2px; }
+    @media (max-width: 800px) { .bench { grid-template-columns: 1fr; } canvas { height: 240px; } }
+  </style>
 </head>
-<body data-ninti="concept" data-concept="fourier" data-area="analysis">
+<body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="wrap">
-    <header class="topbar" data-breadcrumb>
-      <a class="brand" href="../../index.html" aria-label="Ninti, home">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
-          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
-          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
-        Ninti
-      </a>
-      <div class="title-lockup">
-        <p class="kicker">Signals · Waves from circles</p>
-        <h1>Circles that add up to a wave</h1>
-      </div>
-      <details class="concept-switcher" data-concept-switcher>
-        <summary><span class="sr-only">Concepts, </span>5 of 5</summary>
-        <ul>
-          <li><a href="../bayes/">1. When a yes is still probably no</a></li>
-          <li><a href="../central-limit/">2. Averages forget the shape you started with</a></li>
-          <li><a href="../derivative/">3. Steepness, and the area that brings you back</a></li>
-          <li><a href="../eigenvectors/">4. Arrows a transform will not turn</a></li>
-          <li><a href="../fourier/" aria-current="page">5. Circles that add up to a wave</a></li>
-        </ul>
-      </details>
-    </header>
-    <main id="main">
-      <p class="lede">One circle draws a smooth wave.</p>
-      <div class="shell">
-        <div class="instrument" id="instrument">
-          <p class="prompt sr-only" id="prompt">Scrub around the cycle.</p>
-          <div class="canvas-frame is-drag">
-            <canvas id="wave" role="img" aria-label="One circle tracing a smooth wave, with sizes below."></canvas>
-          </div>
-          <p class="plain-line" data-plain>
-            <span id="callout">The tip’s height is the wave on the right.</span>
-            <span class="success-badge" data-success hidden>You got it</span>
-          </p>
-          <div class="primary-control" data-primary>
-            <p class="hint-chip" data-hint>Start the drawing</p>
-            <div class="row-actions">
-              <button type="button" class="btn btn-primary" id="play" aria-pressed="false">Play</button>
-            </div>
-            <label class="slider">
-              <span class="slider-row"><span>Time around the cycle</span><output for="time">13%</output></span>
-              <input id="time" type="range" min="0" max="6.2832" step="0.001" value="0.8">
-            </label>
-          </div>
-          <div class="narrative">
-          <nav class="stage-nav" id="stages" data-stage-nav aria-label="Steps">
-            <p class="stage-count" data-stage-count>Step 1 of 6</p>
-            <div class="tablist" role="tablist" aria-label="Steps">
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true"><span class="stage-role">Notice</span><span class="stage-topic">Watch</span></button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1"><span class="stage-role">Explore</span><span class="stage-topic">Add</span></button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1"><span class="stage-role">Name</span><span class="stage-topic">Words</span></button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1"><span class="stage-role">Connect</span><span class="stage-topic">Sizes</span></button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1"><span class="stage-role">Predict</span><span class="stage-topic">Guess</span></button>
-              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1"><span class="stage-role">Apply</span><span class="stage-topic">Build</span></button>
-            </div>
-          </nav>
-          <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
-            <p class="takeaway"><strong>One circle draws a smooth wave.</strong></p>
-            <p class="finding" data-finding hidden>One circle draws a smooth wave.</p>
-            <h2 id="hook-title">Watch one circle draw</h2>
-            <p>The height of the tip is the wave on the right.</p>
-          </section>
-          <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
-            <p class="takeaway"><strong>Faster circles bend the wave.</strong></p>
-            <p class="finding" data-finding hidden>Faster circles bend that same wave.</p>
-            <h2 id="intuition-title">Put a faster circle on the tip</h2>
-            <p>Choose Square and add circles one at a time. Drag a bar to change that circle’s size.</p>
-          </section>
-          <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
-            <p class="takeaway"><strong>Each word points at a part you moved.</strong></p>
-            <p class="finding" data-finding hidden>The words name the wave, the size, the circle, and the moment.</p>
-            <h2 id="bridge-title">Four words for one picture</h2>
-            <p>Tap a word under the picture. The wave, the size, the circle, and the moment each step forward.</p>
-          </section>
-          <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
-            <p class="takeaway"><strong>A repeating shape is a list of sizes.</strong></p>
-            <p class="finding" data-finding hidden>A repeating shape is a list of circle sizes.</p>
-            <h2 id="formal-title">The list is the shape</h2>
-            <p>Whole-number speeds are enough for a repeating wave. This list is a Fourier series.</p>
-            <details class="deeper" data-deeper>
-              <summary>Go deeper</summary>
-              <p class="deeper-formula">For a square, odd circles have size 4/(π n). Even circles are zero.</p>
-              <p>Near a jump, the wave overshoots a little. More circles make that bump narrower, not shorter.</p>
-            </details>
-          </section>
-          <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
-            <p class="takeaway"><strong>The shape follows the circle sizes.</strong></p>
-            <p class="finding" data-finding hidden>Even circles stay silent on a square, and a third circle starts the flat top.</p>
-            <h2 id="predict-title">Guess the shape</h2>
-            <p>Answer one question, then the next.</p>
-            <div class="predict-stepper" data-predict-stepper>
-              <p class="predict-progress" data-predict-progress>Question 1 of 3</p>
-              <form class="predict" data-predict data-predict-id="even" data-answer="zero" data-correct="Yes. The even circles sit at size zero. Turn one on and the flat tops tilt." data-incorrect="Look at circles 2, 4, and 6 on the square. They sit on zero.">
-                <p class="predict-q" id="q-even">On this square wave, the even circles (2, 4, 6, …) are…</p>
-                <div class="choices" role="radiogroup" aria-labelledby="q-even">
-                  <label><input type="radio" name="even" value="zero"> silent, with size zero</label>
-                  <label><input type="radio" name="even" value="equal"> as large as the odd ones</label>
-                  <label><input type="radio" name="even" value="bigger"> larger than the odd ones</label>
-                </div>
-                <div class="row-actions">
-                  <button type="submit" class="btn btn-primary">Check</button>
-                  <button type="button" class="btn" data-apply hidden>Show me</button>
-                  <span class="action-cue" data-action-cue>Check your answer.</span>
-                </div>
-                <p class="feedback" data-feedback hidden></p>
-                <p class="explain" data-explain hidden>Because the even circles sit at size zero, which keeps the flat tops level.</p>
-              </form>
-              <form class="predict" data-predict data-predict-id="third" data-answer="flatten" data-correct="Yes. The third circle starts to flatten the top and steepen the sides." data-incorrect="Add only the third circle to a pure wave and watch the top. It flattens." hidden>
-                <p class="predict-q" id="q-third">Add the 3rd circle, at the square-wave size, to a pure wave. The wave will…</p>
-                <div class="choices" role="radiogroup" aria-labelledby="q-third">
-                  <label><input type="radio" name="third" value="flatten"> flatten on top and steepen at the sides</label>
-                  <label><input type="radio" name="third" value="split"> split into two unrelated waves</label>
-                  <label><input type="radio" name="third" value="shrink"> shrink toward a flat line</label>
-                </div>
-                <div class="row-actions">
-                  <button type="submit" class="btn btn-primary">Check</button>
-                  <button type="button" class="btn" data-apply hidden>Show me</button>
-                  <span class="action-cue" data-action-cue>Check your answer.</span>
-                </div>
-                <p class="feedback" data-feedback hidden></p>
-                <p class="explain" data-explain hidden>Because one extra odd circle is enough to start flattening the top.</p>
-              </form>
-              <form class="predict" data-predict data-predict-id="smooth" data-answer="smoother" data-correct="Yes. Triangle sizes shrink faster, so a handful of circles already looks almost finished." data-incorrect="Compare the triangle with the square. The triangle’s later circles are tiny, so the wave is smoother." hidden>
-                <p class="predict-q" id="q-smooth">Triangle sizes shrink faster than square sizes. With the same handful of circles, the triangle looks…</p>
-                <div class="choices" role="radiogroup" aria-labelledby="q-smooth">
-                  <label><input type="radio" name="smooth" value="smoother"> smoother, closer to its final shape</label>
-                  <label><input type="radio" name="smooth" value="rougher"> rougher, with taller ripples</label>
-                  <label><input type="radio" name="smooth" value="same"> about the same</label>
-                </div>
-                <div class="row-actions">
-                  <button type="submit" class="btn btn-primary">Check</button>
-                  <button type="button" class="btn" data-apply hidden>Show me</button>
-                  <span class="action-cue" data-action-cue>Check your answer.</span>
-                </div>
-                <p class="feedback" data-feedback hidden></p>
-                <p class="explain" data-explain hidden>Because the triangle’s later circles are tiny, so the wave is already smooth.</p>
-              </form>
-              <div class="predict-nav">
-                <button type="button" class="btn" data-predict-prev hidden>Previous question</button>
-                <button type="button" class="btn" data-predict-next>Next question</button>
-              </div>
-            </div>
-          </section>
-          <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
-            <p class="takeaway"><strong>Try it yourself: mix two circle sizes.</strong></p>
-            <p class="finding" data-finding hidden>Two circle sizes already make a new tone.</p>
-            <h2 id="transfer-title">Build a tone with a bright fifth</h2>
-            <p>Set the first circle large and the fifth about half as large.</p>
-            <aside class="recap" data-recap>
-              <p>Any repeating wave is circles added together.</p>
-            </aside>
-            <aside class="closure" data-closure>
-              <p class="done" data-done>You finished this explainer.</p>
-              <p class="synthesis" data-synthesis>A repeating wave is a stack of circles, each with its own size and speed.</p>
-              <p class="closure-primary"><a class="btn btn-primary" href="../../index.html">All explainers</a></p>
-              <ul class="related" data-related>
-                <li><a href="../derivative/">Related: Steepness, and the area that brings you back</a></li>
-                <li><a href="../eigenvectors/">Related: Arrows a transform will not turn</a></li>
-              </ul>
-              <p class="closure-secondary">
-                <a data-next-concept href="../bayes/">Start again: When a yes is still probably no</a>
-                <button type="button" data-replay>Replay from the start</button>
-              </p>
-            </aside>
-          </section>
-          <div class="stage-actions">
-            <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
-            <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
-          </div>
+  <main id="main">
+    <p><a class="back" href="../../index.html">All explainers</a></p>
+    <p class="kicker">Fourier series · a stack of gears</p>
+    <h1>Circles that add up to a wave</h1>
+    <div class="lesson">
+      <p>Smooth circles can draw a wave with sharp corners.</p>
+      <p>For a flat top and a jump, use the odd speeds, 1, 3, and 5, and leave even speeds at size zero.</p>
+      <p>The slow circle is a smooth hump. A smaller circle spinning 3 times as fast bends that hump toward a flatter top and steeper sides.</p>
+      <p>Turn a fast circle's size down to zero and its wiggle disappears, so the wave gets smoother.</p>
+      <p>A slow circle plus one spinning 5 times as fast keeps the slow hump and adds a quicker wiggle.</p>
+      <p>Circle 4 spins 4 times as fast. On a square its size stays zero. The odd, faster, smaller circles build the flat top and the steep sides. The even circles stay off.</p>
+    </div>
+    <div class="bench">
+      <canvas id="wave" role="img" aria-label="Circles drawing a repeating wave."></canvas>
+      <div>
+        <div class="row">
+          <button type="button" id="play">Spin</button>
+          <button type="button" data-preset="square" aria-pressed="true">Square</button>
+          <button type="button" data-preset="hump">One hump</button>
+          <button type="button" data-preset="fifth">Add a fifth</button>
         </div>
-          <div class="eq-slot" data-eq-slot>
-            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
-            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="The wave equals the circle sizes added through time.">
-              <button type="button" class="term t-ink" data-term="wave" data-gloss="the wave" aria-label="the wave">f(t)</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-violet" data-term="sum" data-gloss="added up" aria-label="added up">Σ</button>
-              <button type="button" class="term t-teal" data-term="amplitude" data-gloss="circle size" aria-label="circle size">A<sub>n</sub></button>
-              <button type="button" class="term t-accent" data-term="wiggle" data-gloss="a smooth wave" aria-label="a smooth wave">sin</button>
-              <span class="op">(</span>
-              <button type="button" class="term t-gold" data-term="harmonic" data-gloss="which circle" aria-label="which circle">n</button>
-              <button type="button" class="term t-blue" data-term="time" data-gloss="the moment" aria-label="the moment">t</button>
-              <span class="op">)</span>
-            </div>
-            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="The wave is the first circle plus the later circles.">
-              <button type="button" class="term t-ink" data-term="wave" data-gloss="the wave" aria-label="the wave">f(t)</button>
-              <span class="op">=</span>
-              <button type="button" class="term t-teal" data-term="amplitude" data-gloss="circle size" aria-label="circle size">A<sub>n</sub></button>
-              <button type="button" class="term t-accent" data-term="wiggle" data-gloss="a smooth wave" aria-label="a smooth wave">sin</button>
-              <span class="op">(</span>
-              <button type="button" class="term t-gold" data-term="harmonic" data-gloss="which circle" aria-label="which circle">n</button>
-              <button type="button" class="term t-blue" data-term="time" data-gloss="the moment" aria-label="the moment">t</button>
-              <span class="op">)</span>
-            </div>
-          </div>
-          <p class="symbol-line" data-symbol-key data-from-stage="bridge" hidden>f(t) is the wave at one moment. Σ adds the circles, sin is each smooth wave, and t is the moment.</p>
-          <div class="readout">
-            <div class="readout-item"><span>Height now</span><strong id="wave-now">0</strong></div>
-            <div class="readout-item" data-from-stage="intuition" hidden><span>Circles in use</span><strong id="circle-now">1</strong></div>
-            <div class="readout-item" data-from-stage="intuition" hidden><span>Chosen size</span><strong id="amp-now">1</strong></div>
-          </div>
-          <div class="controls">
-            <div class="seg" role="group" aria-label="Preset wave" data-from-stage="intuition" hidden>
-              <button type="button" data-preset="sine" aria-pressed="true">Sine</button>
-              <button type="button" data-preset="square" aria-pressed="false">Square</button>
-              <button type="button" data-preset="triangle" aria-pressed="false">Triangle</button>
-              <button type="button" data-preset="saw" aria-pressed="false">Saw</button>
-              <button type="button" data-preset="fifth" aria-pressed="false">Fifth</button>
-            </div>
-            <div class="control-pair" data-from-stage="intuition" hidden>
-              <label class="slider">
-                <span class="slider-row"><span>How many circles</span><output for="count">1</output></span>
-                <input id="count" type="range" min="1" max="12" step="1" value="1">
-              </label>
-              <label class="slider">
-                <span class="slider-row"><span id="coeff-label">Size of this circle</span><output for="coeff">1</output></span>
-                <input id="coeff" type="range" min="-1.6" max="1.6" step="0.01" value="1" aria-label="Size of the selected circle">
-              </label>
-            </div>
-            <div class="harm-picker" data-from-stage="intuition" hidden role="group" aria-label="Which circle">
-              <button type="button" class="btn" data-harmonic="1" aria-pressed="true">1</button>
-              <button type="button" class="btn" data-harmonic="2" aria-pressed="false">2</button>
-              <button type="button" class="btn" data-harmonic="3" aria-pressed="false">3</button>
-              <button type="button" class="btn" data-harmonic="4" aria-pressed="false">4</button>
-              <button type="button" class="btn" data-harmonic="5" aria-pressed="false">5</button>
-              <button type="button" class="btn" data-harmonic="6" aria-pressed="false">6</button>
-              <button type="button" class="btn" data-harmonic="7" aria-pressed="false">7</button>
-              <button type="button" class="btn" data-harmonic="8" aria-pressed="false">8</button>
-              <button type="button" class="btn" data-harmonic="9" aria-pressed="false">9</button>
-              <button type="button" class="btn" data-harmonic="10" aria-pressed="false">10</button>
-              <button type="button" class="btn" data-harmonic="11" aria-pressed="false">11</button>
-              <button type="button" class="btn" data-harmonic="12" aria-pressed="false">12</button>
-            </div>
-          </div>
-        </div>
-
-        
+        <label>Circle 1, slow <output id="o1">100</output><input id="c1" type="range" min="0" max="100" value="100"></label>
+        <label>Circle 2, twice as fast <output id="o2">0</output><input id="c2" type="range" min="0" max="100" value="0"></label>
+        <label>Circle 3, three times <output id="o3">33</output><input id="c3" type="range" min="0" max="100" value="33"></label>
+        <label>Circle 4, four times <output id="o4">0</output><input id="c4" type="range" min="0" max="100" value="0"></label>
+        <label>Circle 5, five times <output id="o5">20</output><input id="c5" type="range" min="0" max="100" value="20"></label>
       </div>
-    </main>
-    <footer class="footer">
-      <p>Partial sums of a classical series. Dragging a bar edits that circle’s size.</p>
-      <p>Progress stays in your browser; nothing is sent.</p>
-      <p><a href="../../index.html">All explainers</a></p>
-      <p class="for-authors" data-for-authors>For authors · <a href="../../harness/guide.html">Harness guide</a> · <a href="../../harness/SPEC.md">Specification</a> · <a href="../../harness/RUBRIC.md">Rubric</a> · <a href="../../harness/PROCESS.md">Process</a></p>
-    </footer>
-  </div>
-  <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>
-  <noscript><style>[data-stage]{display:block !important}</style></noscript>
+    </div>
+  </main>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
