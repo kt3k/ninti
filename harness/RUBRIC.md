@@ -1,6 +1,6 @@
 # Ninti rubric
 
-Score each row 0, 1, or 2. A concept page is ready when every row that the checker can see is a 2, no row is a 0, and the total is at least 58 of 64. The home page is scored on rows 14, 15, 17, 18, and 31.
+Score each row 0, 1, or 2. A concept page is ready when every row that the checker can see is a 2, no row is a 0, and the total is at least 60 of 66. The home page is scored on rows 14, 15, 17, 18, 31, and 33.
 
 The automated check covers the rows marked “check”. The others are a human or reviewing-agent judgment. A passing checker does not excuse a 0 on a judgment row.
 
@@ -38,6 +38,7 @@ The automated check covers the rows marked “check”. The others are a human o
 | 30 | Prediction matches the picture | The question asks about a picture the canvas is not showing | The canvas updates only after the guess | The active question sets the canvas first, then Show me reveals it, with a one-line Because | check |
 | 31 | Novice landing card | The card leads with a field label or a math name | The question is present but easy to miss | The question leads, the concept name follows, with a domain, a level, and that concept’s own minute cue | check |
 | 32 | Stage stays with the picture | Changing stage hides the idea or the question under new controls | The idea is reachable only after scrolling past the cockpit | The takeaway, and on Predict the question and Check, sit under the sticky picture. Later controls follow them | check |
+| 33 | Visual craft | Rust labels the page, type drops under 13px, or the sticky picture slices the text | The scale exists, but the action and the labels share one color | One rust action, a 13px floor, a paper fade under the sticky picture, a 40rem measure, and 16:9 landing thumbs | check |
 
 ## How to score a judgment row
 
