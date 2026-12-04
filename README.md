@@ -5,7 +5,7 @@ Interactive explainers for mathematical ideas. Each page is designed from zero f
 Ninti is two things in one static site.
 
 - A **harness**: a design process, an assessment protocol, and a short list of universal gates. It is not a template.
-- Five **concept pages**. Bayes' theorem has been through that process. Fourier series, eigenvectors, the derivative, and the central limit theorem are legacy (pre-zero-base). They still load. They are waiting to be redesigned one at a time.
+- Five **concept pages**, each designed from zero for its own idea.
 
 Everything in the repository is in English.
 
@@ -24,12 +24,12 @@ Open `http://127.0.0.1:4173/`. The landing page lists every explainer from `asse
 | Page | Idea | Status |
 | --- | --- | --- |
 | [When a yes is still probably no](concepts/bayes/) | A yes is the real flags out of every flag | Designed from zero |
-| [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem | Legacy (pre-zero-base) |
-| [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Legacy (pre-zero-base) |
-| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Legacy (pre-zero-base) |
-| [Circles that add up to a wave](concepts/fourier/) | Fourier series as summed circles | Legacy (pre-zero-base) |
+| [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem | Designed from zero |
+| [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Designed from zero |
+| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Designed from zero |
+| [Circles that add up to a wave](concepts/fourier/) | Fourier series as summed circles | Designed from zero |
 
-The Bayes candidates that were measured, including the ones that lost, stay in `concepts/bayes/candidates/`.
+Every concept keeps the candidates that were measured, including the ones that lost, under `concepts/<slug>/candidates/`.
 
 ## The harness
 

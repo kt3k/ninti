@@ -1,0 +1,59 @@
+{
+  "concept": "eigenvectors",
+  "title": "Eigenvectors",
+  "maxScore": 8,
+  "questions": [
+    {
+      "id": "every-turn",
+      "kind": "misconception",
+      "prompt": "A stretch turns every arrow. None of them stay on the line they started on.",
+      "choices": ["True", "False"],
+      "answer": "False"
+    },
+    {
+      "id": "lie-on",
+      "kind": "predict",
+      "prompt": "The stretched arrow lies on the same line as the arrow you started with. That arrow:",
+      "choices": ["only changes length", "must have turned", "is not a real arrow", "disappears"],
+      "answer": "only changes length"
+    },
+    {
+      "id": "quarter",
+      "kind": "predict",
+      "prompt": "A quarter turn of the whole plane:",
+      "choices": ["has no real arrow that stays on its line", "keeps the horizontal arrow on its line", "keeps every arrow on its line", "keeps only arrows at 45 degrees"],
+      "answer": "has no real arrow that stays on its line"
+    },
+    {
+      "id": "axes",
+      "kind": "predict",
+      "prompt": "A stretch doubles horizontal arrows and halves vertical ones. The arrows that stay on their lines point:",
+      "choices": ["horizontal and vertical", "only at 45 degrees", "nowhere", "in every direction"],
+      "answer": "horizontal and vertical"
+    },
+    {
+      "id": "backward",
+      "kind": "predict",
+      "prompt": "The stretched arrow points backward along the same line. That arrow:",
+      "choices": ["still counts, and the stretch is negative", "turned, so it does not count", "means the stretch failed", "can only be the zero arrow"],
+      "answer": "still counts, and the stretch is negative"
+    },
+    {
+      "id": "frozen",
+      "kind": "misconception",
+      "prompt": "Staying on its line means the arrow cannot change length.",
+      "choices": ["True", "False"],
+      "answer": "False"
+    },
+    {
+      "id": "why",
+      "kind": "explain",
+      "prompt": "What is special about an arrow a stretch will not turn? Answer in one or two sentences.",
+      "rubric": {
+        "2": "Says the arrow stays on its own line and only changes length, including getting longer, shorter, or flipping backward.",
+        "1": "Says it does not turn, and also says the length is frozen.",
+        "0": "Says every arrow turns, or describes the special arrow as an angle."
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "concept": "central-limit",
+  "title": "The central limit theorem",
+  "maxScore": 8,
+  "questions": [
+    {
+      "id": "keeps-shape",
+      "kind": "misconception",
+      "prompt": "The average of many draws keeps the shape of the crowd you drew from.",
+      "choices": ["True", "False"],
+      "answer": "False"
+    },
+    {
+      "id": "lopsided",
+      "kind": "predict",
+      "prompt": "The crowd is piled on the left. Averages of 30 draws pile up:",
+      "choices": ["in a bell around the middle", "in the same left-hand pile", "in two separate piles", "in a flat line"],
+      "answer": "in a bell around the middle"
+    },
+    {
+      "id": "one-vs-many",
+      "kind": "predict",
+      "prompt": "Compare one single draw with an average of 40 draws from the same lopsided crowd.",
+      "choices": ["the single draw keeps the crowd's shape and the average does not", "they look the same", "the single draw is a bell and the average is not", "the average copies the crowd more closely than one draw"],
+      "answer": "the single draw keeps the crowd's shape and the average does not"
+    },
+    {
+      "id": "thinner",
+      "kind": "predict",
+      "prompt": "Using 40 draws in each average, instead of 5, makes the bell:",
+      "choices": ["thinner around the center", "wider", "the same width", "the same shape as the crowd"],
+      "answer": "thinner around the center"
+    },
+    {
+      "id": "center",
+      "kind": "predict",
+      "prompt": "The center of the bell made by those averages is:",
+      "choices": ["the center of the original crowd", "always zero", "the rarest value in the crowd", "whatever the last draw was"],
+      "answer": "the center of the original crowd"
+    },
+    {
+      "id": "needs",
+      "kind": "predict",
+      "prompt": "The bell for averages needs draws that are:",
+      "choices": ["independent, with a finite spread", "taken from a crowd that is already a bell", "always the same single number", "sorted from small to large first"],
+      "answer": "independent, with a finite spread"
+    },
+    {
+      "id": "why",
+      "kind": "explain",
+      "prompt": "Why do averages turn into a bell even when the crowd is lopsided? Answer in one or two sentences.",
+      "rubric": {
+        "2": "Says highs and lows inside one average cancel, so the average sits near the crowd's center, and many such averages make a bell. Independence or a finite spread may be mentioned.",
+        "1": "Says the averages become a bell, without saying that highs and lows cancel.",
+        "0": "Says the averages keep the crowd's shape, or that the crowd must already be a bell."
+      }
+    }
+  ]
+}

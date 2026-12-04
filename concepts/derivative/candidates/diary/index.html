@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steepness, and the area that brings you back — Ninti</title>
+  <meta name="description" content="A walker's diary: the trail from far away, then from a single step, then as signed area.">
+  <meta name="theme-color" content="#f7f4ea">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; font-display: swap; src: url("../../../../assets/fonts/fraunces-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: #2a3148; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.7;
+      background-color: #f7f4ea;
+      background-image: repeating-linear-gradient(#f7f4ea, #f7f4ea 31px, #e1d7c4 32px);
+    }
+    .skip { position: absolute; left: 12px; top: -48px; background: #2a3148; color: #f7f4ea; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    main { width: min(640px, calc(100% - 28px)); margin: 0 auto 48px; }
+    .back { color: #2a3148; font-weight: 600; min-height: 48px; display: inline-flex; align-items: center; }
+    h1 { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; }
+    button { font: inherit; min-height: 48px; max-width: 100%; padding: 8px 14px; border: 2px solid #2a3148; background: #fffdf6; cursor: pointer; }
+    :focus-visible { outline: 3px solid #2a3148; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <h1>Steepness, and the area that brings you back</h1>
+    <section data-scene="0">
+      <p>Monday. From the valley the trail looks bent. I have not looked close yet, and I have not measured any area.</p>
+      <p><button type="button" data-goto="1">Tuesday, one step</button></p>
+    </section>
+    <section data-scene="1" hidden>
+      <p>Zoom in on a smooth trail and it looks straight. A smooth trail has no corner, so a short enough piece is a straight plank. That plank's slope is the steepness there.</p>
+      <p>At the top of a hill the steepness is level, about zero. It is not the steepest point.</p>
+      <p>A sharp corner is still a corner when you look close. Only a smooth trail becomes a plank.</p>
+      <p><button type="button" data-goto="2">Wednesday, the area</button></p>
+    </section>
+    <section data-scene="2" hidden>
+      <p>The signed area under the steepness, with downhill counted as negative, equals the height at the end minus the height at the start.</p>
+      <p>Walk up and then down by the same height and that signed area is about zero.</p>
+      <p>A wide window shows an average slope, not the steepness at one point.</p>
+      <p><button type="button" data-goto="0">Back to Monday</button></p>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

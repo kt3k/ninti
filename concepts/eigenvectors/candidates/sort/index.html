@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrows a transform will not turn — Ninti</title>
+  <meta name="description" content="Sort arrows into the ones a stretch turns and the ones it only lengthens.">
+  <meta name="theme-color" content="#e7eef2">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e7eef2; color: #102033; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #102033; color: #e7eef2; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    main { width: min(800px, calc(100% - 28px)); margin: 0 auto 40px; }
+    .back { color: #102033; font-weight: 600; min-height: 48px; display: inline-flex; align-items: center; }
+    h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
+    .bins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button { font: inherit; min-height: 48px; width: 100%; margin-top: 8px; padding: 8px; border: 2px solid #102033; background: #fff; color: #102033; cursor: pointer; text-align: left; }
+    .bin { background: #d5e4ee; padding: 10px; min-height: 120px; }
+    :focus-visible { outline: 3px solid #0f6e8c; outline-offset: 2px; }
+    @media (max-width: 640px) { .bins { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <h1>Arrows a transform will not turn</h1>
+    <p>Pick an arrow, then put it in a bin. The note stays blank until the bins match.</p>
+    <div id="cards">
+      <button type="button" data-arrow="horizontal">Horizontal arrow</button>
+      <button type="button" data-arrow="vertical">Vertical arrow</button>
+      <button type="button" data-arrow="diagonal">Diagonal arrow</button>
+    </div>
+    <div class="bins">
+      <div class="bin"><strong>Stayed on its line</strong><button type="button" data-bin="stay">Place the selected arrow here</button></div>
+      <div class="bin"><strong>Got turned</strong><button type="button" data-bin="turn">Place the selected arrow here</button></div>
+    </div>
+    <p id="status" aria-live="polite"></p>
+    <div hidden id="note">
+      <p>A stretch does not turn every arrow. Some stay on the line they started on and only change length. Staying on its line does not freeze the length.</p>
+      <p>A stretch that doubles horizontal arrows and halves vertical ones keeps the horizontal and the vertical arrows on their lines. A diagonal arrow turns.</p>
+      <p>If the stretched arrow points backward along the same line, it still counts, and the stretch is negative.</p>
+      <p>A quarter turn of the whole plane has no real arrow that stays on its line.</p>
+      <p>An arrow a stretch will not turn stays on its own line and only changes length. It may get longer, shorter, or flip backward.</p>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

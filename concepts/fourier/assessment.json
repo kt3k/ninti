@@ -1,0 +1,59 @@
+{
+  "concept": "fourier",
+  "title": "Fourier series",
+  "maxScore": 8,
+  "questions": [
+    {
+      "id": "corners",
+      "kind": "misconception",
+      "prompt": "A wave with sharp corners cannot be made by adding smooth circles.",
+      "choices": ["True", "False"],
+      "answer": "False"
+    },
+    {
+      "id": "odds",
+      "kind": "predict",
+      "prompt": "A repeating wave stays flat on top and then jumps. The circles that do that work are:",
+      "choices": ["the odd speeds: 1, 3, and 5", "only the even speeds", "one circle is enough", "circles cannot make a flat top"],
+      "answer": "the odd speeds: 1, 3, and 5"
+    },
+    {
+      "id": "third",
+      "kind": "predict",
+      "prompt": "One slow circle draws a smooth hump. A smaller circle spinning 3 times as fast:",
+      "choices": ["bends that hump toward a flatter top and steeper sides", "cancels the hump completely", "does nothing visible", "turns the drawing into a straight line"],
+      "answer": "bends that hump toward a flatter top and steeper sides"
+    },
+    {
+      "id": "silence",
+      "kind": "predict",
+      "prompt": "You turn a fast circle's size down to zero. The wave:",
+      "choices": ["gets smoother, because that wiggle disappears", "gets sharper", "stops repeating", "loses every other circle too"],
+      "answer": "gets smoother, because that wiggle disappears"
+    },
+    {
+      "id": "fifth",
+      "kind": "predict",
+      "prompt": "You keep a slow circle and also turn on a circle spinning 5 times as fast. The wave:",
+      "choices": ["keeps the slow hump and adds a quicker wiggle", "becomes a perfect square", "becomes a single circle with no wiggle", "goes silent"],
+      "answer": "keeps the slow hump and adds a quicker wiggle"
+    },
+    {
+      "id": "four",
+      "kind": "predict",
+      "prompt": "On a square wave, circle 4 spins 4 times as fast as the slow one. Its size should be:",
+      "choices": ["left at zero", "made the largest", "set equal to the slow circle", "the only circle turned on"],
+      "answer": "left at zero"
+    },
+    {
+      "id": "why",
+      "kind": "explain",
+      "prompt": "Why can a few smooth circles draw a wave that is almost square? Answer in one or two sentences.",
+      "rubric": {
+        "2": "Says the odd, faster, smaller circles build the flat top and the steep sides, and the even circles stay off.",
+        "1": "Says circles add up to the shape, without saying which circles or what they do to the top and the sides.",
+        "0": "Says a square cannot be made from smooth circles, or that one circle is already the whole wave."
+      }
+    }
+  ]
+}

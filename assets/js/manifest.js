@@ -44,7 +44,7 @@ export const concepts = [
     related: ["bayes", "eigenvectors"],
     synthesis: "Averages forget the starting shape and settle into a bell around the center.",
     topics: ["Draw", "Group", "Words", "Bell", "Guess", "Shop"],
-    legacy: true,
+    legacy: false,
   },
   {
     slug: "derivative",
@@ -60,7 +60,7 @@ export const concepts = [
     related: ["bayes", "fourier"],
     synthesis: "Steepness is the local slope, and the area under it is the change in height.",
     topics: ["Zoom", "Walk", "Words", "Area", "Guess", "Hills"],
-    legacy: true,
+    legacy: false,
   },
   {
     slug: "eigenvectors",
@@ -76,7 +76,7 @@ export const concepts = [
     related: ["derivative", "central-limit"],
     synthesis: "The arrows that survive a stretch are the ones it will not turn.",
     topics: ["Drag", "Lines", "Words", "Stay", "Guess", "Flip"],
-    legacy: true,
+    legacy: false,
   },
   {
     slug: "fourier",
@@ -92,7 +92,7 @@ export const concepts = [
     related: ["derivative", "eigenvectors"],
     synthesis: "A repeating wave is a stack of circles, each with its own size and speed.",
     topics: ["Watch", "Add", "Words", "Sizes", "Guess", "Build"],
-    legacy: true,
+    legacy: false,
   },
 ];
 

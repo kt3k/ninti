@@ -20,3 +20,18 @@ What was measured, on one assessment, pre-test 1 of 8:
 The four finishers tied. The opening did not. Detail and quotes are in `concepts/bayes/DESIGN.md`.
 
 Hint, not a layout: when the idea is a ratio people refuse to compute, put the ratio and the rule in the first screen. A path that withholds them teaches a finisher and loses the person who only looks. Do not copy the dot grid, the tally panel, the sliders, or anything else from that page. The next concept, including another probability page, still starts from zero.
+
+## Four more ideas — the opening selected, and the activity did not match
+
+Fourier series, eigenvectors, the derivative, and the central limit theorem were each given three new candidates plus the retired studio. Pre-test was 0 of 8 on every concept. On every concept the diligent finishers clustered high, and the bounce pass picked the winner. Scores are in each `DESIGN.md`.
+
+| Idea | Winner | Bounce | Diligent | Total | What the opening actually was |
+| --- | --- | --- | --- | --- | --- |
+| Fourier series | `gears` | 8 | 8 | 16 | Circles stacked on a dark bench, sizes you can turn |
+| Eigenvectors | `drag` | 8 | 8 | 16 | One arrow on a blank plane |
+| The derivative | `zoom` | 8 | 8 | 16 | A hill and a window pulled close |
+| Central limit | `jar` | 8 | 8 | 16 | A lopsided jar beside a bell of averages |
+
+The losers were a recipe, a diary, postcards, a receipt, a sort, a ledger, a tally, a doubted claim, and the old six-stage studio. Several of those scored 8 once a finisher had read every card. They lost the person who only saw the first screen.
+
+Cross-concept note, still not a template: when every finished version teaches the idea, publish the version whose first screen already teaches it. That is not permission to reuse a control panel. These four winners do not share a layout with each other or with the Bayes grid. The next concept still starts from zero, and it may lose with a first-screen paragraph if a different activity teaches its own novice better. Do not copy the gears, the single arrow, the magnifier, or the two jars.

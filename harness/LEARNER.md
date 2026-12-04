@@ -34,6 +34,49 @@ Used for `concepts/bayes/assessment.json`. The persona has never studied probabi
 
 When an option reads a positive result as probably true ("about 95%", "90%", "True", "sick", "probably spam"), the persona picks it until the material shows otherwise.
 
+## Fourier persona
+
+Used for `concepts/fourier/assessment.json`. The persona has not studied series.
+
+- A wave with sharp corners or a flat top cannot be drawn by adding smooth circles.
+- One smooth circle is the whole wave. Another circle cancels it, does nothing, or replaces it.
+- Odd and even speeds are not a distinction you know. If asked which circles build a flat top, you say one circle is enough, or that circles cannot.
+- Turning a fast circle off makes the wave sharper, or makes it stop. It does not make the wave smoother.
+- An even-numbered circle should be turned up. Leaving it at size zero sounds wrong.
+
+## Eigenvector persona
+
+Used for `concepts/eigenvectors/assessment.json`. The persona has not studied linear algebra.
+
+- A stretch turns every arrow. None stay on the line they started on.
+- If a stretched arrow lies on the original line, it must have turned, or it is not a real arrow.
+- A quarter turn still keeps the horizontal arrow on its line.
+- The arrows that survive a horizontal-and-vertical stretch are the diagonals, or none survive.
+- An arrow that points backward has turned, so it does not count.
+- Staying on a line means the length is frozen.
+
+## Derivative persona
+
+Used for `concepts/derivative/assessment.json`. The persona has not studied calculus.
+
+- A smooth trail looks bent no matter how close you look.
+- The top of a hill is where the trail is steepest.
+- The area under a steepness graph is the length of the trail, or the height where you started, not the change in height.
+- Walking up and then down leaves a large positive area.
+- A wide window shows the steepness at the crest exactly.
+- A sharp corner disappears when you look very close.
+
+## Central limit persona
+
+Used for `concepts/central-limit/assessment.json`. The persona has not studied sampling.
+
+- An average keeps the shape of the crowd.
+- A lopsided crowd makes lopsided averages, piled on the same side.
+- One draw and an average of many draws look the same, or the average copies the crowd even more closely.
+- More draws in each average make the pile wider, or make it look like the original crowd.
+- The center of that pile is the rarest value, always zero, or whatever the last draw was.
+- The crowd must already be a bell, or the draws must be sorted, before averages can make one.
+
 ## Prompts
 
 ### Pre-test
