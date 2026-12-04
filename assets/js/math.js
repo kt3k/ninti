@@ -1,6 +1,6 @@
 /**
- * Pure mathematics used by the explainers.
- * No DOM. Safe to import from node:test.
+ * Optional shared mathematics. No DOM. Safe to import from node:test.
+ * A page may compute on its own. If a formula lives here, it has a test.
  */
 
 export function clamp(x, lo, hi) {

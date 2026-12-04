@@ -1,9 +1,13 @@
 /**
- * Ninti runtime.
- * Stages, term linking, predict-then-reveal, canvas sizing, accessible sliders,
- * and per-concept progress stored only in this browser.
- * v2 does not build a "So far" log. Visited steps on the rail are the way back.
- * Pages call start(setup). This file does not touch the DOM until start() or
+ * Optional page kit, plus the retired v2 stage runtime.
+ *
+ * Any page may import the helpers and ignore the rest: setupCanvas, bindRange,
+ * announce, frameLoop, fmt, ink, prefersReducedMotion, readProgress.
+ * A page may also import nothing from this file.
+ *
+ * start(), the six stages, term linking, and predict-then-reveal are the
+ * retired studio. Legacy concept pages still call start(). New pages do not
+ * have to. This module does not touch the DOM until start() or
  * paintCardProgress() runs.
  */
 import { stageRoles } from "./manifest.js";

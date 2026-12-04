@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When a yes is still probably no — Ninti</title>
+  <meta name="description" content="A letter says the test is 95% accurate. Yesterday's notebook counted the letters.">
+  <meta name="theme-color" content="#f4ecd9">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Fraunces";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("../../../../assets/fonts/fraunces-latin-600-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("../../../../assets/fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4ecd9;
+      color: #241c14;
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .skip { position: absolute; left: 12px; top: -48px; background: #241c14; color: #f4ecd9; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    main { width: min(820px, calc(100% - 32px)); margin: 0 auto 64px; }
+    .back { display: inline-flex; align-items: center; min-height: 48px; color: #241c14; font-weight: 600; }
+    .folio { margin: 0; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: #6b3a2a; }
+    h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; font-weight: 600; margin: 8px 0; }
+    .spread { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .sheet {
+      background: #fffaf1;
+      border: 1px solid #d9cbb3;
+      padding: 16px 16px 20px;
+      box-shadow: 0 10px 24px rgba(60, 40, 20, 0.06);
+    }
+    .sheet h2 { font-family: Fraunces, Georgia, serif; font-size: 1.4rem; margin: 0 0 8px; }
+    .stamp {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 4px 8px;
+      border: 2px solid #7c1e1e;
+      color: #7c1e1e;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 16px;
+    }
+    button, .choice {
+      font: inherit;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      max-width: 100%;
+      padding: 8px 14px;
+      border: 2px solid #241c14;
+      background: #fffaf1;
+      color: #241c14;
+      cursor: pointer;
+      white-space: normal;
+      text-align: left;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    button[aria-pressed="true"], .choice[aria-pressed="true"] { background: #241c14; color: #f4ecd9; }
+    .reply { min-height: 1.5em; font-weight: 600; }
+    .towns { display: grid; gap: 10px; }
+    details { border-top: 1px solid #d9cbb3; padding: 8px 0; }
+    summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+    :focus-visible { outline: 3px solid #7c1e1e; outline-offset: 2px; }
+    @media (max-width: 720px) { .spread { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <p class="folio" id="folio">Letter 1 of 4</p>
+    <h1>When a yes is still probably no</h1>
+
+    <section data-scene="0">
+      <div class="spread">
+        <article class="sheet">
+          <p class="stamp">POSITIVE</p>
+          <h2>The letter in your hand</h2>
+          <p>Dear patient,</p>
+          <p>Your result is positive. This test is 95% accurate. You are probably sick. Please come in.</p>
+        </article>
+        <article class="sheet">
+          <h2>Yesterday's notebook</h2>
+          <p>Same test. 100 people came in. 1 was sick. The test flagged that 1 sick person. It also flagged 5 healthy people.</p>
+          <p>6 letters went out. 1 of those 6 letters was right.</p>
+        </article>
+      </div>
+      <p id="ask">The letter says you are probably sick. The notebook says 1 of the 6 letters was right. Which sentence matches the notebook?</p>
+      <div class="nav">
+        <button type="button" class="choice" data-pick="letter">A positive letter means you are probably sick.</button>
+        <button type="button" class="choice" data-pick="book">A positive letter was right 1 time in 6.</button>
+      </div>
+      <p class="reply" id="reply" aria-live="polite"></p>
+      <div class="nav">
+        <button type="button" data-goto="1">Read what the nurse wrote</button>
+      </div>
+    </section>
+
+    <section data-scene="1" hidden>
+      <article class="sheet">
+        <h2>The nurse's note</h2>
+        <p>The 95% is this question: of people who are sick, how many does the test flag? Yesterday that was 1 of 1, and the lab calls a test like this about 95% accurate on the sick.</p>
+        <p>The letter used that number as if it answered a different question: of the positive letters, how many are right? Yesterday that was 1 of 6.</p>
+        <p>The chance a yes is real is the real flags out of every flag. The catch rate is a different question.</p>
+      </article>
+      <div class="nav">
+        <button type="button" data-goto="0">Back to the letter</button>
+        <button type="button" data-goto="2">Open three other towns</button>
+      </div>
+    </section>
+
+    <section data-scene="2" hidden>
+      <article class="sheet">
+        <h2>The same test, three crowds</h2>
+        <div class="towns">
+          <details>
+            <summary>A town where 1 in 100 is sick</summary>
+            <p>The test flags that 1 sick person and 5 healthy people. 1 of 6 letters is right. A yes is usually wrong.</p>
+          </details>
+          <details>
+            <summary>A town where 40 in 100 are sick</summary>
+            <p>The test flags 36 of the 40 sick people and 6 healthy people. 36 of 42 letters are right. A yes is usually right when the sick group is this large.</p>
+          </details>
+          <details>
+            <summary>A mailbox, not a clinic</summary>
+            <p>5 of 100 messages are spam. The filter flags those 5 and also flags 10 real messages. 5 of the 15 messages in the spam folder are spam. A flagged message is probably real mail.</p>
+          </details>
+        </div>
+      </article>
+      <div class="nav">
+        <button type="button" data-goto="1">Back to the note</button>
+        <button type="button" data-goto="3">Keep the rule</button>
+      </div>
+    </section>
+
+    <section data-scene="3" hidden>
+      <article class="sheet">
+        <h2>What you can carry out</h2>
+        <p>Count the flags that are the real thing. Divide by every flag. That is the chance a yes is real.</p>
+        <p>A careful test's yes is usually a healthy person when the healthy flags outnumber the real ones. That happens when the real cases are rare, even if the test catches every real case.</p>
+      </article>
+      <div class="nav">
+        <button type="button" data-goto="0">Read the letter again</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

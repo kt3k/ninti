@@ -1,4 +1,4 @@
-/** Shared canvas drawing. Colors come from the CSS tokens on :root. */
+/** Optional canvas drawing. A page may ignore this file. Colors prefer the CSS tokens on :root. */
 
 function token(name, fallback) {
   if (typeof document === "undefined") return fallback;

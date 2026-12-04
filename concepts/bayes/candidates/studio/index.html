@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When a yes is still probably no — Ninti</title>
+  <meta name="description" content="When a yes is still probably no. Count a crowd of 100 people before the formula appears.">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/ninti.css">
+</head>
+<body data-ninti="concept" data-concept="bayes" data-area="probability">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="topbar" data-breadcrumb>
+      <a class="brand" href="../../../../index.html" aria-label="Ninti, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
+          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
+          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Ninti
+      </a>
+      <div class="title-lockup">
+        <p class="kicker">Probability · A yes or no test</p>
+        <h1>When a yes is still probably no</h1>
+      </div>
+      <details class="concept-switcher" data-concept-switcher>
+        <summary><span class="sr-only">Concepts, </span>1 of 5</summary>
+        <ul>
+          <li><a href="../../../bayes/" aria-current="page">1. When a yes is still probably no</a></li>
+          <li><a href="../../../central-limit/">2. Averages forget the shape you started with</a></li>
+          <li><a href="../../../derivative/">3. Steepness, and the area that brings you back</a></li>
+          <li><a href="../../../eigenvectors/">4. Arrows a transform will not turn</a></li>
+          <li><a href="../../../fourier/">5. Circles that add up to a wave</a></li>
+        </ul>
+      </details>
+    </header>
+    <main id="main">
+      <p class="lede">A careful test can be wrong most of the times it says yes.</p>
+      <div class="shell">
+        <div class="instrument" id="instrument">
+          <p class="prompt sr-only" id="prompt">Drag until only a handful are sick.</p>
+          <div class="canvas-frame">
+            <canvas id="grid" role="img" aria-label="One hundred people. Twelve are sick."></canvas>
+          </div>
+          <p class="plain-line" data-plain>
+            <span id="callout">12 of these 100 people are sick.</span>
+            <span class="success-badge" data-success hidden>You got it</span>
+          </p>
+          <div class="primary-control" data-primary>
+            <p class="hint-chip" data-hint>Drag the slider</p>
+            <label class="slider">
+              <span class="slider-row"><span id="prior-label">How many are sick</span><output for="prev">12 of 100</output></span>
+              <input id="prev" type="range" min="0" max="60" step="1" value="12">
+            </label>
+          </div>
+          <div class="narrative">
+          <nav class="stage-nav" id="stages" data-stage-nav aria-label="Steps">
+            <p class="stage-count" data-stage-count>Step 1 of 6</p>
+            <div class="tablist" role="tablist" aria-label="Steps">
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="hook" aria-controls="hook" aria-selected="true"><span class="stage-role">Notice</span><span class="stage-topic">Crowd</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="intuition" aria-controls="intuition" aria-selected="false" tabindex="-1"><span class="stage-role">Explore</span><span class="stage-topic">Test</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="bridge" aria-controls="bridge" aria-selected="false" tabindex="-1"><span class="stage-role">Name</span><span class="stage-topic">Words</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="formal" aria-controls="formal" aria-selected="false" tabindex="-1"><span class="stage-role">Connect</span><span class="stage-topic">Count</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="predict" aria-controls="predict" aria-selected="false" tabindex="-1"><span class="stage-role">Predict</span><span class="stage-topic">Guess</span></button>
+              <button class="stage-tab" type="button" role="tab" data-stage-tab="transfer" aria-controls="transfer" aria-selected="false" tabindex="-1"><span class="stage-role">Apply</span><span class="stage-topic">Mail</span></button>
+            </div>
+          </nav>
+          <section class="prose" role="tabpanel" data-stage="hook" id="hook" aria-labelledby="hook-title">
+            <p class="takeaway"><strong>Most of this crowd is not sick.</strong></p>
+            <p class="finding" data-finding hidden>Most of this crowd is not sick, so a yes often names a healthy person.</p>
+            <h2 id="hook-title">Start with a crowd</h2>
+            <p>These 100 people are everyone. Drag until only a handful are sick.</p>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="intuition" id="intuition" aria-labelledby="intuition-title" hidden>
+            <p class="takeaway"><strong>Flags include healthy people too.</strong></p>
+            <p class="finding" data-finding hidden>Flags include healthy people, not only the people who are sick.</p>
+            <h2 id="intuition-title">Run the test on everyone</h2>
+            <p>A filled dot was flagged. A center dot means the person is truly sick.</p>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="bridge" id="bridge" aria-labelledby="bridge-title" hidden>
+            <p class="takeaway"><strong>Each word is a group you can see.</strong></p>
+            <p class="finding" data-finding hidden>Each word names a group of people you can see.</p>
+            <h2 id="bridge-title">Point at the people</h2>
+            <p>Tap a word under the grid. The picture keeps only those people.</p>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="formal" id="formal" aria-labelledby="formal-title" hidden>
+            <p class="takeaway"><strong>True flags divided by every flag.</strong></p>
+            <p class="finding" data-finding hidden>The chance a yes is real is the true flags divided by every flag.</p>
+            <h2 id="formal-title">The count is the rule</h2>
+            <p>The chance a yes is real is the true flags over every flag. That count is Bayes' theorem.</p>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="predict" id="predict" aria-labelledby="predict-title" hidden>
+            <p class="takeaway"><strong>A rarer case makes a yes weaker.</strong></p>
+            <p class="finding" data-finding hidden>A rarer sickness makes the same yes less trustworthy.</p>
+            <h2 id="predict-title">Guess, then look</h2>
+            <p>Answer one question, then the next.</p>
+            <div class="predict-stepper" data-predict-stepper>
+              <p class="predict-progress" data-predict-progress>Question 1 of 3</p>
+              <form class="predict" data-predict data-predict-id="rarity" data-answer="less" data-correct="Yes. A smaller sick group means the healthy crowd supplies most of the yeses." data-incorrect="Count the yeses again after the sick group shrinks. The false alarms come from everyone else.">
+                <p class="predict-q" id="q-rarity">The sick group gets much smaller. The test stays the same. A yes is now…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-rarity">
+                  <label><input type="radio" name="rarity" value="more"> more trustworthy than before</label>
+                  <label><input type="radio" name="rarity" value="less"> less trustworthy than before</label>
+                  <label><input type="radio" name="rarity" value="same"> just as trustworthy</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Check</button>
+                  <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>Because false alarms come from the healthy crowd, and that crowd just got larger.</p>
+              </form>
+              <form class="predict" data-predict data-predict-id="nofalse" data-answer="certain" data-correct="Yes. With no false alarms, every yes is a sick person." data-incorrect="False alarms are the only way a yes can be wrong. Turn them off and look at who is left." hidden>
+                <p class="predict-q" id="q-nofalse">False alarms drop to zero. You get a yes. The chance you are sick is…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-nofalse">
+                  <label><input type="radio" name="nofalse" value="certain"> certain, because every yes is a true one</label>
+                  <label><input type="radio" name="nofalse" value="half"> about half</label>
+                  <label><input type="radio" name="nofalse" value="prior"> still just how rare sickness was</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Check</button>
+                  <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>Because a yes can be wrong only when a healthy person is flagged, and that path is closed.</p>
+              </form>
+              <form class="predict" data-predict data-predict-id="classic" data-answer="17" data-correct="Yes. 1 true yes and 5 false alarms. 1 of 6 is about 17%." data-incorrect="The test caught the one sick person and also flagged 5 healthy people. The chance is the 1, not the 99." hidden>
+                <p class="predict-q" id="q-classic">1 in 100 is sick. The test catches that person and flags 5 healthy people. A yes means you are sick about…</p>
+                <div class="choices" role="radiogroup" aria-labelledby="q-classic">
+                  <label><input type="radio" name="classic" value="99"> 99%</label>
+                  <label><input type="radio" name="classic" value="50"> 50%</label>
+                  <label><input type="radio" name="classic" value="17"> 17%</label>
+                  <label><input type="radio" name="classic" value="1"> 1%</label>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" class="btn btn-primary">Check</button>
+                  <button type="button" class="btn" data-apply hidden>Show me</button>
+                  <span class="action-cue" data-action-cue>Check your answer.</span>
+                </div>
+                <p class="feedback" data-feedback hidden></p>
+                <p class="explain" data-explain hidden>Because 1 of those 6 yeses is a sick person, which is about 17%.</p>
+              </form>
+              <div class="predict-nav">
+                <button type="button" class="btn" data-predict-prev hidden>Previous question</button>
+                <button type="button" class="btn" data-predict-next>Next question</button>
+              </div>
+            </div>
+          </section>
+          <section class="prose" role="tabpanel" data-stage="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
+            <p class="takeaway"><strong>Try it yourself: the crowd can be mail.</strong></p>
+            <p class="finding" data-finding hidden>The same count still holds when the crowd is email instead of patients.</p>
+            <h2 id="transfer-title">The people can be emails</h2>
+            <p>Switch the story to a spam filter and keep the same grid.</p>
+            <aside class="recap" data-recap>
+              <p>A yes is only as good as the crowd behind it.</p>
+            </aside>
+            <aside class="closure" data-closure>
+              <p class="done" data-done>You finished this explainer.</p>
+              <p class="synthesis" data-synthesis>A yes is only as trustworthy as the crowd the test was counted on.</p>
+              <p class="closure-primary"><a class="btn btn-primary" data-next-concept href="../../../central-limit/">Next: Averages forget the shape you started with</a></p>
+              <ul class="related" data-related>
+                <li><a href="../../../derivative/">Related: Steepness, and the area that brings you back</a></li>
+                <li><a href="../../../fourier/">Related: Circles that add up to a wave</a></li>
+              </ul>
+              <p class="closure-secondary">
+                <a href="../../../../index.html">All explainers</a>
+                <button type="button" data-replay>Replay from the start</button>
+              </p>
+            </aside>
+          </section>
+          <div class="stage-actions">
+            <button type="button" class="btn" data-stage-prev hidden>Previous stage</button>
+            <button type="button" class="btn btn-primary" data-stage-next>Next stage</button>
+          </div>
+        </div>
+          <div class="eq-slot" data-eq-slot>
+            <p class="hover-hint" data-hover-hint data-from-stage="bridge" hidden>Tap or hover a word</p>
+            <div class="eq" data-eq="bridge" data-from-stage="bridge" hidden role="group" aria-label="Chance a yes is real, from how common the cases are and how often the test catches them, over the share of all yeses.">
+              <button type="button" class="term t-violet" data-term="posterior" data-gloss="chance a yes is real" aria-label="chance a yes is real">P(H|D)</button>
+              <span class="op">=</span>
+              <span class="frac">
+                <span class="num">
+                  <button type="button" class="term t-teal" data-term="likelihood" data-gloss="share of real cases caught" aria-label="share of real cases caught">P(D|H)</button>
+                  <button type="button" class="term t-blue" data-term="prior" data-gloss="how common real cases are" aria-label="how common real cases are">P(H)</button>
+                </span>
+                <span class="den">
+                  <button type="button" class="term t-accent" data-term="evidence" data-gloss="share of all yeses" aria-label="share of all yeses">P(D)</button>
+                </span>
+              </span>
+            </div>
+            <div class="eq" data-eq="formal" data-from-stage="formal" hidden role="group" aria-label="All yeses are the caught real cases plus the flagged outsiders.">
+              <button type="button" class="term t-accent" data-term="evidence" data-gloss="share of all yeses" aria-label="share of all yeses">P(D)</button>
+              <span class="op">=</span>
+              <button type="button" class="term t-teal" data-term="likelihood" data-gloss="share of real cases caught" aria-label="share of real cases caught">P(D|H)</button>
+              <button type="button" class="term t-blue" data-term="prior" data-gloss="how common real cases are" aria-label="how common real cases are">P(H)</button>
+              <span class="op">+</span>
+              <button type="button" class="term t-gold" data-term="falsePositive" data-gloss="share of outsiders flagged" aria-label="share of outsiders flagged">P(D|¬H)</button>
+              <button type="button" class="term t-green" data-term="priorNot" data-gloss="share of outsiders" aria-label="share of outsiders">P(¬H)</button>
+            </div>
+          </div>
+          <p class="symbol-line" data-symbol-key data-from-stage="bridge" hidden>H is the case you are testing, such as being sick. D is the data, a yes from the test. P(H|D) is the chance a yes is real, shown beside P(D), the share of all yeses.</p>
+          <div class="readout">
+            <div class="readout-item"><span id="in-label">Sick people</span><strong id="in-read">12</strong></div>
+            <div class="readout-item"><span id="out-label">Healthy people</span><strong id="out-read">88</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>True flags</span><strong id="n-tp">11</strong></div>
+            <div class="readout-item" data-from-stage="intuition" hidden><span>False alarms</span><strong id="n-fp">9</strong></div>
+          </div>
+          <ul class="legend" data-from-stage="intuition" hidden>
+            <li><span class="swatch" style="--swatch:var(--teal)"></span> <span id="legend-in">Flagged and sick</span></li>
+            <li><span class="swatch" style="--swatch:var(--accent)"></span> <span id="legend-out">Flagged and healthy</span></li>
+          </ul>
+          <div class="controls">
+            <label class="slider" data-from-stage="intuition" hidden>
+              <span class="slider-row"><span id="sens-label">Share of sick people the test catches</span><output for="sens">90%</output></span>
+              <input id="sens" type="range" min="0" max="100" step="1" value="90">
+            </label>
+            <label class="slider" data-from-stage="intuition" hidden>
+              <span class="slider-row"><span id="fpr-label">Share of healthy people the test flags</span><output for="fpr">10%</output></span>
+              <input id="fpr" type="range" min="0" max="40" step="1" value="10">
+            </label>
+            <div class="seg" role="group" aria-label="Story" data-from-stage="transfer" hidden>
+              <button type="button" data-scene="disease" aria-pressed="true">Disease test</button>
+              <button type="button" data-scene="spam" aria-pressed="false">Spam filter</button>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+    </main>
+    <footer class="footer">
+      <p>A reference class of 100, then a count.</p>
+      <p>Progress stays in your browser; nothing is sent.</p>
+      <p><a href="../../../../index.html">All explainers</a></p>
+      <p class="for-authors" data-for-authors>For authors · <a href="../../../../harness/guide.html">Harness guide</a> · <a href="../../../../harness/SPEC.md">Specification</a> · <a href="../../../../harness/RUBRIC.md">Rubric</a> · <a href="../../../../harness/PROCESS.md">Process</a></p>
+    </footer>
+  </div>
+  <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div>
+  <noscript><style>[data-stage]{display:block !important}</style></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

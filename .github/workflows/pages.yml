@@ -41,7 +41,7 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp -a index.html LICENSE _site/
-          cp -a assets concepts harness templates _site/
+          cp -a assets concepts harness _site/
           # upload-pages-artifact excludes dotfiles unless asked to keep them.
           # .nojekyll stops Jekyll from rewriting the site if Pages is ever
           # switched to a branch source.
@@ -53,7 +53,9 @@ jobs:
           test -f _site/concepts/bayes/main.js
           test -f _site/harness/guide.html
           test -f _site/harness/SPEC.md
-          test -f _site/templates/concept/index.html
+          test -f _site/harness/PROCESS.md
+          test -f _site/concepts/bayes/DESIGN.md
+          test ! -e _site/templates
           test -f _site/.nojekyll
           test ! -e _site/tools
           test ! -e _site/node_modules

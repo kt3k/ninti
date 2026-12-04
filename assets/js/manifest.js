@@ -1,7 +1,7 @@
 /**
- * Canonical concept manifest.
- * Landing order, the concept switcher, and Stage 6 onward links
- * all read this list. Slugs must match concepts/<slug>/.
+ * Canonical concept list for the landing page.
+ * `legacy: true` marks a pre-zero-base page that still uses the retired studio.
+ * Slugs must match concepts/<slug>/.
  */
 
 export const stageRoles = [
@@ -28,6 +28,7 @@ export const concepts = [
     related: ["derivative", "fourier"],
     synthesis: "A yes is only as trustworthy as the crowd the test was counted on.",
     topics: ["Crowd", "Test", "Words", "Count", "Guess", "Mail"],
+    legacy: false,
   },
   {
     slug: "central-limit",
@@ -43,6 +44,7 @@ export const concepts = [
     related: ["bayes", "eigenvectors"],
     synthesis: "Averages forget the starting shape and settle into a bell around the center.",
     topics: ["Draw", "Group", "Words", "Bell", "Guess", "Shop"],
+    legacy: true,
   },
   {
     slug: "derivative",
@@ -58,6 +60,7 @@ export const concepts = [
     related: ["bayes", "fourier"],
     synthesis: "Steepness is the local slope, and the area under it is the change in height.",
     topics: ["Zoom", "Walk", "Words", "Area", "Guess", "Hills"],
+    legacy: true,
   },
   {
     slug: "eigenvectors",
@@ -73,6 +76,7 @@ export const concepts = [
     related: ["derivative", "central-limit"],
     synthesis: "The arrows that survive a stretch are the ones it will not turn.",
     topics: ["Drag", "Lines", "Words", "Stay", "Guess", "Flip"],
+    legacy: true,
   },
   {
     slug: "fourier",
@@ -88,6 +92,7 @@ export const concepts = [
     related: ["derivative", "eigenvectors"],
     synthesis: "A repeating wave is a stack of circles, each with its own size and speed.",
     topics: ["Watch", "Add", "Words", "Sizes", "Guess", "Build"],
+    legacy: true,
   },
 ];
 

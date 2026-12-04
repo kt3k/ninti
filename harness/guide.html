@@ -4,62 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The harness — Ninti</title>
-  <meta name="description" content="How Ninti pages are structured, and why: cognitive load, concreteness fading, dual coding, and prediction.">
-  <meta name="theme-color" content="#f3efe4">
+  <meta name="description" content="How a Ninti concept is designed from zero, and how a page is judged.">
+  <meta name="theme-color" content="#f4f0e6">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/ninti.css">
 </head>
-<body data-ninti="guide">
+<body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="../index.html">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1d1a16"/>
-          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f3efe4" stroke-width="1.6"/>
-          <path d="M5.5 13.2 L26.5 8.6" stroke="#e07a45" stroke-width="1.7" stroke-linecap="round"/>
+          <rect width="32" height="32" rx="8" fill="#1c1915"/>
+          <circle cx="13.5" cy="18" r="6.2" fill="none" stroke="#f4f0e6" stroke-width="1.6"/>
+          <path d="M5.5 13.2 L26.5 8.6" stroke="#b8431f" stroke-width="1.7" stroke-linecap="round"/>
         </svg>
         Ninti
       </a>
-      <p class="topbar-note">Design harness</p>
       <a class="topbar-link" href="../index.html">All explainers</a>
     </header>
     <main id="main" class="doc">
       <p class="kicker">For authors and agents</p>
-      <h1>Build a page the way understanding arrives</h1>
-      <p class="lede">This is the short guide. The contract lives in the repository as <a href="SPEC.md">SPEC.md</a>, the scores in <a href="RUBRIC.md">RUBRIC.md</a>, the steps in <a href="AUTHORING.md">AUTHORING.md</a>, and the improvement loop in <a href="PROCESS.md">PROCESS.md</a>.</p>
+      <h1>Design each concept from zero</h1>
+      <p class="lede">The harness is a process, not a page layout. Two explainers may feel nothing alike. That is the point. The long version is <a href="PROCESS.md">the process</a>, <a href="SPEC.md">the specification</a>, <a href="RUBRIC.md">the rubric</a>, <a href="LEARNER.md">the learner protocol</a>, and <a href="PLAYBOOK.md">the playbook</a>.</p>
 
-      <h2>What a page is</h2>
-      <p>One mathematical idea. One picture, first, with the control directly under it, then the six steps and the one-line idea. The equation and any later controls come after that idea, so they cannot cover the question. The picture stays on screen while the learner reads. One sentence above the picture names the scene. It does not give the result away.</p>
-      <ol class="anatomy">
-        <li><span class="num">1</span><div><h2>Notice</h2><p>A concrete picture, one control, and a one-line takeaway in everyday words. No equation and no formal name. A short “you got it” cue marks the discovery. The step shows the role. The page’s own topic stays in the accessible name.</p></div></li>
-        <li><span class="num">2</span><div><h2>Explore</h2><p>The mechanism, still in words and in the picture. New controls may appear. The formal line stays hidden.</p></div></li>
-        <li><span class="num">3</span><div><h2>Name</h2><p>Symbols arrive once, in the equation after the idea. One sentence defines them. Each symbol, including a sum, a root, or a sine, carries its plain-word gloss. Tap or hover highlights that part of the picture.</p></div></li>
-        <li><span class="num">4</span><div><h2>Connect</h2><p>The definition or theorem, in a sentence a careful textbook would accept. The same equation slot swaps in the formal line. The definition sentence stays. Extra formulas stay under “Go deeper”.</p></div></li>
-        <li><span class="num">5</span><div><h2>Predict</h2><p>One question at a time, on screen with the picture. The canvas is already showing the case. Check locks the guess, Show me reveals it, and one Because sentence says why. The cue sits on the button it names.</p></div></li>
-        <li><span class="num">6</span><div><h2>Apply</h2><p>Try it yourself: the same structure with different nouns or a new preset, then a one-sentence recap and a closure. The closure says you finished, gives the synthesis, and offers the next concept, or the library when that next step would wrap to the start. Related concepts and replay from the start sit beside it. Understanding that only works on the example it was born in has not transferred.</p></div></li>
+      <h2>What you do</h2>
+      <ol>
+        <li>Write the concept analysis: the idea, what a novice lacks, the misconceptions, and what understood looks like.</li>
+        <li>Invent at least three teaching approaches that differ in kind. Do not start from the previous page.</li>
+        <li>Build each one as its own page under <code>concepts/&lt;slug&gt;/candidates/</code>.</li>
+        <li>Score them with the same assessment and the simulated novice in <a href="LEARNER.md">LEARNER.md</a>.</li>
+        <li>Publish the winner. Keep the losers on disk. Record the reason in <code>DESIGN.md</code>.</li>
       </ol>
 
-      <h2>Where the rules come from</h2>
-      <p>Sweller’s cognitive load theory: spend the learner’s effort on the idea (intrinsic and germane), and refuse effort spent on a confusing layout (extraneous). Mayer’s multimedia principles show up as segmenting, signaling, and keeping a word next to the picture it names. Bruner’s path from action to image to symbol, and concreteness fading after Fyfe, McNeil, Son, and Goldstone, are the six stages. Paivio’s dual coding is the linked term. Chi’s ICAP framework is why a prediction beats another paragraph. Shneiderman’s direct manipulation is why a drag beats a table of inputs. Gigerenzer’s natural frequencies are why Bayes is a crowd. The Web Content Accessibility Guidelines are why none of that is mouse-only, color-only, or motion-only.</p>
+      <h2>What you do not do</h2>
+      <p>Generation v2, the canvas-first studio, is retired. There is no required stage count, no sticky canvas, no single column, and no shared concept template. <code>templates/concept/</code> has been removed. The playbook is a log of what worked for a kind of idea. It is not a template.</p>
+      <p>Four explainers are still the old studio. They are marked legacy (pre-zero-base) until each is redesigned. They are not the pattern for the next page.</p>
 
       <h2>What the checker enforces</h2>
-      <p><code>npm run check</code> reads <a href="checklist.json">checklist.json</a> and refuses a concept page that skips a stage, puts an equation in the narration, stacks every prediction at once, writes more than two sentences in a stage, leaves a canvas unlabeled, shows jargon on the first two stages, forgets a plain-word gloss, or adds a page-specific stylesheet. <code>npm test</code> checks the mathematics. <code>npm run smoke</code> opens every public page in Chrome. It fails on a console error, a blank canvas, a dead slider, a prediction that does not set up its picture, a nested scroller, a nested card border, an unstyled slider, two rust primary buttons, a Predict stage whose rust button is not Check, a stage step that wraps, overlapping hint chips, type under 13px, a sticky picture with no paper fade, a landing thumbnail that is not 16:9, or concept cards that sit below the fold. At 390×844 it also rejects horizontal overflow, a two-column landing grid, touch targets under 44px, a stray readout divider, a symbol line left away from the equation, a stage change that leaves the picture off screen, a clipped Check button, a sentence lost in the paper fade, or a slider that captures a vertical swipe.</p>
-
-      <h2>How the harness changes</h2>
-      <p>A review looks at the rendered pages through one lens, changes the shared harness, and regenerates every page. The loop, the four lenses, and the prompt for the next round are in <a href="PROCESS.md">PROCESS.md</a>. Lens 1 reads PC (1280×720 and 1024×600) and mobile (390×844), and it scores interaction friction and jargon as two sub-checklists. All three sizes are required.</p>
+      <p><code>npm run verify</code> checks gates that do not care about layout: the page loads with an empty console at 1280×720, 1024×600, and 390×844; nothing overflows sideways; phone controls are at least 44px; text meets a contrast floor and a 13px size floor; the site is English; links resolve; shared math tests pass. A link reading “All explainers” is the only required control on a concept page.</p>
 
       <h2>Open an explainer</h2>
       <ul>
-        <li><a href="../concepts/bayes/">When a yes is still probably no</a></li>
-        <li><a href="../concepts/central-limit/">Averages forget the shape you started with</a></li>
-        <li><a href="../concepts/derivative/">Steepness, and the area that brings you back</a></li>
-        <li><a href="../concepts/eigenvectors/">Arrows a transform will not turn</a></li>
-        <li><a href="../concepts/fourier/">Circles that add up to a wave</a></li>
+        <li><a href="../concepts/bayes/">When a yes is still probably no</a> — designed from zero</li>
+        <li><a href="../concepts/central-limit/">Averages forget the shape you started with</a> — legacy (pre-zero-base)</li>
+        <li><a href="../concepts/derivative/">Steepness, and the area that brings you back</a> — legacy (pre-zero-base)</li>
+        <li><a href="../concepts/eigenvectors/">Arrows a transform will not turn</a> — legacy (pre-zero-base)</li>
+        <li><a href="../concepts/fourier/">Circles that add up to a wave</a> — legacy (pre-zero-base)</li>
       </ul>
     </main>
     <footer class="footer">
-      <p><a href="../index.html">All explainers</a> · <a href="SPEC.md">Full specification</a> · <a href="PROCESS.md">Process</a></p>
+      <p><a href="../index.html">All explainers</a> · <a href="PROCESS.md">Process</a> · <a href="SPEC.md">Specification</a></p>
     </footer>
   </div>
 </body>
