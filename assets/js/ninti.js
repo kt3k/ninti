@@ -600,14 +600,17 @@ function initAffordances(scope = document) {
  * below the fold. The canvas stays sticky, so the picture remains while the
  * stage panel sits just under it.
  */
-function scrollStageIntoView() {
+function scrollStageIntoView(pass = 0) {
   const panel = document.querySelector("section[data-stage]:not([hidden])");
   const narrative = panel?.closest(".narrative");
   const canvas = document.querySelector("#instrument > .canvas-frame, #instrument > .stack");
   if (!narrative || !panel) return;
   const canvasH = canvas ? canvas.getBoundingClientRect().height : 0;
-  // Clear the 8px paper fade under the sticky picture so the takeaway is not veiled.
-  const floor = canvasH + 12;
+  // The paper fade hangs below the sticky picture. Clear that veil, then keep
+  // Check inside the viewport. Outcome: the idea and the button stay readable.
+  const fade = canvas ? getComputedStyle(canvas, "::after") : null;
+  const hang = fade ? Math.max(0, -Math.round(parseFloat(fade.bottom) || 0)) : 0;
+  const floor = canvasH + Math.max(12, hang);
   const take = panel.querySelector(".takeaway") || narrative;
   const question = panel.querySelector("[data-predict]:not([hidden]) .row-actions");
   const sentence = [...panel.children].find(
@@ -616,17 +619,22 @@ function scrollStageIntoView() {
   const tail = question || sentence || take;
   const takeTop = take.getBoundingClientRect().top;
   const tailBottom = tail.getBoundingClientRect().bottom;
-  const viewBottom = window.innerHeight - 8;
+  const viewBottom = window.innerHeight - 12;
   const minScroll = tailBottom - viewBottom;
   const maxScroll = takeTop - floor;
   let delta = 0;
   if (takeTop < floor - 2) delta = takeTop - floor;
   else if (minScroll > 2) delta = Math.min(minScroll, Math.max(0, maxScroll));
-  if (Math.abs(delta) < 2) return;
-  window.scrollBy({
-    top: delta,
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
-  });
+  if (Math.abs(delta) >= 2) {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollBy({ top: delta, behavior: "auto" });
+    root.style.scrollBehavior = previous;
+  }
+  // The fade grows as the page moves, and the predict picture can reflow.
+  // Two later frames measure the settled layout. Outcome: Check is not clipped.
+  if (pass < 2) requestAnimationFrame(() => scrollStageIntoView(pass + 1));
 }
 
 function showStage(id, { user, writeHash = true }) {

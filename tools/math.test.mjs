@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { fitBands } from "../assets/js/draw.js";
 import {
   bayesCounts,
   distribution,
@@ -112,4 +113,22 @@ test("normal density peaks at the mean", () => {
   const side = normalPdf(1, 0, 1);
   assert.ok(peak > side);
   assert.ok(Math.abs(peak - 1 / Math.sqrt(2 * Math.PI)) < 1e-12);
+});
+
+test("phone canvas bands stay inside the frame", () => {
+  const bands = fitBands(200, [
+    { key: "pop", weight: 5 },
+    { key: "samp", weight: 2.4 },
+    { key: "hist", weight: 3.4 },
+  ]);
+  const order = ["pop", "samp", "hist"];
+  let cursor = 0;
+  for (const key of order) {
+    const band = bands[key];
+    assert.ok(band.label >= cursor - 0.01, `${key} label overlaps the band above`);
+    assert.ok(band.top >= band.label, `${key} plot starts above its caption`);
+    assert.ok(band.bottom <= 200, `${key} runs past the frame (${band.bottom})`);
+    assert.ok(band.height >= 24, `${key} plot is too short to read`);
+    cursor = band.bottom;
+  }
 });

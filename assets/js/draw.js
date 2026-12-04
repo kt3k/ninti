@@ -40,6 +40,33 @@ export function layout(w, h, opts = {}) {
   };
 }
 
+/**
+ * Stack labeled bands inside a canvas so the last caption stays on screen.
+ * Each part is `{ key, weight }`. A lane above each plot holds its caption.
+ * Outcome: a short phone frame does not clip a later band.
+ */
+export function fitBands(height, parts, opts = {}) {
+  const padTop = opts.padTop ?? 2;
+  const padBottom = opts.padBottom ?? 8;
+  const lane = opts.lane ?? 16;
+  const list = parts.length ? parts : [{ key: "only", weight: 1 }];
+  const budget = Math.max(list.length * 24, height - padTop - padBottom - list.length * lane);
+  const weight = list.reduce((sum, part) => sum + (part.weight || 1), 0) || 1;
+  const bands = {};
+  let top = padTop;
+  for (const part of list) {
+    const plotH = ((part.weight || 1) / weight) * budget;
+    bands[part.key] = {
+      label: top,
+      top: top + lane,
+      height: plotH,
+      bottom: top + lane + plotH,
+    };
+    top += lane + plotH;
+  }
+  return bands;
+}
+
 export function arrow(ctx, x0, y0, x1, y1) {
   const dx = x1 - x0;
   const dy = y1 - y0;

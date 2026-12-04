@@ -1,6 +1,6 @@
 # Ninti rubric
 
-Score each row 0, 1, or 2. A concept page is ready when every row that the checker can see is a 2, no row is a 0, and the total is at least 62 of 68. The home page is scored on rows 14, 15, 17, 18, 31, 33, and 34.
+Score each row 0, 1, or 2. A concept page is ready when every row that the checker can see is a 2, no row is a 0, and the total is at least 64 of 70. The home page is scored on rows 14, 15, 17, 18, 31, 33, and 34.
 
 The automated check covers the rows marked “check”. The others are a human or reviewing-agent judgment. A passing checker does not excuse a 0 on a judgment row.
 
@@ -40,6 +40,7 @@ The automated check covers the rows marked “check”. The others are a human o
 | 32 | Stage stays with the picture | Changing stage hides the idea or the question under new controls | The idea is reachable only after scrolling past the cockpit | The takeaway, and on Predict the question and Check, sit under the sticky picture. Later controls follow them | check |
 | 33 | Visual craft | Rust labels the page, type drops under 13px, or the sticky picture slices the text | The scale exists, but the action and the labels share one color | One rust action, a 13px floor, a paper fade under the sticky picture, a 40rem measure, and 16:9 landing thumbs | check |
 | 34 | Honest wayfinding | Progress, the title, or the ending sends the learner somewhere the label did not name, or a learner sees author words | The path is mostly clear, but a resume link, a tab title, or the last step disagrees | The title matches the question. Resume opens that step by its role name. The ending says you finished, and a loop back is not labeled Next. Author words stay in the author row | check |
+| 35 | Phone touch fit | The picture clips a caption, Check is cut off, or a slider steals the scroll | The page fits, but a closure link, the home mark, or the fade is tight | At 390×844 labels stay inside the picture, closure links and choices are 44px, the fade does not cover the sentence, and a vertical swipe on a slider can scroll | check |
 
 ## How to score a judgment row
 
@@ -53,6 +54,6 @@ On transfer, change the nouns or the preset and answer the new question with the
 
 - No zeros.
 - Every “check” row is a 2. `npm run verify` is the evidence for those rows.
-- Total at least 62.
+- Total at least 64.
 
 A page at 28 with a 1 on formal honesty is not ready to teach. Raise that row before adding decoration.
