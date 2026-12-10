@@ -35,3 +35,11 @@ Fourier series, eigenvectors, the derivative, and the central limit theorem were
 The losers were a recipe, a diary, postcards, a receipt, a sort, a ledger, a tally, a doubted claim, and the old six-stage studio. Several of those scored 8 once a finisher had read every card. They lost the person who only saw the first screen.
 
 Cross-concept note, still not a template: when every finished version teaches the idea, publish the version whose first screen already teaches it. That is not permission to reuse a control panel. These four winners do not share a layout with each other or with the Bayes grid. The next concept still starts from zero, and it may lose with a first-screen paragraph if a different activity teaches its own novice better. Do not copy the gears, the single arrow, the magnifier, or the two jars.
+
+## A recall ceiling
+
+The first assessments could be passed by quoting the page, because the winning first screens were written in the words of the answer key. A later pass replaced those items with transfer probes: new numbers and new situations, credited only when the learner quotes a rule that does not contain the answer and shows the step.
+
+Under that instrument the Bayes crowd, the derivative zoom, and the two jars still scored 16. Their openings were already rules. The gear stack scored 4 until it said that the shape chooses the list, not that one square's odds are the whole of Fourier series. The arrow plane scored 8 until it said what a matched factor does, and that a quarter turn is one angle rather than the only turn. The machines were left as they were. The sentences got more general, and they still do not print the probes.
+
+Do not treat "put the answer on the first screen" as the lesson from the earlier entries. A rule that survives a new case is the lesson. A paragraph that repeats the quiz is not.

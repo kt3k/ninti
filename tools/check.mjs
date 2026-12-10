@@ -189,6 +189,23 @@ function checkAssessment(slug) {
   for (const kind of ["explain", "predict", "misconception"]) {
     if (!kinds.has(kind)) fail(rel, `assessment missing a ${kind} question`);
   }
+  const transfers = data.questions.filter((question) => question.transfer);
+  if (transfers.length < 3) fail(rel, "assessment needs at least three transfer questions");
+  const livePath = path.join(root, "concepts", slug, "index.html");
+  if (!fs.existsSync(livePath)) return;
+  const live = fs.readFileSync(livePath, "utf8");
+  for (const question of transfers) {
+    if (typeof question.answer === "string" && question.answer.length >= 12 && live.includes(question.answer)) {
+      fail(livePath, `transfer answer for ${question.id} is printed on the page`);
+    }
+  }
+  const script = live.match(/<script[^>]*src=["']([^"']+)["']/);
+  const scriptText = script ? fs.readFileSync(path.resolve(path.dirname(livePath), script[1]), "utf8") : "";
+  const drags = /pointerdown|mousedown|touchstart/.test(scriptText);
+  const keyboard = /<button\b|<input\b/.test(live);
+  if (drags && !keyboard) {
+    fail(livePath, "a dragged figure needs a keyboard control as well");
+  }
 }
 
 function checkDesign(slug) {

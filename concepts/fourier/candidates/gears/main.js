@@ -68,6 +68,8 @@ function render() {
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   draw(ctx, w, h);
+  const summary = amps.map((amp, i) => `circle ${i + 1} size ${Math.round(amp * 100)}`).join(", ");
+  canvas.setAttribute("aria-label", `Stacked circles drawing a wave. ${summary}.`);
 }
 
 function tick() {

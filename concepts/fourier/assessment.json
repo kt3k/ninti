@@ -1,7 +1,7 @@
 {
   "concept": "fourier",
   "title": "Fourier series",
-  "maxScore": 8,
+  "maxScore": 7,
   "questions": [
     {
       "id": "corners",
@@ -11,48 +11,45 @@
       "answer": "False"
     },
     {
-      "id": "odds",
+      "id": "ramp-four",
       "kind": "predict",
-      "prompt": "A repeating wave stays flat on top and then jumps. The circles that do that work are:",
-      "choices": ["the odd speeds: 1, 3, and 5", "only the even speeds", "one circle is enough", "circles cannot make a flat top"],
-      "answer": "the odd speeds: 1, 3, and 5"
+      "transfer": true,
+      "prompt": "A repeating ramp uses every speed, each smaller than the slower circle before it. Circle 4, at four times the slow speed, should be:",
+      "choices": ["about a quarter the slow circle, and not left off", "left off, the way a square leaves it off", "the largest circle", "the only circle turned on"],
+      "answer": "about a quarter the slow circle, and not left off"
     },
     {
-      "id": "third",
+      "id": "seven",
       "kind": "predict",
-      "prompt": "One slow circle draws a smooth hump. A smaller circle spinning 3 times as fast:",
-      "choices": ["bends that hump toward a flatter top and steeper sides", "cancels the hump completely", "does nothing visible", "turns the drawing into a straight line"],
-      "answer": "bends that hump toward a flatter top and steeper sides"
+      "transfer": true,
+      "prompt": "A square uses every odd speed, smaller as the speed rises. A circle at 7 times the slow speed should be:",
+      "choices": ["included, smaller than circle 5", "left off, because only 1, 3, and 5 are allowed", "made the largest", "used to erase the wave"],
+      "answer": "included, smaller than circle 5"
     },
     {
-      "id": "silence",
+      "id": "silence-five",
       "kind": "predict",
-      "prompt": "You turn a fast circle's size down to zero. The wave:",
-      "choices": ["gets smoother, because that wiggle disappears", "gets sharper", "stops repeating", "loses every other circle too"],
-      "answer": "gets smoother, because that wiggle disappears"
+      "transfer": true,
+      "prompt": "Five circles are drawing. You set only circle 5 to size zero. The wave:",
+      "choices": ["loses the quickest wiggle and keeps the slower circles", "goes silent", "gets sharper", "loses the slow circle too"],
+      "answer": "loses the quickest wiggle and keeps the slower circles"
     },
     {
-      "id": "fifth",
+      "id": "nine",
       "kind": "predict",
-      "prompt": "You keep a slow circle and also turn on a circle spinning 5 times as fast. The wave:",
-      "choices": ["keeps the slow hump and adds a quicker wiggle", "becomes a perfect square", "becomes a single circle with no wiggle", "goes silent"],
-      "answer": "keeps the slow hump and adds a quicker wiggle"
-    },
-    {
-      "id": "four",
-      "kind": "predict",
-      "prompt": "On a square wave, circle 4 spins 4 times as fast as the slow one. Its size should be:",
-      "choices": ["left at zero", "made the largest", "set equal to the slow circle", "the only circle turned on"],
-      "answer": "left at zero"
+      "transfer": true,
+      "prompt": "You already have a slow circle, and you add a much smaller one at 9 times the speed. The wave:",
+      "choices": ["keeps the slow hump and gains a finer wiggle", "becomes a perfect square", "becomes one circle with no wiggle", "goes silent"],
+      "answer": "keeps the slow hump and gains a finer wiggle"
     },
     {
       "id": "why",
       "kind": "explain",
-      "prompt": "Why can a few smooth circles draw a wave that is almost square? Answer in one or two sentences.",
+      "prompt": "Why do the circles for a square and the circles for a repeating ramp differ? Answer in one or two sentences.",
       "rubric": {
-        "2": "Says the odd, faster, smaller circles build the flat top and the steep sides, and the even circles stay off.",
-        "1": "Says circles add up to the shape, without saying which circles or what they do to the top and the sides.",
-        "0": "Says a square cannot be made from smooth circles, or that one circle is already the whole wave."
+        "2": "Says the shape chooses the list: a square keeps odd speeds and drops evens, while a ramp keeps every speed and shrinks them.",
+        "1": "Says different shapes use different circles, without saying how the two lists differ.",
+        "0": "Says one list of circles draws every shape, or that smooth circles cannot make corners."
       }
     }
   ]

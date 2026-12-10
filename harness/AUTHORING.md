@@ -15,7 +15,7 @@ concepts/<slug>/index.html
 
 `DESIGN.md` has these sections: Analysis, Candidates, Results, Winner, What lost. Analysis is the essential idea, what a novice lacks, the misconceptions, and what understood looks like. Candidates names at least three approaches that differ in kind and says what previous format you refused to copy by default. Results are the learner scores from `LEARNER.md`. Winner says why that total won. What lost says why the others lost.
 
-`assessment.json` has a `questions` array. Each item has `id`, `kind` (`explain`, `predict`, or `misconception`), and `prompt`. Choice items have `choices` and `answer`, and `answer` is one of the choices. Explain items have a `rubric`. Prompts do not name a candidate's buttons or stages.
+`assessment.json` has a `questions` array. Each item has `id`, `kind` (`explain`, `predict`, or `misconception`), and `prompt`. Choice items have `choices` and `answer`, and `answer` is one of the choices. Explain items have a `rubric`. At least three choice items are `"transfer": true` and use a situation the worked example does not already state. The live page must not contain those answer strings. Prompts do not name a candidate's buttons or stages.
 
 A candidate is a complete page. Relative asset URLs only. A link that reads "All explainers" points at the landing page. The optional kit is `assets/js/kit.js`. Using it is allowed. Importing another concept's script is not.
 

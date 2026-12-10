@@ -38,6 +38,18 @@ Pre-test: 0 of 8.
 
 `studio` bounce has the title and "A single draw copies the shape." Same three points as the clerk, and nothing about a thinner bell. Diligent found the bell, the lopsided wash-out, the thinner pile, the center, and "independent draws with a finite spread," and the explain item scored 2 from "averages cancel highs and lows." Total 11.
 
+## Transfer cycle
+
+The 16 above is recall of the left-hand jar. The new probes are a crowd piled on the right, 80 draws against 8, draws that repeat the last one, and a crowd whose center is 4. The page already says the bell sits at the crowd's own center, that more draws make it thinner, and that the draws have to be independent.
+
+| Pass | Score |
+| --- | --- |
+| Bounce | 8 |
+| Diligent | 8 |
+| Total | 16 |
+
+The right-hand crowd was not pulled back to the left, and dependent draws were not given a bell. The page was not rewritten.
+
 ## Winner
 
 `jar` won, 16 to 11. The two piles are the comparison: the crowd you draw from, and the bell of averages, already visible. You can drop in another average. You do not have to reach a later step to see that the shapes differ.
