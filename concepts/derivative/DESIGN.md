@@ -38,6 +38,18 @@ Pre-test: 0 of 8.
 
 `studio` bounce quoted "Close up, the trail is straight," which answers the bent-trail claim and lifts the explain item to 1. Crest, area, and the kink are later. Diligent found the crest, the area, the cancel, and the wide window, and did not find a sentence about a sharp corner. Score 6. Total 8.
 
+## Transfer cycle
+
+The 16 above is recall. The new probes are a walk from height 4 to height 9, a climb of 6 and a descent of 2, a line across a whole hill, and a point that has stopped rising. The page already states that signed area is end minus start, that a wide window averages, and that a crest is level.
+
+| Pass | Score |
+| --- | --- |
+| Bounce | 8 |
+| Diligent | 8 |
+| Total | 16 |
+
+The learner computed 9 − 4 = 5 and 6 − 2 = 4 instead of answering zero just because the trip went down. The page text was not rewritten. The canvas name now says whether the window is close or wide, so the figure is not only a picture.
+
 ## Winner
 
 `zoom` won, 16 to 8. The gesture is pulling the window in until the trail is a plank. The area sentence is on that same screen, because the idea is the pair: steepness, and the area that brings the height back.

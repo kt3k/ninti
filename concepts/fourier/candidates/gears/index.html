@@ -41,11 +41,10 @@
     <h1>Circles that add up to a wave</h1>
     <div class="lesson">
       <p>Smooth circles can draw a wave with sharp corners.</p>
-      <p>For a flat top and a jump, use the odd speeds, 1, 3, and 5, and leave even speeds at size zero.</p>
-      <p>The slow circle is a smooth hump. A smaller circle spinning 3 times as fast bends that hump toward a flatter top and steeper sides.</p>
-      <p>Turn a fast circle's size down to zero and its wiggle disappears, so the wave gets smoother.</p>
-      <p>A slow circle plus one spinning 5 times as fast keeps the slow hump and adds a quicker wiggle.</p>
-      <p>Circle 4 spins 4 times as fast. On a square its size stays zero. The odd, faster, smaller circles build the flat top and the steep sides. The even circles stay off.</p>
+      <p>The shape chooses the list of sizes. A square keeps every odd speed, smaller as the speed rises, and leaves even speeds at zero. Speeds 1, 3, and 5 are the first odds, not the only ones.</p>
+      <p>A repeating ramp keeps every speed, each smaller than the slower circle before it. Even speeds are not always off.</p>
+      <p>The slow circle is a smooth hump. A smaller, faster circle keeps that hump and adds its own wiggle, however high the speed.</p>
+      <p>Setting one circle's size to zero removes only that circle's wiggle. The slower circles stay, and the wave gets smoother.</p>
     </div>
     <div class="bench">
       <canvas id="wave" role="img" aria-label="Circles drawing a repeating wave."></canvas>

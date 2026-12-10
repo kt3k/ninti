@@ -13,12 +13,15 @@ import { htmlPages } from "./pages.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = 4181;
-const only = new Set(process.argv.slice(2));
+const args = process.argv.slice(2);
+const liveOnly = args.includes("--live");
+const only = new Set(args.filter((arg) => arg !== "--live"));
 const pages = htmlPages(root)
-  .filter((item) => item.rel.includes("/candidates/") && item.rel.endsWith("/index.html"))
+  .filter((item) => item.rel.startsWith("concepts/") && item.rel.endsWith("/index.html"))
   .filter((item) => only.size === 0 || [...only].some((slug) => item.rel.startsWith(`concepts/${slug}/`)))
+  .filter((item) => (liveOnly ? /^concepts\/[^/]+\/index\.html$/.test(item.rel) : item.rel.includes("/candidates/") || /^concepts\/[^/]+\/index\.html$/.test(item.rel)))
   .map((item) => [
-    item.rel.replace(/^concepts\//, "").replace(/\/index\.html$/, "").replaceAll("/", "-"),
+    item.rel.replace(/^concepts\//, "").replace(/\/index\.html$/, "").replaceAll("/", "-") || "live",
     item.url,
   ]);
 

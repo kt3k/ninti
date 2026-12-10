@@ -11,32 +11,36 @@
       "answer": "False"
     },
     {
-      "id": "crest",
+      "id": "five",
       "kind": "predict",
-      "prompt": "At the top of a smooth hill, the steepness is:",
-      "choices": ["level, about zero", "as steep as the hill ever gets", "undefined", "the same as in the valley"],
-      "answer": "level, about zero"
+      "transfer": true,
+      "prompt": "You start a walk at height 4 and finish at height 9. The signed area under the steepness is:",
+      "choices": ["a signed area of 5", "a signed area of 4", "a signed area of 9", "the length of the trail"],
+      "answer": "a signed area of 5"
     },
     {
-      "id": "area",
+      "id": "net-four",
       "kind": "predict",
-      "prompt": "The signed area under the steepness, with downhill counted as negative, equals:",
-      "choices": ["the height at the end minus the height at the start", "the height at the start", "always zero", "the length of the trail"],
-      "answer": "the height at the end minus the height at the start"
+      "transfer": true,
+      "prompt": "You climb by 6 and then descend by 2. The signed area under the steepness is:",
+      "choices": ["a signed area of 4, the net rise", "about zero, because you went down", "a signed area of 8, the total walking", "a signed area of 2, the descent only"],
+      "answer": "a signed area of 4, the net rise"
     },
     {
-      "id": "cancel",
+      "id": "wide-new",
       "kind": "predict",
-      "prompt": "You walk up a hill and then down by the same height. The signed area under the steepness is:",
-      "choices": ["about zero", "large and positive", "the distance you walked", "the steepest slope on the hill"],
-      "answer": "about zero"
+      "transfer": true,
+      "prompt": "One straight line is drawn across a whole hill, valley to valley. That line's slope is:",
+      "choices": ["one averaged slope across the whole window", "exactly the steepness at the crest", "always zero", "steeper than every point on the hill"],
+      "answer": "one averaged slope across the whole window"
     },
     {
-      "id": "wide",
+      "id": "crest-new",
       "kind": "predict",
-      "prompt": "A wide window laid across a hill shows:",
-      "choices": ["an average slope, not the steepness at one point", "exactly the steepness at the crest", "always zero", "a slope steeper than every point on the hill"],
-      "answer": "an average slope, not the steepness at one point"
+      "transfer": true,
+      "prompt": "You stand where the trail has stopped rising and has not started down. The steepness there is:",
+      "choices": ["neither rising nor falling", "as steep as the hill ever gets", "undefined", "the same as the steepest climb"],
+      "answer": "neither rising nor falling"
     },
     {
       "id": "kink",
@@ -48,11 +52,11 @@
     {
       "id": "why",
       "kind": "explain",
-      "prompt": "Why does a smooth trail look straight when you look very close? Answer in one or two sentences.",
+      "prompt": "Why is the signed area under the steepness equal to the change in height, and why does a smooth trail look straight up close? Answer in one or two sentences.",
       "rubric": {
-        "2": "Says a smooth trail has no corner, so a short enough piece is a straight plank, and that plank's slope is the steepness there.",
-        "1": "Says it looks straighter up close, without saying why a short piece is straight.",
-        "0": "Says a smooth trail looks bent at every zoom, or that the top of a hill is the steepest point."
+        "2": "Says a short smooth piece is a straight plank whose slope is the steepness, and the signed area of that steepness adds up to the net change in height.",
+        "1": "Says one of those two facts and not the other.",
+        "0": "Says the trail stays bent at every zoom, or that the area is the length of the trail."
       }
     }
   ]

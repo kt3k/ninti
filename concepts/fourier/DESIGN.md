@@ -48,6 +48,17 @@ Post-test used `node tools/learner-capture.mjs`. Bounce is the 1280×720 first s
 
 No tie-break was needed.
 
+## Transfer cycle
+
+The 16 above is recall. The new instrument asks about a repeating ramp, speed 7, silencing only circle 5, and speed 9. None of those sentences were on the page. The page said a square uses 1, 3, and 5 and that circle 4 stays off.
+
+| | Bounce | Diligent | Total |
+| --- | --- | --- | --- |
+| Before, same gears page | 2 | 2 | 4 |
+| After the rule was generalized | 7 | 7 | 14 |
+
+Before, the learner could silence one circle (2 points, plus the corner claim) and refused the ramp and speed 7, because the page had named only three odds. The lesson now says the shape chooses the list: a square keeps every odd speed, not only the first three, and a ramp keeps every speed, each smaller than the one before. The machine is the same. The answers to the probes are not printed. Each pass is out of 7.
+
 ## Winner
 
 `gears` won, 16 to 10. The live page is that candidate. The circles are the activity: you see them stacked and you change a size. The sentences that make the assessment possible sit beside the machine, on the first screen, so a person who does not press Spin still has the idea.

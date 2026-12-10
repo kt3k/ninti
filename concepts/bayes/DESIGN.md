@@ -68,6 +68,20 @@ What each pass could actually do:
 - **build, bounce.** The fact card lists "1 sick person, flagged" and "5 healthy people, flagged" and says the page will not divide until the trays are right. No divided count and no rule. Every answer stayed at the pre-test. Score 1.
 - **build, diligent.** The finished trays say "The flagged trays hold 6 people. 1 is sick and 5 are healthy" and "The chance a flag is real is the sick-and-flagged tray out of both flagged trays," then the common town and "A flagged message is probably real mail." The finisher scored 8.
 
+## Transfer cycle
+
+The first instrument could be passed by quoting the page. The 16 above is that recall score. The harness now requires at least three transfer items: a new situation, a quoted rule that does not contain the answer, and the arithmetic in the explanation.
+
+Re-scored on that instrument, with the page unchanged, because the opening already states the rule "real flags out of every flag" and that how common the real thing is changes the chance:
+
+| Pass | Score |
+| --- | --- |
+| Bounce | 8 |
+| Diligent | 8 |
+| Total | 16 |
+
+The new probes were 4 of 16, 20 against 60, 54 against 4, 8 spam against 24 real, and 9 of 30. Each was computed from the rule. The common case, 54 against 4, blocks the slogan that a yes is always false. Nothing on the page was rewritten for this cycle.
+
 ## Winner
 
 `room` won, 16 to 13, 11, and 9. The live page is that candidate, with asset paths shortened by one directory. The candidate stays at `concepts/bayes/candidates/room/` so the comparison can be reopened.

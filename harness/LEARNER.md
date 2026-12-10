@@ -24,6 +24,20 @@ Rules the persona always follows:
 - You may reuse a relationship the page stated in words.
 - If the material does not contradict the starting misconception, answer from the misconception.
 - Every post answer includes a quote copied from the material of that pass. If you cannot quote support, keep the pre-test answer and set the quote to "none".
+- A worked example is not a universal law. "Evens are zero on a square" does not mean evens are always zero. "Horizontal and vertical survive this stretch" does not mean they are the only arrows that can survive. "A yes is usually wrong in this rare crowd" does not mean a yes is always wrong.
+
+## Transfer items
+
+A question with `"transfer": true` describes a situation the page's worked example does not already state. These items are the point of the assessment. A page that only repeats its own example sentences should fail them.
+
+Credit a transfer item only when all of these hold:
+
+- `explain` shows the step from a general rule to the new situation: the arithmetic, or the mapping, written out.
+- `quote` is that rule. The quote must not contain the answer string.
+- If the quote contains the answer, or `explain` only repeats the quote, the item scores 0. That is recall of a spoiler, not transfer.
+- If the material never states a rule that reaches the new situation, keep the pre-test answer.
+
+An assessment has at least three transfer questions. Their answer strings are long enough that pasting the answer onto the page is obvious, and `tools/check.mjs` rejects a live page that contains a transfer answer verbatim. The page may state the rule. It may not state the probe.
 
 ## Bayes persona
 
@@ -129,7 +143,9 @@ Questions are the same as concepts/<slug>/assessment.json. Return JSON:
 
 ## Scoring
 
-Choice items score 1 when `choice` equals `answer`, otherwise 0. A correct choice with quote "none", or with a quote that is not in that pass's material, scores as the pre-test choice instead. Applying a stated rule counts: the quote is the rule, and `explain` shows the arithmetic.
+Choice items that are not transfer items score 1 when `choice` equals `answer`, otherwise 0. A correct choice with quote "none", or with a quote that is not in that pass's material, scores as the pre-test choice instead.
+
+Transfer items score 1 only under the transfer rule above. A correct choice whose quote contains the answer string scores 0. Applying a stated rule counts: the quote is the rule, and `explain` shows the new arithmetic or mapping.
 
 Explain items score 2, 1, or 0 from the rubric on that question. A 2 or a 1 needs a quote from the material that supports the credit. Otherwise the item scores as the pre-test explanation.
 

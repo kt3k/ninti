@@ -38,6 +38,17 @@ Pre-test: 0 of 8.
 
 `studio` bounce quoted "Some arrows only stretch," which falsifies "every arrow turns" and lifts the explain item to 1. It does not name the quarter turn, the axes, or a negative stretch. Diligent found those in later stages except the backward arrow, and scored 6.
 
+## Transfer cycle
+
+The 16 above is recall of the doubling stretch, the backward arrow, and the quarter turn. The new probes are a factor of 3 in every direction, a 40-degree turn, a backward arrow three times as long, and a stretch of 4 by 1.
+
+| | Bounce | Diligent | Total |
+| --- | --- | --- | --- |
+| Before, same drag page | 4 | 4 | 8 |
+| After the rule was generalized | 7 | 8 | 15 |
+
+Before, the negative factor transferred (the page already said a backward arrow still counts) and the frozen-length claim fell. The same-factor stretch, the 40-degree turn, and the 4-by-1 stretch did not: the page had only one stretch and one angle. It now says a matched factor turns nothing, unequal axis factors keep only those two lines, and any turn that is not a flip leaves no real arrow, with the quarter turn as one example. The plane and the drag are unchanged. The bounce explain item stayed at 1, because it covered the stretch and not the turn. Each pass is out of 8.
+
 ## Winner
 
 `drag` won, 16 to 12. One arrow and the sentence about that arrow are the whole page. It does not look like the Fourier gears or the Bayes grid. The interaction is aiming.

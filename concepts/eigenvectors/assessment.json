@@ -11,32 +11,36 @@
       "answer": "False"
     },
     {
-      "id": "lie-on",
+      "id": "same-factor",
       "kind": "predict",
-      "prompt": "The stretched arrow lies on the same line as the arrow you started with. That arrow:",
-      "choices": ["only changes length", "must have turned", "is not a real arrow", "disappears"],
-      "answer": "only changes length"
+      "transfer": true,
+      "prompt": "A stretch multiplies every direction by 3, horizontal and vertical alike. The arrows that stay on their lines are:",
+      "choices": ["every direction, because the factor matches", "only the horizontal and the vertical", "only the diagonals", "nowhere"],
+      "answer": "every direction, because the factor matches"
     },
     {
-      "id": "quarter",
+      "id": "forty",
       "kind": "predict",
-      "prompt": "A quarter turn of the whole plane:",
-      "choices": ["has no real arrow that stays on its line", "keeps the horizontal arrow on its line", "keeps every arrow on its line", "keeps only arrows at 45 degrees"],
-      "answer": "has no real arrow that stays on its line"
+      "transfer": true,
+      "prompt": "The whole plane turns by 40 degrees, not a flip along a line. Real arrows that stay on their line:",
+      "choices": ["there are none", "the horizontal one stays", "every arrow stays", "only the 45-degree arrows stay"],
+      "answer": "there are none"
     },
     {
-      "id": "axes",
+      "id": "negative-three",
       "kind": "predict",
-      "prompt": "A stretch doubles horizontal arrows and halves vertical ones. The arrows that stay on their lines point:",
-      "choices": ["horizontal and vertical", "only at 45 degrees", "nowhere", "in every direction"],
-      "answer": "horizontal and vertical"
+      "transfer": true,
+      "prompt": "After the stretch, an arrow is three times as long and points backward on the same line. That arrow:",
+      "choices": ["still counts, and the factor is negative three", "has turned, so it does not count", "means the stretch failed", "can only be the zero arrow"],
+      "answer": "still counts, and the factor is negative three"
     },
     {
-      "id": "backward",
+      "id": "four-and-one",
       "kind": "predict",
-      "prompt": "The stretched arrow points backward along the same line. That arrow:",
-      "choices": ["still counts, and the stretch is negative", "turned, so it does not count", "means the stretch failed", "can only be the zero arrow"],
-      "answer": "still counts, and the stretch is negative"
+      "transfer": true,
+      "prompt": "Horizontal arrows are quadrupled and vertical arrows are left unchanged. The arrows that stay on their lines point:",
+      "choices": ["along the two axes only", "only along the diagonals", "in every direction", "nowhere"],
+      "answer": "along the two axes only"
     },
     {
       "id": "frozen",
@@ -48,11 +52,11 @@
     {
       "id": "why",
       "kind": "explain",
-      "prompt": "What is special about an arrow a stretch will not turn? Answer in one or two sentences.",
+      "prompt": "When does an arrow stay on its line under a stretch, and when does a turn leave none? Answer in one or two sentences.",
       "rubric": {
-        "2": "Says the arrow stays on its own line and only changes length, including getting longer, shorter, or flipping backward.",
-        "1": "Says it does not turn, and also says the length is frozen.",
-        "0": "Says every arrow turns, or describes the special arrow as an angle."
+        "2": "Says an arrow stays when the stretch only rescales that line, including a negative factor, and a turn that is not a flip leaves no real arrow on its line.",
+        "1": "Says some arrows do not turn, without the same-factor case or the turn.",
+        "0": "Says every arrow turns, or that staying freezes the length."
       }
     }
   ]

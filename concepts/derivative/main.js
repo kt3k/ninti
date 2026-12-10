@@ -49,6 +49,8 @@ function render() {
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   draw(ctx, w, h);
+  const closeness = Number(zoom.value) > 72 ? "close" : Number(zoom.value) > 35 ? "middling" : "wide";
+  canvas.setAttribute("aria-label", `A smooth hill. The window is ${closeness}, and the red line is the steepness in that window.`);
 }
 zoom.addEventListener("input", render);
 new ResizeObserver(() => render()).observe(canvas);
