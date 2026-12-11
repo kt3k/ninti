@@ -53,6 +53,7 @@ npm run verify
 `verify` runs three things:
 
 - `npm run check` — English, links, the document skeleton, the manifest, the assessment files, and a non-interactive candidate for every redesigned concept
+- `node tools/stage.mjs --check` — the same public copy GitHub Pages publishes: the landing page, the shared assets that exist, each live concept page (including a series part filed beside it), the harness docs, `.nojekyll`, and no development files. It does not require a concept to have a script
 - `npm test` — mathematical cases in `tools/math.test.mjs`
 - `npm run smoke` — headless Chrome loads every public page at 1280×720, 1024×600, and 390×844, with an empty console, no horizontal overflow, phone targets at least 44px, and contrast and type-size floors
 
@@ -62,7 +63,7 @@ The learner comparison is not part of `verify`. Run `node tools/learner-capture.
 
 Pushes to `main` publish the site through GitHub Actions. The workflow is `.github/workflows/pages.yml`, and it can also be run by hand from the Actions tab.
 
-Ninti has no compile step. The job copies the public files — `index.html`, `assets/`, `concepts/`, `harness/`, and `LICENSE` — into a staging directory, adds `.nojekyll`, and deploys that directory. Relative paths are unchanged, so the pages work at a domain root and under a project path such as `https://kt3k.github.io/ninti/`. Development files stay in the repository only: `tools/`, the tests, `package.json`, and `node_modules`.
+Ninti has no compile step. The job runs `node tools/stage.mjs`, which copies the public files — `index.html`, `assets/`, `concepts/`, `harness/`, and `LICENSE` — into a staging directory, adds `.nojekyll`, and checks that copy. Relative paths are unchanged, so the pages work at a domain root and under a project path such as `https://kt3k.github.io/ninti/`. Development files stay in the repository only: `tools/`, the tests, `package.json`, and `node_modules`. `npm run verify` runs the same check, so a missing public file fails before Pages does.
 
 The first time, set Pages to build from GitHub Actions under Settings → Pages → Build and deployment → Source.
 

@@ -1,8 +1,8 @@
 # Publish the static site to GitHub Pages.
 #
-# Ninti has no compile step. This workflow copies the public files into
-# _site, keeps their relative paths, and leaves development files behind:
-# tools/, tests, package.json, package-lock.json, and node_modules.
+# Ninti has no compile step. tools/stage.mjs copies the public files into
+# _site, keeps their relative paths, and leaves development files behind.
+# The same script runs from npm run verify, so the two cannot drift.
 name: Deploy static site to GitHub Pages
 
 on:
@@ -36,31 +36,7 @@ jobs:
         uses: actions/configure-pages@v6
 
       - name: Stage public files
-        run: |
-          set -eu
-          rm -rf _site
-          mkdir -p _site
-          cp -a index.html LICENSE _site/
-          cp -a assets concepts harness _site/
-          # upload-pages-artifact excludes dotfiles unless asked to keep them.
-          # .nojekyll stops Jekyll from rewriting the site if Pages is ever
-          # switched to a branch source.
-          touch _site/.nojekyll
-          test -f _site/index.html
-          test -f _site/assets/css/ninti.css
-          test -f _site/assets/js/ninti.js
-          test -f _site/concepts/bayes/index.html
-          test -f _site/concepts/bayes/main.js
-          test -f _site/harness/guide.html
-          test -f _site/harness/SPEC.md
-          test -f _site/harness/PROCESS.md
-          test -f _site/concepts/bayes/DESIGN.md
-          test ! -e _site/templates
-          test -f _site/.nojekyll
-          test ! -e _site/tools
-          test ! -e _site/node_modules
-          test ! -e _site/package.json
-          test ! -e _site/package-lock.json
+        run: node tools/stage.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
