@@ -129,7 +129,8 @@ npm run verify
 ```
 
 - `npm run check` — files, English, links, document skeleton, manifest, assessment shape, and the lock-in note in `RUBRIC.md`
-- `npm test` — `assets/js/math.js`
+- `node tools/stage.mjs --check` — the public copy Pages publishes, with no assumption that a concept page has a script
+- `npm test` — `assets/js/math.js` and the staging guard
 - `npm run smoke` — headless Chrome on every public HTML page at the three viewports
 
 `npm run serve` starts a static server at `http://127.0.0.1:4173/`.
