@@ -43,3 +43,11 @@ The first assessments could be passed by quoting the page, because the winning f
 Under that instrument the Bayes crowd, the derivative zoom, and the two jars still scored 16. Their openings were already rules. The gear stack scored 4 until it said that the shape chooses the list, not that one square's odds are the whole of Fourier series. The arrow plane scored 8 until it said what a matched factor does, and that a quarter turn is one angle rather than the only turn. The machines were left as they were. The sentences got more general, and they still do not print the probes.
 
 Do not treat "put the answer on the first screen" as the lesson from the earlier entries. A rule that survives a new case is the lesson. A paragraph that repeats the quiz is not.
+
+## Acquisition is a gate, and a wall is a zero
+
+A transfer quiz still passed pages that never said why the idea existed or what job it does. The Fourier opening was the clearest case: a viewer looking at the first screen did not come away able to carry the idea out.
+
+The instrument is four gates in `LEARNER.md`. Miss one and the verdict is did not understand. The low-attention reader starts with 36 words, refuses any in-view prose block over 40 words, and refuses an opening whose prose totals over 80 words. A short understood piece that is interesting adds 12 words per interest point. A confusing piece subtracts 8. `tools/budget.mjs` is the arithmetic, and `DESIGN.md` keeps the trace.
+
+Under that rule the five live openings were walls (98, 123, 174, 134, and 150 words). The low-attention reader left before the picture could teach. The repair was to split each lesson into short sentences that state the puzzle, the job, the procedure, and the misconception, and to leave the fresh example's result off the page. The machines stayed different: a retunable crowd, a stack of circles, one arrow, a magnifying glass, two jars. Do not copy any of those. A gate that appears only after a click is not read. Do not print the fresh result.

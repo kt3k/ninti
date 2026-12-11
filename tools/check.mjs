@@ -169,35 +169,21 @@ function checkAssessment(slug) {
     fail(rel, `invalid JSON (${error.message})`);
     return;
   }
-  if (!Array.isArray(data.questions) || data.questions.length < 4) {
-    fail(rel, "assessment needs at least four questions");
-    return;
-  }
-  const kinds = new Set();
-  for (const question of data.questions) {
-    if (!question.id || !question.prompt || !question.kind) {
-      fail(rel, "each question needs id, kind, and prompt");
-      continue;
-    }
-    kinds.add(question.kind);
-    if (question.kind === "explain") {
-      if (!question.rubric) fail(rel, `${question.id} explain item needs a rubric`);
-    } else if (!Array.isArray(question.choices) || !question.choices.includes(question.answer)) {
-      fail(rel, `${question.id} answer must be one of its choices`);
+  const bars = data.passBars || {};
+  for (const dimension of ["motivation", "use", "procedure", "core"]) {
+    if (!bars[dimension] || String(bars[dimension]).length < 20) {
+      fail(rel, `pass bar for ${dimension} is missing`);
     }
   }
-  for (const kind of ["explain", "predict", "misconception"]) {
-    if (!kinds.has(kind)) fail(rel, `assessment missing a ${kind} question`);
+  if (!data.freshExample?.prompt || !data.freshExample?.accept) {
+    fail(rel, "fresh example needs a prompt and an accept description");
   }
-  const transfers = data.questions.filter((question) => question.transfer);
-  if (transfers.length < 3) fail(rel, "assessment needs at least three transfer questions");
   const livePath = path.join(root, "concepts", slug, "index.html");
   if (!fs.existsSync(livePath)) return;
   const live = fs.readFileSync(livePath, "utf8");
-  for (const question of transfers) {
-    if (typeof question.answer === "string" && question.answer.length >= 12 && live.includes(question.answer)) {
-      fail(livePath, `transfer answer for ${question.id} is printed on the page`);
-    }
+  const accept = String(data.freshExample?.accept || "");
+  if (accept.length >= 8 && live.includes(accept)) {
+    fail(livePath, "the fresh example result is printed on the page");
   }
   const script = live.match(/<script[^>]*src=["']([^"']+)["']/);
   const scriptText = script ? fs.readFileSync(path.resolve(path.dirname(livePath), script[1]), "utf8") : "";

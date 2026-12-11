@@ -8,7 +8,7 @@ Score a judge 0, 1, or 2.
 - 1 — you can repeat a phrase from the page, and you still miss a prediction a novice was supposed to gain.
 - 2 — you can explain the idea and answer a case the page did not spell out.
 
-A page is not rejected for a low judge score alone. The selection metric is the naive-learner gain in `LEARNER.md`. Use a low score to see who that metric might have skipped. Do not add a layout rule to raise a score.
+A page is not rejected for a low judge score alone. The selection gate is acquisition in `LEARNER.md`: a low-attention newcomer either acquired the idea or did not. Use a low judge score to see who that gate might have skipped. Do not add a layout rule to raise a score.
 
 The retired studio's rows — six stages, one equation slot, a 12-word takeaway, a sticky canvas, one column, gloss chips — are not criteria. Absence of that chrome is not a 0.
 
@@ -16,7 +16,7 @@ The retired studio's rows — six stages, one equation slot, a 12-word takeaway,
 
 You will look, and you may leave. You have no vocabulary for the field. You are at 1280×720 and, separately, at 390×844.
 
-Did the opening give you the idea, or only a promise that the idea is further down the page? Could you say one true sentence about the concept before you touched anything? If the page needs a tour before the idea appears, you score what you had when you stopped, not what a patient reader would have had.
+You have a small reading budget, and a wall of text makes you leave. `LEARNER.md` states the word limits and the budget arithmetic. Judge only what that trace says you read. If you cannot give the motivation, the use, the procedure on a fresh example, and the core idea, you did not understand.
 
 Everyday words matter only because you do not have the formal ones yet. A formal word that arrives attached to an object you can already see is fine. A formal word used as a substitute for the idea is not.
 

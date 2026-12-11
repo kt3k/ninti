@@ -1,56 +1,13 @@
 {
   "concept": "central-limit",
-  "title": "The central limit theorem",
-  "maxScore": 8,
-  "questions": [
-    {
-      "id": "keeps-shape",
-      "kind": "misconception",
-      "prompt": "The average of many draws keeps the shape of the crowd you drew from.",
-      "choices": ["True", "False"],
-      "answer": "False"
-    },
-    {
-      "id": "right-pile",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "The crowd is piled on the right, not the left. Averages of 30 draws pile up:",
-      "choices": ["in a bell around that crowd's own center", "in a bell on the left", "in the same right-hand pile as the crowd", "in a flat line"],
-      "answer": "in a bell around that crowd's own center"
-    },
-    {
-      "id": "eight-eighty",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "Averages made from 80 draws, compared with averages made from 8 draws, sit:",
-      "choices": ["in a thinner bell than the averages of 8", "in a wider bell than the averages of 8", "in a copy of the crowd", "at whatever the last draw was"],
-      "answer": "in a thinner bell than the averages of 8"
-    },
-    {
-      "id": "dependent",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "The draws are tied to each other, each one repeating the last. The bell for averages is:",
-      "choices": ["not guaranteed from this story", "still guaranteed, because there are many draws", "guaranteed to copy the crowd", "guaranteed to be a flat line"],
-      "answer": "not guaranteed from this story"
-    },
-    {
-      "id": "near-four",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "The crowd's center is 4. The bell made by the averages is centered:",
-      "choices": ["near 4, the crowd's center", "near 0", "at the rarest value", "at whatever the last draw was"],
-      "answer": "near 4, the crowd's center"
-    },
-    {
-      "id": "why",
-      "kind": "explain",
-      "prompt": "Why do averages form a bell around the crowd's center even when the crowd is lopsided? Answer in one or two sentences.",
-      "rubric": {
-        "2": "Says highs and lows cancel inside an average, so it sits near the crowd's center, and many such averages make a bell. Independence or a finite spread may be mentioned.",
-        "1": "Says the averages become a bell, without the canceling.",
-        "0": "Says the averages keep the crowd's shape, or that the crowd must already be a bell."
-      }
-    }
-  ]
+  "passBars": {
+    "motivation": "Says a whole population was too large to count one by one.",
+    "use": "Names a poll or a factory check.",
+    "procedure": "Says to add the draws and divide by how many. The fresh work is an average of four.",
+    "core": "Says an average does not keep the crowd's lopsided shape, and the averages sit at the crowd's center."
+  },
+  "freshExample": {
+    "prompt": "Three draws are 2, 4, and 6. What is their average? Show the sum and the division.",
+    "accept": "the average is four"
+  }
 }

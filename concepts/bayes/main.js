@@ -83,13 +83,13 @@ function sentence(counted, scene) {
   }
   const verb = counted.tp === 1 ? "is" : "are";
   const otherVerb = counted.fp === 1 ? "is" : "are";
-  return `${counted.tp} of the ${counted.positives} flags ${verb} ${w.real}. ${counted.fp} ${otherVerb} ${w.other}.`;
+  return `${counted.tp} true, ${counted.fp} false.`;
 }
 
 function catchSentence(counted, scene) {
   const w = words(scene);
   if (counted.sick === 0) return `Nobody is ${w.real}, so a flag cannot be ${w.real}.`;
-  return `The ${w.tool} catches ${counted.tp} of ${counted.sick} ${w.real}. That catch count is not the chance a flag is ${w.real}.`;
+  return "That chance is not the test's accuracy.";
 }
 
 const view = setupCanvas(canvas, draw);
@@ -106,8 +106,8 @@ function render() {
   const w = words(state.scene);
   document.getElementById("real-noun").textContent = w.realNoun;
   document.getElementById("tool-noun").textContent = w.tool;
-  document.getElementById("legend-real").textContent = `Filled with a pale center: ${w.real} and flagged`;
-  document.getElementById("legend-false").textContent = `Filled, no center: ${w.other} and flagged`;
+  document.getElementById("legend-real").textContent = `True flag: ${w.real}`;
+  document.getElementById("legend-false").textContent = `False flag: ${w.other}`;
   view.redraw();
 }
 

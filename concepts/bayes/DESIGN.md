@@ -95,3 +95,57 @@ It won because the low-attention pass and the diligent pass saw the same idea. T
 `studio` lost the same way, further back. The retired six-stage page opens on "12 of these 100 people are sick" and a slider. The lede asserts the moral and does not show the flags. A finisher who reaches "true flags divided by every flag" learns the idea, which is why the diligent score matches the others. The format spent the first screen on a step called Notice. The divergence step built it only as a baseline. Learner results did not put it back.
 
 `build` lost the bounce pass entirely. The trays are a clear activity — no pass reported getting stuck, and a finisher scored 8 — and the division is the thing the activity is hiding. For an idea whose whole difficulty is that novices will not divide, hiding the division until the trays are filled teaches the person who finishes and teaches nothing to the person who only looks. The chips and the four trays stay in `candidates/build/` as the record of that.
+
+## Acquisition cycle
+
+The quiz totals above, including the transfer rescore, are retired. The headline is now acquired or did not understand. Missing any one of motivation, use, procedure, or core is did not understand.
+
+Before, on the previous live page (`room`), the opening was a wall: 98 words of prose in the 1280×720 viewport, over the limit of 80. The low-attention reader left. Nothing was read, so all four dimensions failed. Verdict: did not understand.
+
+The diligent reader of that same page could divide real flags by every flag (procedure) and could say a yes is not the test's catch rate (core). The page never said why a rare case made a raw accuracy misleading before a formula, and it never named a medical test or a spam filter as the job. Motivation and use failed. Verdict: did not understand.
+
+The other candidates, scored on the same capture:
+
+| Candidate | Opening | Low-attention |
+| --- | --- | --- |
+| `room` | Wall, 98 words | Left. Did not understand. |
+| `letter` | Wall, 92 words | Left. Did not understand. |
+| `build` | Open, 71 words, then 105 read | The division stays hidden until the trays match. No motivation sentence and no named job. Did not understand. |
+| `studio` | Open, 68 words | The first screen is a sick-count slider. The four gates are behind later stages, which this reader does not open. Did not understand. |
+| `flags` | Open, 62 words | Acquired. This is the live page. |
+
+`flags` keeps the dot crowd and the sliders, and replaces the wall with short sentences. It is the only candidate the low-attention reader acquired, so it is the winner. The diligent reader of the same page also acquired. The fresh work, for both, was 3 + 9 = 12, then 3/12, which is 3 of 12.
+
+| Dimension | Low-attention | Diligent |
+| --- | --- | --- |
+| Motivation | Pass. A rare disease made a raw accuracy a lie. | Pass. Same sentence. |
+| Use | Pass. Doctors and spam filters need the count. | Pass. |
+| Procedure | Pass. Divide true flags by every flag. Work: 3 of 12. | Pass. |
+| Core | Pass. That chance is not the test's accuracy. | Pass. |
+| Verdict | Acquired | Acquired |
+
+Low-attention trace. The tally "1 true, 5 false." is what the page draws after the script runs. The kicker uses the word theorem, so the rater marks it not understood and the budget drops, and the following sentences are still short enough to be read. Start 36. Viewport prose 62, not a wall.
+
+| Block | Words | Understood | Interest | Budget after |
+| --- | --- | --- | --- | --- |
+| Bayes' theorem · a crowd you can retune | 8 | 0 | 0 | 20 |
+| When a yes is still probably no | 7 | 1 | 1 | 25 |
+| A rare disease made a raw accuracy a lie. | 9 | 1 | 1 | 28 |
+| 1 true, 5 false. | 4 | 1 | 2 | 48 |
+| Doctors and spam filters both need this count. | 8 | 1 | 1 | 52 |
+| Divide true flags by every flag. | 6 | 1 | 1 | 58 |
+| That chance is not the test's accuracy. | 7 | 1 | 0 | 51 |
+| 1 / 6 | 3 | 1 | 2 | 72 |
+| True flag: sick | 3 | 1 | 0 | 69 |
+| False flag: healthy | 3 | 1 | 0 | 66 |
+| Ring only: not flagged | 4 | 1 | 0 | 62 |
+| Clinic | 1 | 1 | 1 | 73 |
+| Mailbox | 1 | 1 | 1 | 84 |
+| How many of the 100 are sick 1 of 100 | 10 | 1 | 0 | 74 |
+| Of those, the percent the test catches 100% | 8 | 1 | 1 | 78 |
+| Of the rest, the percent who are flagged anyway 5% | 10 | 1 | 0 | 68 |
+| Rare illness | 2 | 1 | 1 | 78 |
+| Common illness | 2 | 1 | 1 | 88 |
+| Spam folder | 2 | 1 | 1 | 98 |
+
+The four gates are in the trace before the budget is spent on the controls. The page now shows a crowd of dots you retune, with the rare-case count, the two jobs, the division, and the overturned accuracy slogan in separate short lines.

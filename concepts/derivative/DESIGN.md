@@ -59,3 +59,44 @@ The learner computed 9 − 4 = 5 and 6 − 2 = 4 instead of answering zero just 
 `diary` and `ledger` both teach a finisher completely. They lose the person who reads only the opening, which is the whole gap of 8 points. The diary is a good long reading. It is a bad first screen for a fact you can see by zooming.
 
 `studio` already says the trail is straight up close, which is why it is not a zero. It does not yet say what the crest, the area, or a corner do. Those wait on later steps. The column did not win the comparison.
+
+## Acquisition cycle
+
+Before, the live `zoom` page was a wall: 134 words in the viewport. The low-attention reader left and failed every dimension. Verdict: did not understand.
+
+The diligent reader could subtract end height from start height (procedure) and could say a smooth trail is straight up close and a crest is level (core). The page did not say that one line across a curve could not give speed at one instant, and it did not name a car or a lens. Motivation and use failed. Verdict: did not understand.
+
+An intermediate sentence, "Speed at one instant needed a slope at one point," was read and still failed motivation for both readers, because it never said the failed attempt was one line across the whole curve. The sentence now says that. The trace below is the page after that change.
+
+| Candidate | Opening | Low-attention |
+| --- | --- | --- |
+| `zoom` | Wall, 134 words | Left. Did not understand. |
+| `diary` | Open, 32 words | Monday's note has not measured anything. Did not understand. |
+| `ledger` | Open, 27 words | The balance stays hidden. Did not understand. |
+| `studio` | Open, 78 words | The area rule sits in a later stage the budget does not open as a click. The instant-speed puzzle and the jobs are absent. Did not understand. |
+| `glass` | Open, 64 words | Acquired. This is the live page. |
+
+`glass` keeps the magnifier on the hill. It is the only low-attention acquisition. The diligent reader also acquired. Fresh work, both: 7 − 2 = 5, so the signed area is five.
+
+| Dimension | Low-attention | Diligent |
+| --- | --- | --- |
+| Motivation | Pass. One line across a curve could not give speed at one instant. | Pass. |
+| Use | Pass. Cars and lenses use that slope. | Pass. |
+| Procedure | Pass. Signed area equals end height minus start height. Work: five. | Pass. |
+| Core | Pass. Up close a smooth trail is straight. The crest is level, not steepest. | Pass. |
+| Verdict | Acquired | Acquired |
+
+Low-attention trace. Start 36. Viewport prose 64, not a wall. "Cars" and "lenses" miss the rater's singular keywords, so that sentence does not raise the budget. It is still inside the budget, so it is read. The same is true of "minus," which the rater does not treat as "subtract."
+
+| Block | Words | Understood | Interest | Budget after |
+| --- | --- | --- | --- | --- |
+| The derivative · a magnifying glass | 6 | 1 | 0 | 30 |
+| Steepness, and the area that brings you back | 8 | 1 | 1 | 34 |
+| One line across a curve could not give speed at one instant. | 12 | 1 | 1 | 34 |
+| A short step rises 0 over run 1 at the crest. | 11 | 1 | 2 | 47 |
+| Cars and lenses use that slope. | 6 | 1 | 0 | 41 |
+| Signed area equals end height minus start height. | 8 | 1 | 0 | 33 |
+| Up close a smooth trail is straight. The crest is level, not steepest. | 13 | 1 | 0 | 20 |
+| How close the window is close | 6 | 1 | 1 | 26 |
+
+The page is still a hill and a window you pull close. The short lines say why a single line failed, who uses the slope, how to get the signed area, and that the crest is level.

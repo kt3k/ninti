@@ -59,3 +59,47 @@ The right-hand crowd was not pulled back to the left, and dependent draws were n
 `clerk` and `studio` tie with each other and lose to the jar by the same margin. Both openings state that averages forget a shape, or that one draw copies it, and both save the bell for later. A finisher of either scores as high as the jar. A glance does not.
 
 `tally` asks for an addition before it will talk. The addition is clear, and the meaning is behind it. That is why bounce is the lowest of the four.
+
+## Acquisition cycle
+
+Before, the live `jar` page was a wall: 150 words in the viewport. The low-attention reader left and failed every dimension. Verdict: did not understand.
+
+The diligent reader could say an average does not keep the lopsided shape and sits at the crowd's center (core). The page did not say a population was too big to count, did not name a poll or a factory check, and did not say to add the draws and divide by how many. Motivation, use, and procedure failed. Verdict: did not understand.
+
+A first shortening was still a wall at 81 viewport words, one over the limit. The procedure sentence was cut to two short sentences. The trace below is that second cut.
+
+| Candidate | Opening | Low-attention |
+| --- | --- | --- |
+| `jar` | Wall, 150 words | Left. Did not understand. |
+| `clerk` | Open, 40 words | The receipt says it will not tell you what an average does. Did not understand. |
+| `tally` | Open, 36 words | The meaning waits until four numbers are added. Did not understand. |
+| `studio` | Open, 69 words | One draw copies the crowd. The bell, the jobs, and the division are later. Did not understand. |
+| `jars` | Open, 76 words | Acquired. This is the live page. |
+
+`jars` keeps the lopsided jar beside the bell, and the button that drops another average. It is the only low-attention acquisition. The diligent reader also acquired. Fresh work, both: 2 + 4 + 6 = 12, and 12 / 3 = 4.
+
+| Dimension | Low-attention | Diligent |
+| --- | --- | --- |
+| Motivation | Pass. A whole population was too big to count. | Pass. |
+| Use | Pass. Polls and factory checks average a few draws. | Pass. |
+| Procedure | Pass. Divide the sum by how many. Work: the average is four. | Pass. |
+| Core | Pass. The average does not keep the crowd's lopsided shape, and the averages sit at the center. | Pass. |
+| Verdict | Acquired | Acquired |
+
+Low-attention trace. Start 36. Viewport prose 76, not a wall. The kicker contains "theorem," so it is marked not understood. The gates are the next sentences, and they fit.
+
+| Block | Words | Understood | Interest | Budget after |
+| --- | --- | --- | --- | --- |
+| The central limit theorem · two jars | 7 | 0 | 0 | 21 |
+| Averages forget the shape you started with | 7 | 1 | 1 | 26 |
+| A whole population was too big to count. | 8 | 1 | 1 | 30 |
+| One draw is often 0. An average of 40 is not. | 11 | 1 | 2 | 43 |
+| Polls and factory checks average a few draws. | 8 | 1 | 1 | 47 |
+| Divide the sum by how many. They sit at the center. | 11 | 1 | 1 | 48 |
+| The average does not keep the crowd's lopsided shape. | 9 | 1 | 1 | 51 |
+| One draw | 2 | 1 | 0 | 49 |
+| 40-draw bell | 2 | 1 | 2 | 71 |
+| Drop in another average of 40 | 6 | 1 | 1 | 77 |
+| The bell already holds 24 averages, sitting on the crowd's center. | 11 | 1 | 2 | 90 |
+
+The page is still two jars. One is the lopsided crowd. The other is the bell of averages, already visible, and you can drop in another. The sentences say why a full count was impossible, who averages a few draws, how to average, and that the shape is not kept.

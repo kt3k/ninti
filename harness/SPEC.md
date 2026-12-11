@@ -49,13 +49,7 @@ Document skeleton that every HTML page keeps, because it is access and identity 
 
 ## Assessment
 
-`concepts/<slug>/assessment.json` is written from the concept analysis. It holds pre/post questions of three kinds:
-
-- `explain` — the learner says the idea in their own words
-- `predict` — the learner commits to an outcome on numbers the question supplies
-- `misconception` — the learner accepts or rejects a sentence that encodes a known false belief
-
-Questions do not mention a candidate's controls. The same file scores every candidate. At least three questions are `"transfer": true`: a new situation, not a sentence the page is expected to display. The live page must not contain those answer strings. A learner who can only quote the worked example fails them. The prompts, the novice persona, and the scoring rules are in `LEARNER.md`.
+`concepts/<slug>/assessment.json` is written from the concept analysis. It holds four pass bars — motivation, use, procedure, and core — and one fresh example. The newcomer has acquired the concept only when all four are reached. The fresh example's result is not printed on the page. The procedure, the reading budget, and the wall of text are in `LEARNER.md`.
 
 If a figure can be changed, a keyboard control can change it. A drag on a canvas is welcome. It is not the only path.
 
