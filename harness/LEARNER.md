@@ -2,7 +2,9 @@
 
 A newcomer has acquired a concept, or they have not. A quiz score is not that test. The headline result is **acquired** or **did not understand**. If any one of the four dimensions below is missed, the verdict is did not understand, even when the other three are excellent. A per-dimension note is kept for diagnosis. It is not added up.
 
-The learner starts knowing none of the four. Outside knowledge is sealed, including the formal name of the result. They may use only the text they actually read.
+The learner starts knowing none of the four. Outside knowledge is sealed, including the formal name of the result. They may use only the text they actually read, plus the work they did on an exercise the page asked for.
+
+The medium is not a score. An essay, a story, a dialogue, a worksheet, a series, a printable sheet, and an interactive page are graded with this same file. `tools/budget.mjs` is the arithmetic, so a second run matches.
 
 ## The four gates
 
@@ -19,52 +21,90 @@ Each concept's `assessment.json` states the pass bar in ordinary words, written 
 
 ## Two readers
 
-**Low-attention.** This result matters most. They see the page at 1280×720 the way a viewer does, and they follow the budget below. They do not read hidden text. Acquisition is judged only on the blocks the trace marks `read`.
+**Low-attention.** This result matters most. They meet the first screen of whatever medium the page is, and they follow the budget below. They do not read hidden text. Acquisition is judged only on the blocks the trace marks `read` or `did`.
 
-**Diligent.** They read the whole page, including text that starts hidden, because they finish. The same four gates apply. There is no word budget. A diligent pass does not rescue a low-attention failure when a winner is chosen. Record both.
+**Diligent.** They read the whole page, including text that starts hidden, and they do every exercise. The same four gates apply. There is no word budget. A diligent pass does not rescue a low-attention failure when a winner is chosen. Record both.
 
-## Wall of text
+## First screen and a wall
 
-`tools/learner-capture.mjs` lists blocks in reading order: each `h1`, `h2`, `h3`, `p`, `li`, `button`, `label`, and `figcaption` that does not sit inside another of those, with its word count, `top`, `left`, and whether the box meets the 1280×720 viewport.
+`tools/learner-capture.mjs` lists blocks in reading order: each `h1`, `h2`, `h3`, `p`, `li`, `button`, `label`, and `figcaption` that does not sit inside another of those, with its word count, `top`, `left`, whether the box meets the 1280×720 viewport, its `data-part`, and any `data-op` exercise.
 
 Prose is `p`, `h1`, `h2`, `h3`, `li`, `figcaption`. The skip link and the words "All explainers" are chrome and are not read.
 
-The opening is a **wall** when either of these is true:
+The page sets `data-medium` on `body`.
 
-- Any prose block in the viewport has more than **40** words.
-- The prose blocks in the viewport have more than **80** words together.
+| Medium | First screen | A wall |
+| --- | --- | --- |
+| `interactive` | The 1280×720 viewport, picture and words together | Any in-view prose block over **40** words, or more than **80** words of in-view prose |
+| `essay` | The same viewport. An essay set so the opening occupies the screen is still an essay | Same 40 and 80 on the words actually in view |
+| `story` | The viewport: the panels and captions the eye meets first | Same 40 and 80 |
+| `dialogue` | The viewport: the opening exchange | Same 40 and 80. One speech over 40 words in view is a wall |
+| `problems` | The viewport: the instructions and the first problems in sight | Same 40 and 80 |
+| `series` | Part 1, as far as the viewport shows. Later parts are later sessions | Part 1 uses the viewport rule. A later part is a wall when that part's own prose totals over 80 words or any block of it exceeds 40, and then the reader does not open it |
+| `sheet` | The whole sheet. A printable page is one glance | The sheet's prose, not only the viewport. Over 80 words, or a block over 40, and they refuse it |
 
 A wall is rejected on sight. The learner leaves. The trace has one row, `action: left`. Nothing is read. Every dimension fails.
 
+Audio and video are not in this table. The capture reads text in the page. It cannot hear a recording or watch a silent clip. Those formats are not candidates. A transcript would be graded as the text it is, which is an essay or a dialogue, not as the recording.
+
 ## Budget
 
-If the opening is not a wall, the learner reads every remaining block in order of `top`, then `left`, including blocks below the fold. Hidden blocks are excluded.
+If the opening is not a wall, reading starts with **36** words.
 
-Start with **36** words.
+For a series, only part 1 is in the first session. The reader opens the next part only when the budget after the previous part is still at least 36, which means the part paid for itself. A later part that is a wall ends the series.
+
+For every other medium, the reader continues in order of `top`, then `left`, including blocks below the fold. Hidden blocks are excluded. A sheet has already failed if the whole sheet was a wall, so a sheet that passes is read in that same order.
 
 For each block:
 
 1. If its word count is greater than the budget, stop. That block is not read. The trace row says `stopped`.
 2. Otherwise pay the word count.
-3. Rate the block with the rules below.
+3. Rate the block by meaning, as below.
 4. If understood is 1 and interest is at least 1, add `12 × interest` words.
 5. If understood is 0, subtract 8 words, and do not go below 0.
 6. If understood is 1 and interest is 0, the budget stays at the value after the payment.
 
-Ratings, applied by `tools/budget.mjs` so a second run matches:
+### Meaning, not spelling
 
-- **Understood 0** when the block has more than 32 words, or it uses eigen, posterior, harmonic, theorem, or coefficient without "means", "is a", "called", or "which is". Otherwise understood is 1.
-- **Interest 2** when the block is prose of at most 18 words and contains a digit, or it contains a digit and one of: not, only, instead, still, wrong, zero, never.
-- **Interest 1** when interest is not already 2 and the block names a concrete use (doctor, disease, spam, heat, sound, image, picture, music, map, bridge, speed, poll, factory, filter, lens, car, population, tone, signal), or it names a procedure (divide, add, count, average, multiply, subtract, rise, factor, speed), or it is a button or label of at most 8 words, or it is an `h1` of at most 14 words.
+`tools/budget.mjs` asks what the sentence is about. A plural, a possessive, or an ordinary verb ending is the same meaning as the root. "Bridges" is a bridge. "Cars" is a car. "Lenses" is a lens. "Doctors" is a doctor. "Factories" is a factory. The rater does not require the singular spelling, and it does not treat a longer lookalike as the root: "cartoon" is not a car.
+
+- **Understood 0** when the block has more than 32 words, or it uses eigen, posterior, harmonic, theorem, or coefficient, including their ordinary inflections, without a gloss. A gloss is "means", "is a", "is an", "called", or "which is". Otherwise understood is 1.
+- **Interest 2** when a short block's number is doing work: it also names a concrete thing or a procedure, or it contains a contrast (not, only, instead, still, wrong, zero, never), or it contains at least two numbers. A heading that only says "Session 1" is not interesting for having a numeral. Inflections count, as above.
+- **Interest 1** when interest is not already 2 and the block is about a concrete job or object (doctor, disease, illness, spam, heat, sound, picture, image, music, map, bridge, speed, poll, census, factory, filter, lens, car, carriage, population, tone, signal, and the inflections of those), or it states a procedure (divide, add, count, average, multiply, subtract, minus, rise, factor, speed), or it is a button or label of at most 8 words, or it is an `h1` of at most 14 words.
 - **Interest 0** otherwise.
 
-A short control is cheap engagement: its label is a block, and a visible number next to it is its own block. The learner does not have to click for a result that is already on screen. They press at most one short button when its label was read and the trace still has budget, and only then are the newly shown blocks appended. `budget.mjs` does not press buttons. A page that hides a gate behind a click has not given it to this reader.
+A short control is cheap engagement on an interactive page: its label is a block, and a visible number next to it is its own block. The learner does not have to click for a result that is already on screen. `budget.mjs` does not press buttons. A page that hides a gate behind a click has not given it to this reader. A page with no controls is not punished for having none.
+
+### Exercises
+
+A worksheet marks a problem with `data-op` and `data-args` on the paragraph. The visible sentence does not contain the result. When the reader has budget to read the problem, they do it. The trace adds a row `action: did`, the words of the line "Worked: …", understood 1, interest 2.
+
+| `data-op` | `data-args` | Work |
+| --- | --- | --- |
+| `share` | true count, false count | true of (true + false) |
+| `subtract` | end, start | end minus start |
+| `average` | the draws, comma-separated | their sum divided by how many |
+| `factor` | new length, old length | new divided by old |
+| `fourier` | a speed | 1 over that speed when it is odd, otherwise that speed stays off |
+
+The fresh example in `assessment.json` is still a different case. Doing the worksheet is not a substitute for showing that fresh work. It is evidence the reader can carry a procedure out.
 
 ## Trace
 
-Each row records the block text, the word count, understood, interest, the budget after the row, and `read`, `stopped`, or `left`. `DESIGN.md` for a live concept includes that trace for the low-attention reader.
+Each row records the block text, the word count, understood, interest, the budget after the row, and `read`, `did`, `stopped`, or `left`. `DESIGN.md` for a live concept includes that trace for the low-attention reader of the winner, and the verdicts for every candidate measured in the latest comparison.
 
-## Verdict
+## Depth
+
+Passing a gate is not the same as saying it richly. After the verdict, note each dimension:
+
+- **missed** — the gate failed.
+- **thin** — one bare claim, with no who, no failed attempt, or no second case.
+- **solid** — the claim plus one concrete detail.
+- **rich** — motivation names the puzzle and what was tried before the idea; use names more than one job and how the idea is used there; procedure is a rule plus work the reader showed; core states the idea and why the misconception fails.
+
+Depth is judged from the text that reader actually read, not from sentences they never reached.
+
+## Verdict and rank
 
 On the text actually read, and not on the rest of the page, judge each pass bar.
 
@@ -72,7 +112,13 @@ On the text actually read, and not on the rest of the page, judge each pass bar.
 - Any failed dimension → **did not understand**.
 - All four pass → **acquired**.
 
-The low-attention verdict picks the winner. A diligent acquired with a low-attention failure does not win. If both low-attention readers acquire, prefer the one whose trace read fewer words to reach all four bars. Do not prefer a familiar layout.
+Rank candidates in this order:
+
+1. Acquired by the low-attention reader.
+2. Among those, acquired by the diligent reader.
+3. Among those, the deeper notes, counting rich above solid above thin, with motivation and use first.
+
+A diligent acquired with a low-attention failure does not win. A familiar medium does not win. If the rank is a tie, keep the candidate whose trace reached all four gates in fewer words, and say that the extra words did not buy depth.
 
 ## Prompts
 
@@ -81,6 +127,7 @@ Low-attention, after `node tools/budget.mjs` has listed the read text:
 ```text
 You know none of the motivation, the use, the procedure, or the core idea.
 Do not use outside knowledge. Use only the text below, which is all you read.
+Lines that start with "Worked:" are arithmetic you did from the page.
 
 Text:
 [the read field]
@@ -89,10 +136,11 @@ Pass bars and the fresh example are in concepts/<slug>/assessment.json.
 For the procedure, do the fresh example and show the work.
 Say, in your own words, what you can answer for each dimension.
 If the text never gave it, say "not acquired" for that dimension.
+Then mark each acquired dimension thin, solid, or rich, using harness/LEARNER.md.
 ```
 
-Diligent: the same prompt, with the full page text instead of the read field.
+Diligent: the same prompt, with the full page text plus every "Worked:" line, instead of the read field.
 
 ## Retired
 
-The multiple-choice score and the transfer-item total are retired. They measured whether the page repeated a probe. They did not measure whether a newcomer acquired the idea.
+The multiple-choice score and the transfer-item total are retired. They measured whether the page repeated a probe. They did not measure whether a newcomer acquired the idea. An interactive page is not the default medium.

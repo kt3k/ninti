@@ -26,12 +26,12 @@
     <main id="main" class="doc">
       <p class="kicker">For authors and agents</p>
       <h1>Design each concept from zero</h1>
-      <p class="lede">The harness is a process, not a page layout. Two explainers may feel nothing alike. That is the point. The long version is <a href="PROCESS.md">the process</a>, <a href="SPEC.md">the specification</a>, <a href="RUBRIC.md">the rubric</a>, <a href="LEARNER.md">the learner protocol</a>, and <a href="PLAYBOOK.md">the playbook</a>.</p>
+      <p class="lede">The harness is a process, not a page layout and not a required medium. An essay, a story, a worksheet, and an interactive page can all be the right answer. Interactive is one option. The long version is <a href="PROCESS.md">the process</a>, <a href="SPEC.md">the specification</a>, <a href="RUBRIC.md">the rubric</a>, <a href="LEARNER.md">the learner protocol</a>, and <a href="PLAYBOOK.md">the playbook</a>.</p>
 
       <h2>What you do</h2>
       <ol>
-        <li>Write the concept analysis: the idea, what a novice lacks, the misconceptions, and what understood looks like.</li>
-        <li>Invent at least three teaching approaches that differ in kind. Do not start from the previous page.</li>
+        <li>Write the concept analysis: the idea, what a novice lacks, the misconceptions, what understood looks like, and which medium you want to try, with a reason.</li>
+        <li>Invent at least three approaches in different media. One of them has no interaction. Do not start from the previous page.</li>
         <li>Build each one as its own page under <code>concepts/&lt;slug&gt;/candidates/</code>.</li>
         <li>Score them with the same assessment and the simulated novice in <a href="LEARNER.md">LEARNER.md</a>.</li>
         <li>Publish the winner. Keep the losers on disk. Record the reason in <code>DESIGN.md</code>.</li>
@@ -42,7 +42,7 @@
       <p>Every explainer on this site has been designed on its own. None of them is a pattern for the next one.</p>
 
       <h2>What the checker enforces</h2>
-      <p><code>npm run verify</code> checks gates that do not care about layout: the page loads with an empty console at 1280×720, 1024×600, and 390×844; nothing overflows sideways; phone controls are at least 44px; text meets a contrast floor and a 13px size floor; the site is English; links resolve; shared math tests pass. A link reading “All explainers” is the only required control on a concept page.</p>
+      <p><code>npm run verify</code> checks gates on whatever HTML is published: the page loads with an empty console at 1280×720, 1024×600, and 390×844; nothing overflows sideways; phone controls, when the page has them, are at least 44px; text meets a contrast floor and a 13px size floor; the site is English; links resolve; shared math tests pass. A page with no buttons is not failed for having none. A link reading “All explainers” is the only required control on a concept page. Each redesigned concept keeps one candidate with no interaction.</p>
 
       <h2>Open an explainer</h2>
       <ul>

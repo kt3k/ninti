@@ -97,6 +97,7 @@ function collect() {
       if (!text) continue;
       const rect = el.getBoundingClientRect();
       if (rect.width < 1 && rect.height < 1 && !includeHidden) continue;
+      const partEl = el.closest("[data-part]");
       found.push({
         tag: el.tagName.toLowerCase(),
         text,
@@ -104,12 +105,21 @@ function collect() {
         top: Math.round(rect.top),
         left: Math.round(rect.left),
         inView: rect.bottom > 0 && rect.top < viewH && rect.width > 0 && rect.height > 0,
+        part: partEl ? partEl.getAttribute("data-part") || "" : "",
+        op: el.getAttribute("data-op") || "",
+        args: el.getAttribute("data-args") || "",
       });
     }
     found.sort((a, b) => a.top - b.top || a.left - b.left);
     return found;
   }
-  return { bounce: lines(false), full: lines(true), blocks: blocks(false), fullBlocks: blocks(true) };
+  return {
+    medium: document.body.getAttribute("data-medium") || "interactive",
+    bounce: lines(false),
+    full: lines(true),
+    blocks: blocks(false),
+    fullBlocks: blocks(true),
+  };
 }
 
 const report = {};
@@ -160,6 +170,7 @@ try {
       return extra.filter((line) => !baseline.has(line)).join("\n");
     });
     report[name] = {
+      medium: seen.medium,
       bounce: seen.bounce,
       full: explored ? `${seen.full}\n${explored}` : seen.full,
       blocks: seen.blocks,

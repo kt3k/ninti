@@ -3,66 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A signal is a stack of pure tones — Ninti</title>
-  <meta name="description" content="A stack of spinning circles draws a repeating wave. Odd circles make the square.">
-  <meta name="theme-color" content="#12181c">
+  <title>Heat that would not sit in one formula</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
-    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
-    @font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url("../../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: Fraunces; font-style: italic; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #12181c; color: #f3efe4; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.45; }
-    .skip { position: absolute; left: 12px; top: -48px; background: #f3efe4; color: #12181c; padding: 8px 12px; }
+    html, body { margin: 0; }
+    body { background: #16130f; color: #f4efe4; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #f4efe4; color: #16130f; padding: 8px 12px; }
     .skip:focus { top: 12px; }
-    main { width: min(1080px, calc(100% - 28px)); margin: 0 auto 40px; }
-    .back { color: #f3efe4; font-weight: 600; display: inline-flex; align-items: center; min-height: 48px; }
-    .kicker { letter-spacing: 0.08em; text-transform: uppercase; font-size: 16px; color: #e7a23a; margin: 8px 0; }
-    h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.1; margin: 0 0 10px; }
-    .lesson p { margin: 0 0 8px; max-width: 40rem; }
-    .bench { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.7fr); gap: 16px; margin-top: 12px; }
-    canvas { width: 100%; height: 320px; display: block; background: #1c242b; border: 2px solid #e7a23a; }
-    button, input[type="range"] { font: inherit; }
-    button { min-height: 48px; min-width: 48px; padding: 8px 12px; border: 2px solid #f3efe4; background: transparent; color: #f3efe4; cursor: pointer; }
-    button[aria-pressed="true"] { background: #e7a23a; color: #12181c; border-color: #e7a23a; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-    label { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 16px; }
-    label input { grid-column: 1 / -1; height: 48px; width: 100%; accent-color: #e7a23a; }
-    output { font-family: "JetBrains Mono", monospace; }
-    :focus-visible { outline: 3px solid #e7a23a; outline-offset: 2px; }
-    @media (max-width: 800px) { .bench { grid-template-columns: 1fr; } canvas { height: 240px; } }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #f4efe4; }
+    main { max-width: 36rem; margin: 0 auto; padding: 16px 18px 64px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; color: #f4efe4; }
+    figure { margin: 0 0 18px; }
+    svg { width: 100%; height: auto; display: block; background: #2a241c; }
+    figcaption { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 20px; margin-top: 8px; }
+    .opening { min-height: 100vh; }
+    p { margin: 0 0 14px; }
   </style>
 </head>
-<body>
+<body data-medium="story">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <p><a class="back" href="../../index.html">All explainers</a></p>
-    <p class="kicker">Fourier transform</p>
-    <h1>A signal is a stack of pure tones</h1>
-    <div class="lesson">
-      <p>Heat in a bar would not fit one formula.</p>
-      <p>Odds on: 1, 0, 1/3.</p>
-      <p>Sound and pictures later used the same split.</p>
-      <p>For a square, size is 1 over the odd speed. Evens stay 0.</p>
-      <p>A jagged wave is still those smooth circles. The transform is that split when the signal need not repeat.</p>
+    <div class="opening">
+      <p class="kicker">A story in panels</p>
+      <h1>Heat that would not sit in one formula</h1>
+      <figure>
+        <svg viewBox="0 0 360 140" aria-hidden="true">
+          <rect x="24" y="58" width="312" height="18" fill="#c4552a"/>
+          <circle cx="180" cy="40" r="16" fill="#e7a23a"/>
+        </svg>
+        <figcaption>The bar is pinned at both ends. The middle is hot.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 360 140" aria-hidden="true">
+          <path d="M24 90 C80 90 110 30 180 30 C250 30 280 90 336 90" fill="none" stroke="#e7a23a" stroke-width="3"/>
+        </svg>
+        <figcaption>One smooth hum cannot meet both cold ends and the hot middle.</figcaption>
+      </figure>
     </div>
-    <div class="bench">
-      <canvas id="wave" role="img" aria-label="Circles drawing a repeating wave."></canvas>
-      <div>
-        <div class="row">
-          <button type="button" id="play">Spin</button>
-          <button type="button" data-preset="square" aria-pressed="true">Square</button>
-          <button type="button" data-preset="hump">One hump</button>
-          <button type="button" data-preset="fifth">Add a fifth</button>
-        </div>
-        <label>Circle 1, slow <output id="o1">100</output><input id="c1" type="range" min="0" max="100" value="100"></label>
-        <label>Circle 2, twice as fast <output id="o2">0</output><input id="c2" type="range" min="0" max="100" value="0"></label>
-        <label>Circle 3, three times <output id="o3">33</output><input id="c3" type="range" min="0" max="100" value="33"></label>
-        <label>Circle 4, four times <output id="o4">0</output><input id="c4" type="range" min="0" max="100" value="0"></label>
-        <label>Circle 5, five times <output id="o5">20</output><input id="c5" type="range" min="0" max="100" value="20"></label>
-      </div>
-    </div>
+    <figure>
+      <svg viewBox="0 0 360 140" aria-hidden="true">
+        <circle cx="70" cy="70" r="28" fill="none" stroke="#f4efe4" stroke-width="2"/>
+        <circle cx="150" cy="70" r="16" fill="none" stroke="#e7a23a" stroke-width="2"/>
+        <circle cx="214" cy="70" r="8" fill="none" stroke="#f4efe4" stroke-width="2"/>
+      </svg>
+      <figcaption>He added pure tones, smooth circles, instead of one formula.</figcaption>
+    </figure>
+    <p>Odds on for a square: 1, 0, 1/3.</p>
+    <p>For a square, size is 1 over the odd speed. Evens stay 0.</p>
+    <p data-op="fourier" data-args="9">Speed 9 on a square. Write its size.</p>
+    <p>Speed 6 is even, so that circle stays off.</p>
+    <p>Sound editors pull one tone out of a chord. Pictures drop the fast tiny wiggles.</p>
+    <p>A jagged wave is still those smooth circles. The transform is that split when the signal need not repeat.</p>
   </main>
-  <script type="module" src="./main.js"></script>
 </body>
 </html>

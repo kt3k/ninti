@@ -3,63 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Averages forget the shape you started with — Ninti</title>
-  <meta name="description" content="A lopsided jar of draws, and the bell made by averages of those draws.">
-  <meta name="theme-color" content="#f6f1e7">
+  <title>Averages forget the shape you started with — an essay</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
-    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: Fraunces; font-style: normal; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f6f1e7; color: #2a2118; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.45; }
-    .skip { position: absolute; left: 12px; top: -48px; background: #2a2118; color: #f6f1e7; padding: 8px 12px; }
+    html, body { margin: 0; }
+    body { background: #f7f4ee; color: #1c1915; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.5; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #1c1915; color: #f7f4ee; padding: 8px 12px; }
     .skip:focus { top: 12px; }
-    main { width: min(980px, calc(100% - 28px)); margin: 0 auto 40px; }
-    .back { color: #2a2118; font-weight: 600; display: inline-flex; align-items: center; min-height: 48px; }
-    .kicker { font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #8a4b12; margin: 8px 0; }
-    h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.12; margin: 0 0 10px; }
-    .lesson p { margin: 0 0 8px; }
-    .jars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .jar { background: #fffaf3; border: 2px solid #2a2118; padding: 10px; min-height: 180px; }
-    .jar h2 { font-size: 1.15rem; margin: 0 0 8px; }
-    .col { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
-    .col span { display: block; flex: 1; background: #c4552a; }
-    .col.bell span { background: #2f6b6a; border-radius: 4px 4px 0 0; }
-    button { font: inherit; min-height: 48px; min-width: 48px; margin: 12px 8px 0 0; padding: 8px 12px; border: 2px solid #2a2118; background: #fffaf3; cursor: pointer; }
-    :focus-visible { outline: 3px solid #8a4b12; outline-offset: 2px; }
-    @media (max-width: 700px) { .jars { grid-template-columns: 1fr; } }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #1c1915; }
+    main { max-width: 34rem; margin: 0 auto; padding: 16px 22px 72px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+    .kicker { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .opening { min-height: 100vh; }
+    p { margin: 0 0 14px; }
   </style>
 </head>
-<body>
+<body data-medium="essay">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <p><a class="back" href="../../index.html">All explainers</a></p>
-    <p class="kicker">The central limit theorem · two jars</p>
-    <h1>Averages forget the shape you started with</h1>
-    <div class="lesson">
-      <p>A whole population was too big to count.</p>
+    <div class="opening">
+      <p class="kicker">A plain account</p>
+      <h1>Averages forget the shape you started with</h1>
+      <p>A whole population was too big to count, one person at a time.</p>
+      <p>A census was impossible, so a poll of 1000 stood in.</p>
       <p>One draw is often 0. An average of 40 is not.</p>
-      <p>Polls and factory checks average a few draws.</p>
-      <p>Divide the sum by how many. They sit at the center.</p>
-      <p>The average does not keep the crowd's lopsided shape.</p>
+      <p>Divide the sum by how many. The averages sit at the center.</p>
     </div>
-    <div class="jars">
-      <div class="jar">
-        <h2>One draw</h2>
-        <div class="col" aria-hidden="true">
-          <span style="height:100%"></span><span style="height:55%"></span><span style="height:28%"></span><span style="height:14%"></span><span style="height:8%"></span>
-        </div>
-      </div>
-      <div class="jar">
-        <h2>40-draw bell</h2>
-        <div class="col bell" aria-hidden="true">
-          <span style="height:12%"></span><span style="height:35%"></span><span style="height:70%"></span><span style="height:100%"></span><span style="height:68%"></span><span style="height:30%"></span><span style="height:10%"></span>
-        </div>
-      </div>
-    </div>
-    <button type="button" id="more">Drop in another average of 40</button>
-    <p id="count">The bell already holds 24 averages, sitting on the crowd's center.</p>
+    <p>A factory that cannot measure every part does the same with a handful of parts.</p>
+    <p>The average does not keep the crowd's lopsided shape. Highs and lows inside one average cancel.</p>
+    <p>The bell of those averages is thinner when each average uses more draws, and it sits on the crowd's own center.</p>
   </main>
-  <script type="module" src="./main.js"></script>
 </body>
 </html>

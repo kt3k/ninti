@@ -13,7 +13,7 @@ concepts/<slug>/index.html
 
 `<slug>` is lowercase and matches the folder, the manifest entry, and the card on `index.html`.
 
-`DESIGN.md` has these sections: Analysis, Candidates, Results, Winner, What lost. Analysis is the essential idea, what a novice lacks, the misconceptions, and what understood looks like. Candidates names at least three approaches that differ in kind and says what previous format you refused to copy by default. Results are the learner scores from `LEARNER.md`. Winner says why that total won. What lost says why the others lost.
+`DESIGN.md` has these sections: Analysis, Candidates, Results, Winner, What lost, Medium. Analysis is the essential idea, what a novice lacks, the misconceptions, what understood looks like, and which medium you propose and why. Candidates names at least three approaches that differ in medium, including one with no interaction, and says what previous format you refused to copy by default. Results are the acquisition verdicts from `LEARNER.md` for both readers, plus the depth notes. Winner says why that rank won. What lost says why the others lost. Medium names the format of the live page.
 
 `assessment.json` has `passBars` for motivation, use, procedure, and core, each a sentence, and `freshExample` with `prompt` and `accept`. The accept string is the worked result and must not appear on the live page. The four bars are a gate, not a sum.
 

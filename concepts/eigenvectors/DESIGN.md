@@ -1,5 +1,7 @@
 # Eigenvectors
 
+The live medium is a dialogue. The comparison is in Medium, below.
+
 An arrow a stretch will not turn was redesigned from zero. The retired studio is a measured baseline.
 
 ## Analysis
@@ -60,6 +62,45 @@ Before, the negative factor transferred (the page already said a backward arrow 
 `sort` makes the learner commit arrows to bins, which is a real activity, and it hides the sentence that would let a glance succeed. Finishers tie the winner. Glances score nothing.
 
 `studio` opens on a true slogan and a misaligned arrow. The slogan is enough for one point and not enough for the cases. The format stays a candidate, not the live page.
+
+## Medium
+
+The hypothesis was one arrow you can aim, because the stretch is a thing you can point. This pass put a dialogue and a worksheet against the deepened arrow (`aim`). Neither new page has a control.
+
+Earlier candidates (`drag`, `postcard`, `sort`, `studio`) stay on disk. They open as a wall, or they hide the note until a bin is filled.
+
+Fresh work for every pass that reached the rule: the stretch multiplies length 2 by 1/2, so the new length is 1, and the factor is 1 ÷ 2, one half.
+
+| Candidate | Medium | Low-attention | Diligent | Depth |
+| --- | --- | --- | --- | --- |
+| `aim` | Interactive arrow | Acquired | Acquired | Motivation solid. Use rich. Procedure solid. Core rich. |
+| `dialogue` | Dialogue, no controls | Acquired | Acquired | Motivation solid. Use rich. Procedure rich. Core rich. |
+| `problems` | Worksheet | Acquired | Acquired | Motivation solid. Use solid. Procedure rich. Core rich. |
+
+`aim` says a bridge sways when the load lies on an unturned direction, and a growth model of 2 and 1/2 uses those directions. The factor rule is stated. The 2 and the 1/2 are given, not computed from two lengths.
+
+`dialogue` has the same sway and the same growth, and the reader computes length 4 becoming length 8: factor 2. The core sentence is in the exchange the budget still reaches.
+
+`problems` names bridges and growth models without saying how a bridge uses the direction. The reader does compute factor 2, and a quarter turn is named as one example.
+
+All three acquired for both readers. `dialogue` wins on use plus a worked factor. The worksheet's arithmetic is the same factor and a thinner account of the bridge. The arrow shows the stretch and does not make the reader divide a new length by an old one.
+
+The live page is `dialogue`.
+
+Low-attention trace. Not a wall: 47 words in view. Start 36. End 70.
+
+| Block | Words | Understood | Interest | Budget after |
+| --- | --- | --- | --- | --- |
+| A conversation | 2 | 1 | 0 | 34 |
+| Arrows a stretch will not turn | 6 | 1 | 1 | 40 |
+| Surveyor: The stretched map was a mess of turned arrows. | 10 | 1 | 1 | 42 |
+| Engineer: The useful ones stayed on their own line. | 9 | 1 | 0 | 33 |
+| Surveyor: Bridges sway along those unturned directions. | 7 | 1 | 1 | 38 |
+| Engineer: Factor equals new length over old. Horizontal factor 2. Vertical factor 1/2. | 13 | 1 | 2 | 49 |
+| Surveyor: Growth models stretch along those same directions, 2 times one way and 1/2 the other. | 16 | 1 | 2 | 57 |
+| Engineer: Some arrows only stretch. A turn that is not a flip leaves none. | 14 | 1 | 0 | 43 |
+| Surveyor: An arrow of length 4 becomes length 8 and stays on its line. What is the factor? | 18 | 1 | 2 | 49 |
+| Worked: factor 2 | 3 | 1 | 2 | 70 |
 
 ## Acquisition cycle
 
