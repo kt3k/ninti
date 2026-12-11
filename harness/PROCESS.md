@@ -2,7 +2,7 @@
 
 Ninti teaches one mathematical idea at a time to someone who does not already know it. The purpose of a page is to convey that idea. The optimal way to convey it is designed from zero for each concept. A page that looks unlike the previous one is a success, not a defect.
 
-The harness prescribes this process. It does not prescribe a layout, a stage count, a widget, or a visual system.
+The harness prescribes this process. It does not prescribe a medium, a layout, a stage count, a widget, or a visual system. Interactive is one option among the formats below. It is not the default.
 
 Language of the repository is English. Analysis, prompts, pages, and commit messages stay in English.
 
@@ -33,23 +33,27 @@ Write this before any layout. It goes in `concepts/<slug>/DESIGN.md` and it is t
 - What a complete novice does not have: words, distinctions, or a picture.
 - The misconceptions that feel obvious and are wrong.
 - What "understood" looks like, as four gates: why the idea was needed, what concrete problems it solves, a procedure the newcomer can carry out on a fresh example, and the core idea with the misconception it overturns. Missing any one of them means the newcomer did not understand.
+- The medium you propose to try first, and why that medium fits this idea. The proposal is a hypothesis. The comparison can reject it.
 
 If the idea needs two pictures that do not share a reason, it is two concepts.
 
 ### 2. Divergence
 
-Generate at least three teaching approaches that differ in kind, not in skin. Examples of different kinds, not a menu you must pick from:
+Generate at least three teaching approaches that differ in medium, not in skin. At least one candidate involves no interaction at all. Three widgets on one dashboard do not count. Three essays that differ only in tone do not count either, unless the set also contains a genuinely different format.
 
-- An explorable simulation
-- A narrative
-- Misconception-first
-- Build it by hand
-- A metaphor that becomes the formal statement
-- Puzzle-driven discovery
+Formats that can be archived on this site and graded, not a menu you must exhaust:
 
-"Different" means a learner would describe the activity differently: watching a system, inhabiting a story, assembling the objects, answering a trap, and so on. Three reskins of one dashboard do not count.
+- A short prose essay
+- An illustrated or comic-style story
+- A dialogue
+- A sequence of small problems the learner does on paper
+- A multi-part series, read over several sessions
+- A single printable sheet
+- An interactive page
 
-Forbid the default of converging on a previous page. Open the last live concept and the legacy studio and write down, in `DESIGN.md`, what you are refusing to copy and why that refusal is about this idea, not about taste. If a candidate genuinely is a previous format, it has to earn that choice later, in the measured comparison. It does not win by being familiar.
+"Different" means a learner would describe the activity differently: reading a piece of prose, following a story, working a problem by hand, coming back for a later part, or changing a picture. Audio and video are not candidates. `SPEC.md` says why the grader cannot score them.
+
+Forbid the default of converging on a previous page, and forbid the default of converging on interactive. Open the last live concept and the legacy studio and write down, in `DESIGN.md`, what you are refusing to copy and why that refusal is about this idea, not about taste. If a candidate genuinely is a previous format, it has to earn that choice later, in the measured comparison. It does not win by being familiar.
 
 ### 3. Build each candidate
 
@@ -59,7 +63,7 @@ Write `concepts/<slug>/assessment.json` from the analysis, not from any candidat
 
 ### 4. Selection
 
-Run the acquisition grader in `LEARNER.md` on every candidate. Record acquired or did not understand for the low-attention reader and for the diligent reader, plus the four dimension notes and the low-attention reading trace. The winner is a low-attention acquired page. A diligent pass does not rescue a low-attention failure. Structural similarity to an existing page is not a reason to pick it.
+Run the acquisition grader in `LEARNER.md` on every candidate, including the non-interactive one. The same four gates and the same reading budget apply. Record acquired or did not understand for the low-attention reader and for the diligent reader, the depth note on each dimension, and the low-attention reading trace. Rank by low-attention acquisition, then diligent acquisition, then depth. A diligent pass does not rescue a low-attention failure. An interactive page does not win by being the familiar medium.
 
 Promote the winner to `concepts/<slug>/index.html` (and its script, if it has one). Leave every candidate in place, including the losers, so the comparison stays inspectable.
 

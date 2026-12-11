@@ -1,5 +1,7 @@
 # Bayes' theorem
 
+The live medium is an essay. The comparison is in Medium, below.
+
 The live page is chosen by the naive-learner protocol in `harness/LEARNER.md`, not by resemblance to another explainer. Generation v2, the canvas-first studio, was the previous live page. It is a candidate here (`studio`), not the default.
 
 ## Analysis
@@ -95,6 +97,45 @@ It won because the low-attention pass and the diligent pass saw the same idea. T
 `studio` lost the same way, further back. The retired six-stage page opens on "12 of these 100 people are sick" and a slider. The lede asserts the moral and does not show the flags. A finisher who reaches "true flags divided by every flag" learns the idea, which is why the diligent score matches the others. The format spent the first screen on a step called Notice. The divergence step built it only as a baseline. Learner results did not put it back.
 
 `build` lost the bounce pass entirely. The trays are a clear activity — no pass reported getting stuck, and a finisher scored 8 — and the division is the thing the activity is hiding. For an idea whose whole difficulty is that novices will not divide, hiding the division until the trays are filled teaches the person who finishes and teaches nothing to the person who only looks. The chips and the four trays stay in `candidates/build/` as the record of that.
+
+## Medium
+
+The proposed medium, before this pass, was the interactive crowd, because the count is something you can watch change. That was a hypothesis. This pass put two other media against the deepened crowd (`flags`): an essay with no controls, and a worksheet the reader actually works.
+
+The earlier candidates (`letter`, `room`, `build`, `studio`) stay on disk. They already fail this grader: a wall, or a gate hidden behind a click or a later card.
+
+Both readers, same four gates. Fresh work for every pass that reached the rule: 3 + 9 = 12, so 3 of 12.
+
+| Candidate | Medium | Low-attention | Diligent | Depth |
+| --- | --- | --- | --- | --- |
+| `flags` | Interactive crowd | Acquired | Acquired | Motivation rich. Use rich. Procedure solid. Core solid. |
+| `essay` | Essay, no interaction | Acquired | Acquired | Motivation rich. Use rich. Procedure rich. Core rich. |
+| `problems` | Worksheet | Acquired | Acquired | Motivation solid. Use solid. Procedure rich. Core rich. |
+
+`flags` says a rare disease made a raw accuracy a lie, and that before any formula people treated the printed accuracy as the chance a yes was real. A clinic with 1 sick person in 100 and a spam filter with scarce mail both drown in false flags. The rule is stated, and 1 true against 5 false is on screen as separate bits.
+
+`essay` says the same puzzle and adds what was missing: people already had the accuracy number, and they lacked the healthy flags in the count. Doctors met that pile, spam filters meet it now, and a scarce mailbox drowns the same way a rare illness does. The opening also does the arithmetic: 1 true and 5 false is 1 of 6, and that is not the catch rate.
+
+`problems` states the rule and the reader works 2 of 8 and 4 of 8, including a common illness where a yes is usually real. The puzzle is one sentence. The jobs are named and not unpacked.
+
+Rank is low-attention acquisition, then diligent, then depth, with motivation and use first. All three acquired for both readers. `essay` wins because the low-attention reader can say what people already had, what they lacked, and how the two jobs drown, and can show 1 of 6. The worksheet's extra arithmetic did not buy a better account of the puzzle. The crowd shows the same count and spends the rest of the trace on sliders.
+
+The live page is `essay`, with asset paths shortened. Nothing on it moves.
+
+Low-attention trace. Not a wall: 67 words in view. Start 36. End 34. No row stopped.
+
+| Block | Words | Understood | Interest | Budget after |
+| --- | --- | --- | --- | --- |
+| A plain account | 3 | 1 | 0 | 33 |
+| When a yes is still probably no | 7 | 1 | 1 | 38 |
+| Before the count was a formula, a rare disease made a printed accuracy look certain. | 15 | 1 | 1 | 35 |
+| 1 sick person in 100. The test flags that person and 5 healthy people. | 14 | 1 | 2 | 45 |
+| Doctors met that pile. Spam filters meet it now. | 9 | 1 | 1 | 48 |
+| Divide true flags by every flag. | 6 | 1 | 1 | 54 |
+| 1 true and 5 false is 1 of 6, not the printed accuracy. | 13 | 1 | 2 | 65 |
+| People already owned the accuracy number. What they lacked was the healthy flags in the count. | 16 | 1 | 1 | 61 |
+| A mailbox with scarce real mail drowns the same way a rare illness does. | 14 | 1 | 1 | 59 |
+| The chance a yes is real is the true flags out of every flag. It is not how often the test catches a sick person. | 25 | 1 | 0 | 34 |
 
 ## Acquisition cycle
 

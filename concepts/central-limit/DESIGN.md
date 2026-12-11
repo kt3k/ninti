@@ -1,5 +1,7 @@
 # The central limit theorem
 
+The live medium is an essay. The comparison is in Medium, below.
+
 Averages of a lopsided crowd were redesigned from zero. The retired studio is the baseline.
 
 ## Analysis
@@ -59,6 +61,44 @@ The right-hand crowd was not pulled back to the left, and dependent draws were n
 `clerk` and `studio` tie with each other and lose to the jar by the same margin. Both openings state that averages forget a shape, or that one draw copies it, and both save the bell for later. A finisher of either scores as high as the jar. A glance does not.
 
 `tally` asks for an addition before it will talk. The addition is clear, and the meaning is behind it. That is why bounce is the lowest of the four.
+
+## Medium
+
+The hypothesis was two jars, because the lopsided crowd and the bell can sit next to each other. This pass put an essay and a tally sheet against the deepened jars (`jars`). The first cut of the deepened jars was a wall at 107 words, because the new census sentences were still in view. They were moved below the fold. The jars then opened at 76 words and the reader did reach the census and the factory.
+
+Earlier candidates (`jar`, `clerk`, `tally`, `studio`) stay on disk. The old jar page was a wall. The receipt and the tally withhold the meaning.
+
+Fresh work for every pass that reached the rule: 2 + 4 + 6 = 12, and 12 / 3 = 4.
+
+| Candidate | Medium | Low-attention | Diligent | Depth |
+| --- | --- | --- | --- | --- |
+| `jars` | Interactive jars | Acquired | Acquired | Motivation rich. Use rich. Procedure solid. Core solid. |
+| `essay` | Essay, no interaction | Acquired | Acquired | Motivation rich. Use rich. Procedure solid. Core rich. |
+| `problems` | Worksheet | Acquired | Acquired | Motivation solid. Use solid. Procedure rich. Core solid. |
+
+`jars` says a population was too big to count, a census was impossible so a poll of 1000 stood in, and a factory that cannot measure every part averages a handful. The shape is not kept. The reader is not shown why the highs and lows cancel.
+
+`essay` says the count was one person at a time, the census was impossible, the poll of 1000 stood in, and the factory does the same with a handful. It also says highs and lows inside one average cancel, and the bell is thinner when each average uses more draws.
+
+`problems` names the population, the poll, and the factory in one sentence, and the reader computes the average of 1, 1, and 4, which is 2. There is no census, and no reason the shape disappears.
+
+All three acquired for both readers. `essay` wins because the low-attention reader can say why a full count failed and why the average loses the shape. The worksheet's arithmetic is real and the history is thinner. The jars show the two shapes and leave the cancellation unsaid.
+
+The live page is `essay`.
+
+Low-attention trace. Not a wall: 57 words in view. Start 36. End 47.
+
+| Block | Words | Understood | Interest | Budget after |
+| --- | --- | --- | --- | --- |
+| A plain account | 3 | 1 | 0 | 33 |
+| Averages forget the shape you started with | 7 | 1 | 1 | 38 |
+| A whole population was too big to count, one person at a time. | 13 | 1 | 1 | 37 |
+| A census was impossible, so a poll of 1000 stood in. | 11 | 1 | 2 | 50 |
+| One draw is often 0. An average of 40 is not. | 11 | 1 | 2 | 63 |
+| Divide the sum by how many. The averages sit at the center. | 12 | 1 | 1 | 63 |
+| A factory that cannot measure every part does the same with a handful of parts. | 15 | 1 | 1 | 60 |
+| The average does not keep the crowd's lopsided shape. Highs and lows inside one average cancel. | 16 | 1 | 1 | 56 |
+| The bell of those averages is thinner when each average uses more draws, and it sits on the crowd's own center. | 21 | 1 | 1 | 47 |
 
 ## Acquisition cycle
 

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrows a stretch will not turn — a dialogue</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #f6f3ee; color: #1c1915; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #1c1915; color: #f6f3ee; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #1c1915; }
+    main { max-width: 40rem; margin: 0 auto; padding: 16px 18px 64px; }
+    h1 { font-size: 30px; line-height: 1.2; margin: 0 0 16px; }
+    .kicker { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .line { margin: 0 0 12px; padding: 10px 14px; max-width: 32rem; }
+    .surveyor { background: #e7efe8; margin-right: 15%; }
+    .engineer { background: #f3e6dc; margin-left: 15%; }
+    .opening { min-height: 100vh; }
+    p { margin: 0 0 12px; }
+    @media (max-width: 700px) {
+      .surveyor, .engineer { margin-left: 0; margin-right: 0; }
+    }
+  </style>
+</head>
+<body data-medium="dialogue">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <div class="opening">
+      <p class="kicker">A conversation</p>
+      <h1>Arrows a stretch will not turn</h1>
+      <p class="line surveyor">Surveyor: The stretched map was a mess of turned arrows.</p>
+      <p class="line engineer">Engineer: The useful ones stayed on their own line.</p>
+      <p class="line surveyor">Surveyor: Bridges sway along those unturned directions.</p>
+      <p class="line engineer">Engineer: Factor equals new length over old. Horizontal factor 2. Vertical factor 1/2.</p>
+    </div>
+    <p class="line surveyor">Surveyor: Growth models stretch along those same directions, 2 times one way and 1/2 the other.</p>
+    <p class="line engineer">Engineer: Some arrows only stretch. A turn that is not a flip leaves none.</p>
+    <p class="line surveyor" data-op="factor" data-args="8,4">Surveyor: An arrow of length 4 becomes length 8 and stays on its line. What is the factor?</p>
+  </main>
+</body>
+</html>

@@ -1,11 +1,11 @@
 # Ninti
 
-Interactive explainers for mathematical ideas. Each page is designed from zero for its own concept. The pages are not supposed to share a layout.
+Ninti teaches one mathematical idea at a time to someone who does not know it. The goal is that they acquire the idea. The medium is chosen for that concept: a prose essay, a story, a dialogue, problems to do on paper, a series, a printable sheet, an interactive page, or another format this site can keep. Interactive is one option. It is not the house style, and the pages are not supposed to share a layout.
 
-Ninti is two things in one static site.
+Ninti is two things in one static site. The site is static so a result can be filed and reopened. That is an archive, not a preference for one medium.
 
-- A **harness**: a design process, an assessment protocol, and a short list of universal gates. It is not a template.
-- Five **concept pages**, each designed from zero for its own idea.
+- A **harness**: a design process, an assessment protocol, and a short list of universal gates. It is not a template, and it does not prescribe a medium.
+- Five **concepts**, each designed from zero for its own idea, in the medium that won its comparison.
 
 Everything in the repository is in English.
 
@@ -19,15 +19,15 @@ node tools/serve.mjs
 
 Open `http://127.0.0.1:4173/`. The landing page lists every explainer from `assets/js/manifest.js`. The same files work on GitHub Pages because asset paths are relative.
 
-## The five explainers
+## The five concepts
 
-| Page | Idea | Status |
+| Page | Idea | Medium |
 | --- | --- | --- |
-| [When a yes is still probably no](concepts/bayes/) | A yes is the real flags out of every flag | Designed from zero |
-| [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem | Designed from zero |
-| [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Designed from zero |
-| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Designed from zero |
-| [A signal is a stack of pure tones](concepts/fourier/) | The Fourier transform, through the series you can add | Designed from zero |
+| [When a yes is still probably no](concepts/bayes/) | A yes is the real flags out of every flag | Essay |
+| [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem | Essay |
+| [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Three short sessions |
+| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Dialogue |
+| [A signal is a stack of pure tones](concepts/fourier/) | The Fourier transform, through the series you can add | Illustrated story |
 
 Every concept keeps the candidates that were measured, including the ones that lost, under `concepts/<slug>/candidates/`.
 
@@ -37,11 +37,11 @@ Every concept keeps the candidates that were measured, including the ones that l
 - [Process](harness/PROCESS.md) — analysis, divergence, build, measured selection
 - [Specification](harness/SPEC.md) — the cognitive contract, the universal gates, and the retired v2 studio
 - [Rubric](harness/RUBRIC.md) — four learner-perspective judges, and structural lock-in
-- [Learner protocol](harness/LEARNER.md) — the simulated novice, the prompts, and the scoring
+- [Learner protocol](harness/LEARNER.md) — the simulated novice, the reading budget, and the four gates. The same grader reads every medium
 - [Playbook](harness/PLAYBOOK.md) — what worked for which kinds of ideas. Reference, not a template
 - [Authoring](harness/AUTHORING.md) — the files a concept folder contains
 
-`templates/concept/` has been removed. `assets/js/kit.js` is an optional set of helpers (canvas sizing, sliders, progress). A page may ignore it. `assets/css/ninti.css` styles the landing page, the guide, and the legacy studio. A new concept page brings its own presentation. The only required shared control on a concept page is a link back to all explainers.
+`templates/concept/` has been removed. `assets/js/kit.js` is an optional set of helpers (canvas sizing, sliders, progress). A page may ignore it. An essay never needs it. `assets/css/ninti.css` styles the landing page, the guide, and the legacy studio. A new concept brings its own presentation. The only required shared control on a concept page is a link back to all explainers.
 
 ## Verify
 
@@ -52,7 +52,7 @@ npm run verify
 
 `verify` runs three things:
 
-- `npm run check` — English, links, the document skeleton, the manifest, and the assessment files
+- `npm run check` — English, links, the document skeleton, the manifest, the assessment files, and a non-interactive candidate for every redesigned concept
 - `npm test` — mathematical cases in `tools/math.test.mjs`
 - `npm run smoke` — headless Chrome loads every public page at 1280×720, 1024×600, and 390×844, with an empty console, no horizontal overflow, phone targets at least 44px, and contrast and type-size floors
 

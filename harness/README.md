@@ -1,6 +1,6 @@
 # Harness
 
-The harness is a design process for one concept at a time. It does not supply a page layout. Two concepts may look and behave nothing alike. That difference is intended.
+The harness is a design process for one concept at a time. It does not supply a page layout, and it does not supply a medium. Interactive is one option. Two concepts may look and behave nothing alike. That difference is intended.
 
 A concept is finished when a simulated novice, who did not know the idea, can answer questions they could not answer before, and when the page clears the universal gates in `npm run verify`. Matching a previous page is not a goal.
 

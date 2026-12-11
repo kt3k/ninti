@@ -3,169 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>When a yes is still probably no — Ninti</title>
-  <meta name="description" content="A crowd of 100. Count who is inside the flags, then change how rare the real cases are.">
-  <meta name="theme-color" content="#e4ece7">
+  <title>When a yes is still probably no — an essay</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
-    @font-face {
-      font-family: "Source Sans 3";
-      font-style: normal;
-      font-weight: 400;
-      font-display: swap;
-      src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
-    }
-    @font-face {
-      font-family: "Source Sans 3";
-      font-style: normal;
-      font-weight: 600;
-      font-display: swap;
-      src: url("../../assets/fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
-    }
-    @font-face {
-      font-family: "JetBrains Mono";
-      font-style: normal;
-      font-weight: 500;
-      font-display: swap;
-      src: url("../../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
-    }
+    @font-face { font-family: Fraunces; font-style: normal; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: Fraunces; font-style: italic; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-italic.woff2") format("woff2"); }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
-    body {
-      background: #e4ece7;
-      color: #14221c;
-      font-family: "Source Sans 3", "Segoe UI", sans-serif;
-      font-size: 18px;
-      line-height: 1.45;
-    }
-    .skip {
-      position: absolute;
-      left: 12px;
-      top: -48px;
-      background: #14221c;
-      color: #f4f7f5;
-      padding: 8px 12px;
-    }
+    body { background: #f3efe4; color: #241c14; font-family: Fraunces, Georgia, serif; font-size: 21px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #241c14; color: #f3efe4; padding: 8px 12px; }
     .skip:focus { top: 12px; }
-    .back {
-      display: inline-flex;
-      align-items: center;
-      min-height: 48px;
-      color: #14221c;
-      font-weight: 600;
-    }
-    main { width: min(1080px, calc(100% - 32px)); margin: 0 auto 48px; }
-    .kicker { margin: 8px 0 0; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: #245041; }
-    h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; margin: 4px 0 8px; }
-    .rule { margin: 0 0 8px; max-width: 40rem; font-size: 18px; }
-    #tally { margin: 0; font-size: 20px; font-weight: 600; }
-    #catchline { margin: 4px 0 16px; color: #1d3b32; font-size: 17px; }
-    .board {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-      gap: 18px;
-      align-items: start;
-    }
-    .crowd {
-      background: #fbfcfb;
-      border: 2px solid #14221c;
-      padding: 10px;
-    }
-    canvas { display: block; width: 100%; height: 340px; }
-    .panel { display: grid; gap: 10px; }
-    .ratio {
-      margin: 0;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 64px;
-      line-height: 1;
-      letter-spacing: -0.04em;
-    }
-    .ratio span { font-size: 28px; }
-    .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 16px; }
-    .legend li { display: flex; gap: 8px; align-items: center; min-height: 28px; }
-    .dot { width: 16px; height: 16px; border-radius: 50%; flex: 0 0 auto; }
-    .dot-real { background: #0b6e4f; box-shadow: inset 0 0 0 3px #d8fff2; }
-    .dot-false { background: #c2410c; }
-    .dot-ring { background: transparent; box-shadow: inset 0 0 0 2px #8aa396; }
-    .slider {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 2px 12px;
-      align-items: baseline;
-      font-size: 16px;
-      font-weight: 600;
-    }
-    .slider output { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500; }
-    .slider input { grid-column: 1 / -1; }
-    input[type="range"] { width: 100%; height: 48px; accent-color: #0b6e4f; }
-    .presets, .scenes { display: flex; flex-wrap: wrap; gap: 8px; }
-    button {
-      font: inherit;
-      min-height: 48px;
-      padding: 8px 14px;
-      border: 2px solid #14221c;
-      background: #fbfcfb;
-      color: #14221c;
-      cursor: pointer;
-    }
-    button[aria-pressed="true"] { background: #14221c; color: #f4f7f5; }
-    :focus-visible { outline: 3px solid #0b6e4f; outline-offset: 2px; }
-    @media (max-width: 800px) {
-      .board { grid-template-columns: 1fr; }
-      canvas { height: 280px; }
-      .ratio { font-size: 48px; }
-    }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #241c14; font-size: 16px; }
+    main { max-width: 36rem; margin: 0 auto; padding: 20px 22px 80px; }
+    .kicker { letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
+    h1 { font-weight: 400; font-size: 34px; line-height: 1.2; margin: 0 0 16px; }
+    p { margin: 0 0 14px; }
+    .opening { min-height: 100vh; }
+    .later { max-width: 34rem; }
   </style>
 </head>
-<body>
+<body data-medium="essay">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <p><a class="back" href="../../index.html">All explainers</a></p>
-    <p class="kicker">Bayes' theorem · a crowd you can retune</p>
-    <h1>When a yes is still probably no</h1>
-    <p>A rare disease made a raw accuracy a lie.</p>
-    <p id="tally">1 true flag, 5 false ones.</p>
-    <p>Doctors and spam filters both need this count.</p>
-    <p id="rule">Divide true flags by every flag.</p>
-    <p id="catchline">That chance is not the test's accuracy.</p>
-    <div class="board">
-      <div class="crowd">
-        <canvas id="crowd" role="img" aria-label="1 of the 6 flags is sick. 5 are healthy."></canvas>
-      </div>
-      <div class="panel">
-        <p class="ratio" id="ratio">1 <span>/ 6</span></p>
-        <ul class="legend">
-          <li><span class="dot dot-real"></span> <span id="legend-real">Filled with a pale center: sick and flagged</span></li>
-          <li><span class="dot dot-false"></span> <span id="legend-false">Filled, no center: healthy and flagged</span></li>
-          <li><span class="dot dot-ring"></span> <span id="legend-clear">Ring only: not flagged</span></li>
-        </ul>
-        <div class="scenes" role="group" aria-label="Who the crowd is">
-          <button type="button" data-scene="clinic" aria-pressed="true">Clinic</button>
-          <button type="button" data-scene="mail" aria-pressed="false">Mailbox</button>
-        </div>
-        <label class="slider">
-          <span>How many of the 100 are <span id="real-noun">sick</span></span>
-          <output for="sick">1 of 100</output>
-          <input id="sick" type="range" min="0" max="80" step="1" value="1">
-        </label>
-        <label class="slider">
-          <span>Of those, the percent the <span id="tool-noun">test</span> catches</span>
-          <output for="catch">100%</output>
-          <input id="catch" type="range" min="0" max="100" step="1" value="100">
-        </label>
-        <label class="slider">
-          <span>Of the rest, the percent who are flagged anyway</span>
-          <output for="false">5%</output>
-          <input id="false" type="range" min="0" max="40" step="1" value="5">
-        </label>
-        <div class="presets" role="group" aria-label="Crowds to try">
-          <button type="button" data-preset="rare">Rare illness</button>
-          <button type="button" data-preset="common">Common illness</button>
-          <button type="button" data-preset="mail">Spam folder</button>
-        </div>
-      </div>
+    <div class="opening">
+      <p class="kicker">A plain account</p>
+      <h1>When a yes is still probably no</h1>
+      <p>Before the count was a formula, a rare disease made a printed accuracy look certain.</p>
+      <p>1 sick person in 100. The test flags that person and 5 healthy people.</p>
+      <p>Doctors met that pile. Spam filters meet it now.</p>
+      <p>Divide true flags by every flag.</p>
+      <p>1 true and 5 false is 1 of 6, not the printed accuracy.</p>
+    </div>
+    <div class="later">
+      <p>People already owned the accuracy number. What they lacked was the healthy flags in the count.</p>
+      <p>A mailbox with scarce real mail drowns the same way a rare illness does.</p>
+      <p>The chance a yes is real is the true flags out of every flag. It is not how often the test catches a sick person.</p>
     </div>
   </main>
-  <script type="module" src="./main.js"></script>
 </body>
 </html>

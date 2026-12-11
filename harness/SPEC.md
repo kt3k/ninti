@@ -1,16 +1,34 @@
 # Ninti specification
 
-Ninti is a set of static pages that teach one mathematical idea at a time. A page runs from a file server or from GitHub Pages. It does not need a build step.
+Ninti teaches one mathematical idea at a time to someone who does not know it. The goal is acquisition, judged by the four gates in `LEARNER.md`. The medium is a design choice, made in the concept analysis and kept only when the grader says so. An interactive page is one medium. A short prose essay, an illustrated story, a dialogue, a sequence of problems done on paper, a series read over several sessions, and a single printable sheet are others.
 
-The harness is the process in `PROCESS.md`. This file is the contract that process has to keep. The contract is about the learner and about the site, not about a shared anatomy.
+Whatever wins is delivered as HTML on this static site, so it can be archived and reopened from a file server or from GitHub Pages. There is no build step. Static delivery is an archive constraint. It is not a requirement that the thing inside the archive be interactive.
+
+The harness is the process in `PROCESS.md`. This file is the contract that process has to keep. The contract is about the learner and about the archive, not about a shared anatomy and not about a shared medium.
 
 Language of the repository is English. Mathematical symbols are part of English mathematical prose. Learner-facing text, comments, documentation, and interface copy stay in English.
 
-## What a page is for
+## What a concept is for
 
-The page exists to convey one concept to someone who does not know it. The design is chosen because that person came to understand the idea, not because the page matches its neighbors.
+The deliverable exists to convey one concept to someone who does not know it. The medium and the design are chosen because that person came to understand the idea, not because the result matches its neighbors.
 
-Two pages may use different interaction models. Diversity across the library is a feature. `PLAYBOOK.md` may suggest what has worked for a kind of idea. It must not be treated as a template.
+Diversity across the library is a feature. Two concepts may use different media. `PLAYBOOK.md` may suggest what has worked for a kind of idea. It must not be treated as a template, and it must not be read as "make it interactive."
+
+## Media the grader can read
+
+The simulated learner reads text, does written exercises, and applies the reading budget in `LEARNER.md`. These formats can be archived here and graded:
+
+- A short prose essay
+- An illustrated or comic-style story, with the words in captions or prose
+- A dialogue
+- Problems the learner works on paper, with the operation marked so the grader can do the arithmetic
+- A multi-part series
+- A single printable sheet
+- An interactive page
+
+Audio and video cannot be graded. The capture reads the document text and counts words. It does not hear a narration, and it does not watch a silent animation. A transcript would be graded as the essay or dialogue it is, which is a judgment of the transcript, not of the recording. A physical object that is not written into the page cannot be graded either. Do not submit those formats as candidates.
+
+The file the learner opens carries `data-medium` on `body`. That attribute tells the grader which first-screen rule to apply. It is not a style.
 
 ## Cognitive contract
 
@@ -19,17 +37,17 @@ These are outcomes. They do not name a widget.
 - The learner's effort goes to the idea. The page may be intellectually hard. It should not be hard because the learner is hunting for the point, translating a second representation that adds nothing, or reading a paragraph that restates a picture they can already see.
 - A complete novice has a way in. The opening uses words and objects they already have, or it teaches the word at the moment the object appears. Formal notation is allowed when it names something the learner has already met.
 - A claim the page makes and a quantity the page shows use the same numbers.
-- The learner can tell what the page is asking them to do, and they can undo it.
+- If the page asks the learner to do something, they can tell what it is, and they can undo it. A page that asks for nothing owes no control and no undo.
 - Color is never the only carrier of a distinction the learner needs.
 - The statement of the theorem, when it appears, is one a careful text would accept, hypotheses included.
-- Being wrong is a normal outcome when the page asks for a guess. The copy does not scold.
-- Nothing moves on its own unless the learner asked. If the operating system requests reduced motion, playback stays paused.
+- Being wrong is a normal outcome when the page asks for a guess. The copy does not scold. A page that never asks for a guess has nothing to scold.
+- Nothing moves on its own unless the learner asked. If the operating system requests reduced motion, playback stays paused. A page with no motion meets this by having none.
 
 How a page meets these is its own design. A story with no canvas can meet them. A single picture with no story can meet them. A page that fails them is unfinished even if the mathematics is correct.
 
 ## Universal gates
 
-`npm run verify` enforces only these. They are format-agnostic. A redesign does not weaken them, and it does not add a selector that encodes a layout.
+`npm run verify` enforces only these, on whatever HTML is published. They are format-agnostic. A page with no buttons is not failed for lacking a gesture. A redesign does not weaken them, and it does not add a selector that encodes a layout or a medium.
 
 | Gate | Where |
 | --- | --- |
@@ -51,7 +69,7 @@ Document skeleton that every HTML page keeps, because it is access and identity 
 
 `concepts/<slug>/assessment.json` is written from the concept analysis. It holds four pass bars — motivation, use, procedure, and core — and one fresh example. The newcomer has acquired the concept only when all four are reached. The fresh example's result is not printed on the page. The procedure, the reading budget, and the wall of text are in `LEARNER.md`.
 
-If a figure can be changed, a keyboard control can change it. A drag on a canvas is welcome. It is not the only path.
+If a figure can be changed, a keyboard control can change it. A drag on a canvas is welcome on a page that has a drag. It is not the only path, and a page with no figure owes no drag and no keyboard control.
 
 ## Landing page and manifest
 

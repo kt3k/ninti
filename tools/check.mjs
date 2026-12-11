@@ -208,6 +208,7 @@ function checkDesign(slug) {
     }
   }
   if (!/^#+\s+.*lost/im.test(text)) fail(rel, "missing a section on what lost");
+  if (!/^#+\s+.*medium/im.test(text)) fail(rel, "missing a Medium section");
   const candidateRoot = path.join(root, "concepts", slug, "candidates");
   if (!fs.existsSync(candidateRoot)) {
     fail(rel, "missing candidates directory");
@@ -216,6 +217,16 @@ function checkDesign(slug) {
   const built = fs.readdirSync(candidateRoot, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(candidateRoot, entry.name, "index.html")));
   if (built.length < 3) fail(rel, `expected at least 3 candidate pages, found ${built.length}`);
+  const quietMedia = new Set(["essay", "story", "dialogue", "problems", "series", "sheet"]);
+  const quiet = built.filter((entry) => {
+    const html = fs.readFileSync(path.join(candidateRoot, entry.name, "index.html"), "utf8");
+    const medium = html.match(/data-medium=["']([^"']+)["']/);
+    if (!medium || !quietMedia.has(medium[1])) return false;
+    if (/<(button|input|canvas|select|textarea)\b/i.test(html)) return false;
+    if (/<script\b/i.test(html)) return false;
+    return true;
+  });
+  if (quiet.length < 1) fail(rel, "need a non-interactive candidate in another medium");
   return text;
 }
 
@@ -231,6 +242,7 @@ for (const concept of manifestConcepts) {
   const design = checkDesign(concept.slug);
   checkAssessment(concept.slug);
   const page = fs.readFileSync(path.join(root, rel), "utf8");
+  if (!/data-medium=["'][^"']+["']/.test(page)) fail(rel, "live page needs data-medium");
   const hits = studioMarkers.filter((marker) => page.includes(marker));
   if (hits.length >= 2 && !(/diverg/i.test(design) && /studio/i.test(design) && /learner/i.test(design))) {
     fail(rel, "retired studio markers without a divergence record in DESIGN.md");

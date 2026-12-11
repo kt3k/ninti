@@ -15,6 +15,7 @@
     .skip { position: absolute; left: 12px; top: -48px; background: #2a2118; color: #f6f1e7; padding: 8px 12px; }
     .skip:focus { top: 12px; }
     main { width: min(980px, calc(100% - 28px)); margin: 0 auto 40px; }
+    .opening { min-height: 100vh; }
     .back { color: #2a2118; font-weight: 600; display: inline-flex; align-items: center; min-height: 48px; }
     .kicker { font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #8a4b12; margin: 8px 0; }
     h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.12; margin: 0 0 10px; }
@@ -30,9 +31,10 @@
     @media (max-width: 700px) { .jars { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
+<body data-medium="interactive">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
+    <div class="opening">
     <p><a class="back" href="../../../../index.html">All explainers</a></p>
     <p class="kicker">The central limit theorem · two jars</p>
     <h1>Averages forget the shape you started with</h1>
@@ -59,6 +61,9 @@
     </div>
     <button type="button" id="more">Drop in another average of 40</button>
     <p id="count">The bell already holds 24 averages, sitting on the crowd's center.</p>
+    </div>
+    <p>A census of every person was impossible, so a poll of 1000 stood in for the country.</p>
+    <p>A factory that cannot measure every part averages a handful and checks the center.</p>
   </main>
   <script type="module" src="./main.js"></script>
 </body>

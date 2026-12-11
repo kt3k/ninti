@@ -1,6 +1,6 @@
 # The Fourier transform
 
-The live page is the Fourier transform, taught as the series you can compute by hand. The choice is in "Which idea this page is" below. A repeating wave was redesigned from zero. The retired six-stage studio is the `studio` candidate, not the default. Divergence refused to copy the Bayes crowd, and it refused to make the three new pages share one layout.
+The live page is the Fourier transform, taught as the series you can compute by hand, and the live medium is now an illustrated story. The idea is in "Which idea this page is." The medium comparison is in Medium, below. A repeating wave was redesigned from zero. The retired six-stage studio is the `studio` candidate, not the default. Divergence refused to copy the Bayes crowd, and it refused to make the three new pages share one layout.
 
 ## Analysis
 
@@ -70,6 +70,47 @@ Before, the learner could silence one circle (2 points, plus the corner claim) a
 `doubt` is the right shape for a claim you want a reader to doubt, and the wrong shape for a procedure. The first screen repeats the misconception and says it is unanswered. A finisher learns. A glance does not.
 
 `studio` lost for the same reason the Bayes studio lost. The counting, here the choice of circles, is behind the steps. The first screen is one smooth wave. Learner results did not put that format back.
+
+## Medium
+
+The idea is still the Fourier transform, taught as the series you can compute, because a continuous integral is not a procedure this reader can carry out. That choice is unchanged. The medium was the open question. The hypothesis was a stack of circles, because the sizes are something you can turn. This pass put a comic-style story and a one-page sheet against the deepened circle bench (`tones`).
+
+Earlier candidates (`gears`, `recipe`, `doubt`, `studio`) stay on disk. A wall, or an unanswered claim, or one circle and a play button: none of them is a low-attention acquisition.
+
+Fresh work for every pass that reached the rule: speed 7 is odd, so the size is 1/7; speed 4 is even, so it stays off.
+
+| Candidate | Medium | Low-attention | Diligent | Depth |
+| --- | --- | --- | --- | --- |
+| `tones` | Interactive circles | Acquired | Acquired | Motivation rich. Use rich. Procedure solid. Core rich. |
+| `story` | Illustrated story, no controls | Acquired | Acquired | Motivation rich. Use rich. Procedure rich. Core rich. |
+| `sheet` | Printable sheet | Acquired | Acquired | Motivation solid. Use thin. Procedure solid. Core solid. |
+
+`tones` says the ends stayed fixed and one formula missed the heat in the middle, a sound editor pulls one tone out, and a picture drops the fast wiggles. The square rule is on the first screen. The reader does not compute a new speed.
+
+`story` shows the pinned bar, the hot middle, and the one hum that cannot meet both. The reader then computes speed 9 as 1/9 and reads that speed 6 stays off. Sound and pictures are named by the job they do. The jagged wave and the transform are the last sentence, and the budget still reaches it.
+
+`sheet` fits in one glance (69 words, not a wall) and states every gate. "Sound and pictures later used the same split" does not say how. There is no new speed to compute. It acquires, thinly.
+
+`story` wins. All three acquired for both readers. The story is the one whose motivation shows the failed hum, whose use says what the editor and the picture actually drop, and whose procedure was carried out. The circles show the same rule and spend the trace on lever labels.
+
+The live page is `story`. Nothing on it spins.
+
+Low-attention trace. Not a wall: 35 words in view. Start 36. End 97.
+
+| Block | Words | Understood | Interest | Budget after |
+| --- | --- | --- | --- | --- |
+| A story in panels | 4 | 1 | 0 | 32 |
+| Heat that would not sit in one formula | 8 | 1 | 1 | 36 |
+| The bar is pinned at both ends. The middle is hot. | 11 | 1 | 0 | 25 |
+| One smooth hum cannot meet both cold ends and the hot middle. | 12 | 1 | 1 | 25 |
+| He added pure tones, smooth circles, instead of one formula. | 10 | 1 | 1 | 27 |
+| Odds on for a square: 1, 0, 1/3. | 8 | 1 | 2 | 43 |
+| For a square, size is 1 over the odd speed. Evens stay 0. | 13 | 1 | 2 | 54 |
+| Speed 9 on a square. Write its size. | 8 | 1 | 2 | 70 |
+| Worked: 1/9 | 2 | 1 | 2 | 92 |
+| Speed 6 is even, so that circle stays off. | 9 | 1 | 2 | 107 |
+| Sound editors pull one tone out of a chord. Pictures drop the fast tiny wiggles. | 15 | 1 | 1 | 104 |
+| A jagged wave is still those smooth circles. The transform is that split when the signal need not repeat. | 19 | 1 | 1 | 97 |
 
 ## Which idea this page is
 

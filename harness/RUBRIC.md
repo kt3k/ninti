@@ -16,7 +16,7 @@ The retired studio's rows — six stages, one equation slot, a 12-word takeaway,
 
 You will look, and you may leave. You have no vocabulary for the field. You are at 1280×720 and, separately, at 390×844.
 
-You have a small reading budget, and a wall of text makes you leave. `LEARNER.md` states the word limits and the budget arithmetic. Judge only what that trace says you read. If you cannot give the motivation, the use, the procedure on a fresh example, and the core idea, you did not understand.
+You have a small reading budget, and a wall of text makes you leave. `LEARNER.md` states what the first screen is for an essay, a story, a dialogue, a worksheet, a series, a sheet, and an interactive page, and it states the budget arithmetic. Judge only what that trace says you read, including the exercises you worked. If you cannot give the motivation, the use, the procedure on a fresh example, and the core idea, you did not understand.
 
 Everyday words matter only because you do not have the formal ones yet. A formal word that arrives attached to an object you can already see is fine. A formal word used as a substitute for the idea is not.
 
@@ -24,7 +24,7 @@ Everyday words matter only because you do not have the formal ones yet. A formal
 
 You notice where your eye goes and what your hand trusts. You are at 1280×720 and at 1024×600.
 
-Does the picture, the sentence, and the gesture agree, or do they compete? Can you tell the state from something other than color? Is anything on screen that does not help this idea? Craft is in service of the concept. A page that is plain and clear outscores a page that is polished and confusing. There is no house style to match.
+If the page has a picture or a gesture, do the picture, the sentence, and the gesture agree, or do they compete? If the page is prose, a story, or a sheet, there is no gesture to grade. Do not invent one. Can you tell a distinction from something other than color? Is anything on screen that does not help this idea? Craft is in service of the concept. A page that is plain and clear outscores a page that is polished and confusing. There is no house style to match, and interactive is not that style.
 
 ## Information architecture
 
@@ -38,17 +38,18 @@ A required header, a required step count, and a required ending card are retired
 
 You are on a phone at 390×844, with a thumb. The low-attention judge already asked whether the opening teaches. You ask whether you can finish the gesture the page actually uses.
 
-Are the controls you need large enough and far enough from the edges? Does the page scroll sideways? Does a drag steal the scroll, or a scroll steal the drag? Type that you must read is large enough to read. A phone layout may be a different arrangement from the desk. It does not have to be a stacked copy of a desktop column that no longer exists.
+If the page has controls, are they large enough and far enough from the edges? Does the page scroll sideways? If it has a drag, does the drag steal the scroll, or the scroll steal the drag? A page with no drag owes no answer to that. Type that you must read is large enough to read. A phone layout may be a different arrangement from the desk. It does not have to be a stacked copy of a desktop column that no longer exists.
 
 ## Structural lock-in prevention
 
 The four judges improve a page. They can also freeze a library if every new concept is quietly built like the last winner. Lock-in is that habit.
 
-Before a new live page is accepted, compare its interaction to the live pages already in the library and to the retired studio. Ask one question: did this concept's divergence step generate fundamentally different approaches, and did learner results pick the winner?
+Before a new live page is accepted, compare its medium to the live pages already in the library and to the retired studio. Ask one question: did this concept's divergence step generate different media, including one with no interaction, and did learner results pick the winner?
 
-Fail the check when either of these is true:
+Fail the check when any of these is true:
 
 - The new page repeats a previous page's format, and `DESIGN.md` does not show other approaches that were built and measured.
+- Every candidate is interactive, so a non-interactive rival was never in the comparison.
 - The new page repeats the retired studio (`data-stage-nav`, `data-eq-slot`, `data-predict-stepper`, a six-step rail) and `DESIGN.md` does not show that the studio won on the learner scores rather than by default.
 
 `tools/check.mjs` enforces the second bullet on non-legacy pages: studio markers without a written divergence record fail the check. The first bullet is a judgment. `PLAYBOOK.md` is not evidence that the divergence step happened. A sentence of the form "we used the Bayes layout because it is in the playbook" fails this section.

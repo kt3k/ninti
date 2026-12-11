@@ -1,5 +1,7 @@
 # The derivative
 
+The live medium is a three-session series. The comparison is in Medium, below.
+
 Steepness, and the area under it, was redesigned from zero. The retired studio is the baseline.
 
 ## Analysis
@@ -59,6 +61,49 @@ The learner computed 9 − 4 = 5 and 6 − 2 = 4 instead of answering zero just 
 `diary` and `ledger` both teach a finisher completely. They lose the person who reads only the opening, which is the whole gap of 8 points. The diary is a good long reading. It is a bad first screen for a fact you can see by zooming.
 
 `studio` already says the trail is straight up close, which is why it is not a zero. It does not yet say what the crest, the area, or a corner do. Those wait on later steps. The column did not win the comparison.
+
+## Medium
+
+The hypothesis was a magnifying glass, because the straightening is something you can pull closer. This pass put a three-session series and a picture story against the deepened glass (`glass`). The series is still one HTML file. Part 2 opens only if part 1 leaves at least 36 words of budget. A later part that is a wall is refused.
+
+Earlier candidates (`zoom`, `diary`, `ledger`, `studio`) stay on disk. The old zoom page was a wall. The diary and the ledger withhold the measurement.
+
+Fresh work for every pass that reached the rule: 7 − 2 = 5, so the signed area is five.
+
+| Candidate | Medium | Low-attention | Diligent | Depth |
+| --- | --- | --- | --- | --- |
+| `glass` | Interactive magnifier | Acquired | Acquired | Motivation rich. Use rich. Procedure solid. Core rich. |
+| `series` | Three sessions, no controls | Acquired | Acquired | Motivation rich. Use rich. Procedure rich. Core rich. |
+| `story` | Picture story, no controls | Acquired | Acquired | Motivation solid. Use rich. Procedure rich. Core rich. |
+
+`glass` says one line could not give the instant, a carriage needed more than that line, and a speedometer and a camera lens read the instant slope. The area rule is stated. The reader does not subtract a new pair of heights.
+
+`series` reaches session 3. Session 1 is the carriage and the crest (rise 0 over run 1). Session 2 is the area rule, and the reader computes height 4 minus height 1. Session 3 says what people did before: they drew one line across the whole curve and treated it as the speed, and a speedometer and a lens refuse that line.
+
+`story` has the failed line, the level crest, the carriage, the cars and the lenses, and the same worked 3. It does not say that people used the single line as the speed.
+
+All three acquired for both readers. `series` wins because the third session is the history the other two only imply, and the reader still did the subtraction. The magnifier shows the window and does not make the reader compute a new area.
+
+The live page is `series`.
+
+Low-attention trace. Part 1 is not a wall: 44 words in view. Start 36. The budget after session 1 is 52, so session 2 opens. After session 2 it is 75, so session 3 opens. End 69.
+
+| Block | Words | Understood | Interest | Budget after |
+| --- | --- | --- | --- | --- |
+| Three short sessions | 3 | 1 | 0 | 33 |
+| Speed at one instant | 4 | 1 | 1 | 41 |
+| Session 1 | 2 | 1 | 0 | 39 |
+| One line across a whole trip could not give the speed of a carriage at one instant. | 17 | 1 | 1 | 34 |
+| A short step at the crest rises 0 over run 1. | 11 | 1 | 2 | 47 |
+| Cars and lenses use that instant slope. | 7 | 1 | 1 | 52 |
+| Session 2 | 2 | 1 | 0 | 50 |
+| Signed area equals end height minus start height. | 8 | 1 | 1 | 54 |
+| A walk from height 1 to height 4. Write the signed area. | 12 | 1 | 2 | 66 |
+| Worked: 3 | 2 | 1 | 2 | 88 |
+| Up close a smooth trail is straight. The crest is level, not steepest. | 13 | 1 | 0 | 75 |
+| Session 3 | 2 | 1 | 0 | 73 |
+| Before that slope, people drew one line across the whole curve and treated it as the speed. | 17 | 1 | 1 | 68 |
+| A speedometer and a camera lens both refuse that single line. | 11 | 1 | 1 | 69 |
 
 ## Acquisition cycle
 

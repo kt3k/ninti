@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Average these draws by hand</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../../../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #f3f6f4; color: #14221c; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #14221c; color: #f3f6f4; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #14221c; }
+    main { max-width: 38rem; margin: 0 auto; padding: 16px 20px 64px; }
+    h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 14px; }
+    .opening { min-height: 100vh; }
+    li { margin: 0 0 12px; }
+    table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; }
+    td { border-bottom: 1px solid #14221c; padding: 8px 4px; font-family: "JetBrains Mono", monospace; }
+  </style>
+</head>
+<body data-medium="problems">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <div class="opening">
+      <p class="kicker">A tally sheet</p>
+      <h1>Average these draws by hand</h1>
+      <p>A whole population was too big to count. Polls and factory checks average a few draws instead.</p>
+      <p>One draw is often 0. An average of 40 is not. The average does not keep the lopsided shape.</p>
+      <p>Add the draws and divide by how many. They sit at the center.</p>
+      <table>
+        <tr><td>Draws</td><td>1, 1, 4</td></tr>
+      </table>
+      <ol>
+        <li data-op="average" data-args="1,1,4">Add 1, 1, and 4, then divide by 3. Write the average.</li>
+      </ol>
+    </div>
+    <p>A second handful from the same lopsided crowd sits near that same center, not out on the crowded end.</p>
+  </main>
+</body>
+</html>

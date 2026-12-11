@@ -51,3 +51,27 @@ A transfer quiz still passed pages that never said why the idea existed or what 
 The instrument is four gates in `LEARNER.md`. Miss one and the verdict is did not understand. The low-attention reader starts with 36 words, refuses any in-view prose block over 40 words, and refuses an opening whose prose totals over 80 words. A short understood piece that is interesting adds 12 words per interest point. A confusing piece subtracts 8. `tools/budget.mjs` is the arithmetic, and `DESIGN.md` keeps the trace.
 
 Under that rule the five live openings were walls (98, 123, 174, 134, and 150 words). The low-attention reader left before the picture could teach. The repair was to split each lesson into short sentences that state the puzzle, the job, the procedure, and the misconception, and to leave the fresh example's result off the page. The machines stayed different: a retunable crowd, a stack of circles, one arrow, a magnifying glass, two jars. Do not copy any of those. A gate that appears only after a click is not read. Do not print the fresh result.
+
+## The medium is a choice
+
+Those five winners were all interactive. The process had asked for different activities and then built different widgets. A prose essay, a story, a dialogue, a worksheet, a series, and a sheet were never required to show up, so interactive won a comparison it did not have to enter.
+
+The divergence step now requires different media, and at least one candidate with no interaction. The grader is the same four gates and the same reading budget. A wall is still a wall on an essay: words in the first screen, not a special exemption. A worksheet counts only when the reader does the problems. A series continues only when the previous part earned the next session. Audio and video stay out, because the grader cannot hear or watch them.
+
+Rank by low-attention acquisition, then the diligent reader, then how much of the motivation and the use the reader can actually say. One sentence of background is thin even when it passes. Do not copy the crowd, the circles, the arrow, the magnifier, or the jars, and do not copy an essay that wins the next comparison either.
+
+## Five concepts, and the medium was allowed to lose
+
+Each of the five live pages was an interactive machine with a one-sentence background. This pass deepened that background and put at least two other media against it, one of them with no interaction. The same four gates and the same budget scored both.
+
+| Idea | What was compared | Winner | Why that medium |
+| --- | --- | --- | --- |
+| Bayes | Crowd, essay, worksheet | Essay | The reader can say what people already had and what they lacked, and can show 1 of 6 |
+| Fourier transform | Circles, story, sheet | Story | The failed hum, the jobs sound and pictures actually do, and a computed speed |
+| Eigenvectors | Arrow, dialogue, worksheet | Dialogue | The bridge and the growth model, plus a factor computed from two lengths |
+| Derivative | Magnifier, three sessions, picture story | Series | Session 3 says people treated one line as the speed, and the reader still subtracts |
+| Central limit | Jars, essay, worksheet | Essay | A census that was impossible, and why highs and lows cancel |
+
+The sheet acquired and lost on depth: seventy words can state every gate and still not say how the idea is used. The worksheets acquired and lost when the arithmetic was rich and the history was one sentence. The interactive pages acquired too. They lost where the trace spent its words on controls after a thinner account.
+
+Do not copy these essays, this dialogue, this story, or this series. The next concept still starts from zero, and an interactive page can win the next comparison if its reader comes away able to say more.
