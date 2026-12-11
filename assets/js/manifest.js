@@ -80,9 +80,9 @@ export const concepts = [
   },
   {
     slug: "fourier",
-    title: "Circles that add up to a wave",
-    question: "How a few circles draw almost any wave",
-    name: "Fourier series",
+    title: "A signal is a stack of pure tones",
+    question: "How a jagged signal becomes pure tones",
+    name: "The Fourier transform",
     tag: "Waves",
     domain: "Signals",
     order: 5,

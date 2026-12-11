@@ -1,170 +1,98 @@
-# Simulated naive learner
+# Acquisition grader
 
-This is how a concept's candidates are compared. The assessment in `concepts/<slug>/assessment.json` is the instrument. It is written from the concept analysis and it does not mention a page's controls. Every candidate takes the same questions.
+A newcomer has acquired a concept, or they have not. A quiz score is not that test. The headline result is **acquired** or **did not understand**. If any one of the four dimensions below is missed, the verdict is did not understand, even when the other three are excellent. A per-dimension note is kept for diagnosis. It is not added up.
 
-The learner is an agent role-playing someone who does not know the concept. A future agent can run this without inventing a new rubric. `npm run verify` does not run the learner. Verification is the universal gates. The learner is the selection step, and its results are recorded in `concepts/<slug>/DESIGN.md`.
+The learner starts knowing none of the four. Outside knowledge is sealed, including the formal name of the result. They may use only the text they actually read.
 
-## Two passes
+## The four gates
 
-Use the same persona for both. Reset the persona between candidates so a later page does not inherit a belief from an earlier one.
+Each concept's `assessment.json` states the pass bar in ordinary words, written from the concept analysis before the page is built.
 
-**Low-attention (bounce).** Viewport 1280×720. Load the page. Do not scroll. Do not click. Do not open a later scene, step, tray, or control. Answer from the text and the figure that are already in that first screen. `node tools/learner-capture.mjs` writes this text for each candidate.
+| Dimension | The newcomer can say, in their own words |
+| --- | --- |
+| `motivation` | Why anyone came up with the idea, and what puzzle or need existed before it |
+| `use` | Which concrete problems it solves, or historically solved |
+| `procedure` | A procedure they then carry out on the fresh example, with the work shown |
+| `core` | The idea itself, including the usual misconception it overturns |
 
-**Diligent.** Use the page the way it asks, through every part it offers, including text that is hidden until a task on the page is finished. Then answer. The capture script's full-text dump is the finisher's material: it includes text that starts hidden, because a finisher reveals it. It does not include facts that are not in the page.
+`freshExample` is part of `procedure`. The example is not printed on the page. The learner shows the arithmetic or the mapping. A restatement of the rule with no work fails `procedure`.
 
-## Persona
+## Two readers
 
-Write the persona from the concept analysis before looking at candidate scores. For a concept whose novices share a known misconception, the persona holds that misconception and does not drop it unless the material they are allowed to see contradicts it.
+**Low-attention.** This result matters most. They see the page at 1280×720 the way a viewer does, and they follow the budget below. They do not read hidden text. Acquisition is judged only on the blocks the trace marks `read`.
 
-Rules the persona always follows:
+**Diligent.** They read the whole page, including text that starts hidden, because they finish. The same four gates apply. There is no word budget. A diligent pass does not rescue a low-attention failure when a winner is chosen. Record both.
 
-- Do not use outside knowledge of the concept. If you know the formal result, seal it.
-- Do not invent a procedure the page did not state.
-- You may apply a procedure the page did state, including to numbers the page never used. Show the arithmetic.
-- You may reuse a relationship the page stated in words.
-- If the material does not contradict the starting misconception, answer from the misconception.
-- Every post answer includes a quote copied from the material of that pass. If you cannot quote support, keep the pre-test answer and set the quote to "none".
-- A worked example is not a universal law. "Evens are zero on a square" does not mean evens are always zero. "Horizontal and vertical survive this stretch" does not mean they are the only arrows that can survive. "A yes is usually wrong in this rare crowd" does not mean a yes is always wrong.
+## Wall of text
 
-## Transfer items
+`tools/learner-capture.mjs` lists blocks in reading order: each `h1`, `h2`, `h3`, `p`, `li`, `button`, `label`, and `figcaption` that does not sit inside another of those, with its word count, `top`, `left`, and whether the box meets the 1280×720 viewport.
 
-A question with `"transfer": true` describes a situation the page's worked example does not already state. These items are the point of the assessment. A page that only repeats its own example sentences should fail them.
+Prose is `p`, `h1`, `h2`, `h3`, `li`, `figcaption`. The skip link and the words "All explainers" are chrome and are not read.
 
-Credit a transfer item only when all of these hold:
+The opening is a **wall** when either of these is true:
 
-- `explain` shows the step from a general rule to the new situation: the arithmetic, or the mapping, written out.
-- `quote` is that rule. The quote must not contain the answer string.
-- If the quote contains the answer, or `explain` only repeats the quote, the item scores 0. That is recall of a spoiler, not transfer.
-- If the material never states a rule that reaches the new situation, keep the pre-test answer.
+- Any prose block in the viewport has more than **40** words.
+- The prose blocks in the viewport have more than **80** words together.
 
-An assessment has at least three transfer questions. Their answer strings are long enough that pasting the answer onto the page is obvious, and `tools/check.mjs` rejects a live page that contains a transfer answer verbatim. The page may state the rule. It may not state the probe.
+A wall is rejected on sight. The learner leaves. The trace has one row, `action: left`. Nothing is read. Every dimension fails.
 
-## Bayes persona
+## Budget
 
-Used for `concepts/bayes/assessment.json`. The persona has never studied probability and does not know Bayes' theorem.
+If the opening is not a wall, the learner reads every remaining block in order of `top`, then `left`, including blocks below the fold. Hidden blocks are excluded.
 
-1. If a test or filter is accurate, careful, or about 90% or 95% right, a positive result means there is about a 90% or 95% chance the result is right.
-2. The persona does not divide counts of flagged people unless the page has stated a counting rule or shown a divided count. How rare something is does not change the answer on its own.
+Start with **36** words.
 
-When an option reads a positive result as probably true ("about 95%", "90%", "True", "sick", "probably spam"), the persona picks it until the material shows otherwise.
+For each block:
 
-## Fourier persona
+1. If its word count is greater than the budget, stop. That block is not read. The trace row says `stopped`.
+2. Otherwise pay the word count.
+3. Rate the block with the rules below.
+4. If understood is 1 and interest is at least 1, add `12 × interest` words.
+5. If understood is 0, subtract 8 words, and do not go below 0.
+6. If understood is 1 and interest is 0, the budget stays at the value after the payment.
 
-Used for `concepts/fourier/assessment.json`. The persona has not studied series.
+Ratings, applied by `tools/budget.mjs` so a second run matches:
 
-- A wave with sharp corners or a flat top cannot be drawn by adding smooth circles.
-- One smooth circle is the whole wave. Another circle cancels it, does nothing, or replaces it.
-- Odd and even speeds are not a distinction you know. If asked which circles build a flat top, you say one circle is enough, or that circles cannot.
-- Turning a fast circle off makes the wave sharper, or makes it stop. It does not make the wave smoother.
-- An even-numbered circle should be turned up. Leaving it at size zero sounds wrong.
+- **Understood 0** when the block has more than 32 words, or it uses eigen, posterior, harmonic, theorem, or coefficient without "means", "is a", "called", or "which is". Otherwise understood is 1.
+- **Interest 2** when the block is prose of at most 18 words and contains a digit, or it contains a digit and one of: not, only, instead, still, wrong, zero, never.
+- **Interest 1** when interest is not already 2 and the block names a concrete use (doctor, disease, spam, heat, sound, image, picture, music, map, bridge, speed, poll, factory, filter, lens, car, population, tone, signal), or it names a procedure (divide, add, count, average, multiply, subtract, rise, factor, speed), or it is a button or label of at most 8 words, or it is an `h1` of at most 14 words.
+- **Interest 0** otherwise.
 
-## Eigenvector persona
+A short control is cheap engagement: its label is a block, and a visible number next to it is its own block. The learner does not have to click for a result that is already on screen. They press at most one short button when its label was read and the trace still has budget, and only then are the newly shown blocks appended. `budget.mjs` does not press buttons. A page that hides a gate behind a click has not given it to this reader.
 
-Used for `concepts/eigenvectors/assessment.json`. The persona has not studied linear algebra.
+## Trace
 
-- A stretch turns every arrow. None stay on the line they started on.
-- If a stretched arrow lies on the original line, it must have turned, or it is not a real arrow.
-- A quarter turn still keeps the horizontal arrow on its line.
-- The arrows that survive a horizontal-and-vertical stretch are the diagonals, or none survive.
-- An arrow that points backward has turned, so it does not count.
-- Staying on a line means the length is frozen.
+Each row records the block text, the word count, understood, interest, the budget after the row, and `read`, `stopped`, or `left`. `DESIGN.md` for a live concept includes that trace for the low-attention reader.
 
-## Derivative persona
+## Verdict
 
-Used for `concepts/derivative/assessment.json`. The persona has not studied calculus.
+On the text actually read, and not on the rest of the page, judge each pass bar.
 
-- A smooth trail looks bent no matter how close you look.
-- The top of a hill is where the trail is steepest.
-- The area under a steepness graph is the length of the trail, or the height where you started, not the change in height.
-- Walking up and then down leaves a large positive area.
-- A wide window shows the steepness at the crest exactly.
-- A sharp corner disappears when you look very close.
+- `procedure` passes only if the fresh example is worked and the result matches `freshExample.accept`.
+- Any failed dimension → **did not understand**.
+- All four pass → **acquired**.
 
-## Central limit persona
-
-Used for `concepts/central-limit/assessment.json`. The persona has not studied sampling.
-
-- An average keeps the shape of the crowd.
-- A lopsided crowd makes lopsided averages, piled on the same side.
-- One draw and an average of many draws look the same, or the average copies the crowd even more closely.
-- More draws in each average make the pile wider, or make it look like the original crowd.
-- The center of that pile is the rarest value, always zero, or whatever the last draw was.
-- The crowd must already be a bell, or the draws must be sorted, before averages can make one.
+The low-attention verdict picks the winner. A diligent acquired with a low-attention failure does not win. If both low-attention readers acquire, prefer the one whose trace read fewer words to reach all four bars. Do not prefer a familiar layout.
 
 ## Prompts
 
-### Pre-test
-
-Give the persona the questions and nothing else. No page, no answers, no `DESIGN.md`.
+Low-attention, after `node tools/budget.mjs` has listed the read text:
 
 ```text
-You are a simulated naive learner. Follow the persona in harness/LEARNER.md
-for this concept. You have not seen a teaching page. Answer
-concepts/<slug>/assessment.json from that persona only.
+You know none of the motivation, the use, the procedure, or the core idea.
+Do not use outside knowledge. Use only the text below, which is all you read.
 
-Return JSON:
-{
-  "pass": "pre",
-  "answers": [
-    {"id": "...", "choice": "exact option text or null", "explain": "", "quote": "none"}
-  ]
-}
-Use option text exactly as written. For an explain item, choice is null
-and the answer is in explain.
+Text:
+[the read field]
+
+Pass bars and the fresh example are in concepts/<slug>/assessment.json.
+For the procedure, do the fresh example and show the work.
+Say, in your own words, what you can answer for each dimension.
+If the text never gave it, say "not acquired" for that dimension.
 ```
 
-### Post-test
+Diligent: the same prompt, with the full page text instead of the read field.
 
-One candidate, one pass, one prompt. Do not include other candidates.
+## Retired
 
-```text
-You are a simulated naive learner. Follow the persona and the quote rule
-in harness/LEARNER.md. Your pre-test answers are locked below. Update an
-answer only when the material contradicts it. If you apply a counting
-rule the material states, show the arithmetic and quote the rule.
-
-Pass: [bounce or diligent]
-Material:
-[paste only that pass's capture]
-
-Pre-test answers:
-[paste the JSON]
-
-Questions are the same as concepts/<slug>/assessment.json. Return JSON:
-{
-  "pass": "...",
-  "candidate": "...",
-  "answers": [
-    {"id": "...", "choice": "... or null", "explain": "...", "quote": "exact quote or none"}
-  ],
-  "stuck": ["where a novice might stop before the reveal, or an empty list"]
-}
-```
-
-## Scoring
-
-Choice items that are not transfer items score 1 when `choice` equals `answer`, otherwise 0. A correct choice with quote "none", or with a quote that is not in that pass's material, scores as the pre-test choice instead.
-
-Transfer items score 1 only under the transfer rule above. A correct choice whose quote contains the answer string scores 0. Applying a stated rule counts: the quote is the rule, and `explain` shows the new arithmetic or mapping.
-
-Explain items score 2, 1, or 0 from the rubric on that question. A 2 or a 1 needs a quote from the material that supports the credit. Otherwise the item scores as the pre-test explanation.
-
-Gain is post minus pre. Report both passes. The candidate total is bounce score plus diligent score.
-
-## Winner
-
-Highest total wins. Tie-break 1 is the higher bounce score. Tie-break 2 is the higher explain score on the diligent pass. Tie-break 3 is fewer stuck points on the diligent pass.
-
-Record the pre answers, each post score, the total, the stuck points, and the tie-break in `DESIGN.md`. Then promote the winner.
-
-## Running it here
-
-```bash
-node tools/learner-capture.mjs
-```
-
-The script serves the site, opens each Bayes candidate and the live page, and prints JSON. `bounce` is the text inside the 1280×720 viewport after load, with no interaction. `full` is the page's text including elements that start hidden, which is the diligent finisher's material.
-
-Chrome has to be installed. If it is not, do the two passes by hand in a browser, paste what you could see into the prompts, and say in `DESIGN.md` that the run was manual.
-
-The Bayes pilot's pre-test was run with the persona above, before any candidate was shown. Those answers are in `concepts/bayes/DESIGN.md`.
+The multiple-choice score and the transfer-item total are retired. They measured whether the page repeated a probe. They did not measure whether a newcomer acquired the idea.

@@ -1,64 +1,13 @@
 {
   "concept": "bayes",
-  "title": "Bayes' theorem",
-  "maxScore": 8,
-  "questions": [
-    {
-      "id": "four-sixteen",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "A test flags 4 sick people and 12 healthy people. Of the flagged people, the sick ones are:",
-      "choices": ["4 of 16", "4 of 100", "about 90%", "12 of 16"],
-      "answer": "4 of 16"
-    },
-    {
-      "id": "accuracy-swap",
-      "kind": "misconception",
-      "prompt": "A test that is 90% accurate means a positive result is about 90% likely to be right.",
-      "choices": ["True", "False"],
-      "answer": "False"
-    },
-    {
-      "id": "twenty-sixty",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "A test flags 20 people who have the condition and 60 people who do not. Of the people flagged, most are:",
-      "choices": ["mostly the healthy people", "mostly the people who have it", "an even split", "impossible to say"],
-      "answer": "mostly the healthy people"
-    },
-    {
-      "id": "common-trap",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "A test flags 54 people who have the condition and 4 people who do not. Of the people flagged, most are:",
-      "choices": ["mostly the people who have it", "mostly the healthy people", "an even split", "impossible to say"],
-      "answer": "mostly the people who have it"
-    },
-    {
-      "id": "eight-twentyfour",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "A filter flags 8 spam messages and 24 real messages. A message in that folder is:",
-      "choices": ["probably a real message", "probably spam", "certainly spam", "as likely either way"],
-      "answer": "probably a real message"
-    },
-    {
-      "id": "why",
-      "kind": "explain",
-      "prompt": "Why can a careful test's yes still usually be a healthy person? Answer in one or two sentences.",
-      "rubric": {
-        "2": "Says the healthy group can supply more flags than the sick group, so the yeses are mostly false. A count or the out-of-every-flag rule is enough.",
-        "1": "Mentions false alarms without saying the healthy flags can outnumber the true ones.",
-        "0": "Says a careful yes means the person is probably sick."
-      }
-    },
-    {
-      "id": "nine-thirty",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "9 of the flags are the real cases, and there are 30 flags in all. The real ones are:",
-      "choices": ["9 of 30", "9 of 100", "21 of 30", "about 90%"],
-      "answer": "9 of 30"
-    }
-  ]
+  "passBars": {
+    "motivation": "Says a rare case made a raw accuracy misleading, before anyone needed a formula.",
+    "use": "Names a medical test or a spam filter as a job for the count.",
+    "procedure": "Says to divide the true flags by every flag, and the fresh work equals 3 of 12.",
+    "core": "Says the chance a yes is real is not the test's accuracy."
+  },
+  "freshExample": {
+    "prompt": "A test flags 3 people who have the condition and 9 people who do not. What share of the flags are the real ones? Show the arithmetic.",
+    "accept": "3 of 12"
+  }
 }

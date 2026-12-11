@@ -83,7 +83,33 @@ function collect() {
     }
     return parts.join("\n");
   }
-  return { bounce: lines(false), full: lines(true) };
+  function blocks(includeHidden) {
+    const viewH = window.innerHeight;
+    const found = [];
+    const selectors = "h1, h2, h3, p, li, button, label, figcaption";
+    for (const el of document.querySelectorAll(selectors)) {
+      if (el.closest("script, style, noscript")) continue;
+      if (!includeHidden && el.closest("[hidden]")) continue;
+      const style = getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") continue;
+      if (el.querySelector("p, li, h1, h2") && el.tagName !== "BUTTON" && el.tagName !== "LABEL") continue;
+      const text = (el.innerText || "").replace(/\s+/g, " ").trim();
+      if (!text) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 1 && rect.height < 1 && !includeHidden) continue;
+      found.push({
+        tag: el.tagName.toLowerCase(),
+        text,
+        words: text.split(/\s+/).filter(Boolean).length,
+        top: Math.round(rect.top),
+        left: Math.round(rect.left),
+        inView: rect.bottom > 0 && rect.top < viewH && rect.width > 0 && rect.height > 0,
+      });
+    }
+    found.sort((a, b) => a.top - b.top || a.left - b.left);
+    return found;
+  }
+  return { bounce: lines(false), full: lines(true), blocks: blocks(false), fullBlocks: blocks(true) };
 }
 
 const report = {};
@@ -136,6 +162,8 @@ try {
     report[name] = {
       bounce: seen.bounce,
       full: explored ? `${seen.full}\n${explored}` : seen.full,
+      blocks: seen.blocks,
+      fullBlocks: seen.fullBlocks,
     };
   }
   await browser.close();

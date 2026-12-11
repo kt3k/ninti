@@ -17,7 +17,7 @@ Generation v2, the canvas-first studio, is retired. It is not the default, not t
 - `templates/concept/` as the file a new concept is copied from
 - Any checker assertion whose selector only makes sense for that studio
 
-Those rules were a hypothesis about how to teach. The hypothesis is no longer binding. The four older concept pages (Fourier, eigenvectors, the derivative, the central limit theorem) still use that studio. They are marked legacy (pre-zero-base) in `assets/js/manifest.js` and on the landing page. They stay up until each one is redesigned with this process. They are not the model for the next page.
+Those rules were a hypothesis about how to teach. The hypothesis is no longer binding. No live page has to use that studio, and a new concept must not copy it by default.
 
 `SPEC.md` states the retirement in full. `RUBRIC.md` says how a review judges a new design without turning the old shell into a defect list.
 
@@ -32,7 +32,7 @@ Write this before any layout. It goes in `concepts/<slug>/DESIGN.md` and it is t
 - The essential idea, in one ordinary sentence, including the hypotheses a careful statement needs.
 - What a complete novice does not have: words, distinctions, or a picture.
 - The misconceptions that feel obvious and are wrong.
-- What "understood" looks like: what the novice can explain, predict, or reject that they could not before.
+- What "understood" looks like, as four gates: why the idea was needed, what concrete problems it solves, a procedure the newcomer can carry out on a fresh example, and the core idea with the misconception it overturns. Missing any one of them means the newcomer did not understand.
 
 If the idea needs two pictures that do not share a reason, it is two concepts.
 
@@ -55,11 +55,11 @@ Forbid the default of converging on a previous page. Open the last live concept 
 
 Each candidate is a standalone page under `concepts/<slug>/candidates/<name>/`. It loads by itself. It may use the optional kit in `assets/` or none of it. It does not import another concept's markup. It has a link whose visible text is "All explainers" and whose target is the site landing page.
 
-Write `concepts/<slug>/assessment.json` from the analysis, not from any candidate. The questions are pre/post items: explain, predict, and misconception probes. They must be answerable without referring to a button, a stage, or a widget. The same file is used for every candidate.
+Write `concepts/<slug>/assessment.json` from the analysis, not from any candidate. It holds the four pass bars and one fresh example whose result is not printed on the page. The same file is used for every candidate.
 
 ### 4. Selection
 
-Run the simulated naive learner in `LEARNER.md` on every candidate. Record pre score, post score, and gain for a low-attention pass and a diligent pass. The winner is the candidate with the highest total, using the tie-breaks in that file. Structural similarity to an existing page is not a scoring category.
+Run the acquisition grader in `LEARNER.md` on every candidate. Record acquired or did not understand for the low-attention reader and for the diligent reader, plus the four dimension notes and the low-attention reading trace. The winner is a low-attention acquired page. A diligent pass does not rescue a low-attention failure. Structural similarity to an existing page is not a reason to pick it.
 
 Promote the winner to `concepts/<slug>/index.html` (and its script, if it has one). Leave every candidate in place, including the losers, so the comparison stays inspectable.
 

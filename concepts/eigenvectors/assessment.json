@@ -1,63 +1,13 @@
 {
   "concept": "eigenvectors",
-  "title": "Eigenvectors",
-  "maxScore": 8,
-  "questions": [
-    {
-      "id": "every-turn",
-      "kind": "misconception",
-      "prompt": "A stretch turns every arrow. None of them stay on the line they started on.",
-      "choices": ["True", "False"],
-      "answer": "False"
-    },
-    {
-      "id": "same-factor",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "A stretch multiplies every direction by 3, horizontal and vertical alike. The arrows that stay on their lines are:",
-      "choices": ["every direction, because the factor matches", "only the horizontal and the vertical", "only the diagonals", "nowhere"],
-      "answer": "every direction, because the factor matches"
-    },
-    {
-      "id": "forty",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "The whole plane turns by 40 degrees, not a flip along a line. Real arrows that stay on their line:",
-      "choices": ["there are none", "the horizontal one stays", "every arrow stays", "only the 45-degree arrows stay"],
-      "answer": "there are none"
-    },
-    {
-      "id": "negative-three",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "After the stretch, an arrow is three times as long and points backward on the same line. That arrow:",
-      "choices": ["still counts, and the factor is negative three", "has turned, so it does not count", "means the stretch failed", "can only be the zero arrow"],
-      "answer": "still counts, and the factor is negative three"
-    },
-    {
-      "id": "four-and-one",
-      "kind": "predict",
-      "transfer": true,
-      "prompt": "Horizontal arrows are quadrupled and vertical arrows are left unchanged. The arrows that stay on their lines point:",
-      "choices": ["along the two axes only", "only along the diagonals", "in every direction", "nowhere"],
-      "answer": "along the two axes only"
-    },
-    {
-      "id": "frozen",
-      "kind": "misconception",
-      "prompt": "Staying on its line means the arrow cannot change length.",
-      "choices": ["True", "False"],
-      "answer": "False"
-    },
-    {
-      "id": "why",
-      "kind": "explain",
-      "prompt": "When does an arrow stay on its line under a stretch, and when does a turn leave none? Answer in one or two sentences.",
-      "rubric": {
-        "2": "Says an arrow stays when the stretch only rescales that line, including a negative factor, and a turn that is not a flip leaves no real arrow on its line.",
-        "1": "Says some arrows do not turn, without the same-factor case or the turn.",
-        "0": "Says every arrow turns, or that staying freezes the length."
-      }
-    }
-  ]
+  "passBars": {
+    "motivation": "Says a stretch left a mess of turned arrows, and the useful ones were the ones that did not turn.",
+    "use": "Names a bridge or a growth model as a user of those directions.",
+    "procedure": "Says the factor is the new length divided by the old length when the arrow stays on its line. The fresh work is a factor of one half.",
+    "core": "Says some arrows only stretch, and a turn that is not a flip leaves none."
+  },
+  "freshExample": {
+    "prompt": "An arrow of length 2 lies on a line whose stretch multiplies lengths by 1/2, and the arrow stays on that line. What is the factor? Show the division.",
+    "accept": "factor one half"
+  }
 }
