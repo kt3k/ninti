@@ -3,23 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>When a yes is still probably no — an essay</title>
+  <title>The chance of the cause — Ninti</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
-    @font-face { font-family: Fraunces; font-style: normal; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
-    @font-face { font-family: Fraunces; font-style: italic; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: Fraunces; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
-    body { background: #f3efe4; color: #241c14; font-family: Fraunces, Georgia, serif; font-size: 21px; line-height: 1.45; }
-    .skip { position: absolute; left: 12px; top: -48px; background: #241c14; color: #f3efe4; padding: 8px 12px; }
+    body { background: #f4efe6; color: #24180f; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #24180f; color: #f4efe6; padding: 8px 12px; }
     .skip:focus { top: 12px; }
-    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #241c14; font-size: 16px; }
-    main { max-width: 36rem; margin: 0 auto; padding: 20px 22px 80px; }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #24180f; }
+    main { max-width: 38rem; margin: 0 auto; padding: 16px 22px 72px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 12px; }
     .kicker { letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
-    h1 { font-weight: 400; font-size: 34px; line-height: 1.2; margin: 0 0 16px; }
-    p { margin: 0 0 14px; }
     .opening { min-height: 100vh; }
-    .later { max-width: 34rem; }
+    p { margin: 0 0 14px; }
   </style>
 </head>
 <body data-medium="essay">
@@ -27,19 +26,24 @@
   <main id="main">
     <p><a class="back" href="../../index.html">All explainers</a></p>
     <div class="opening">
-      <p class="kicker">A plain account</p>
-      <h1>When a yes is still probably no</h1>
-      <p>Before the count was a formula, a rare disease made a printed accuracy look certain.</p>
-      <p>1 sick person in 100. The test flags that person and 5 healthy people.</p>
-      <p>Doctors met that pile. Spam filters meet it now.</p>
-      <p>Divide true flags by every flag.</p>
-      <p>1 true and 5 false is 1 of 6, not the printed accuracy.</p>
+      <p class="kicker">Inverse probability</p>
+      <h1>The chance of the cause</h1>
+      <p>A rare disease, 1 in 100, made a 90 percent accuracy look certain.</p>
+      <p>Doctors and spam filters need the chance after the evidence.</p>
     </div>
-    <div class="later">
-      <p>People already owned the accuracy number. What they lacked was the healthy flags in the count.</p>
-      <p>A mailbox with scarce real mail drowns the same way a rare illness does.</p>
-      <p>The chance a yes is real is the true flags out of every flag. It is not how often the test catches a sick person.</p>
-    </div>
+    <p>The prior, which is the chance before the evidence, is 1 in 100.</p>
+    <p>The likelihood, which is P(flag given sick), is 9 in 10.</p>
+    <p>The posterior, which is P(sick given flag), is still unknown.</p>
+    <p>P(A given B) equals P(B given A) times P(A), divided by P(B).</p>
+    <p>P(flag) equals P(flag given sick) times P(sick), plus P(flag given healthy) times P(healthy).</p>
+    <p>Use 0.01 sick, likelihood 1, and 0.05 of the healthy flagged.</p>
+    <p>P(flag) equals 0.01 plus 0.0495, so P(flag) is 0.0595.</p>
+    <p>Divide 0.01 by 0.0595. The chance after the flag is about 0.17.</p>
+    <p>Bayes and Laplace had the effect in hand and needed the cause.</p>
+    <p>Ordinary probability runs from the cause to the effect.</p>
+    <p>They needed the probability of the cause given the effect.</p>
+    <p>The next observation takes that later chance as its new prior.</p>
+    <p>A high likelihood is not the chance after the flag.</p>
   </main>
 </body>
 </html>

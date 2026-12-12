@@ -1,13 +1,13 @@
 {
   "concept": "eigenvectors",
   "passBars": {
-    "motivation": "Says a stretch left a mess of turned arrows, and the useful ones were the ones that did not turn.",
-    "use": "Names a bridge or a growth model as a user of those directions.",
-    "procedure": "Says the factor is the new length divided by the old length when the arrow stays on its line. The fresh work is a factor of one half.",
-    "core": "Says some arrows only stretch, and a turn that is not a flip leaves none."
+    "motivation": "Says Cauchy wanted directions a linear map would not mix, because a general map turns most arrows and the useful ones stay on their own line.",
+    "use": "Names a bridge vibration mode or a growth model as a direction the map only stretches.",
+    "procedure": "States that an eigenvector is a nonzero vector with A v = lambda v, and that the lambdas are the roots of det(A - lambda I) = 0. The fresh work is that the eigenvalues are 5 and 3. Reading a factor off an arrow that is already known to stay on its line does not pass.",
+    "core": "Says a negative factor flips the arrow along the same line, and a turn that is not a flip, such as a quarter turn, leaves no real eigenvector."
   },
   "freshExample": {
-    "prompt": "An arrow of length 2 lies on a line whose stretch multiplies lengths by 1/2, and the arrow stays on that line. What is the factor? Show the division.",
-    "accept": "factor one half"
+    "prompt": "Let A be the matrix with rows (5, 1) and (0, 3). Find the eigenvalues from det(A - lambda I) = 0. Show the factored polynomial.",
+    "accept": "eigenvalues are 5 and 3"
   }
 }

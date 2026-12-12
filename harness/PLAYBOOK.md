@@ -58,7 +58,7 @@ Those five winners were all interactive. The process had asked for different act
 
 The divergence step now requires different media, and at least one candidate with no interaction. The grader is the same four gates and the same reading budget. A wall is still a wall on an essay: words in the first screen, not a special exemption. A worksheet counts only when the reader does the problems. A series continues only when the previous part earned the next session. Audio and video stay out, because the grader cannot hear or watch them.
 
-Rank by low-attention acquisition, then the diligent reader, then how much of the motivation and the use the reader can actually say. One sentence of background is thin even when it passes. Do not copy the crowd, the circles, the arrow, the magnifier, or the jars, and do not copy an essay that wins the next comparison either.
+Rank by Skimmer acquisition, then the Reader, then how much of the motivation and the use the reader can actually say. One sentence of background is thin even when it passes. Do not copy the crowd, the circles, the arrow, the magnifier, or the jars, and do not copy an essay that wins the next comparison either.
 
 ## Five concepts, and the medium was allowed to lose
 
@@ -75,3 +75,9 @@ Each of the five live pages was an interactive machine with a one-sentence backg
 The sheet acquired and lost on depth: seventy words can state every gate and still not say how the idea is used. The worksheets acquired and lost when the arithmetic was rich and the history was one sentence. The interactive pages acquired too. They lost where the trace spent its words on controls after a thinner account.
 
 Do not copy these essays, this dialogue, this story, or this series. The next concept still starts from zero, and an interactive page can win the next comparison if its reader comes away able to say more.
+
+## Lenient bars made every candidate pass
+
+The Designer had been writing `assessment.json` while building the pages. The bars asked for a slogan and a toy shortcut: a flag count for Bayes, 1 over n for a square wave, a length ratio for an eigenvector, end height minus start height for the derivative, and the average of three draws for the central limit theorem. The Skimmer and the Reader both cleared those bars on every serious candidate, so the Grader stopped discriminating.
+
+The Examiner now writes the bars before any candidate exists. The Auditor rejects a bar that can be passed without the standard procedure. Bayes needs the inverse problem, prior, likelihood, posterior, and P(A|B) = P(B|A) P(A) / P(B). Fourier needs the coefficient integrals. Eigenvectors need det(A − λI) = 0. The derivative needs the limit definition. The central limit theorem needs σ / √n. The old pages all failed those bars, for the Skimmer and the Reader. Do not lower a bar because a page cannot reach it. Change the page, or record that none did.

@@ -37,7 +37,36 @@ Write this before any layout. It goes in `concepts/<slug>/DESIGN.md` and it is t
 
 If the idea needs two pictures that do not share a reason, it is two concepts.
 
-### 2. Divergence
+## Roles
+
+Use these names. Do not invent substitutes.
+
+| Role | Job |
+| --- | --- |
+| Designer | Analyzes the concept, diverges on teaching approaches and media, and builds the candidate pages. |
+| Examiner | Writes `assessment.json` before any candidate exists. Independent of the Designer. A domain expert asking what a newcomer must be able to say and do before anyone can honestly say they acquired the concept. |
+| Auditor | Reviews the Examiner's bars for leniency before they are frozen. Rejects a bar a reader could pass without having acquired the concept as an expert would recognize it. Records rejected drafts, reasons, and the final approval in `DESIGN.md`. |
+| Skimmer | The low-attention newcomer. A wall of text bounces them. Otherwise they spend the reading budget. |
+| Reader | The diligent newcomer. They finish the page, including text that starts hidden, and they do every exercise. |
+| Grader | Judges the Skimmer trace and the Reader trace against the four gates. The verdict is acquired or did not understand. |
+| Gatekeeper | `npm run verify`. The universal gates. It does not judge whether the concept was acquired. |
+
+The Designer may not edit `assessment.json`. The Examiner does not build the pages. The Auditor does not relax a bar to rescue a candidate.
+
+### 2. Examination and audit
+
+The Examiner writes `concepts/<slug>/assessment.json` from the analysis, before any candidate exists. It holds four pass bars and one fresh example.
+
+The bars must cover all of these, at the level an expert would require, not a toy shortcut:
+
+- Background and motivation: why anyone thought of the idea, including the historical problem they faced.
+- Use: concrete problems it solves or historically solved.
+- Procedure: the standard way to compute or use it, including the usual formula, not a counting trick that avoids the formula. The fresh example must make the newcomer carry out that procedure, and its result is not printed on the page.
+- Core: the idea itself, including the misconception it overturns.
+
+The Auditor then tries to pass each bar without having acquired the concept. A bar that allows that is rejected, rewritten by the Examiner, and audited again. `DESIGN.md` records the rejected drafts, the reasons, and the approval. Only then are the bars frozen.
+
+### 3. Divergence
 
 Generate at least three teaching approaches that differ in medium, not in skin. At least one candidate involves no interaction at all. Three widgets on one dashboard do not count. Three essays that differ only in tone do not count either, unless the set also contains a genuinely different format.
 
@@ -55,23 +84,21 @@ Formats that can be archived on this site and graded, not a menu you must exhaus
 
 Forbid the default of converging on a previous page, and forbid the default of converging on interactive. Open the last live concept and the legacy studio and write down, in `DESIGN.md`, what you are refusing to copy and why that refusal is about this idea, not about taste. If a candidate genuinely is a previous format, it has to earn that choice later, in the measured comparison. It does not win by being familiar.
 
-### 3. Build each candidate
+### 4. Build each candidate
 
-Each candidate is a standalone page under `concepts/<slug>/candidates/<name>/`. It loads by itself. It may use the optional kit in `assets/` or none of it. It does not import another concept's markup. It has a link whose visible text is "All explainers" and whose target is the site landing page.
+The Designer builds each candidate as a standalone page under `concepts/<slug>/candidates/<name>/`. It loads by itself. It may use the optional kit in `assets/` or none of it. It does not import another concept's markup. It has a link whose visible text is "All explainers" and whose target is the site landing page. The Designer does not edit `assessment.json`. The same frozen file is used for every candidate.
 
-Write `concepts/<slug>/assessment.json` from the analysis, not from any candidate. It holds the four pass bars and one fresh example whose result is not printed on the page. The same file is used for every candidate.
+### 5. Grading
 
-### 4. Selection
-
-Run the acquisition grader in `LEARNER.md` on every candidate, including the non-interactive one. The same four gates and the same reading budget apply. Record acquired or did not understand for the low-attention reader and for the diligent reader, the depth note on each dimension, and the low-attention reading trace. Rank by low-attention acquisition, then diligent acquisition, then depth. A diligent pass does not rescue a low-attention failure. An interactive page does not win by being the familiar medium.
+The Grader runs the protocol in `LEARNER.md` on every candidate, including the non-interactive one. The Skimmer and the Reader are judged on the same four gates. Record acquired or did not understand for each, the depth note on each dimension, and the Skimmer's reading trace. Rank by Skimmer acquisition, then Reader acquisition, then depth. A Reader pass does not rescue a Skimmer failure. An interactive page does not win by being the familiar medium.
 
 Promote the winner to `concepts/<slug>/index.html` (and its script, if it has one). Leave every candidate in place, including the losers, so the comparison stays inspectable.
 
 Finish `DESIGN.md`: analysis, candidates, results, why the winner won, what lost and why. Add a `PLAYBOOK.md` entry that names the kind of idea and the lesson, and that tells the next author not to copy the page.
 
-### 5. Gates
+### 6. Gatekeeper
 
-`npm run verify` is the only automated bar. It checks the universal gates in `SPEC.md`: the page loads, the console is empty, the three viewports do not overflow, phone targets are at least 44px, text meets the contrast and size floors, the repository is English, links resolve, and shared math tests pass. It does not check layout.
+`npm run verify` is the Gatekeeper. It checks the universal gates in `SPEC.md`: the page loads, the console is empty, the three viewports do not overflow, phone targets are at least 44px, text meets the contrast and size floors, the repository is English, links resolve, and shared math tests pass. It does not check layout.
 
 Then read the winner in a browser at 1280×720, 1024×600, and 390×844. The four judges in `RUBRIC.md` are how you notice a learner the score might have missed. They do not restore a required shape.
 
@@ -102,7 +129,7 @@ You are a learner using one Ninti page. Read harness/RUBRIC.md and
 harness/LEARNER.md. Write English only.
 
 Page: [url]
-Judge: [low-attention novice | visual and interaction | information architecture | mobile]
+Judge: [Skimmer | visual and interaction | information architecture | mobile]
 Question: Did this design convey the concept to you, in the role of that judge?
 
 Use the page at the viewport that judge names. Say what you understood

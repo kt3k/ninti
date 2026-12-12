@@ -1,6 +1,6 @@
 # The central limit theorem
 
-The live medium is an essay. The comparison is in Medium, below.
+The live page is the essay `scaled`. The expert-gate comparison is in Audit and Expert gates, below. The earlier medium comparison is in Medium.
 
 Averages of a lopsided crowd were redesigned from zero. The retired studio is the baseline.
 
@@ -143,3 +143,27 @@ Low-attention trace. Start 36. Viewport prose 76, not a wall. The kicker contain
 | The bell already holds 24 averages, sitting on the crowd's center. | 11 | 1 | 2 | 90 |
 
 The page is still two jars. One is the lopsided crowd. The other is the bell of averages, already visible, and you can drop in another. The sentences say why a full count was impossible, who averages a few draws, how to average, and that the shape is not kept.
+
+## Audit
+
+Rejected: a population was too large to count; name a poll or a factory; add the draws and divide by how many, and the fresh average is four; an average does not keep the lopsided shape.
+
+Reason: the average of three numbers is not the theorem. A reader can pass without de Moivre, Laplace, a finite spread, or sigma over the square root of n.
+
+Approved: de Moivre in 1733 and Laplace; a poll or a factory whose spread shrinks like sigma over the square root of n; the sampling distribution of the mean, and the fresh standard deviation of the mean is 1; the population need not be a bell, and the draws must be independent with a finite spread.
+
+## Expert gates
+
+Older candidates failed for both readers: `jar`, `clerk`, `tally`, `studio`, `jars`, `essay`, `problems`. None computes sigma over the square root of n.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older seven | Mixed | Did not understand | Did not understand |
+| `scaled` | Essay | Acquired | Acquired |
+| `margin` | Worksheet | Acquired | Acquired |
+
+The teaching case is sigma 10 and n 25, so the spread is 2. The fresh case is sigma 6 and n 36, so the standard deviation of the mean is 1. `scaled` uses 102 words and `margin` uses 103. `scaled` wins.
+
+The live page is that essay. The medium is still an essay. The page changed.
+
+Skimmer trace, not a wall (31 words in view), end budget 42. The read includes 1733, the poll and the factory, sigma over the square root of n, the worked 2, Laplace, the finite-spread condition, and a crowd piled on 0 whose averages still bell.

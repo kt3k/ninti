@@ -1,6 +1,6 @@
 # Bayes' theorem
 
-The live medium is an essay. The comparison is in Medium, below.
+The live page is the essay `inverse`. The expert-gate comparison is in Audit and Expert gates, below. The earlier medium comparison is in Medium.
 
 The live page is chosen by the naive-learner protocol in `harness/LEARNER.md`, not by resemblance to another explainer. Generation v2, the canvas-first studio, was the previous live page. It is a candidate here (`studio`), not the default.
 
@@ -190,3 +190,29 @@ Low-attention trace. The tally "1 true, 5 false." is what the page draws after t
 | Spam folder | 2 | 1 | 1 | 98 |
 
 The four gates are in the trace before the budget is spent on the controls. The page now shows a crowd of dots you retune, with the rare-case count, the two jobs, the division, and the overturned accuracy slogan in separate short lines.
+
+## Audit
+
+The Examiner wrote the bars before the new candidates. The Auditor rejected the previous draft.
+
+Rejected: a rare case makes a raw accuracy misleading; name a medical test or a spam filter; divide true flags by every flag; the fresh work is 3 of 12; a yes is not the test's accuracy.
+
+Reason: a reader can pass by counting flags. They never need the inverse problem Bayes and Laplace posed, a prior, a likelihood, a posterior, the formula P(A|B) = P(B|A) P(A) / P(B), arithmetic in probabilities, or updating the prior. That is not acquisition of Bayes' theorem.
+
+Approved: the cause given the effect; a job that wants the chance after the evidence; the formula, with prior, likelihood, and posterior, and the fresh posterior 9/58; the likelihood is not the posterior, and the posterior becomes the next prior.
+
+## Expert gates
+
+Every older candidate, including the previous live essay, failed the frozen bars. The Skimmer and the Reader both missed the formula and the inverse problem, so both verdicts are did not understand: `room`, `letter`, `build`, `studio`, `flags`, `essay`, `problems`.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older seven | Mixed | Did not understand | Did not understand |
+| `inverse` | Essay | Acquired | Acquired |
+| `clinic` | Dialogue | Acquired | Acquired |
+
+`inverse` and `clinic` both carry the history, the formula, the worked 0.01 case, and the update rule. The fresh work, for both, is P(flag) = 0.018 + 0.098 = 0.116, then 0.018 / 0.116 = 9/58. Depth is the same. `inverse` reaches the four gates in fewer words (173 against 194), so it wins.
+
+The live page is that essay. The medium is still an essay. The page changed.
+
+Skimmer trace, not a wall (30 words in view), end budget 43. The read includes the 1-in-100 disease, doctors and spam filters, prior, likelihood, posterior, the formula, the 0.0595 division, Bayes and Laplace needing the cause given the effect, the next prior, and the likelihood not being that later chance.

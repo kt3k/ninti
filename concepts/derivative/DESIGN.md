@@ -1,6 +1,6 @@
 # The derivative
 
-The live medium is a three-session series. The comparison is in Medium, below.
+The live page is the essay `limit`. The expert-gate comparison is in Audit and Expert gates, below. The earlier medium comparison is in Medium.
 
 Steepness, and the area under it, was redesigned from zero. The retired studio is the baseline.
 
@@ -145,3 +145,27 @@ Low-attention trace. Start 36. Viewport prose 64, not a wall. "Cars" and "lenses
 | How close the window is close | 6 | 1 | 1 | 26 |
 
 The page is still a hill and a window you pull close. The short lines say why a single line failed, who uses the slope, how to get the signed area, and that the crest is level.
+
+## Audit
+
+Rejected: one line across a curve could not give speed at one instant; name a car or a lens; signed area equals end height minus start height and the fresh work is five; a smooth trail is straight up close and the crest is level.
+
+Reason: the fundamental theorem is not the definition. A reader can pass without the limit (f(a+h) - f(a)) / h, and without Newton or Leibniz.
+
+Approved: Newton and Leibniz and the instant versus the whole trip; a car or a lens; the limit definition, and the fresh derivative is 8; the crest has slope 0, and one line across the curve is an average.
+
+## Expert gates
+
+Older candidates failed for both readers: `zoom`, `diary`, `ledger`, `studio`, `glass`, `series`, `story`. None states the limit.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older seven | Mixed | Did not understand | Did not understand |
+| `limit` | Essay | Acquired | Acquired |
+| `fluxions` | Series | Acquired | Acquired |
+
+The teaching case is f(x) = x squared at 2: the rise over h is 4 + h, so the limit is 4. The fresh case at 4 is 8 + h, so the derivative is 8. `limit` uses 108 words and `fluxions` uses 112. `limit` wins.
+
+The live page is the essay. It had been a three-session series. The medium changed.
+
+Skimmer trace, not a wall (27 words in view), end budget 84. The read includes Newton in 1670, cars and lenses, the limit, the worked square, Leibniz and Cauchy, the signed area, and the crest at slope 0.

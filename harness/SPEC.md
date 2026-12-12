@@ -67,7 +67,7 @@ Document skeleton that every HTML page keeps, because it is access and identity 
 
 ## Assessment
 
-`concepts/<slug>/assessment.json` is written from the concept analysis. It holds four pass bars — motivation, use, procedure, and core — and one fresh example. The newcomer has acquired the concept only when all four are reached. The fresh example's result is not printed on the page. The procedure, the reading budget, and the wall of text are in `LEARNER.md`.
+The Examiner writes `concepts/<slug>/assessment.json` before any candidate exists. The Auditor freezes it. The Designer does not edit it. It holds four pass bars — motivation, use, procedure, and core — and one fresh example that exercises the standard procedure. The newcomer has acquired the concept only when all four are reached. The fresh example's result is not printed on the page. The Skimmer, the Reader, and the Grader are in `LEARNER.md`.
 
 If a figure can be changed, a keyboard control can change it. A drag on a canvas is welcome on a page that has a drag. It is not the only path, and a page with no figure owes no drag and no keyboard control.
 

@@ -1,13 +1,13 @@
 {
   "concept": "bayes",
   "passBars": {
-    "motivation": "Says a rare case made a raw accuracy misleading, before anyone needed a formula.",
-    "use": "Names a medical test or a spam filter as a job for the count.",
-    "procedure": "Says to divide the true flags by every flag, and the fresh work equals 3 of 12.",
-    "core": "Says the chance a yes is real is not the test's accuracy."
+    "motivation": "Says Bayes and Laplace needed the probability of a cause given an effect, because ordinary probability runs from the cause to the effect and the effect was what they already had.",
+    "use": "Names a concrete job that updates a belief after evidence, such as a medical test or a spam filter, and says the result is the chance of the cause after the evidence rather than the test's accuracy.",
+    "procedure": "States P(A|B) = P(B|A) P(A) / P(B), names the prior, the likelihood, and the posterior, accounts for the other way the evidence can arise, and the fresh work is the posterior 9/58. A count of flags with no probabilities does not pass.",
+    "core": "Says the likelihood P(evidence|cause) is not the posterior P(cause|evidence), and that a later observation takes the posterior as its new prior."
   },
   "freshExample": {
-    "prompt": "A test flags 3 people who have the condition and 9 people who do not. What share of the flags are the real ones? Show the arithmetic.",
-    "accept": "3 of 12"
+    "prompt": "The prior P(disease) is 1/50. The likelihood P(flag|disease) is 9/10. P(flag|healthy) is 1/10. Compute the posterior P(disease|flag). Show P(flag) and the division.",
+    "accept": "9/58"
   }
 }

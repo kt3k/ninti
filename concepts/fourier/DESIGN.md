@@ -1,6 +1,6 @@
 # The Fourier transform
 
-The live page is the Fourier transform, taught as the series you can compute by hand, and the live medium is now an illustrated story. The idea is in "Which idea this page is." The medium comparison is in Medium, below. A repeating wave was redesigned from zero. The retired six-stage studio is the `studio` candidate, not the default. Divergence refused to copy the Bayes crowd, and it refused to make the three new pages share one layout.
+The live page is the Fourier transform, taught through the coefficient integrals, and the live medium is now the essay `coefficients`. The idea is in "Which idea this page is." The medium comparison is in Medium, below. A repeating wave was redesigned from zero. The retired six-stage studio is the `studio` candidate, not the default. Divergence refused to copy the Bayes crowd, and it refused to make the three new pages share one layout.
 
 ## Analysis
 
@@ -162,3 +162,27 @@ Low-attention trace. Start 36. Viewport prose 64, not a wall. No row stopped.
 | Circle 5, five times 20 | 5 | 1 | 1 | 144 |
 
 The page is still a bench of spinning circles. The lesson beside it is five short sentences: the heat puzzle, a visible odd-even list, sound and pictures, the 1-over-speed rule, and the jagged wave named as the transform when the signal need not repeat.
+
+## Audit
+
+Rejected: heat would not fit one formula; name sound or pictures; an odd speed gets size 1 over that speed and the fresh work is 1/7 with speed 4 off; a jagged wave is smooth circles and the transform is that split.
+
+Reason: the 1/n shortcut is not the coefficient integral. A reader can pass without Fourier's 1807 heat memoir, the academy's objection, an or bn, or the sum a0/2 + an cos + bn sin.
+
+Approved: Fourier in 1807 and the academy's objection; heat plus sound or pictures; the integrals for an and bn, and for cos(3x) the fresh result that a3 is 1 and a1 is 0; a jump can be smooth waves, and the transform is the split when the signal need not repeat.
+
+## Expert gates
+
+Older candidates failed for both the Skimmer and the Reader: `gears`, `recipe`, `doubt`, `studio`, `tones`, `story`, `sheet`. None states the coefficient integrals.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older seven | Mixed | Did not understand | Did not understand |
+| `coefficients` | Essay | Acquired | Acquired |
+| `heatbar` | Story | Acquired | Acquired |
+
+Both new pages teach the same gates. The fresh work is the same orthogonality as the cos(2x) example: a3 = (1/pi) times pi = 1, and a1 = 0. Word counts match at 123. The essay wins because every sentence is the lesson; the story's panel does not add a claim the Grader can use.
+
+The live page is the essay. It had been an illustrated story. The medium changed.
+
+Skimmer trace, not a wall (29 words in view), end budget 81. The read includes 1807, the academy, the coefficient integrals, the sum, cos(2x), the jump, and the transform.

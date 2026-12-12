@@ -8,15 +8,15 @@ Score a judge 0, 1, or 2.
 - 1 — you can repeat a phrase from the page, and you still miss a prediction a novice was supposed to gain.
 - 2 — you can explain the idea and answer a case the page did not spell out.
 
-A page is not rejected for a low judge score alone. The selection gate is acquisition in `LEARNER.md`: a low-attention newcomer either acquired the idea or did not. Use a low judge score to see who that gate might have skipped. Do not add a layout rule to raise a score.
+A page is not rejected for a low judge score alone. The selection gate is the Grader in `LEARNER.md`: the Skimmer either acquired the idea or did not. Use a low judge score to see who that gate might have skipped. Do not add a layout rule to raise a score.
 
 The retired studio's rows — six stages, one equation slot, a 12-word takeaway, a sticky canvas, one column, gloss chips — are not criteria. Absence of that chrome is not a 0.
 
-## Low-attention novice
+## Skimmer
 
-You will look, and you may leave. You have no vocabulary for the field. You are at 1280×720 and, separately, at 390×844.
+You are the low-attention newcomer. You will look, and you may leave. You have no vocabulary for the field. You are at 1280×720 and, separately, at 390×844.
 
-You have a small reading budget, and a wall of text makes you leave. `LEARNER.md` states what the first screen is for an essay, a story, a dialogue, a worksheet, a series, a sheet, and an interactive page, and it states the budget arithmetic. Judge only what that trace says you read, including the exercises you worked. If you cannot give the motivation, the use, the procedure on a fresh example, and the core idea, you did not understand.
+You have a small reading budget, and a wall of text bounces you. `LEARNER.md` states what the first screen is for an essay, a story, a dialogue, a worksheet, a series, a sheet, and an interactive page, and it states the budget arithmetic. The Grader judges only what that trace says you read, including the exercises you worked. If you cannot meet the Examiner's bars, you did not understand.
 
 Everyday words matter only because you do not have the formal ones yet. A formal word that arrives attached to an object you can already see is fine. A formal word used as a substitute for the idea is not.
 
@@ -36,7 +36,7 @@ A required header, a required step count, and a required ending card are retired
 
 ## Mobile
 
-You are on a phone at 390×844, with a thumb. The low-attention judge already asked whether the opening teaches. You ask whether you can finish the gesture the page actually uses.
+You are on a phone at 390×844, with a thumb. The Skimmer already asked whether the opening teaches. You ask whether you can finish the gesture the page actually uses.
 
 If the page has controls, are they large enough and far enough from the edges? Does the page scroll sideways? If it has a drag, does the drag steal the scroll, or the scroll steal the drag? A page with no drag owes no answer to that. Type that you must read is large enough to read. A phone layout may be a different arrangement from the desk. It does not have to be a stacked copy of a desktop column that no longer exists.
 

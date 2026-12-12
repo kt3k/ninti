@@ -1,13 +1,13 @@
 {
   "concept": "derivative",
   "passBars": {
-    "motivation": "Says one line across a whole curve could not give the speed at one instant.",
-    "use": "Names a car or a lens as a user of that slope.",
-    "procedure": "Says the signed area equals the height at the end minus the height at the start. The fresh work is a signed area of five.",
-    "core": "Says a smooth trail is straight up close, and the crest is level rather than the steepest point."
+    "motivation": "Says Newton wanted the speed at one instant, not the slope of the whole trip, and that Leibniz wanted the tangent slope. The average rise over a long interval does not give that instant.",
+    "use": "Names a car's instantaneous speed or a lens as a user of that slope.",
+    "procedure": "States f'(a) as the limit, as h goes to 0, of (f(a+h) - f(a)) / h, and the fresh work is that the derivative is 8. The fundamental theorem, that signed area equals end height minus start height, is not enough by itself.",
+    "core": "Says a smooth graph becomes straight in that limit, the crest has slope 0 and is level rather than steepest, and one line across the whole curve is an average rather than the instant."
   },
   "freshExample": {
-    "prompt": "A walk starts at height 2 and ends at height 7. What is the signed area under the steepness? Show the subtraction.",
-    "accept": "signed area is five"
+    "prompt": "f(x) = x squared. Use the limit definition to find f'(4). Show the algebra before you take the limit.",
+    "accept": "the derivative is 8"
   }
 }
