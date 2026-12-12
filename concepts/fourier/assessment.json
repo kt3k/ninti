@@ -1,13 +1,13 @@
 {
   "concept": "fourier",
   "passBars": {
-    "motivation": "Says a physical puzzle such as heat would not fit one formula, which is why pure tones were added.",
-    "use": "Names sound or pictures as something the split is used for.",
-    "procedure": "For a square, an odd speed gets size 1 divided by that speed, and an even speed stays off. The fresh work is size 1/7 for speed 7, and speed 4 stays off.",
-    "core": "Says a jagged wave is still a sum of smooth circles, and that the transform is this split for a signal that need not repeat."
+    "motivation": "Says Fourier, around 1807, wrote an arbitrary temperature as a sum of sines and cosines so the heat equation could be solved term by term, and that the academy objected that smooth waves could not make a jump.",
+    "use": "Names heat and one later job, such as pulling a tone out of sound or keeping the slow sizes in a picture, as uses of those sizes.",
+    "procedure": "States the coefficient integrals: an is (1/pi) times the integral of f times cos(nx), and bn is (1/pi) times the integral of f times sin(nx), with the sum a0/2 plus those terms. The fresh work is that for f(x) = cos(3x), a3 is 1 and a1 is 0. The square-wave shortcut of 1 over n, by itself, does not pass.",
+    "core": "Says a jump can still be a sum of smooth waves, and that the transform is this split when the signal need not repeat."
   },
   "freshExample": {
-    "prompt": "Using only the square rule the page taught, what size is the circle at speed 7, and what size is the circle at speed 4? Show the work.",
-    "accept": "1/7, and speed 4 stays off"
+    "prompt": "On the period from -pi to pi, f(x) = cos(3x). Using the coefficient integrals, what is a3 and what is a1? Show why.",
+    "accept": "a3 is 1 and a1 is 0"
   }
 }

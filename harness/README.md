@@ -7,7 +7,7 @@ A concept is finished when a simulated novice, who did not know the idea, can an
 - [Process](PROCESS.md) — analysis, divergence, build, measured selection
 - [Specification](SPEC.md) — what every page owes a learner, and the retired v2 studio
 - [Rubric](RUBRIC.md) — four learner-perspective judges, and structural lock-in
-- [Learner protocol](LEARNER.md) — the simulated naive learner: prompts, scoring, how to run it
+- [Learner protocol](LEARNER.md) — the Examiner’s bars, the Skimmer, the Reader, and the Grader
 - [Playbook](PLAYBOOK.md) — which approaches worked for which kinds of concepts. Reference, not a template
 - [Authoring](AUTHORING.md) — the files a concept folder contains
 - [Guide](guide.html) — the short version, read in the browser

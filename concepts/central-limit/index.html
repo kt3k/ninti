@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Averages forget the shape you started with — an essay</title>
+  <title>Why many draws make a bell — Ninti</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
-    @font-face { font-family: Fraunces; font-style: normal; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: Fraunces; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
-    body { background: #f7f4ee; color: #1c1915; font-family: "Source Sans 3", sans-serif; font-size: 18px; line-height: 1.5; }
+    body { background: #f7f4ee; color: #1c1915; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
     .skip { position: absolute; left: 12px; top: -48px; background: #1c1915; color: #f7f4ee; padding: 8px 12px; }
     .skip:focus { top: 12px; }
     .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #1c1915; }
-    main { max-width: 34rem; margin: 0 auto; padding: 16px 22px 72px; }
+    main { max-width: 36rem; margin: 0 auto; padding: 16px 22px 72px; }
     h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
-    .kicker { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .kicker { letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
     .opening { min-height: 100vh; }
     p { margin: 0 0 14px; }
   </style>
@@ -26,16 +26,17 @@
   <main id="main">
     <p><a class="back" href="../../index.html">All explainers</a></p>
     <div class="opening">
-      <p class="kicker">A plain account</p>
-      <h1>Averages forget the shape you started with</h1>
-      <p>A whole population was too big to count, one person at a time.</p>
-      <p>A census was impossible, so a poll of 1000 stood in.</p>
-      <p>One draw is often 0. An average of 40 is not.</p>
-      <p>Divide the sum by how many. The averages sit at the center.</p>
+      <p class="kicker">Many draws</p>
+      <h1>Why many draws make a bell</h1>
+      <p>De Moivre, in 1733, saw coin tosses approach a bell.</p>
+      <p>A poll of 1000 and a factory sample still rely on that bell.</p>
     </div>
-    <p>A factory that cannot measure every part does the same with a handful of parts.</p>
-    <p>The average does not keep the crowd's lopsided shape. Highs and lows inside one average cancel.</p>
-    <p>The bell of those averages is thinner when each average uses more draws, and it sits on the crowd's own center.</p>
+    <p>The spread of the mean is sigma divided by the square root of n.</p>
+    <p>If sigma is 10 and n is 25, the spread of the mean is 2.</p>
+    <p>Laplace extended the coin result to other independent draws.</p>
+    <p>The draws need a finite mean and a finite spread.</p>
+    <p>One draw keeps the lopsided shape. The bell belongs to the averages.</p>
+    <p>A crowd piled on 0 still gives a bell of averages.</p>
   </main>
 </body>
 </html>

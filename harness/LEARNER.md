@@ -8,7 +8,7 @@ The medium is not a score. An essay, a story, a dialogue, a worksheet, a series,
 
 ## The four gates
 
-Each concept's `assessment.json` states the pass bar in ordinary words, written from the concept analysis before the page is built.
+The Examiner writes each concept's `assessment.json` before any candidate exists, as a domain expert. The Auditor freezes it. The Designer does not edit it. A bar a newcomer could pass without the standard procedure is too lenient.
 
 | Dimension | The newcomer can say, in their own words |
 | --- | --- |
@@ -19,11 +19,11 @@ Each concept's `assessment.json` states the pass bar in ordinary words, written 
 
 `freshExample` is part of `procedure`. The example is not printed on the page. The learner shows the arithmetic or the mapping. A restatement of the rule with no work fails `procedure`.
 
-## Two readers
+## Skimmer and Reader
 
-**Low-attention.** This result matters most. They meet the first screen of whatever medium the page is, and they follow the budget below. They do not read hidden text. Acquisition is judged only on the blocks the trace marks `read` or `did`.
+**Skimmer.** This result matters most. The low-attention newcomer meets the first screen of whatever medium the page is, and follows the budget below. A wall of text bounces them. They do not read hidden text. The Grader judges acquisition only on the blocks the trace marks `read` or `did`.
 
-**Diligent.** They read the whole page, including text that starts hidden, and they do every exercise. The same four gates apply. There is no word budget. A diligent pass does not rescue a low-attention failure when a winner is chosen. Record both.
+**Reader.** The diligent newcomer reads the whole page, including text that starts hidden, and does every exercise. The same four gates apply. There is no word budget. A Reader pass does not rescue a Skimmer failure when a winner is chosen. Record both.
 
 ## First screen and a wall
 
@@ -91,7 +91,7 @@ The fresh example in `assessment.json` is still a different case. Doing the work
 
 ## Trace
 
-Each row records the block text, the word count, understood, interest, the budget after the row, and `read`, `did`, `stopped`, or `left`. `DESIGN.md` for a live concept includes that trace for the low-attention reader of the winner, and the verdicts for every candidate measured in the latest comparison.
+Each row records the block text, the word count, understood, interest, the budget after the row, and `read`, `did`, `stopped`, or `left`. `DESIGN.md` for a live concept includes that trace for the Skimmer on the winner, and the Grader's verdicts for every candidate in the latest comparison.
 
 ## Depth
 
@@ -114,15 +114,15 @@ On the text actually read, and not on the rest of the page, judge each pass bar.
 
 Rank candidates in this order:
 
-1. Acquired by the low-attention reader.
-2. Among those, acquired by the diligent reader.
+1. Acquired by the Skimmer.
+2. Among those, acquired by the Reader.
 3. Among those, the deeper notes, counting rich above solid above thin, with motivation and use first.
 
-A diligent acquired with a low-attention failure does not win. A familiar medium does not win. If the rank is a tie, keep the candidate whose trace reached all four gates in fewer words, and say that the extra words did not buy depth.
+A Reader who acquired the idea does not rescue a Skimmer who did not. A familiar medium does not win. If the rank is a tie, keep the candidate whose trace reached all four gates in fewer words, and say that the extra words did not buy depth.
 
 ## Prompts
 
-Low-attention, after `node tools/budget.mjs` has listed the read text:
+The Grader, for the Skimmer, after `node tools/budget.mjs` has listed the read text:
 
 ```text
 You know none of the motivation, the use, the procedure, or the core idea.
@@ -139,7 +139,7 @@ If the text never gave it, say "not acquired" for that dimension.
 Then mark each acquired dimension thin, solid, or rich, using harness/LEARNER.md.
 ```
 
-Diligent: the same prompt, with the full page text plus every "Worked:" line, instead of the read field.
+The Grader, for the Reader: the same prompt, with the full page text plus every "Worked:" line, instead of the read field.
 
 ## Retired
 

@@ -13,9 +13,9 @@ concepts/<slug>/index.html
 
 `<slug>` is lowercase and matches the folder, the manifest entry, and the card on `index.html`.
 
-`DESIGN.md` has these sections: Analysis, Candidates, Results, Winner, What lost, Medium. Analysis is the essential idea, what a novice lacks, the misconceptions, what understood looks like, and which medium you propose and why. Candidates names at least three approaches that differ in medium, including one with no interaction, and says what previous format you refused to copy by default. Results are the acquisition verdicts from `LEARNER.md` for both readers, plus the depth notes. Winner says why that rank won. What lost says why the others lost. Medium names the format of the live page.
+`DESIGN.md` has these sections: Analysis, Candidates, Results, Winner, What lost, Medium, Audit. The Designer writes the analysis and the candidates. The Examiner and the Auditor own the Audit section: rejected bars, reasons, and the approval. Results are the Grader's verdicts for the Skimmer and the Reader. Winner says why that rank won. Medium names the format of the live page.
 
-`assessment.json` has `passBars` for motivation, use, procedure, and core, each a sentence, and `freshExample` with `prompt` and `accept`. The accept string is the worked result and must not appear on the live page. The four bars are a gate, not a sum.
+The Examiner writes `assessment.json`: `passBars` for motivation, use, procedure, and core, each a sentence an expert would require, and `freshExample` with `prompt` and `accept`. The accept string is the worked result and must not appear on the live page. The four bars are a gate, not a sum. The Designer does not edit this file.
 
 A candidate is a complete page. Relative asset URLs only. A link that reads "All explainers" points at the landing page. The optional kit is `assets/js/kit.js`. Using it is allowed. Importing another concept's script is not.
 

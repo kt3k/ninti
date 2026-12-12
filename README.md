@@ -4,7 +4,7 @@ Ninti teaches one mathematical idea at a time to someone who does not know it. T
 
 Ninti is two things in one static site. The site is static so a result can be filed and reopened. That is an archive, not a preference for one medium.
 
-- A **harness**: a design process, an assessment protocol, and a short list of universal gates. It is not a template, and it does not prescribe a medium.
+- A **harness**: a design process with named roles, an assessment protocol, and a short list of universal gates. The Designer builds pages. The Examiner writes the pass bars before those pages exist. The Auditor rejects a lenient bar. The Skimmer and the Reader are the newcomers. The Grader scores them. The Gatekeeper is `npm run verify`. The harness does not prescribe a medium.
 - Five **concepts**, each designed from zero for its own idea, in the medium that won its comparison.
 
 Everything in the repository is in English.
@@ -25,9 +25,9 @@ Open `http://127.0.0.1:4173/`. The landing page lists every explainer from `asse
 | --- | --- | --- |
 | [When a yes is still probably no](concepts/bayes/) | A yes is the real flags out of every flag | Essay |
 | [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem | Essay |
-| [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Three short sessions |
-| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Dialogue |
-| [A signal is a stack of pure tones](concepts/fourier/) | The Fourier transform, through the series you can add | Illustrated story |
+| [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Essay on the limit |
+| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Worksheet |
+| [A signal is a stack of pure tones](concepts/fourier/) | The Fourier transform, through the series you can add | Essay on the integrals |
 
 Every concept keeps the candidates that were measured, including the ones that lost, under `concepts/<slug>/candidates/`.
 

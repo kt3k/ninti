@@ -1,13 +1,13 @@
 {
   "concept": "central-limit",
   "passBars": {
-    "motivation": "Says a whole population was too large to count one by one.",
-    "use": "Names a poll or a factory check.",
-    "procedure": "Says to add the draws and divide by how many. The fresh work is an average of four.",
-    "core": "Says an average does not keep the crowd's lopsided shape, and the averages sit at the crowd's center."
+    "motivation": "Says de Moivre, in 1733, saw that many coin tosses approach a bell once they are centered and scaled, and that Laplace extended this to other independent draws. Listing every outcome of a large trial was impossible.",
+    "use": "Names a poll or a factory sample, and says the spread of the average shrinks like sigma over the square root of the sample size.",
+    "procedure": "States that independent draws with finite mean mu and finite spread sigma give a sample mean that is approximately normal with mean mu and standard deviation sigma divided by the square root of n. The fresh work is that the standard deviation of the mean is 1. Averaging three numbers, by itself, does not pass.",
+    "core": "Says the population need not already be a bell. The bell belongs to the averages. The draws must be independent and the spread must be finite. One draw keeps the original shape."
   },
   "freshExample": {
-    "prompt": "Three draws are 2, 4, and 6. What is their average? Show the sum and the division.",
-    "accept": "the average is four"
+    "prompt": "Independent draws have mean 20 and standard deviation 6. The sample size is 36. What is the standard deviation of the sample mean? Show sigma divided by the square root of n.",
+    "accept": "standard deviation of the mean is 1"
   }
 }

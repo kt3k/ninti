@@ -30,11 +30,11 @@
 
       <h2>What you do</h2>
       <ol>
-        <li>Write the concept analysis: the idea, what a novice lacks, the misconceptions, what understood looks like, and which medium you want to try, with a reason.</li>
-        <li>Invent at least three approaches in different media. One of them has no interaction. Do not start from the previous page.</li>
-        <li>Build each one as its own page under <code>concepts/&lt;slug&gt;/candidates/</code>.</li>
-        <li>Score them with the same assessment and the simulated novice in <a href="LEARNER.md">LEARNER.md</a>.</li>
-        <li>Publish the winner. Keep the losers on disk. Record the reason in <code>DESIGN.md</code>.</li>
+        <li>Designer: write the concept analysis, including which medium you want to try, and why.</li>
+        <li>Examiner: write <code>assessment.json</code> before any candidate exists. Auditor: reject a lenient bar, then freeze the file. Record the audit in <code>DESIGN.md</code>.</li>
+        <li>Designer: invent at least three approaches in different media. One of them has no interaction. Build each under <code>concepts/&lt;slug&gt;/candidates/</code>. Do not edit the assessment.</li>
+        <li>Grader: judge the Skimmer and the Reader in <a href="LEARNER.md">LEARNER.md</a>.</li>
+        <li>Publish the winner. Keep the losers on disk. The Gatekeeper is <code>npm run verify</code>.</li>
       </ol>
 
       <h2>What you do not do</h2>

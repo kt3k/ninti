@@ -1,6 +1,6 @@
 # Eigenvectors
 
-The live medium is a dialogue. The comparison is in Medium, below.
+The live page is the worksheet `roots`. The expert-gate comparison is in Audit and Expert gates, below. The earlier medium comparison is in Medium.
 
 An arrow a stretch will not turn was redesigned from zero. The retired studio is a measured baseline.
 
@@ -148,3 +148,27 @@ Low-attention trace. Start 36. Viewport prose 72, not a wall. "Bridges" does not
 | Drag the tip, or press a button. | 7 | 1 | 0 | 78 |
 
 The page is still one arrow you aim, by dragging or by a button. The sentences say what the mess was, who uses the unturned directions, how to get the factor, and which turns leave no eigenvector.
+
+## Audit
+
+Rejected: a stretch left a mess of turned arrows; name a bridge or a growth model; the factor is new length over old length and the fresh work is one half; some arrows only stretch and a non-flip turn leaves none.
+
+Reason: reading a factor off an arrow that already stays on its line is not finding an eigenvector. There is no A v = lambda v and no det(A - lambda I) = 0. Cauchy's problem is missing.
+
+Approved: Cauchy wanted unmixed axes; a bridge mode or a growth model; the definition and the characteristic equation, and the fresh eigenvalues are 5 and 3; a negative factor stays on the line, and a quarter turn leaves none.
+
+## Expert gates
+
+Older candidates failed for both readers: `drag`, `postcard`, `sort`, `studio`, `aim`, `dialogue`, `problems`. None asks for the determinant.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older seven | Mixed | Did not understand | Did not understand |
+| `roots` | Worksheet | Acquired | Acquired |
+| `axes` | Dialogue | Acquired | Acquired |
+
+Both teach the determinant on the diagonal matrix with entries 2 and 3. The fresh matrix has rows (5, 1) and (0, 3), so (5 - lambda)(3 - lambda) = 0. `roots` uses 115 words and `axes` uses 124. `roots` wins.
+
+The live page is the worksheet. It had been a dialogue. The medium changed.
+
+Skimmer trace, not a wall (31 words in view), end budget 65. The read includes the bridge and the growth model, the factored determinant, A v = l v, the quarter turn, Cauchy, and the negative factor.

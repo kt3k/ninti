@@ -209,6 +209,7 @@ function checkDesign(slug) {
   }
   if (!/^#+\s+.*lost/im.test(text)) fail(rel, "missing a section on what lost");
   if (!/^#+\s+.*medium/im.test(text)) fail(rel, "missing a Medium section");
+  if (!/^#+\s+.*audit/im.test(text)) fail(rel, "missing an Audit section");
   const candidateRoot = path.join(root, "concepts", slug, "candidates");
   if (!fs.existsSync(candidateRoot)) {
     fail(rel, "missing candidates directory");

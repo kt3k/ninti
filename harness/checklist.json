@@ -4,6 +4,15 @@
   "minContrast": 4.5,
   "minContrastLarge": 3,
   "largeFontPx": 24,
+  "roles": {
+    "designer": "Analyzes the concept, diverges on media, and builds candidates.",
+    "examiner": "Writes assessment.json before any candidate exists.",
+    "auditor": "Rejects lenient bars before they are frozen.",
+    "skimmer": "Low-attention newcomer with a reading budget.",
+    "reader": "Diligent newcomer who finishes the page.",
+    "grader": "Judges Skimmer and Reader traces against the four gates.",
+    "gatekeeper": "npm run verify."
+  },
   "viewports": [
     { "name": "laptop", "width": 1280, "height": 720 },
     { "name": "short", "width": 1024, "height": 600 },
