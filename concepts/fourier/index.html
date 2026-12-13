@@ -3,22 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A temperature as a sum of waves — Ninti</title>
+  <title>A pulse has every frequency</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
-    @font-face { font-family: Fraunces; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
     @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: Fraunces; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body { background: #1b140e; color: #f6efe4; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
     .skip { position: absolute; left: 12px; top: -48px; background: #f6efe4; color: #1b140e; padding: 8px 12px; }
     .skip:focus { top: 12px; }
     .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #f6efe4; }
-    main { max-width: 38rem; margin: 0 auto; padding: 16px 22px 72px; }
+    main { max-width: 40rem; margin: 0 auto; padding: 16px 20px 72px; }
     h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
-    .kicker { letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
+    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
     .opening { min-height: 100vh; }
-    p { margin: 0 0 14px; }
+    p, li { margin: 0 0 12px; }
+    .line { padding: 8px 12px; }
+    .a { background: #f6efe422; margin-right: 8%; }
+    .b { background: #f6efe414; margin-left: 8%; }
+    figure { margin: 0 0 14px; }
+    svg { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 18px; }
+    @media (max-width: 700px) { .a, .b { margin: 0 0 12px; } }
   </style>
 </head>
 <body data-medium="essay">
@@ -26,19 +33,19 @@
   <main id="main">
     <p><a class="back" href="../../index.html">All explainers</a></p>
     <div class="opening">
-      <p class="kicker">Heat and waves</p>
-      <h1>A temperature as a sum of waves</h1>
-      <p>Heat in 1 bar would not fit one sine.</p>
-      <p>Sound editors and picture files both keep the slow sizes.</p>
+      <p class="kicker">One pulse</p>
+      <h1>A pulse has every frequency</h1>
+      <p>A single click, 1 pulse, is not a repeating tone.</p>
+      <p>A radar pulse and a lens both need a value at every frequency.</p>
     </div>
-    <p>Fourier, in 1807, wrote an arbitrary heat as sines and cosines.</p>
-    <p>The academy said smooth waves could not make a jump.</p>
-    <p>A coefficient, which is one wave's size, comes from an integral.</p>
-    <p>an is (1/pi) times the cosine integral, and bn is (1/pi) times the sine integral.</p>
-    <p>The sum is a0/2 plus an cos(nx) plus bn sin(nx).</p>
-    <p>For f equal to cos(2x), a2 is 1 and the other an are 0.</p>
-    <p>A jump can still be those smooth waves. The academy was wrong.</p>
-    <p>The transform is that split when the signal need not repeat.</p>
+    <p>F(omega) equals the integral of f(t) times e to the -i omega t, over the whole line.</p>
+    <p>That integral equals 1 divided by (1 + i omega).</p>
+    <p>The Fourier transform, which is this integral, takes f(t) and returns F(omega), how much of each frequency is in the signal.</p>
+    <p>For f(t) = e to the -t when t is at least 0, integrate e to the -(1 + i omega) t from 0 to infinity.</p>
+    <p>1 frequency of a pulse is complex, not a real size.</p>
+    <p>A heat pulse has no period, so discrete tones cannot finish it.</p>
+    <p>The series needs a repeat. This integral is for one event.</p>
+    <p>Treating every signal as if it repeated is the mistake this integral removes.</p>
   </main>
 </body>
 </html>

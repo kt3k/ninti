@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The transform on one sheet</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #2a2118; color: #f4efe4; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #f4efe4; color: #2a2118; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #f4efe4; }
+    main { max-width: 40rem; margin: 0 auto; padding: 16px 20px 72px; }
+    h1 { font-family: "Source Sans 3", sans-serif; font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
+    .opening { min-height: 100vh; }
+    p, li { margin: 0 0 12px; }
+    .line { padding: 8px 12px; }
+    .a { background: #f4efe422; margin-right: 8%; }
+    .b { background: #f4efe414; margin-left: 8%; }
+    figure { margin: 0 0 14px; }
+    svg { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 18px; }
+    @media (max-width: 700px) { .a, .b { margin: 0 0 12px; } }
+  </style>
+</head>
+<body data-medium="sheet">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <p class="kicker">One sheet</p>
+    <h1>A pulse has every frequency</h1>
+    <p>The Fourier transform, which is this integral, takes f(t) and returns F(omega), how much of each frequency the signal contains.</p>
+    <p>A heat pulse on the infinite line has no period, so Fourier's discrete harmonics cannot finish the job. A radar pulse and optical diffraction need a value at every real frequency. The transform is F(omega) equals the integral of f(t) times e to the -i omega t over the whole line. For f(t) = e to the -t when t is at least 0, and 0 before that, the integral of e to the -(1 + i omega) t from 0 to infinity equals 1 divided by (1 + i omega). That value is complex. Treating every signal as if it repeated is the mistake the transform removes.</p>
+  </main>
+</body>
+</html>

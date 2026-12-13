@@ -172,3 +172,20 @@ Both teach the determinant on the diagonal matrix with entries 2 and 3. The fres
 The live page is the worksheet. It had been a dialogue. The medium changed.
 
 Skimmer trace, not a wall (31 words in view), end budget 65. The read includes the bridge and the growth model, the factored determinant, A v = l v, the quarter turn, Cauchy, and the negative factor.
+
+## Isolation
+
+The Examiner wrote `exam/assessment.json` from the name eigenvectors only, and rejected a length-ratio procedure. The Designer did not open that directory.
+
+The Auditor also rejected a draft that said some arrows only stretch and never stated A v = lambda v. The approved definition is that named equation.
+
+## Blind candidates
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older pages, including `roots` and `axes` | Mixed | Did not understand. They miss Euler, or the determinant, or the named equation. | Did not understand. |
+| `polynomial` | Essay | Acquired | Acquired |
+| `card` | Sheet | Did not understand. The card is a wall. | Acquired. |
+| `stretch` | Dialogue | Did not understand. It divides two lengths and never writes the equation. | Did not understand. |
+
+`polynomial` wins. The live page changed from a worksheet to this essay. The sentence that states the concept is: "An eigenvector, which is a nonzero v with A v = l v, only scales." The next sentence ties the factors 4 and 2 to that definition.

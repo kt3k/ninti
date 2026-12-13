@@ -1,0 +1,14 @@
+{
+  "concept": "fourier",
+  "passBars": {
+    "definition": "Says that the Fourier transform is the operation that takes a signal f(t) and returns F(omega), how much of each frequency it contains, defined by the integral of f(t) e to the -i omega t. A remark that a pulse is not a repeating tone fails unless the reader ties it to that named operation.",
+    "motivation": "Says a signal that happens once, such as a heat pulse on the infinite line, has no period, so Fourier's series of discrete harmonics cannot be the whole tool. The integral transform was how a non-repeating signal was assigned a value at every real frequency.",
+    "use": "Names a concrete non-periodic job, such as a single radar or sound pulse, an optical diffraction pattern, or the heat equation on the whole line.",
+    "procedure": "States the Fourier transform F(omega) = integral from -infinity to infinity of f(t) e to the -i omega t dt, and carries it out on a signal that is not periodic. The fresh work is 1/(2+i omega). Quoting only series coefficients an and bn does not pass.",
+    "core": "Says a one-time pulse still has a frequency description, generally complex, and that treating every signal as if it repeated is the misconception the transform removes."
+  },
+  "freshExample": {
+    "prompt": "Let f(t) = e to the -2t for t at least 0, and f(t) = 0 for t negative. Using F(omega) = integral f(t) e to the -i omega t dt, what is F(omega)? Show the integral.",
+    "accept": "1/(2+i omega)"
+  }
+}

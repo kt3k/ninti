@@ -6,11 +6,11 @@
   "largeFontPx": 24,
   "roles": {
     "designer": "Analyzes the concept, diverges on media, and builds candidates.",
-    "examiner": "Writes assessment.json before any candidate exists.",
+    "examiner": "Writes exam/assessment.json from the concept name alone, before any analysis.",
     "auditor": "Rejects lenient bars before they are frozen.",
     "skimmer": "Low-attention newcomer with a reading budget.",
     "reader": "Diligent newcomer who finishes the page.",
-    "grader": "Judges Skimmer and Reader traces against the four gates.",
+    "grader": "Judges Skimmer and Reader traces against the five gates, including definition.",
     "gatekeeper": "npm run verify."
   },
   "viewports": [
