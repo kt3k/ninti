@@ -207,3 +207,16 @@ Refused: another worksheet that names f prime and never says slope. The previous
 `hill` wins. The definition sentence is: "The derivative, which is the limit as h goes to 0 of the rise divided by h, is the slope at that one point."
 
 Skimmer trace, not a wall (50 words in view), end budget 60, 132 words read. The trace includes that sentence, Newton around 1665 and Leibniz in 1684, the lens, the expansion at 4, the limit 8, and the level crest. The fresh limit was worked from that procedure and matched the sealed result.
+
+## Round 3. A gloss is not the word mean
+
+The Designer did not open `exam/`. The story already said the limit is the slope. The essay keeps Newton, Leibniz, the lens, the expansion, and the level crest.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| `hill` | Story | Acquired | Acquired |
+| `instant` | Essay | Acquired | Acquired |
+| `rise` | Worksheet | Did not understand. No Newton and no Leibniz. | Did not understand. |
+| `meter` | Interactive | Did not understand. Stopped before the expansion. | Acquired |
+
+`instant` wins, 125 words against 132. The definition sentence is unchanged: "The derivative, which is the limit as h goes to 0 of the rise divided by h, is the slope at that one point."

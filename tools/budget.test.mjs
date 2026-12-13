@@ -27,6 +27,15 @@ test("a formal word without a gloss is not understood", () => {
   assert.equal(glossed.understood, 1);
 });
 
+test("the noun mean does not gloss theorem", () => {
+  const sentence = "The central limit theorem says that the mean of n samples is approximately normal.";
+  const bare = rate({ tag: "p", text: sentence, words: sentence.split(/\s+/).length });
+  assert.equal(bare.understood, 0);
+  const glossedText = "The central limit theorem, which is a rule for averages, says the mean is approximately normal.";
+  const glossed = rate({ tag: "p", text: glossedText, words: glossedText.split(/\s+/).length });
+  assert.equal(glossed.understood, 1);
+});
+
 test("the learner does a share exercise", () => {
   assert.equal(workExercise("share", "2,6"), "2 of 8");
   const blocks = [

@@ -224,3 +224,16 @@ Refused: another two-sitting series. The previous series was a wall once the who
 `flare` wins. The definition sentence is: "The Fourier transform, which is the integral of f(t) times e to the -i omega t, returns F(omega), how much of each frequency the signal contains."
 
 Skimmer trace, not a wall (56 words in view), end budget 30, 114 words read. The trace includes that sentence, the heat pulse with no period, the integral at every real frequency, a lens and a sound pulse, the exponential decay, and the complex value. The fresh integral was worked from that procedure and matched the sealed result.
+
+## Round 3. A gloss is not the word mean
+
+The Designer did not open `exam/`. The story already said what F(omega) is. The essay drops the caption that repeated it.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| `flare` | Story | Acquired | Acquired |
+| `once` | Essay | Acquired | Acquired |
+| `sums` | Worksheet | Did not understand. Every real frequency is missing. | Did not understand. |
+| `scope` | Interactive | Did not understand. Stopped before the exponential. | Acquired |
+
+`once` wins, 105 words against 114. The definition sentence is unchanged: "The Fourier transform, which is the integral of f(t) times e to the -i omega t, returns F(omega), how much of each frequency the signal contains."

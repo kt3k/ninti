@@ -254,3 +254,16 @@ Refused: another two-sitting series. The previous series put the whole lesson on
 `ward` wins. The definition sentence is: "Bayes' theorem, which is P(H given E) equals P(E given H) times P(H) divided by P(E), is how likely the cause is given the evidence."
 
 Skimmer trace, not a wall (54 words in view), end budget 25, 131 words read. The trace includes the plain definition, Price in 1763 and Laplace's reversal, doctors and spam filters, the prior times the likelihood, the division, the two directions, and the next prior. The fresh case was worked from that procedure and matched the sealed result.
+
+## Round 3. A gloss is not the word mean
+
+The Designer did not open `exam/`. The round 2 story already stated how likely the cause is. An essay, a worksheet, and an interactive page were set against it. The illustration on the story restated the illness and did not add a gate.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| `ward` | Story | Acquired | Acquired |
+| `night` | Essay | Acquired | Acquired |
+| `bench` | Worksheet | Did not understand. No Laplace. | Did not understand. |
+| `knob` | Interactive | Did not understand. Stopped before the product. | Acquired |
+
+`night` wins on the word tie, 121 against 131, at the same depth. The definition sentence is unchanged: "Bayes' theorem, which is P(H given E) equals P(E given H) times P(H) divided by P(E), is how likely the cause is given the evidence."

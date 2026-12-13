@@ -101,3 +101,7 @@ The sheet rule treated every word on the sheet as one glance, even words set bel
 ## A formula is not what the result is for
 
 A sentence can name the theorem, state the quotient, and still leave a newcomer unable to say what the number is. "Turns evidence into the cause" and "returns F(omega)" passed the standalone check and failed a reader. The definition sentence now has to say, in ordinary words, what the result means. The Grader judges that from the sentence alone. Do not shorten it back to a symbol.
+
+## "Mean" is not a gloss
+
+The central limit page said "theorem" and "mean" in one sentence, and the rater treated "mean" as the gloss "means." The Skimmer was marked as understanding a formal word that nobody had explained. A gloss is "means," "called," "is a," "is an," or "which is." The noun "mean" is the average, not a definition. If the sentence uses "theorem," it has to gloss that word on its own, or the low-attention reader does not get the sentence.

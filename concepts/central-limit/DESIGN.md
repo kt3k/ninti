@@ -205,3 +205,18 @@ The previous live worksheet already said the plain result. A story, a sheet, and
 `slips` stays. Both acquired pages stated the theorem, de Moivre in 1733, Laplace, the impossible list, a poll and a factory, the spread 3 for sigma 9 and n 9, and the requirement that the draws be independent. `slips` reached those gates in 118 words and `coins` in 128. The fresh sample was worked from that procedure and matched the sealed result.
 
 The definition sentence on the live page is: "The central limit theorem says that the mean of n independent samples, whatever their distribution, is approximately normal with mean mu and spread sigma divided by the square root of n."
+
+## Round 3. A gloss is not the word mean
+
+The Designer did not open `exam/`. Once "mean" stopped counting as a gloss for "theorem," the live worksheet's definition was not understood and the Skimmer stopped before the division. The new sentence glosses the theorem as a rule for averages and still states the normal mean and the spread.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| `slips` | Worksheet | Did not understand. The definition is not understood. | Acquired |
+| `census` | Essay | Acquired | Acquired |
+| `draws` | Worksheet | Did not understand. No de Moivre and no Laplace. | Did not understand. |
+| `jar` | Interactive | Did not understand. No Laplace, and independence is missing. | Did not understand. |
+
+`census` wins. The definition sentence is: "The central limit theorem, which is a rule for averages, says independent samples, whatever their distribution, have an approximately normal mean with spread sigma divided by the square root of n."
+
+Skimmer trace, not a wall (50 words in view), end budget 24, 120 words read. The trace includes that sentence, de Moivre in 1733, Laplace, the impossible list, a poll and a factory, the spread 3, and independence. The fresh sample was worked from that procedure and matched the sealed result.

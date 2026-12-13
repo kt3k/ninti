@@ -70,3 +70,40 @@ The previous series put the whole sitting on the first screen. Capture measured 
 `ward`, `flare`, `span`, and `hill` replace the live pages. `slips` stays for the central limit theorem: both it and `coins` were acquired at the same depth, and `slips` reached the gates in 118 words against 128. The fresh examples were worked from the pages' procedures and matched the sealed results. Those results are not copied here.
 
 The central limit definition is marked understood only because the word "mean" is treated as a gloss for "theorem." A speaker's name on that same sentence pushes it over 32 words and the Skimmer drops it. That is the weakness the next round has to fix.
+
+## Round 3
+
+### Harness
+
+`tools/budget.mjs` no longer treats the noun "mean" as a gloss. A gloss is "means," "called," "is a," "is an," or "which is." With that change the live central-limit sentence, which says "theorem" and then "the mean of n independent samples," is not understood. The Skimmer pays the confusion penalty and stops before the division. The other four live definitions already gloss their formal words with "which is," so their traces do not move.
+
+### Verdicts
+
+New candidates against the round 2 winners. The essays repeat the gates without the illustration, which restated a sentence the prose already had. On a depth tie the shorter trace wins. The central-limit worksheet no longer survives the Skimmer.
+
+| Concept | Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- | --- |
+| Bayes | ward (previous live) | Story | Acquired | Acquired |
+| Bayes | night | Essay | Acquired | Acquired |
+| Bayes | bench | Worksheet | Did not understand. No Laplace and no reversal. | Did not understand. Same gap. |
+| Bayes | knob | Interactive | Did not understand. Stopped before the product. | Acquired |
+| Fourier | flare (previous live) | Story | Acquired | Acquired |
+| Fourier | once | Essay | Acquired | Acquired |
+| Fourier | sums | Worksheet | Did not understand. The integral is never said to cover every frequency. | Did not understand. Same gap. |
+| Fourier | scope | Interactive | Did not understand. Stopped before the worked pulse. | Acquired |
+| Eigenvectors | span (previous live) | Story | Acquired | Acquired |
+| Eigenvectors | axis | Essay | Acquired | Acquired |
+| Eigenvectors | detour | Worksheet | Did not understand. No Euler, no Cauchy, and no quarter turn. | Did not understand. Same gaps. |
+| Eigenvectors | dial | Interactive | Did not understand. Stopped before the determinant. | Acquired |
+| Derivative | hill (previous live) | Story | Acquired | Acquired |
+| Derivative | instant | Essay | Acquired | Acquired |
+| Derivative | rise | Worksheet | Did not understand. No Newton and no Leibniz. | Did not understand. Same gap. |
+| Derivative | meter | Interactive | Did not understand. Stopped before the expansion. | Acquired |
+| Central limit | slips (previous live) | Worksheet | Did not understand. "Theorem" is not glossed, so the definition is not understood and the division is never reached. | Acquired. The diligent reader still reads the sentence. |
+| Central limit | census | Essay | Acquired | Acquired |
+| Central limit | draws | Worksheet | Did not understand. No de Moivre and no Laplace. | Did not understand. Same gap. |
+| Central limit | jar | Interactive | Did not understand. No Laplace, and the draws are not said to be independent. | Did not understand. Same gaps. |
+
+`night` (121 words), `once` (105), `axis` (113), and `instant` (125) replace the stories, which had the same gates in more words. `census` replaces the central-limit worksheet. The fresh examples were worked again from these procedures and matched the sealed results.
+
+The definition sentences on the live pages are unchanged for the first four concepts. The central limit sentence is now: "The central limit theorem, which is a rule for averages, says independent samples, whatever their distribution, have an approximately normal mean with spread sigma divided by the square root of n."

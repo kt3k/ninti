@@ -29,7 +29,7 @@ test("the five live definitions are complete sentences", () => {
     ["concepts/fourier/index.html", /how much of each frequency the signal contains/],
     ["concepts/eigenvectors/index.html", /is a direction the matrix only scales/],
     ["concepts/derivative/index.html", /is the slope at that one point/],
-    ["concepts/central-limit/index.html", /is approximately normal with mean mu/],
+    ["concepts/central-limit/index.html", /which is a rule for averages/],
   ];
   for (const [file, pattern] of pages) {
     const html = fs.readFileSync(file, "utf8");

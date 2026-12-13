@@ -210,3 +210,16 @@ Refused: another two-sitting series. The previous series was a wall at 100 words
 `span` wins because the Skimmer acquired it and the previous live page bounced. The definition sentence is: "An eigenvector, which is a nonzero v with A v equals lambda v, is a direction the matrix only scales."
 
 Skimmer trace, not a wall (43 words in view), end budget 2, 118 words read. The trace includes that sentence, Euler and Cauchy, the determinant for rows (3, 1) and (0, 8), the factors 3 and 8, the negative factor, the quarter turn, and PageRank. The fresh determinant was worked from that procedure and matched the sealed result.
+
+## Round 3. A gloss is not the word mean
+
+The Designer did not open `exam/`. The story already said the matrix only scales the arrow. The essay keeps Euler, Cauchy, the determinant, the quarter turn, and PageRank, without the caption.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| `span` | Story | Acquired | Acquired |
+| `axis` | Essay | Acquired | Acquired |
+| `detour` | Worksheet | Did not understand. No history and no quarter turn. | Did not understand. |
+| `dial` | Interactive | Did not understand. Stopped before the determinant. | Acquired |
+
+`axis` wins, 113 words against 118. The definition sentence is unchanged: "An eigenvector, which is a nonzero v with A v equals lambda v, is a direction the matrix only scales."
