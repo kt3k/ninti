@@ -102,7 +102,7 @@ New candidates against the round 2 winners. The essays repeat the gates without 
 | Central limit | slips (previous live) | Worksheet | Did not understand. "Theorem" is not glossed, so the definition is not understood and the division is never reached. | Acquired. The diligent reader still reads the sentence. |
 | Central limit | census | Essay | Acquired | Acquired |
 | Central limit | draws | Worksheet | Did not understand. No de Moivre and no Laplace. | Did not understand. Same gap. |
-| Central limit | jar | Interactive | Did not understand. No Laplace, and the draws are not said to be independent. | Did not understand. Same gaps. |
+| Central limit | watch | Interactive | Did not understand. No Laplace, and the draws are not said to be independent. | Did not understand. Same gaps. |
 
 `night` (121 words), `once` (105), `axis` (113), and `instant` (125) replace the stories, which had the same gates in more words. `census` replaces the central-limit worksheet. The fresh examples were worked again from these procedures and matched the sealed results.
 

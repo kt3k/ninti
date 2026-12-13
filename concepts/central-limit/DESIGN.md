@@ -215,7 +215,7 @@ The Designer did not open `exam/`. Once "mean" stopped counting as a gloss for "
 | `slips` | Worksheet | Did not understand. The definition is not understood. | Acquired |
 | `census` | Essay | Acquired | Acquired |
 | `draws` | Worksheet | Did not understand. No de Moivre and no Laplace. | Did not understand. |
-| `jar` | Interactive | Did not understand. No Laplace, and independence is missing. | Did not understand. |
+| `watch` | Interactive | Did not understand. No Laplace, and independence is missing. | Did not understand. |
 
 `census` wins. The definition sentence is: "The central limit theorem, which is a rule for averages, says independent samples, whatever their distribution, have an approximately normal mean with spread sigma divided by the square root of n."
 
