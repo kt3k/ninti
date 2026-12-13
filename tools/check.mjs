@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
 import { concepts as manifestConcepts } from "../assets/js/manifest.js";
+import { hasMainVerb } from "./definition.mjs";
 import { walk } from "./pages.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -248,8 +249,12 @@ function checkAssessment(slug) {
   const live = fs.readFileSync(livePath, "utf8");
   const blocks = [...live.matchAll(/<(p|h1|li|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
     .map((match) => match[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
-  if (!blocks.some((text) => standsAlone(slug, text))) {
+  const definitions = blocks.filter((text) => standsAlone(slug, text));
+  if (!definitions.length) {
     fail(livePath, "no standalone definition: the name and the formula must share one sentence");
+  }
+  if (definitions.some((text) => !hasMainVerb(text))) {
+    fail(livePath, "definition sentence has no main verb");
   }
   const script = live.match(/<script[^>]*src=["']([^"']+)["']/);
   const scriptText = script ? fs.readFileSync(path.resolve(path.dirname(livePath), script[1]), "utf8") : "";

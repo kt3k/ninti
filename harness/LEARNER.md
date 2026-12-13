@@ -12,7 +12,7 @@ The Examiner writes `concepts/<slug>/exam/assessment.json` from the concept name
 
 | Dimension | The newcomer can say, in their own words |
 | --- | --- |
-| `definition` | One standalone sentence: the concept's name, what it is, and the key formula or operation written in that same sentence. "Which is that quotient", "this rule", or "that limit" fails when the sentence does not itself state the formula. A property has to follow from that sentence. Reciting consequences without the statement fails |
+| `definition` | One standalone grammatical sentence, with a main verb: the concept's name, what it is, and the key formula or operation written in that same sentence. "Which is that quotient", "this rule", or "that limit" fails when the sentence does not itself state the formula. A relative clause with no main clause fails, even if it contains the formula. A property has to follow from that sentence. Reciting consequences without the statement fails |
 | `motivation` | Why anyone came up with the idea, and what puzzle or need existed before it |
 | `use` | Which concrete problems it solves, or historically solved |
 | `procedure` | A procedure they then carry out on the fresh example, with the work shown |

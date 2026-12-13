@@ -1,7 +1,7 @@
 {
   "concept": "central-limit",
   "passBars": {
-    "definition": "Says the central limit theorem is the statement that the sample mean of independent draws is approximately normal with spread sigma divided by the square root of n. Saying averages look like a bell, without that spread in the same sentence, fails.",
+    "definition": "Says, in one grammatical sentence with a main verb, that the central limit theorem says the mean of n independent samples, whatever their distribution, is approximately normal with mean mu and spread sigma divided by the square root of n. A fragment with no main verb, or a sentence that only says averages look like a bell, fails.",
     "motivation": "Says de Moivre in 1733 showed that many coin tosses, once centered and divided by the square root of the number of tosses, approach a bell, and that Laplace extended the argument. The list of outcomes grows too fast to write down.",
     "use": "Names a poll's margin of error or a factory sample, and says that spread shrinks like sigma over the square root of n.",
     "procedure": "Computes sigma divided by the square root of n for a fresh sample. The fresh work is that the standard deviation of the mean is 4. Averaging the draws and stopping there does not pass.",

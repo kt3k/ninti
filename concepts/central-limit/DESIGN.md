@@ -187,4 +187,4 @@ The Auditor also rejected a draft that said averages look like a bell and never 
 
 ## Standalone definition
 
-This round the live page is the worksheet `slips`. Dialogue, series, and worksheet all acquired. The worksheet was the shortest. The definition sentence is: "The central limit theorem, which is a sample mean near a bell of spread sigma divided by the square root of n."
+This round the live page is the worksheet `slips`. Dialogue, series, and worksheet all acquired. The worksheet was the shortest. The definition sentence is: "The central limit theorem says that the mean of n independent samples, whatever their distribution, is approximately normal with mean mu and spread sigma divided by the square root of n."

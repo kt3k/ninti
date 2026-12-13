@@ -4,7 +4,7 @@ One iteration after the exam was isolated. The Examiner again saw only the conce
 
 ## Harness
 
-The definition gate was too easy to satisfy with a pointer. Live sentences said "which is that quotient", "this rule", and "is that limit", and the formula sat in an earlier line. A definition now has to stand alone: the name, what it is, and the formula or operation, in that same sentence. `tools/check.mjs` rejects a definition bar, and a live page, that names the concept without the formula in that text. "Central limit" no longer counts as the word "limit".
+The definition gate was too easy to satisfy with a pointer, and a "which" clause with no main verb could still hold the formula. A definition sentence now has to be a complete sentence. The central limit line was rewritten so the theorem itself is the subject of "says". Live sentences said "which is that quotient", "this rule", and "is that limit", and the formula sat in an earlier line. A definition now has to stand alone: the name, what it is, and the formula or operation, in that same sentence. `tools/check.mjs` rejects a definition bar, and a live page, that names the concept without the formula in that text. "Central limit" no longer counts as the word "limit".
 
 Essays had been winning because a sheet was scored as one glance even when later lines sat below the fold. An essay could hide the same lesson under a tall first screen. That rule is gone. A sheet uses the viewport wall, like an essay. A crowded first screen still bounces. This round's winners are a series or a worksheet, not an essay.
 
