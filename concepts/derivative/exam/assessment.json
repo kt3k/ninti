@@ -1,14 +1,14 @@
 {
   "concept": "derivative",
   "passBars": {
-    "definition": "Says that the derivative f'(a) is the limit, as h goes to 0, of (f(a+h) - f(a)) / h. A remark that a crest is level, or that a curve looks straight up close, fails unless the reader ties it to that named limit.",
-    "motivation": "Says Newton, in the 1660s, wanted a velocity at one instant (a fluxion), and Leibniz, in 1684, wanted the slope of a tangent. The average rise over a whole interval does not give either, and dividing by a vanishing increment was the objection later answered by a limit.",
-    "use": "Names instantaneous speed of a moving body, or the slope that sets where a lens focuses, as a use of that limit.",
-    "procedure": "States f'(a) = limit as h goes to 0 of (f(a+h) - f(a)) / h, and the fresh work is that the derivative is 12. Signed area equal to end height minus start height, by itself, does not pass.",
-    "core": "Says the derivative is that limit, not the slope of one chord across the whole graph. A smooth graph is straight in the limit. At a crest the derivative is 0, so the crest is level, not the steepest place."
+    "definition": "Says the derivative f'(a) is the limit, as h goes to 0, of (f(a+h) - f(a)) divided by h. Pointing at 'that limit' without writing the quotient in the same sentence fails.",
+    "motivation": "Says Newton, in the 1660s, wanted a velocity at one instant, and Leibniz, in 1684, wanted the slope of a tangent. The average rise over a whole interval does not give either.",
+    "use": "Names instantaneous speed of a moving body, or the slope a lens uses, as a use of that limit.",
+    "procedure": "Computes the limit of (f(a+h) - f(a)) / h on a fresh function. The fresh work is that the derivative is 3. Signed area equal to a change in height, by itself, does not pass.",
+    "core": "Says a crest is level because the derivative there is 0, and one chord across the whole graph is an average rather than this limit."
   },
   "freshExample": {
-    "prompt": "f(x) = x cubed. Use the limit definition to find f'(2). Show the expansion of (2+h) cubed before you take the limit.",
-    "accept": "the derivative is 12"
+    "prompt": "f(x) = x cubed. Use the limit definition to find f'(1). Show the expansion of (1+h) cubed before you take the limit.",
+    "accept": "the derivative is 3"
   }
 }

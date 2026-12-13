@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the transform returns</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #1c1612; color: #f6efe4; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #f6efe4; color: #1c1612; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #f6efe4; }
+    main { max-width: 40rem; margin: 0 auto; padding: 16px 20px 72px; }
+    h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+    h2 { font-size: 22px; margin: 8px 0; }
+    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
+    .opening, section[data-part="1"] { min-height: 100vh; }
+    p, li { margin: 0 0 12px; }
+    .a, .b { padding: 8px 12px; }
+    .a { background: #f6efe414; margin-right: 8%; }
+    .b { background: #f6efe422; margin-left: 8%; }
+    @media (max-width: 700px) { .a, .b { margin: 0 0 12px; } }
+  </style>
+</head>
+<body data-medium="dialogue">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+
+    <div class="opening">
+      <p class="kicker">A pulse</p>
+      <h1>Not a repeating tone</h1>
+      <p class="a">Operator: 1 click is not a tone that comes around again.</p>
+      <p class="b">Fourier: The Fourier transform, which is the integral of f(t) times e to the -i omega t, returns F(omega).</p>
+    </div>
+    <p class="b">Fourier: For f(t) equal to e to the -t when t is at least 0, the integral is 1 divided by (1 + i omega).</p>
+    <p class="b">Fourier: That value is complex, not 1 real size, because of e to the -i omega t.</p>
+    <p class="a">Operator: A radar pulse and a lens both ask for that F(omega).</p>
+    <p class="b">Fourier: A heat pulse has no period, so discrete tones cannot finish it.</p>
+    <p class="a">Operator: Treating the click as if it repeated was the mistake.</p>
+
+  </main>
+</body>
+</html>

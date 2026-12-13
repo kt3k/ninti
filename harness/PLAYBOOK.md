@@ -92,4 +92,8 @@ The Examiner now goes first and sees only the concept name. The bars and the fre
 
 A page can teach that a yes is not the accuracy, or that a jump can be smooth waves, and still never say what Bayes' theorem is, or what the Fourier transform is. The newcomer leaves with loose facts and cannot say "this named object is this statement."
 
-The fifth gate is `definition`. The Examiner writes it. The page has to give the concept's name and its statement, and tie the properties back to that statement. A reader who can recite consequences and cannot say what the thing is did not understand. The name is no longer something the page is supposed to hide.
+The fifth gate is `definition`. The Examiner writes it. The page has to give the concept's name and its statement, and tie the properties back to that statement. A reader who can recite consequences and cannot say what the thing is did not understand. The name is no longer something the page is supposed to hide. The definition sentence has to stand alone: the name, what it is, and the formula, in that one sentence. "Which is that quotient" does not count.
+
+## Why every winner was an essay
+
+The sheet rule treated every word on the sheet as one glance, even words set below the fold. An essay could park the same lesson under a tall first screen and keep reading with the budget. A complete sheet then lost before a word was read, so the Designer learned to write essays. That was a bias in the harness, not a finding about teaching. A sheet is now judged by the words actually in the first viewport, the same test an essay gets. A sheet that crowds the first screen still bounces. A series and a worksheet can win when they state the definition in a sentence the Skimmer reaches.

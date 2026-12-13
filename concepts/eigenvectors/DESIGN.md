@@ -189,3 +189,7 @@ The Auditor also rejected a draft that said some arrows only stretch and never s
 | `stretch` | Dialogue | Did not understand. It divides two lengths and never writes the equation. | Did not understand. |
 
 `polynomial` wins. The live page changed from a worksheet to this essay. The sentence that states the concept is: "An eigenvector, which is a nonzero v with A v = l v, only scales." The next sentence ties the factors 4 and 2 to that definition.
+
+## Standalone definition
+
+This round the live page is the series `sittings`. The dialogue `axes-talk` never reached the quarter turn, so the Skimmer did not understand. The definition sentence is: "An eigenvector, which is a nonzero v with A v equals lambda v, is only scaled."

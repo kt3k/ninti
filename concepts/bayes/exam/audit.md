@@ -9,3 +9,5 @@ Reason: a reader can pass by counting. There is no 1763 essay, no Laplace, no pr
 Rejected a later draft that listed properties (a yes is not the accuracy) and never said what Bayes' theorem is.
 
 Approved the frozen file in this directory, including the definition gate. The fresh example stays here. It is not copied into DESIGN.md.
+
+Rejected, in this round, a definition that pointed at an earlier line ("that quotient", "this rule", "that limit", "this integral") and did not restate the formula in the same sentence. Approved a standalone definition.

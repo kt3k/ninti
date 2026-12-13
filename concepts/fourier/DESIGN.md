@@ -203,3 +203,7 @@ The Auditor also rejected a draft that said a pulse is not a repeating tone and 
 | `hum` | Story | Did not understand. It stops at repeating circles. | Did not understand. |
 
 `pulse` wins. The live page changed from the series essay to this transform essay. The sentence that states the concept is: "The Fourier transform, which is this integral, takes f(t) and returns F(omega), how much of each frequency is in the signal."
+
+## Standalone definition
+
+This round the live page is the series `sittings`. Dialogue, series, and worksheet all acquired for both readers. The series was the shortest. The definition sentence is: "The Fourier transform, which is the integral of f(t) times e to the -i omega t, returns F(omega)."

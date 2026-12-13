@@ -40,6 +40,16 @@ test("the learner does a share exercise", () => {
   assert.ok(trace.trace.some((row) => row.action === "did"));
 });
 
+test("a sheet with a short first screen is not a wall", () => {
+  const blocks = [
+    { tag: "p", text: "Bayes theorem equals a quotient.", words: 5, top: 0, left: 0, inView: true },
+    { tag: "p", text: "word ".repeat(30).trim(), words: 30, top: 900, left: 0, inView: false },
+  ];
+  const trace = readTrace(blocks, "sheet");
+  assert.equal(trace.wall, false);
+  assert.match(trace.read, /quotient/);
+});
+
 test("a sheet that is a mass of text is refused", () => {
   const blocks = [
     { tag: "p", text: "word ".repeat(50).trim(), words: 50, top: 0, left: 0, inView: true },
