@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the data turn around</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #f6eee8; color: #2a1c14; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #2a1c14; color: #f6eee8; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #2a1c14; }
+    main { max-width: 40rem; margin: 0 auto; padding: 16px 20px 72px; }
+    h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
+    .opening { min-height: 100vh; }
+    p, li, figcaption { margin: 0 0 12px; }
+    .a, .b { padding: 8px 12px; } .a { background: #2a1c1414; margin-right: 12%; } .b { background: #2a1c1422; margin-left: 12%; } @media (max-width: 700px) { .a, .b { margin: 0 0 12px; } }
+  </style>
+</head>
+<body data-medium="dialogue">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <div class="opening">
+      <p class="kicker">Two letters</p>
+      <h1>What the data turn around</h1>
+      <p class="a">Clerk: 1 in 50 are sick, and a test still flags the healthy.</p>
+      <p class="b">Laplace: Bayes' theorem, which is P(H given E) equals P(E given H) times P(H) divided by P(E), is how likely the cause is given the evidence.</p>
+    </div>
+          <p class="a">Price: I published Bayes's essay in 1763. People could already go from a cause to the data, so Laplace reversed that.</p>
+      <p class="b">Clerk: Doctors want that posterior, which is the result, not the accuracy.</p>
+      <p class="a">Laplace: The prior, which is 1 in 50, times the likelihood, which is 4 in 5, is 0.016 on the sick path.</p>
+      <p class="b">Clerk: Add 1 in 10 of the healthy. Divide 0.016 by 0.114, about 0.14.</p>
+      <p class="a">Laplace: P(data given the cause) is not P(cause given the data).</p>
+      <p class="b">Price: That posterior, which is this result, is the next prior.</p>
+  </main>
+</body>
+</html>

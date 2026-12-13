@@ -188,3 +188,20 @@ The Auditor also rejected a draft that said averages look like a bell and never 
 ## Standalone definition
 
 This round the live page is the worksheet `slips`. Dialogue, series, and worksheet all acquired. The worksheet was the shortest. The definition sentence is: "The central limit theorem says that the mean of n independent samples, whatever their distribution, is approximately normal with mean mu and spread sigma divided by the square root of n."
+
+## Round 2. What the result is for
+
+The Designer did not open `exam/`. The analysis: the central limit theorem says the mean of independent samples is approximately normal, with spread sigma over the square root of n, whatever the original shape. A newcomer lacks that the bell belongs to the means. The obvious mistake is to think one draw is already a bell, or that the population had to be bell-shaped. Understood means they can say that sentence, why de Moivre and Laplace needed it, a poll or a factory sample, sigma over the square root of n, and the independence requirement.
+
+The previous live worksheet already said the plain result. A story, a sheet, and a dialogue were still built against it.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| `slips` (live) | Worksheet | Acquired | Acquired |
+| `coins` | Story | Acquired | Acquired |
+| `chit` | Sheet | Did not understand. Stopped before de Moivre. | Acquired |
+| `clerks` | Dialogue | Did not understand. The definition line is 33 words and is not understood, and the history is never reached. | Acquired |
+
+`slips` stays. Both acquired pages stated the theorem, de Moivre in 1733, Laplace, the impossible list, a poll and a factory, the spread 3 for sigma 9 and n 9, and the requirement that the draws be independent. `slips` reached those gates in 118 words and `coins` in 128. The fresh sample was worked from that procedure and matched the sealed result.
+
+The definition sentence on the live page is: "The central limit theorem says that the mean of n independent samples, whatever their distribution, is approximately normal with mean mu and spread sigma divided by the square root of n."

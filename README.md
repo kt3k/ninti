@@ -23,11 +23,11 @@ Open `http://127.0.0.1:4173/`. The landing page lists every explainer from `asse
 
 | Page | Idea | Medium |
 | --- | --- | --- |
-| [When a yes is still probably no](concepts/bayes/) | A yes is the real flags out of every flag | Two sittings |
+| [When a yes is still probably no](concepts/bayes/) | A yes is the real flags out of every flag | Story |
 | [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem | Worksheet |
-| [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Worksheet |
-| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Two sittings |
-| [A signal is a stack of pure tones](concepts/fourier/) | The Fourier transform | Two sittings |
+| [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Story |
+| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Story |
+| [A signal is a stack of pure tones](concepts/fourier/) | The Fourier transform | Story |
 
 Every concept keeps the candidates that were measured, including the ones that lost, under `concepts/<slug>/candidates/`.
 
@@ -37,7 +37,7 @@ Every concept keeps the candidates that were measured, including the ones that l
 - [Process](harness/PROCESS.md) — analysis, divergence, build, measured selection
 - [Specification](harness/SPEC.md) — the cognitive contract, the universal gates, and the retired v2 studio
 - [Rubric](harness/RUBRIC.md) — four learner-perspective judges, and structural lock-in
-- [Learner protocol](harness/LEARNER.md) — the simulated novice, the reading budget, and the four gates. The same grader reads every medium
+- [Learner protocol](harness/LEARNER.md) — the simulated novice, the reading budget, and the five gates. The same grader reads every medium
 - [Playbook](harness/PLAYBOOK.md) — what worked for which kinds of ideas. Reference, not a template
 - [Authoring](harness/AUTHORING.md) — the files a concept folder contains
 

@@ -59,7 +59,7 @@ The Examiner goes first. The only input is the concept name. The Examiner does n
 
 The bars must cover all of these, at the level an expert would require, not a toy shortcut:
 
-- Definition: what the concept is, under its name. The statement or formula, and how a property follows from it. A list of consequences with no statement fails.
+- Definition: what the concept is, under its name. The statement or formula, what the result means in plain words, and how a property follows from it. A list of consequences with no statement fails. A formula whose result is only a symbol, or a vague verb such as "turns evidence into the cause", fails.
 - Background and motivation: why anyone thought of the idea, including the historical problem they faced.
 - Use: concrete problems it solves or historically solved.
 - Procedure: the standard way to compute or use it, including the usual formula, not a counting trick that avoids the formula. The fresh example must make the newcomer carry out that procedure, and its result is not printed on the page.

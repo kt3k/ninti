@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which arrow stays</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #e7eee4; color: #101c16; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #101c16; color: #e7eee4; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #101c16; }
+    main { max-width: 40rem; margin: 0 auto; padding: 16px 20px 72px; }
+    h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
+    .opening { min-height: 100vh; }
+    p, li, figcaption { margin: 0 0 12px; }
+    .a, .b { padding: 8px 12px; } .a { background: #101c1614; margin-right: 12%; } .b { background: #101c1622; margin-left: 12%; } @media (max-width: 700px) { .a, .b { margin: 0 0 12px; } }
+  </style>
+</head>
+<body data-medium="dialogue">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <div class="opening">
+      <p class="kicker">Two engineers</p>
+      <h1>Which arrow stays</h1>
+      <p class="a">Mason: A bridge mode scales 1 direction and does not turn it.</p>
+      <p class="b">Cauchy: An eigenvector, which is a nonzero v with A v equals lambda v, is a direction the matrix only scales.</p>
+    </div>
+          <p class="a">Mason: Euler wanted principal axes of a spinning body, because a generic basis turns every arrow.</p>
+      <p class="b">Cauchy: For rows (3, 1) and (0, 8), det(A minus l I) equals (3 minus l) times (8 minus l).</p>
+      <p class="a">Mason: Set that product to 0. Then l is 3 or l is 8. PageRank uses that direction.</p>
+      <p class="b">Cauchy: A negative l flips the arrow. A quarter turn has no real eigenvector.</p>
+  </main>
+</body>
+</html>

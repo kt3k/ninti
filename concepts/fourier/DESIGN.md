@@ -207,3 +207,20 @@ The Auditor also rejected a draft that said a pulse is not a repeating tone and 
 ## Standalone definition
 
 This round the live page is the series `sittings`. Dialogue, series, and worksheet all acquired for both readers. The series was the shortest. The definition sentence is: "The Fourier transform, which is the integral of f(t) times e to the -i omega t, returns F(omega)."
+
+## Round 2. What the result is for
+
+The Designer did not open `exam/`. The analysis: the Fourier transform integrates a signal against e to the -i omega t and returns how much of each frequency is in it. A newcomer lacks the idea that a pulse which never repeats still has a frequency value at every real omega. The obvious mistake is to treat the signal as a repeating tone. Understood means they can say that integral and what F(omega) is, why a one-time pulse needed it, a job such as a lens or a radar pulse, the integral on a decaying exponential, and that the value is complex because the signal need not repeat.
+
+Refused: another two-sitting series. The previous series was a wall once the whole sitting sat in the viewport.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Previous live series | Series | Did not understand. Wall, 86 words in view. | Did not understand. The definition returns F(omega) and does not say what that is. |
+| `flare` | Story | Acquired | Acquired |
+| `plate` | Sheet | Did not understand. It never says the integral covers every real frequency. | Did not understand. Same gap. |
+| `booth` | Dialogue | Did not understand. Stopped before the worked exponential. | Acquired |
+
+`flare` wins. The definition sentence is: "The Fourier transform, which is the integral of f(t) times e to the -i omega t, returns F(omega), how much of each frequency the signal contains."
+
+Skimmer trace, not a wall (56 words in view), end budget 30, 114 words read. The trace includes that sentence, the heat pulse with no period, the integral at every real frequency, a lens and a sound pulse, the exponential decay, and the complex value. The fresh integral was worked from that procedure and matched the sealed result.

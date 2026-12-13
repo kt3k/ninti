@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
 import { concepts as manifestConcepts } from "../assets/js/manifest.js";
-import { hasMainVerb } from "./definition.mjs";
+import { hasMainVerb, statesPurpose } from "./definition.mjs";
 import { walk } from "./pages.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -235,6 +235,9 @@ function checkAssessment(slug) {
   if (!standsAlone(slug, String(bars.definition || ""))) {
     fail(rel, "definition must name the concept and state the formula in that same bar");
   }
+  if (!statesPurpose(String(bars.definition || ""))) {
+    fail(rel, "definition bar must say, in plain words, what the result means");
+  }
   const snippets = sealedSnippets(data);
   for (const visible of designerVisibleFiles(slug)) {
     const text = fs.readFileSync(visible, "utf8");
@@ -255,6 +258,9 @@ function checkAssessment(slug) {
   }
   if (definitions.some((text) => !hasMainVerb(text))) {
     fail(livePath, "definition sentence has no main verb");
+  }
+  if (definitions.some((text) => !statesPurpose(text))) {
+    fail(livePath, "definition sentence does not say what the result means");
   }
   const script = live.match(/<script[^>]*src=["']([^"']+)["']/);
   const scriptText = script ? fs.readFileSync(path.resolve(path.dirname(livePath), script[1]), "utf8") : "";

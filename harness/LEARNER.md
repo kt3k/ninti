@@ -12,7 +12,7 @@ The Examiner writes `concepts/<slug>/exam/assessment.json` from the concept name
 
 | Dimension | The newcomer can say, in their own words |
 | --- | --- |
-| `definition` | One standalone grammatical sentence, with a main verb: the concept's name, what it is, and the key formula or operation written in that same sentence. "Which is that quotient", "this rule", or "that limit" fails when the sentence does not itself state the formula. A relative clause with no main clause fails, even if it contains the formula. A property has to follow from that sentence. Reciting consequences without the statement fails |
+| `definition` | One standalone grammatical sentence, with a main verb: the concept's name, what it is, the key formula or operation, and, in plain words, what that result means or what the operation does. The reader must be able to say what the named thing is for from that sentence alone. "Which is that quotient", "this rule", or "that limit" fails when the sentence does not itself state the formula. "Returns F(omega)" or "turns evidence into the cause" fails when the sentence never says what that result is. A relative clause with no main clause fails, even if it contains the formula. A property has to follow from that sentence. Reciting consequences without the statement fails |
 | `motivation` | Why anyone came up with the idea, and what puzzle or need existed before it |
 | `use` | Which concrete problems it solves, or historically solved |
 | `procedure` | A procedure they then carry out on the fresh example, with the work shown |
@@ -137,6 +137,7 @@ Pass bars and the fresh example are in concepts/<slug>/exam/assessment.json.
 The Designer does not read that file. The Grader does.
 For the procedure, do the fresh example and show the work.
 Say, in your own words, what you can answer for each dimension.
+For definition, use the definition sentence by itself. A naive reader has to be able to say what the named thing is for, from that sentence and its formula. A vague verb or a bare symbol is "not acquired".
 If the text never gave it, say "not acquired" for that dimension.
 Then mark each acquired dimension thin, solid, or rich, using harness/LEARNER.md.
 ```

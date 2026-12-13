@@ -1,7 +1,7 @@
 {
   "concept": "fourier",
   "passBars": {
-    "definition": "Says the Fourier transform is the operation that takes a signal f(t) and returns F(omega), how much of each frequency it contains, by the integral of f(t) times e to the -i omega t. Calling an earlier line 'this integral' without writing the integral in the same sentence fails.",
+    "definition": "Says the Fourier transform is the integral of f(t) times e to the -i omega t, and that F(omega) is how much of each frequency the signal contains. 'Returns F(omega)' with no plain meaning, or a pointer at an earlier integral, fails.",
     "motivation": "Says a signal that happens once has no period, so a series of discrete harmonics cannot be the whole tool, and the integral was how a non-repeating signal was given a value at every real frequency.",
     "use": "Names a non-periodic job such as a radar or sound pulse, optical diffraction, or heat on the whole line.",
     "procedure": "Carries out F(omega) = integral of f(t) e to the -i omega t dt on a signal that is not periodic. The fresh work is 1/(3+i omega). Series coefficients alone do not pass.",

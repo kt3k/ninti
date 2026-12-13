@@ -237,3 +237,20 @@ The Auditor rejected a counting procedure, and rejected a later draft that liste
 ## Standalone definition
 
 This round the live page is the series `sessions`. The Skimmer acquired it; the worksheet `slips` did not, because doctors and spam filters never entered the trace. The definition sentence is: "Bayes' theorem, which is P(H given E) equals P(E given H) times P(H) divided by P(E), turns evidence into the cause."
+
+## Round 2. What the result is for
+
+The Designer did not open `exam/`. The analysis: Bayes' theorem is the rule that turns how likely the evidence was, given a cause, into how likely the cause is, given the evidence. A newcomer lacks the direction of that probability. The obvious mistake is to treat the accuracy as the answer. Understood means they can say the named quotient, why Price and Laplace needed the reverse direction, where a doctor or a spam filter uses the posterior, how to multiply the prior by the likelihood and divide by both ways the evidence arises, and that the posterior is the next prior.
+
+Refused: another two-sitting series. The previous series put the whole lesson on the first screen. A story, a printable sheet, and a dialogue were built instead.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Previous live series | Series | Did not understand. Wall, 120 words in view. | Did not understand. The definition does not say how likely the cause is. |
+| `ward` | Story | Acquired | Acquired |
+| `poster` | Sheet | Did not understand. Price is named and Laplace is not. | Did not understand. Same gap. |
+| `letters` | Dialogue | Did not understand. Stopped before the product 0.016. | Acquired |
+
+`ward` wins. The definition sentence is: "Bayes' theorem, which is P(H given E) equals P(E given H) times P(H) divided by P(E), is how likely the cause is given the evidence."
+
+Skimmer trace, not a wall (54 words in view), end budget 25, 131 words read. The trace includes the plain definition, Price in 1763 and Laplace's reversal, doctors and spam filters, the prior times the likelihood, the division, the two directions, and the next prior. The fresh case was worked from that procedure and matched the sealed result.

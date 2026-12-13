@@ -31,3 +31,42 @@ Older pages, including the previous live essays, fail the standalone definition 
 | Central limit | slips | Worksheet | Acquired | Acquired |
 
 Where several candidates were acquired, the shorter trace won. Bayes `sessions` (120 words of reading), Fourier `sittings` (86), eigenvectors `sittings` (100), derivative `slips` (103), central limit `slips` (109). The Grader did separate new candidates: two Skimmers stopped before a required sentence, and the acquired pages still separated by length.
+
+## Round 2
+
+The standalone sentences were grammatical and still said too little. Bayes ended at "turns evidence into the cause." Fourier ended at "returns F(omega)." The derivative ended at "is f prime of a." A reader who had only that sentence could not say what the result was for.
+
+### Harness
+
+The definition gate now requires a plain account of the result in the same sentence as the name and the formula. `statesPurpose` in `tools/definition.mjs` rejects a main clause that never says what the result means. The Grader uses the definition sentence alone for that gate. The Examiner rewrote the definition bars from the concept names. The Auditor rejected "turns evidence into the cause," "returns F(omega)," and "is f prime" as bars a reader could pass without being able to say what the operation does.
+
+### Verdicts
+
+The previous series put the whole sitting on the first screen. Capture measured 120, 86, and 100 words in view, so those three live pages were walls. The derivative worksheet was not a wall, and it failed the new definition gate. The central-limit worksheet already stated the plain result and was the shortest acquired trace.
+
+| Concept | Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- | --- |
+| Bayes | sessions (previous live) | Series | Did not understand. Wall, 120 words in view. | Did not understand. The definition never says how likely the cause is. |
+| Bayes | ward | Story | Acquired | Acquired |
+| Bayes | poster | Sheet | Did not understand. No Laplace and no reversal. | Did not understand. Same gap. |
+| Bayes | letters | Dialogue | Did not understand. Stopped before the product. | Acquired |
+| Fourier | sittings (previous live) | Series | Did not understand. Wall, 86 words in view. | Did not understand. The definition returns a symbol and does not say what it is. |
+| Fourier | flare | Story | Acquired | Acquired |
+| Fourier | plate | Sheet | Did not understand. The integral is never said to cover every frequency. | Did not understand. Same gap. |
+| Fourier | booth | Dialogue | Did not understand. Stopped before the worked pulse. | Acquired |
+| Eigenvectors | sittings (previous live) | Series | Did not understand. Wall, 100 words in view. | Acquired |
+| Eigenvectors | span | Story | Acquired | Acquired |
+| Eigenvectors | slate | Sheet | Did not understand. No quarter turn, and no reason a generic basis fails. | Did not understand. Same gaps. |
+| Eigenvectors | voices | Dialogue | Did not understand. Stopped before the determinant. | Acquired |
+| Derivative | slips (previous live) | Worksheet | Did not understand. The definition names f prime and not the slope. | Did not understand. Same sentence. |
+| Derivative | hill | Story | Acquired | Acquired |
+| Derivative | leaf | Sheet | Did not understand. No Newton and no Leibniz. | Did not understand. Same gap. |
+| Derivative | road | Dialogue | Did not understand. Stopped before the expansion. | Acquired |
+| Central limit | slips (live) | Worksheet | Acquired | Acquired |
+| Central limit | coins | Story | Acquired | Acquired |
+| Central limit | chit | Sheet | Did not understand. Stopped before de Moivre. | Acquired |
+| Central limit | clerks | Dialogue | Did not understand. The definition line is 33 words, so it is not understood, and the history is never reached. | Acquired |
+
+`ward`, `flare`, `span`, and `hill` replace the live pages. `slips` stays for the central limit theorem: both it and `coins` were acquired at the same depth, and `slips` reached the gates in 118 words against 128. The fresh examples were worked from the pages' procedures and matched the sealed results. Those results are not copied here.
+
+The central limit definition is marked understood only because the word "mean" is treated as a gloss for "theorem." A speaker's name on that same sentence pushes it over 32 words and the Skimmer drops it. That is the weakness the next round has to fix.

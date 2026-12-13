@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The equation, then the axes</title>
+  <title>The arrow that stays</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
     @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
@@ -15,38 +15,35 @@
     .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #14221c; }
     main { max-width: 40rem; margin: 0 auto; padding: 16px 20px 72px; }
     h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
-    h2 { font-size: 22px; margin: 8px 0; }
     .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
-    .opening, section[data-part="1"] { min-height: 100vh; }
-    p, li { margin: 0 0 12px; }
-    .a, .b { padding: 8px 12px; }
-    .a { background: #14221c14; margin-right: 8%; }
-    .b { background: #14221c22; margin-left: 8%; }
-    @media (max-width: 700px) { .a, .b { margin: 0 0 12px; } }
+    .opening { min-height: 100vh; }
+    p, li, figcaption { margin: 0 0 12px; }
+    figure { margin: 0 0 12px; } figcaption { font-size: 16px; }
   </style>
 </head>
-<body data-medium="series">
+<body data-medium="story">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <p><a class="back" href="../../index.html">All explainers</a></p>
-
-    <section data-part="1">
-      <p class="kicker">Two sittings</p>
-      <h1>Write A v equals l v</h1>
-      <h2>Sitting 1</h2>
+    <div class="opening">
+      <p class="kicker">One bridge</p>
+      <h1>The arrow that stays</h1>
       <p>A bridge mode scales 1 direction and does not turn it.</p>
-      <p>An eigenvector, which is a nonzero v with A v equals lambda v, is only scaled.</p>
+      <figure>
+      <svg viewBox="0 0 320 80" width="100%" height="80" aria-hidden="true" focusable="false">
+        <rect x="12" y="18" width="70" height="44" fill="none" stroke="#2c5a3c" stroke-width="3"/>
+        <circle cx="150" cy="40" r="26" fill="none" stroke="#2c5a3c" stroke-width="3"/>
+        <path d="M210 58 C240 10, 270 10, 300 58" fill="none" stroke="#2c5a3c" stroke-width="3"/>
+      </svg>
+      <figcaption>The arrow stays on its line.</figcaption>
+    </figure>
+      <p>An eigenvector, which is a nonzero v with A v equals lambda v, is a direction the matrix only scales.</p>
+    </div>
+          <p>Euler wanted principal axes of a spinning body. Cauchy wrote the characteristic equation because a generic basis turns every arrow.</p>
       <p>For rows (3, 1) and (0, 8), det(A minus l I) equals (3 minus l) times (8 minus l).</p>
-      <p>Set the product to 0. Then l is 3 or l is 8. Those are the eigenvalues.</p>
-      <p>Euler wanted principal axes of a spinning body. A generic basis turns every arrow.</p>
-      <p>A negative l flips the arrow. A quarter turn has no real eigenvector.</p>
-    </section>
-    <section data-part="2">
-      <h2>Sitting 2</h2>
-      <p>Euler wanted principal axes of a spinning body. Cauchy wrote the characteristic equation because a generic basis turns every arrow.</p>
-      <p>PageRank uses the same arrows. A negative l flips one on its line. A quarter turn has no real eigenvector.</p>
-    </section>
-
+      <p>Set that product to 0. Then l is 3 or l is 8.</p>
+      <p>A negative l flips the arrow on that same line. A quarter turn has no real eigenvector.</p>
+      <p>PageRank uses that same scaled direction.</p>
   </main>
 </body>
 </html>

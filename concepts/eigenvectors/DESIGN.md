@@ -193,3 +193,20 @@ The Auditor also rejected a draft that said some arrows only stretch and never s
 ## Standalone definition
 
 This round the live page is the series `sittings`. The dialogue `axes-talk` never reached the quarter turn, so the Skimmer did not understand. The definition sentence is: "An eigenvector, which is a nonzero v with A v equals lambda v, is only scaled."
+
+## Round 2. What the result is for
+
+The Designer did not open `exam/`. The analysis: an eigenvector is a nonzero arrow that a matrix only scales, which is A v equals lambda v. A newcomer lacks a direction the map does not mix. The obvious mistake is to think every arrow turns, or that a negative factor leaves the line. Understood means they can say that equation and that the arrow is only scaled, why Euler and Cauchy wanted such directions, a bridge mode or PageRank, the determinant condition on a fresh matrix, and that a quarter turn has none.
+
+Refused: another two-sitting series. The previous series was a wall at 100 words in view.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Previous live series | Series | Did not understand. Wall. | Acquired. The diligent reader still got Cauchy and the quarter turn. |
+| `span` | Story | Acquired | Acquired |
+| `slate` | Sheet | Did not understand. No quarter turn, and no reason a generic basis fails. | Did not understand. Same gaps. |
+| `voices` | Dialogue | Did not understand. Stopped before the determinant. | Acquired |
+
+`span` wins because the Skimmer acquired it and the previous live page bounced. The definition sentence is: "An eigenvector, which is a nonzero v with A v equals lambda v, is a direction the matrix only scales."
+
+Skimmer trace, not a wall (43 words in view), end budget 2, 118 words read. The trace includes that sentence, Euler and Cauchy, the determinant for rows (3, 1) and (0, 8), the factors 3 and 8, the negative factor, the quarter turn, and PageRank. The fresh determinant was worked from that procedure and matched the sealed result.
