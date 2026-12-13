@@ -169,3 +169,20 @@ The teaching case is f(x) = x squared at 2: the rise over h is 4 + h, so the lim
 The live page is the essay. It had been a three-session series. The medium changed.
 
 Skimmer trace, not a wall (27 words in view), end budget 84. The read includes Newton in 1670, cars and lenses, the limit, the worked square, Leibniz and Cauchy, the signed area, and the crest at slope 0.
+
+## Isolation
+
+The Examiner wrote `exam/assessment.json` from the name derivative only, and rejected a signed-area shortcut. The Designer did not open that directory.
+
+The Auditor also rejected a draft that said a crest is level and never named the derivative as the limit. The approved definition is that limit.
+
+## Blind candidates
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older pages, including `limit` and `fluxions` | Mixed | Did not understand. They miss the 1660s and 1684, or they never name the derivative as that limit. | Did not understand. |
+| `flux` | Essay | Acquired | Acquired |
+| `card` | Sheet | Did not understand. The card is a wall. | Acquired. |
+| `tangent` | Series | Did not understand. Session 1 has no limit, and session 2 is a wall of text. | Did not understand. The algebra appears, and the name "derivative" does not. |
+
+`flux` wins. The live page changed. It is still an essay. The sentence that states the concept is: "The derivative, which is f prime of a, is that limit." The 6 for x squared is then tied to that derivative.

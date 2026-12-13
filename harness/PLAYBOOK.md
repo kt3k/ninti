@@ -81,3 +81,15 @@ Do not copy these essays, this dialogue, this story, or this series. The next co
 The Designer had been writing `assessment.json` while building the pages. The bars asked for a slogan and a toy shortcut: a flag count for Bayes, 1 over n for a square wave, a length ratio for an eigenvector, end height minus start height for the derivative, and the average of three draws for the central limit theorem. The Skimmer and the Reader both cleared those bars on every serious candidate, so the Grader stopped discriminating.
 
 The Examiner now writes the bars before any candidate exists. The Auditor rejects a bar that can be passed without the standard procedure. Bayes needs the inverse problem, prior, likelihood, posterior, and P(A|B) = P(B|A) P(A) / P(B). Fourier needs the coefficient integrals. Eigenvectors need det(A − λI) = 0. The derivative needs the limit definition. The central limit theorem needs σ / √n. The old pages all failed those bars, for the Skimmer and the Reader. Do not lower a bar because a page cannot reach it. Change the page, or record that none did.
+
+## Isolation, or the page teaches the test
+
+Two leaks made every new candidate pass. The Examiner was writing bars from the Designer's analysis, so a shallow analysis became a shallow bar. The Designer could then open the frozen file, including the fresh example, and teach those sentences back.
+
+The Examiner now goes first and sees only the concept name. The bars and the fresh example live in `concepts/<slug>/exam/`. The Designer does not open that directory. The Grader is the first role that reads both. A page that repeats the sealed numbers is a failed check, not a success. If the Skimmer still cannot pass, say so. Do not hand the Designer the test.
+
+## A property is not the thing
+
+A page can teach that a yes is not the accuracy, or that a jump can be smooth waves, and still never say what Bayes' theorem is, or what the Fourier transform is. The newcomer leaves with loose facts and cannot say "this named object is this statement."
+
+The fifth gate is `definition`. The Examiner writes it. The page has to give the concept's name and its statement, and tie the properties back to that statement. A reader who can recite consequences and cannot say what the thing is did not understand. The name is no longer something the page is supposed to hide.

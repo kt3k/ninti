@@ -27,12 +27,12 @@ Run the steps in order. Do not skip divergence because a previous page scored we
 
 ### 1. Concept analysis
 
-Write this before any layout. It goes in `concepts/<slug>/DESIGN.md` and it is the source of the assessment.
+The Designer writes this in `concepts/<slug>/DESIGN.md`. It is not the source of the exam. The Examiner has already frozen the bars from the concept name alone.
 
 - The essential idea, in one ordinary sentence, including the hypotheses a careful statement needs.
 - What a complete novice does not have: words, distinctions, or a picture.
 - The misconceptions that feel obvious and are wrong.
-- What "understood" looks like, as four gates: why the idea was needed, what concrete problems it solves, a procedure the newcomer can carry out on a fresh example, and the core idea with the misconception it overturns. Missing any one of them means the newcomer did not understand.
+- What "understood" looks like, as five gates: what the named concept is (its statement), why it was needed, what concrete problems it solves, a procedure the newcomer can carry out on a fresh example, and the misconception the statement overturns. Missing any one of them means the newcomer did not understand.
 - The medium you propose to try first, and why that medium fits this idea. The proposal is a hypothesis. The comparison can reject it.
 
 If the idea needs two pictures that do not share a reason, it is two concepts.
@@ -44,21 +44,22 @@ Use these names. Do not invent substitutes.
 | Role | Job |
 | --- | --- |
 | Designer | Analyzes the concept, diverges on teaching approaches and media, and builds the candidate pages. |
-| Examiner | Writes `assessment.json` before any candidate exists. Independent of the Designer. A domain expert asking what a newcomer must be able to say and do before anyone can honestly say they acquired the concept. |
+| Examiner | Goes first. The only input is the concept name, plus the Examiner's own expertise. Writes the five pass bars, including definition, and the fresh example in `concepts/<slug>/exam/`. Does not read the Designer's analysis, any candidate, or any previous `DESIGN.md`. |
 | Auditor | Reviews the Examiner's bars for leniency before they are frozen. Rejects a bar a reader could pass without having acquired the concept as an expert would recognize it. Records rejected drafts, reasons, and the final approval in `DESIGN.md`. |
 | Skimmer | The low-attention newcomer. A wall of text bounces them. Otherwise they spend the reading budget. |
 | Reader | The diligent newcomer. They finish the page, including text that starts hidden, and they do every exercise. |
-| Grader | Judges the Skimmer trace and the Reader trace against the four gates. The verdict is acquired or did not understand. |
+| Grader | Judges the Skimmer trace and the Reader trace against the five gates. The verdict is acquired or did not understand. |
 | Gatekeeper | `npm run verify`. The universal gates. It does not judge whether the concept was acquired. |
 
-The Designer may not edit `assessment.json`. The Examiner does not build the pages. The Auditor does not relax a bar to rescue a candidate.
+The Designer does not read `concepts/<slug>/exam/`. The Examiner does not build the pages. The Auditor does not relax a bar to rescue a candidate. The Grader is the first role that reads both the exam and the pages.
 
 ### 2. Examination and audit
 
-The Examiner writes `concepts/<slug>/assessment.json` from the analysis, before any candidate exists. It holds four pass bars and one fresh example.
+The Examiner goes first. The only input is the concept name. The Examiner does not read the concept analysis, any candidate, or a previous `DESIGN.md` or assessment. The exam is `concepts/<slug>/exam/assessment.json`: five pass bars, including `definition`, and one fresh example. That directory is for the Examiner, the Auditor, and the Grader. It is not Designer material.
 
 The bars must cover all of these, at the level an expert would require, not a toy shortcut:
 
+- Definition: what the concept is, under its name. The statement or formula, and how a property follows from it. A list of consequences with no statement fails.
 - Background and motivation: why anyone thought of the idea, including the historical problem they faced.
 - Use: concrete problems it solves or historically solved.
 - Procedure: the standard way to compute or use it, including the usual formula, not a counting trick that avoids the formula. The fresh example must make the newcomer carry out that procedure, and its result is not printed on the page.
@@ -86,11 +87,11 @@ Forbid the default of converging on a previous page, and forbid the default of c
 
 ### 4. Build each candidate
 
-The Designer builds each candidate as a standalone page under `concepts/<slug>/candidates/<name>/`. It loads by itself. It may use the optional kit in `assets/` or none of it. It does not import another concept's markup. It has a link whose visible text is "All explainers" and whose target is the site landing page. The Designer does not edit `assessment.json`. The same frozen file is used for every candidate.
+The Designer writes the concept analysis in `DESIGN.md` from the idea itself, then builds each candidate as a standalone page under `concepts/<slug>/candidates/<name>/`. The Designer does not open `exam/`. The pages teach the analysis, not a fresh example the Designer has not seen. A candidate loads by itself. It may use the optional kit in `assets/` or none of it. It does not import another concept's markup. It has a link whose visible text is "All explainers" and whose target is the site landing page.
 
 ### 5. Grading
 
-The Grader runs the protocol in `LEARNER.md` on every candidate, including the non-interactive one. The Skimmer and the Reader are judged on the same four gates. Record acquired or did not understand for each, the depth note on each dimension, and the Skimmer's reading trace. Rank by Skimmer acquisition, then Reader acquisition, then depth. A Reader pass does not rescue a Skimmer failure. An interactive page does not win by being the familiar medium.
+The Grader runs the protocol in `LEARNER.md` on every candidate, including the non-interactive one. The Skimmer and the Reader are judged on the same five gates, including definition. Record acquired or did not understand for each, the depth note on each dimension, and the Skimmer's reading trace. Rank by Skimmer acquisition, then Reader acquisition, then depth. A Reader pass does not rescue a Skimmer failure. An interactive page does not win by being the familiar medium.
 
 Promote the winner to `concepts/<slug>/index.html` (and its script, if it has one). Leave every candidate in place, including the losers, so the comparison stays inspectable.
 

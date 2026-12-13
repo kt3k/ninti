@@ -167,3 +167,20 @@ The teaching case is sigma 10 and n 25, so the spread is 2. The fresh case is si
 The live page is that essay. The medium is still an essay. The page changed.
 
 Skimmer trace, not a wall (31 words in view), end budget 42. The read includes 1733, the poll and the factory, sigma over the square root of n, the worked 2, Laplace, the finite-spread condition, and a crowd piled on 0 whose averages still bell.
+
+## Isolation
+
+The Examiner wrote `exam/assessment.json` from the name central limit theorem only, and rejected a procedure that only averages three numbers. The Designer did not open that directory.
+
+The Auditor also rejected a draft that said averages look like a bell and never named the theorem as the scaling rule.
+
+## Blind candidates
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older pages, including `scaled` and `margin` | Mixed | Did not understand. They may state a spread, and they do not name the theorem as that rule. | Did not understand. |
+| `rootn` | Essay | Acquired | Acquired |
+| `card` | Sheet | Did not understand. The card is a wall. | Acquired. |
+| `bell` | Dialogue | Did not understand. It stops at the picture. | Did not understand. |
+
+`rootn` wins on depth against any older page that stated a spread without the name. The live page changed. It is still an essay. The sentence that states the concept is: "The central limit theorem, which is this rule, says the sample mean sits near a bell with that spread." The worked spread of 1 is then tied to that theorem.

@@ -186,3 +186,20 @@ Both new pages teach the same gates. The fresh work is the same orthogonality as
 The live page is the essay. It had been an illustrated story. The medium changed.
 
 Skimmer trace, not a wall (29 words in view), end budget 81. The read includes 1807, the academy, the coefficient integrals, the sum, cos(2x), the jump, and the transform.
+
+## Isolation
+
+The Examiner wrote `exam/assessment.json` from the name Fourier transform only, and rejected a series-coefficient procedure. The Designer did not open that directory.
+
+The Auditor also rejected a draft that said a pulse is not a repeating tone and never said what the transform is. The approved definition is the named integral that takes f(t) to F(omega).
+
+## Blind candidates
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older pages, including `coefficients`, `story`, and `heatbar` | Mixed | Did not understand. They teach series sizes, not the integral transform. | Did not understand. |
+| `pulse` | Essay | Acquired | Acquired |
+| `line` | Sheet | Did not understand. The sheet is a wall. | Acquired. |
+| `hum` | Story | Did not understand. It stops at repeating circles. | Did not understand. |
+
+`pulse` wins. The live page changed from the series essay to this transform essay. The sentence that states the concept is: "The Fourier transform, which is this integral, takes f(t) and returns F(omega), how much of each frequency is in the signal."

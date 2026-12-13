@@ -3,22 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The chance of the cause — Ninti</title>
+  <title>The probability of the hypothesis</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
-    @font-face { font-family: Fraunces; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
     @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: Fraunces; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body { background: #f4efe6; color: #24180f; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
     .skip { position: absolute; left: 12px; top: -48px; background: #24180f; color: #f4efe6; padding: 8px 12px; }
     .skip:focus { top: 12px; }
     .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #24180f; }
-    main { max-width: 38rem; margin: 0 auto; padding: 16px 22px 72px; }
-    h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 12px; }
-    .kicker { letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px; }
+    main { max-width: 40rem; margin: 0 auto; padding: 16px 20px 72px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
     .opening { min-height: 100vh; }
-    p { margin: 0 0 14px; }
+    p, li { margin: 0 0 12px; }
+    .line { padding: 8px 12px; }
+    .a { background: #24180f22; margin-right: 8%; }
+    .b { background: #24180f14; margin-left: 8%; }
+    figure { margin: 0 0 14px; }
+    svg { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 18px; }
+    @media (max-width: 700px) { .a, .b { margin: 0 0 12px; } }
   </style>
 </head>
 <body data-medium="essay">
@@ -27,23 +34,25 @@
     <p><a class="back" href="../../index.html">All explainers</a></p>
     <div class="opening">
       <p class="kicker">Inverse probability</p>
-      <h1>The chance of the cause</h1>
-      <p>A rare disease, 1 in 100, made a 90 percent accuracy look certain.</p>
+      <h1>The probability of the hypothesis</h1>
+      <p>A rare disease, 1 in 100, and a 99 percent test, still often misses.</p>
       <p>Doctors and spam filters need the chance after the evidence.</p>
     </div>
-    <p>The prior, which is the chance before the evidence, is 1 in 100.</p>
-    <p>The likelihood, which is P(flag given sick), is 9 in 10.</p>
-    <p>The posterior, which is P(sick given flag), is still unknown.</p>
-    <p>P(A given B) equals P(B given A) times P(A), divided by P(B).</p>
-    <p>P(flag) equals P(flag given sick) times P(sick), plus P(flag given healthy) times P(healthy).</p>
-    <p>Use 0.01 sick, likelihood 1, and 0.05 of the healthy flagged.</p>
-    <p>P(flag) equals 0.01 plus 0.0495, so P(flag) is 0.0595.</p>
-    <p>Divide 0.01 by 0.0595. The chance after the flag is about 0.17.</p>
-    <p>Bayes and Laplace had the effect in hand and needed the cause.</p>
-    <p>Ordinary probability runs from the cause to the effect.</p>
-    <p>They needed the probability of the cause given the effect.</p>
-    <p>The next observation takes that later chance as its new prior.</p>
-    <p>A high likelihood is not the chance after the flag.</p>
+    <p>The prior, which is the chance before the data, is 1 in 100.</p>
+    <p>The likelihood, which is P(data given the hypothesis), is 99 in 100.</p>
+    <p>The posterior, which is P(hypothesis given the data), is the unknown.</p>
+    <p>P(H given E) equals P(E given H) times P(H), divided by P(E).</p>
+    <p>Bayes' theorem, which is that quotient, turns the probability of the evidence given a cause into the probability of the cause given the evidence.</p>
+    <p>P(E) equals both ways the data can arise, the sick way and the healthy way.</p>
+    <p>With prior 0.01, likelihood 0.99, and 0.02 of the healthy flagged.</p>
+    <p>P(E) equals 0.0099 plus 0.0198, so P(E) is 0.0297.</p>
+    <p>Divide 0.0099 by 0.0297. The chance after the flag is 1 in 3.</p>
+    <p>The 1 in 3 is Bayes' theorem, which is that quotient, applied here, not a separate slogan.</p>
+    <p>Price published Bayes's essay in 1763. Laplace then wrote the rule for causes.</p>
+    <p>They had the data. Ordinary probability runs from the cause to the effect.</p>
+    <p>They needed the probability of the hypothesis given the data.</p>
+    <p>That posterior, which is the result, is the prior of the next observation.</p>
+    <p>P(data given the hypothesis) is not P(hypothesis given the data).</p>
   </main>
 </body>
 </html>

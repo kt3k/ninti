@@ -3,22 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Speed at one instant — Ninti</title>
+  <title>The limit that makes an instant</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
-    @font-face { font-family: Fraunces; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
     @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: Fraunces; font-weight: 400; font-display: swap; src: url("../../assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body { background: #e7f0e6; color: #102016; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
     .skip { position: absolute; left: 12px; top: -48px; background: #102016; color: #e7f0e6; padding: 8px 12px; }
     .skip:focus { top: 12px; }
     .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #102016; }
-    main { max-width: 38rem; margin: 0 auto; padding: 16px 22px 72px; }
-    h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 12px; }
-    .kicker { letter-spacing: 0.07em; text-transform: uppercase; font-size: 14px; }
+    main { max-width: 40rem; margin: 0 auto; padding: 16px 20px 72px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
     .opening { min-height: 100vh; }
-    p { margin: 0 0 14px; }
+    p, li { margin: 0 0 12px; }
+    .line { padding: 8px 12px; }
+    .a { background: #10201622; margin-right: 8%; }
+    .b { background: #10201614; margin-left: 8%; }
+    figure { margin: 0 0 14px; }
+    svg { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 18px; }
+    @media (max-width: 700px) { .a, .b { margin: 0 0 12px; } }
   </style>
 </head>
 <body data-medium="essay">
@@ -26,17 +33,19 @@
   <main id="main">
     <p><a class="back" href="../../index.html">All explainers</a></p>
     <div class="opening">
-      <p class="kicker">Instant slope</p>
-      <h1>Speed at one instant</h1>
-      <p>Newton, around 1670, wanted speed at one instant, not over the whole trip.</p>
-      <p>Cars and lenses still need that instant slope.</p>
+      <p class="kicker">A limit</p>
+      <h1>The limit that makes an instant</h1>
+      <p>Newton, around 1665, wanted speed at one instant, not over the whole trip.</p>
+      <p>Cars and lenses still need that slope.</p>
     </div>
     <p>f prime of a is the limit, as h goes to 0, of the rise over h.</p>
-    <p>For x squared, f prime of 2 is 4, since the rise over h is 4 plus h.</p>
-    <p>Leibniz wanted the tangent. Cauchy later made that limit rigorous.</p>
-    <p>Signed area from 2 to 5 equals height 5 minus height 2.</p>
+    <p>The derivative, which is f prime of a, is that limit.</p>
+    <p>For x squared at 3, (3+h) squared minus 9, over h, is 6 plus h. The limit is 6.</p>
+    <p>The 6 is this derivative, not a loose slope fact. The level crest is the same derivative equal to 0.</p>
+    <p>Leibniz, in 1684, wanted the tangent. Dividing by a vanishing h was the objection a limit answers.</p>
     <p>The crest has slope 0. It is level, not the steepest point.</p>
-    <p>One line across the whole curve is the average, not the instant.</p>
+    <p>One chord across the whole graph is an average, not the instant.</p>
+    <p>A smooth graph is straight in that limit.</p>
   </main>
 </body>
 </html>

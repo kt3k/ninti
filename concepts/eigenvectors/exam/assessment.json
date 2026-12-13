@@ -1,0 +1,14 @@
+{
+  "concept": "eigenvectors",
+  "passBars": {
+    "definition": "Says that an eigenvector is a nonzero vector v for which A v = lambda v, and that lambda is an eigenvalue. A remark that some arrows only stretch fails unless the reader ties it to that named equation.",
+    "motivation": "Says Euler's principal axes for a rotating body, and Cauchy's characteristic equation for a quadratic form, looked for directions a linear map does not mix, because in a generic basis every arrow is turned.",
+    "use": "Names vibration modes of a structure, or a population map, or PageRank, as a direction that is only scaled.",
+    "procedure": "States that a nonzero v is an eigenvector when A v = lambda v, and that lambda is found from det(A - lambda I) = 0. The fresh work is that the eigenvalues are 6 and 4. Reporting a stretch factor for an arrow already known to lie on its line does not pass.",
+    "core": "Says lambda may be negative, which flips the arrow along the same line, and that a rotation by an angle that is not a half-turn has no real eigenvector."
+  },
+  "freshExample": {
+    "prompt": "Let A have rows (6, 1) and (0, 4). Find the eigenvalues from det(A - lambda I) = 0. Show the polynomial.",
+    "accept": "eigenvalues are 6 and 4"
+  }
+}

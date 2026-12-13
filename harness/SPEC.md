@@ -1,6 +1,6 @@
 # Ninti specification
 
-Ninti teaches one mathematical idea at a time to someone who does not know it. The goal is acquisition, judged by the four gates in `LEARNER.md`. The medium is a design choice, made in the concept analysis and kept only when the grader says so. An interactive page is one medium. A short prose essay, an illustrated story, a dialogue, a sequence of problems done on paper, a series read over several sessions, and a single printable sheet are others.
+Ninti teaches one mathematical idea at a time to someone who does not know it. The goal is acquisition, judged by the five gates in `LEARNER.md`. The medium is a design choice, made in the concept analysis and kept only when the grader says so. An interactive page is one medium. A short prose essay, an illustrated story, a dialogue, a sequence of problems done on paper, a series read over several sessions, and a single printable sheet are others.
 
 Whatever wins is delivered as HTML on this static site, so it can be archived and reopened from a file server or from GitHub Pages. There is no build step. Static delivery is an archive constraint. It is not a requirement that the thing inside the archive be interactive.
 
@@ -61,13 +61,13 @@ How a page meets these is its own design. A story with no canvas can meet them. 
 | One way home | every concept page has a link whose text is "All explainers" and whose target is the landing page |
 | The landing list is the manifest | `index.html` lists `assets/js/manifest.js` in that order, and legacy concepts are marked "Legacy (pre-zero-base)" |
 
-A concept that has been through this process also has `concepts/<slug>/DESIGN.md` and `concepts/<slug>/assessment.json`, and at least three candidate pages on disk. Legacy concepts are exempt from that trio until they are redesigned. They are not exempt from the gates.
+A concept that has been through this process also has `concepts/<slug>/DESIGN.md` and `concepts/<slug>/exam/assessment.json`, and at least three candidate pages on disk. The exam directory is not for the Designer. Legacy concepts are exempt from that trio until they are redesigned. They are not exempt from the gates.
 
 Document skeleton that every HTML page keeps, because it is access and identity rather than layout: `lang="en"`, a charset, a viewport meta tag, a title, one `h1`, `main#main`, a skip link, a favicon, `alt` on images, and a `type` on every button.
 
 ## Assessment
 
-The Examiner writes `concepts/<slug>/assessment.json` before any candidate exists. The Auditor freezes it. The Designer does not edit it. It holds four pass bars — motivation, use, procedure, and core — and one fresh example that exercises the standard procedure. The newcomer has acquired the concept only when all four are reached. The fresh example's result is not printed on the page. The Skimmer, the Reader, and the Grader are in `LEARNER.md`.
+The Examiner writes `concepts/<slug>/exam/assessment.json` from the concept name alone, before any analysis or page exists. The Auditor freezes it. The Designer does not read it. It holds five pass bars — definition, motivation (including the history), use, the standard procedure, and core — and one fresh example that exercises that procedure. The definition bar asks what the named concept is, not only a property of it. The newcomer has acquired the concept only when all four are reached. The fresh example's prompt and result stay in the exam file. They are not printed on a page and not copied into `DESIGN.md`. The Skimmer, the Reader, and the Grader are in `LEARNER.md`.
 
 If a figure can be changed, a keyboard control can change it. A drag on a canvas is welcome on a page that has a drag. It is not the only path, and a page with no figure owes no drag and no keyboard control.
 
@@ -89,7 +89,7 @@ A page that needs none of this imports none of it.
 
 ```text
 concepts/<slug>/DESIGN.md
-concepts/<slug>/assessment.json
+concepts/<slug>/exam/assessment.json   Examiner, Auditor, and Grader only
 concepts/<slug>/index.html          the winner
 concepts/<slug>/main.js             only if the winner has a script
 concepts/<slug>/candidates/<name>/  every candidate, kept

@@ -155,11 +155,47 @@ for (const rel of htmlRels) {
   }
 }
 
+function showsSealed(text, snippet) {
+  if (/[a-z]/i.test(snippet)) return text.includes(snippet);
+  const escaped = snippet.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![0-9.])${escaped}(?![0-9])`).test(text);
+}
+
+function sealedSnippets(data) {
+  const snippets = [];
+  const accept = String(data.freshExample?.accept || "");
+  if (accept.length >= 8) snippets.push(accept);
+  const prompt = String(data.freshExample?.prompt || "");
+  // Decimals and fractions are distinctive. Bare integers collide with dates,
+  // counts, and CSS, so they are not a practical seal by themselves.
+  for (const match of prompt.matchAll(/\d+\.\d+|\d+\/\d+/g)) snippets.push(match[0]);
+  return snippets;
+}
+
+function designerVisibleFiles(slug) {
+  const dir = path.join(root, "concepts", slug);
+  const out = [];
+  function walk(current) {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      if (entry.name === "exam") continue;
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith(".html") || entry.name === "DESIGN.md") out.push(full);
+    }
+  }
+  if (fs.existsSync(dir)) walk(dir);
+  return out;
+}
+
 function checkAssessment(slug) {
-  const rel = `concepts/${slug}/assessment.json`;
+  const rel = `concepts/${slug}/exam/assessment.json`;
   const file = path.join(root, rel);
+  const leaked = path.join(root, "concepts", slug, "assessment.json");
+  if (fs.existsSync(leaked)) {
+    fail(`concepts/${slug}/assessment.json`, "bars must live in exam/, not beside the Designer");
+  }
   if (!fs.existsSync(file)) {
-    fail(rel, "missing assessment.json");
+    fail(rel, "missing exam/assessment.json");
     return;
   }
   let data;
@@ -170,7 +206,7 @@ function checkAssessment(slug) {
     return;
   }
   const bars = data.passBars || {};
-  for (const dimension of ["motivation", "use", "procedure", "core"]) {
+  for (const dimension of ["definition", "motivation", "use", "procedure", "core"]) {
     if (!bars[dimension] || String(bars[dimension]).length < 20) {
       fail(rel, `pass bar for ${dimension} is missing`);
     }
@@ -178,13 +214,18 @@ function checkAssessment(slug) {
   if (!data.freshExample?.prompt || !data.freshExample?.accept) {
     fail(rel, "fresh example needs a prompt and an accept description");
   }
+  const snippets = sealedSnippets(data);
+  for (const visible of designerVisibleFiles(slug)) {
+    const text = fs.readFileSync(visible, "utf8");
+    for (const snippet of snippets) {
+      if (showsSealed(text, snippet)) {
+        fail(path.relative(root, visible), `sealed exam text is visible to the Designer: ${snippet}`);
+      }
+    }
+  }
   const livePath = path.join(root, "concepts", slug, "index.html");
   if (!fs.existsSync(livePath)) return;
   const live = fs.readFileSync(livePath, "utf8");
-  const accept = String(data.freshExample?.accept || "");
-  if (accept.length >= 8 && live.includes(accept)) {
-    fail(livePath, "the fresh example result is printed on the page");
-  }
   const script = live.match(/<script[^>]*src=["']([^"']+)["']/);
   const scriptText = script ? fs.readFileSync(path.resolve(path.dirname(livePath), script[1]), "utf8") : "";
   const drags = /pointerdown|mousedown|touchstart/.test(scriptText);

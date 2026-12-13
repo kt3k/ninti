@@ -4,7 +4,7 @@ Ninti teaches one mathematical idea at a time to someone who does not know it. T
 
 Ninti is two things in one static site. The site is static so a result can be filed and reopened. That is an archive, not a preference for one medium.
 
-- A **harness**: a design process with named roles, an assessment protocol, and a short list of universal gates. The Designer builds pages. The Examiner writes the pass bars before those pages exist. The Auditor rejects a lenient bar. The Skimmer and the Reader are the newcomers. The Grader scores them. The Gatekeeper is `npm run verify`. The harness does not prescribe a medium.
+- A **harness**: a design process with named roles, an assessment protocol, and a short list of universal gates. The Examiner writes the pass bars from the concept name alone, before any page exists, in a directory the Designer does not read. The Auditor rejects a lenient bar. The Designer builds pages from a separate analysis. The Skimmer and the Reader are the newcomers. The Grader is the first role that reads both the exam and the pages. The Gatekeeper is `npm run verify`. The harness does not prescribe a medium.
 - Five **concepts**, each designed from zero for its own idea, in the medium that won its comparison.
 
 Everything in the repository is in English.
@@ -23,11 +23,11 @@ Open `http://127.0.0.1:4173/`. The landing page lists every explainer from `asse
 
 | Page | Idea | Medium |
 | --- | --- | --- |
-| [When a yes is still probably no](concepts/bayes/) | A yes is the real flags out of every flag | Essay |
-| [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem | Essay |
+| [When a yes is still probably no](concepts/bayes/) | A yes is the real flags out of every flag | Essay on the posterior |
+| [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem | Essay on the spread of the mean |
 | [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Essay on the limit |
-| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Worksheet |
-| [A signal is a stack of pure tones](concepts/fourier/) | The Fourier transform, through the series you can add | Essay on the integrals |
+| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Essay on the characteristic equation |
+| [A signal is a stack of pure tones](concepts/fourier/) | The Fourier transform | Essay on the integral transform |
 
 Every concept keeps the candidates that were measured, including the ones that lost, under `concepts/<slug>/candidates/`.
 

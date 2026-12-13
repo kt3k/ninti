@@ -1,21 +1,22 @@
 # Acquisition grader
 
-A newcomer has acquired a concept, or they have not. A quiz score is not that test. The headline result is **acquired** or **did not understand**. If any one of the four dimensions below is missed, the verdict is did not understand, even when the other three are excellent. A per-dimension note is kept for diagnosis. It is not added up.
+A newcomer has acquired a concept, or they have not. A quiz score is not that test. The headline result is **acquired** or **did not understand**. If any one of the five dimensions below is missed, the verdict is did not understand, even when the other four are excellent. A per-dimension note is kept for diagnosis. It is not added up.
 
-The learner starts knowing none of the four. Outside knowledge is sealed, including the formal name of the result. They may use only the text they actually read, plus the work they did on an exercise the page asked for.
+The learner starts knowing none of the five. They may use only the text they actually read, plus the work they did on an exercise the page asked for. The page tells them the concept's name and its statement. They do not invent that name from outside the page, and a name the page states is part of what they learned.
 
 The medium is not a score. An essay, a story, a dialogue, a worksheet, a series, a printable sheet, and an interactive page are graded with this same file. `tools/budget.mjs` is the arithmetic, so a second run matches.
 
-## The four gates
+## The five gates
 
-The Examiner writes each concept's `assessment.json` before any candidate exists, as a domain expert. The Auditor freezes it. The Designer does not edit it. A bar a newcomer could pass without the standard procedure is too lenient.
+The Examiner writes `concepts/<slug>/exam/assessment.json` from the concept name alone, before any analysis or candidate exists. The Auditor freezes it. The Designer does not read that directory. The Grader is the role that opens it. A bar a newcomer could pass without the standard procedure is too lenient.
 
 | Dimension | The newcomer can say, in their own words |
 | --- | --- |
+| `definition` | What the concept is, as a named object: its statement or definition. A property on the page has to be tied back to that statement. Reciting consequences without being able to say what the thing is fails |
 | `motivation` | Why anyone came up with the idea, and what puzzle or need existed before it |
 | `use` | Which concrete problems it solves, or historically solved |
 | `procedure` | A procedure they then carry out on the fresh example, with the work shown |
-| `core` | The idea itself, including the usual misconception it overturns |
+| `core` | The usual misconception the statement overturns |
 
 `freshExample` is part of `procedure`. The example is not printed on the page. The learner shows the arithmetic or the mapping. A restatement of the rule with no work fails `procedure`.
 
@@ -23,7 +24,7 @@ The Examiner writes each concept's `assessment.json` before any candidate exists
 
 **Skimmer.** This result matters most. The low-attention newcomer meets the first screen of whatever medium the page is, and follows the budget below. A wall of text bounces them. They do not read hidden text. The Grader judges acquisition only on the blocks the trace marks `read` or `did`.
 
-**Reader.** The diligent newcomer reads the whole page, including text that starts hidden, and does every exercise. The same four gates apply. There is no word budget. A Reader pass does not rescue a Skimmer failure when a winner is chosen. Record both.
+**Reader.** The diligent newcomer reads the whole page, including text that starts hidden, and does every exercise. The same five gates apply. There is no word budget. A Reader pass does not rescue a Skimmer failure when a winner is chosen. Record both.
 
 ## First screen and a wall
 
@@ -87,7 +88,7 @@ A worksheet marks a problem with `data-op` and `data-args` on the paragraph. The
 | `factor` | new length, old length | new divided by old |
 | `fourier` | a speed | 1 over that speed when it is odd, otherwise that speed stays off |
 
-The fresh example in `assessment.json` is still a different case. Doing the worksheet is not a substitute for showing that fresh work. It is evidence the reader can carry a procedure out.
+The fresh example in `exam/assessment.json` is still a different case, and only the Grader sees its prompt and its result. Doing a worksheet on the page is not a substitute for that fresh work. It is evidence the reader can carry a procedure out.
 
 ## Trace
 
@@ -110,7 +111,7 @@ On the text actually read, and not on the rest of the page, judge each pass bar.
 
 - `procedure` passes only if the fresh example is worked and the result matches `freshExample.accept`.
 - Any failed dimension → **did not understand**.
-- All four pass → **acquired**.
+- All five pass → **acquired**.
 
 Rank candidates in this order:
 
@@ -118,7 +119,7 @@ Rank candidates in this order:
 2. Among those, acquired by the Reader.
 3. Among those, the deeper notes, counting rich above solid above thin, with motivation and use first.
 
-A Reader who acquired the idea does not rescue a Skimmer who did not. A familiar medium does not win. If the rank is a tie, keep the candidate whose trace reached all four gates in fewer words, and say that the extra words did not buy depth.
+A Reader who acquired the idea does not rescue a Skimmer who did not. A familiar medium does not win. If the rank is a tie, keep the candidate whose trace reached all five gates in fewer words, and say that the extra words did not buy depth.
 
 ## Prompts
 
@@ -132,7 +133,8 @@ Lines that start with "Worked:" are arithmetic you did from the page.
 Text:
 [the read field]
 
-Pass bars and the fresh example are in concepts/<slug>/assessment.json.
+Pass bars and the fresh example are in concepts/<slug>/exam/assessment.json.
+The Designer does not read that file. The Grader does.
 For the procedure, do the fresh example and show the work.
 Say, in your own words, what you can answer for each dimension.
 If the text never gave it, say "not acquired" for that dimension.

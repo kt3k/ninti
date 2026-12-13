@@ -216,3 +216,20 @@ Every older candidate, including the previous live essay, failed the frozen bars
 The live page is that essay. The medium is still an essay. The page changed.
 
 Skimmer trace, not a wall (30 words in view), end budget 43. The read includes the 1-in-100 disease, doctors and spam filters, prior, likelihood, posterior, the formula, the 0.0595 division, Bayes and Laplace needing the cause given the effect, the next prior, and the likelihood not being that later chance.
+
+## Isolation
+
+The Examiner wrote `exam/assessment.json` from the name Bayes' theorem only. The Designer did not open that directory. The analysis below is the Designer's, and the pages were built from it.
+
+The Auditor rejected a counting procedure, and rejected a later draft that listed properties and never said what Bayes' theorem is. The approved exam includes a definition gate and a sealed probability calculation. The full wording is in `exam/`, not here.
+
+## Blind candidates
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Older pages, including `inverse` and `clinic` | Mixed | Did not understand. They lack Price in 1763, or the named theorem, or both. | Did not understand. |
+| `cause` | Essay | Acquired | Acquired |
+| `card` | Sheet | Did not understand. The card is a wall. | Acquired. The sheet states the theorem and the formula. |
+| `price` | Dialogue | Did not understand. No formula and no statement of the theorem. | Did not understand. |
+
+`cause` wins. The live page changed. It is still an essay. The sentence that states the concept is: "Bayes' theorem, which is that quotient, turns the probability of the evidence given a cause into the probability of the cause given the evidence." The 1 in 3 is then tied to that theorem.
