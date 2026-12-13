@@ -186,3 +186,7 @@ The Auditor also rejected a draft that said a crest is level and never named the
 | `tangent` | Series | Did not understand. Session 1 has no limit, and session 2 is a wall of text. | Did not understand. The algebra appears, and the name "derivative" does not. |
 
 `flux` wins. The live page changed. It is still an essay. The sentence that states the concept is: "The derivative, which is f prime of a, is that limit." The 6 for x squared is then tied to that derivative.
+
+## Standalone definition
+
+This round the live page is the worksheet `slips`. Dialogue, series, and worksheet all acquired. The worksheet was the shortest. The definition sentence is: "The derivative, which is the limit as h goes to 0 of the rise divided by h, is f prime of a."

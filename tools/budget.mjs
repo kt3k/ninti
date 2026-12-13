@@ -282,21 +282,15 @@ function readSeries(blocks) {
   return { wall: false, wallWords: opening.words, longest: opening.longest, budget, trace, read: read.join("\n") };
 }
 
-function readSheet(blocks) {
-  const ordered = byReadingOrder(blocks);
-  const gate = partWall(ordered);
-  if (gate.wall) return wallReport(gate.words, gate.longest);
-  const { budget, trace, read } = consume(ordered, BUDGET_START);
-  return { wall: false, wallWords: gate.words, longest: gate.longest, budget, trace, read: read.join("\n") };
-}
-
 /**
  * medium is essay, story, dialogue, problems, series, sheet, or interactive.
  * Missing medium is interactive: the first viewport is the first screen.
  */
 export function readTrace(blocks, medium = "interactive") {
   if (medium === "series") return readSeries(blocks);
-  if (medium === "sheet") return readSheet(blocks);
+  // A sheet uses the same first screen as an essay: the words actually in view.
+  // Counting every word on the sheet, even below the fold, made a complete sheet
+  // unable to win against an essay that hid the same words under the fold.
   return readLinear(blocks);
 }
 

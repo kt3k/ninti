@@ -184,3 +184,7 @@ The Auditor also rejected a draft that said averages look like a bell and never 
 | `bell` | Dialogue | Did not understand. It stops at the picture. | Did not understand. |
 
 `rootn` wins on depth against any older page that stated a spread without the name. The live page changed. It is still an essay. The sentence that states the concept is: "The central limit theorem, which is this rule, says the sample mean sits near a bell with that spread." The worked spread of 1 is then tied to that theorem.
+
+## Standalone definition
+
+This round the live page is the worksheet `slips`. Dialogue, series, and worksheet all acquired. The worksheet was the shortest. The definition sentence is: "The central limit theorem, which is a sample mean near a bell of spread sigma divided by the square root of n."

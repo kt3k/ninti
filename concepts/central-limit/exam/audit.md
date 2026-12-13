@@ -9,3 +9,5 @@ Reason: any child can average three numbers. The theorem is about the distributi
 Rejected a later draft that said averages look like a bell and never named the central limit theorem as the scaling rule.
 
 Approved the frozen file in this directory, including the definition gate. The fresh sample stays here. It is not copied into DESIGN.md.
+
+Rejected, in this round, a definition that pointed at an earlier line ("that quotient", "this rule", "that limit", "this integral") and did not restate the formula in the same sentence. Approved a standalone definition.

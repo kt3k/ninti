@@ -12,7 +12,7 @@ The Examiner writes `concepts/<slug>/exam/assessment.json` from the concept name
 
 | Dimension | The newcomer can say, in their own words |
 | --- | --- |
-| `definition` | What the concept is, as a named object: its statement or definition. A property on the page has to be tied back to that statement. Reciting consequences without being able to say what the thing is fails |
+| `definition` | One standalone sentence: the concept's name, what it is, and the key formula or operation written in that same sentence. "Which is that quotient", "this rule", or "that limit" fails when the sentence does not itself state the formula. A property has to follow from that sentence. Reciting consequences without the statement fails |
 | `motivation` | Why anyone came up with the idea, and what puzzle or need existed before it |
 | `use` | Which concrete problems it solves, or historically solved |
 | `procedure` | A procedure they then carry out on the fresh example, with the work shown |
@@ -42,7 +42,7 @@ The page sets `data-medium` on `body`.
 | `dialogue` | The viewport: the opening exchange | Same 40 and 80. One speech over 40 words in view is a wall |
 | `problems` | The viewport: the instructions and the first problems in sight | Same 40 and 80 |
 | `series` | Part 1, as far as the viewport shows. Later parts are later sessions | Part 1 uses the viewport rule. A later part is a wall when that part's own prose totals over 80 words or any block of it exceeds 40, and then the reader does not open it |
-| `sheet` | The whole sheet. A printable page is one glance | The sheet's prose, not only the viewport. Over 80 words, or a block over 40, and they refuse it |
+| `sheet` | The viewport, same as an essay. A sheet that is typeset as one crowded glance still shows that mass in view | Same 40 and 80 on the words actually in view. A sheet is not punished for words below the fold |
 
 A wall is rejected on sight. The learner leaves. The trace has one row, `action: left`. Nothing is read. Every dimension fails.
 
@@ -54,7 +54,7 @@ If the opening is not a wall, reading starts with **36** words.
 
 For a series, only part 1 is in the first session. The reader opens the next part only when the budget after the previous part is still at least 36, which means the part paid for itself. A later part that is a wall ends the series.
 
-For every other medium, the reader continues in order of `top`, then `left`, including blocks below the fold. Hidden blocks are excluded. A sheet has already failed if the whole sheet was a wall, so a sheet that passes is read in that same order.
+For every medium except a series, the reader continues in order of `top`, then `left`, including blocks below the fold. Hidden blocks are excluded. A sheet is read the same way. The wall is the mass actually in the first viewport, not the length of the whole document.
 
 For each block:
 

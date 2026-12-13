@@ -1,14 +1,14 @@
 {
   "concept": "bayes",
   "passBars": {
-    "definition": "Says that Bayes' theorem is the rule P(H|E) = P(E|H) P(H) / P(E), and that this rule is what turns the probability of the evidence given the cause into the probability of the cause given the evidence. A property such as 'a yes is not the accuracy' fails unless the reader ties it to that named rule.",
-    "motivation": "Says Bayes's essay, published by Price in 1763, and Laplace's rule of succession and inverse probability, asked for the probability of a hypothesis given data, because the probability of the data given the hypothesis was the direction people already knew how to compute.",
-    "use": "Names a medical test or a spam filter, and says the number you want after the evidence is the posterior probability of the cause, not the accuracy of the test.",
-    "procedure": "States P(H|E) = P(E|H) P(H) / P(E), with P(E) = P(E|H) P(H) + P(E|not H) P(not H), and names prior, likelihood, and posterior. The fresh work is the posterior 15/112. A count of cases that never writes those probabilities does not pass.",
-    "core": "Says P(E|H) is not P(H|E), and that the posterior of one observation is the prior of the next."
+    "definition": "Says Bayes' theorem is the rule P(H|E) equals P(E|H) times P(H) divided by P(E), and that this named rule is what turns the probability of evidence given a cause into the probability of the cause given the evidence. Pointing at an earlier quotient, without restating it, fails.",
+    "motivation": "Says Bayes's essay, published by Price in 1763, and Laplace's later rule, asked for the probability of a hypothesis given data, because people already knew how to compute the probability of data given a hypothesis.",
+    "use": "Names a medical test or a spam filter, and says the wanted number is the posterior probability of the cause, not the accuracy of the test.",
+    "procedure": "Uses P(H|E) = P(E|H) P(H) / P(E) with P(E) equal to both ways the evidence arises, names prior, likelihood, and posterior, and the fresh work is the posterior 35/57. A count of cases that never writes the probabilities does not pass.",
+    "core": "Says P(E|H) is not P(H|E), and that the posterior of one observation is the prior of the next, because that is what the theorem's quotient does."
   },
   "freshExample": {
-    "prompt": "Prior P(H) = 0.03. Likelihood P(E|H) = 0.75. P(E|not H) = 0.15. Compute the posterior P(H|E). Show P(E) and the division.",
-    "accept": "15/112"
+    "prompt": "Prior P(H) = 7/40. Likelihood P(E|H) = 5/6. P(E|not H) = 1/9. Compute the posterior P(H|E). Show P(E) and the division.",
+    "accept": "35/57"
   }
 }

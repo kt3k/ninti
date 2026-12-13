@@ -1,14 +1,14 @@
 {
   "concept": "central-limit",
   "passBars": {
-    "definition": "Says that the central limit theorem is the statement that the sample mean of independent draws is approximately normal, with spread sigma over the square root of n. A remark that averages look like a bell fails unless the reader ties it to that named statement.",
-    "motivation": "Says de Moivre in 1733 showed that the number of heads in many fair coin tosses, once centered and divided by the square root of the number of tosses, approaches a bell, and that Laplace extended the argument beyond coins. The obstacle was that the list of outcomes grows too fast to write down.",
-    "use": "Names a poll's margin of error or a factory sample, and says the spread of the sample mean shrinks like sigma over the square root of n.",
-    "procedure": "States that for independent draws with finite mean mu and finite standard deviation sigma, the sample mean is approximately normal with mean mu and standard deviation sigma divided by the square root of n. The fresh work is that the standard deviation of the mean is 3. Averaging the draws and stopping there does not pass.",
-    "core": "Says the population itself need not be bell-shaped. The bell is the distribution of the means. The draws must be independent and the variance must be finite; one draw keeps the original shape."
+    "definition": "Says the central limit theorem is the statement that the sample mean of independent draws is approximately normal with spread sigma divided by the square root of n. Saying averages look like a bell, without that spread in the same sentence, fails.",
+    "motivation": "Says de Moivre in 1733 showed that many coin tosses, once centered and divided by the square root of the number of tosses, approach a bell, and that Laplace extended the argument. The list of outcomes grows too fast to write down.",
+    "use": "Names a poll's margin of error or a factory sample, and says that spread shrinks like sigma over the square root of n.",
+    "procedure": "Computes sigma divided by the square root of n for a fresh sample. The fresh work is that the standard deviation of the mean is 4. Averaging the draws and stopping there does not pass.",
+    "core": "Says the population need not be bell-shaped, because the theorem is about the means. The draws must be independent and the variance finite. One draw keeps the original shape."
   },
   "freshExample": {
-    "prompt": "Independent draws have mean 50 and standard deviation 15. The sample size is 25. What is the standard deviation of the sample mean? Show sigma divided by the square root of n.",
-    "accept": "standard deviation of the mean is 3"
+    "prompt": "Independent draws have mean 8 and standard deviation 12. The sample size is 9. What is the standard deviation of the sample mean? Show sigma divided by the square root of n.",
+    "accept": "standard deviation of the mean is 4"
   }
 }

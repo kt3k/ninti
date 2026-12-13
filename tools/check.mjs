@@ -187,6 +187,23 @@ function designerVisibleFiles(slug) {
   return out;
 }
 
+const CONCEPT_NAME = {
+  bayes: /bayes/i,
+  fourier: /fourier/i,
+  eigenvectors: /eigenvector/i,
+  derivative: /\bderivative\b/i,
+  "central-limit": /central limit/i,
+};
+function formulaIn(text) {
+  const stripped = text.replace(/central limit/gi, "");
+  return /\b(equals|integral|det|divided|lambda|sigma)\b/i.test(stripped) || /\blimit\b/i.test(stripped);
+}
+
+function standsAlone(slug, text) {
+  const name = CONCEPT_NAME[slug];
+  return Boolean(name && name.test(text) && formulaIn(text));
+}
+
 function checkAssessment(slug) {
   const rel = `concepts/${slug}/exam/assessment.json`;
   const file = path.join(root, rel);
@@ -214,6 +231,9 @@ function checkAssessment(slug) {
   if (!data.freshExample?.prompt || !data.freshExample?.accept) {
     fail(rel, "fresh example needs a prompt and an accept description");
   }
+  if (!standsAlone(slug, String(bars.definition || ""))) {
+    fail(rel, "definition must name the concept and state the formula in that same bar");
+  }
   const snippets = sealedSnippets(data);
   for (const visible of designerVisibleFiles(slug)) {
     const text = fs.readFileSync(visible, "utf8");
@@ -226,6 +246,11 @@ function checkAssessment(slug) {
   const livePath = path.join(root, "concepts", slug, "index.html");
   if (!fs.existsSync(livePath)) return;
   const live = fs.readFileSync(livePath, "utf8");
+  const blocks = [...live.matchAll(/<(p|h1|li|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+    .map((match) => match[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+  if (!blocks.some((text) => standsAlone(slug, text))) {
+    fail(livePath, "no standalone definition: the name and the formula must share one sentence");
+  }
   const script = live.match(/<script[^>]*src=["']([^"']+)["']/);
   const scriptText = script ? fs.readFileSync(path.resolve(path.dirname(livePath), script[1]), "utf8") : "";
   const drags = /pointerdown|mousedown|touchstart/.test(scriptText);

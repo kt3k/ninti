@@ -233,3 +233,7 @@ The Auditor rejected a counting procedure, and rejected a later draft that liste
 | `price` | Dialogue | Did not understand. No formula and no statement of the theorem. | Did not understand. |
 
 `cause` wins. The live page changed. It is still an essay. The sentence that states the concept is: "Bayes' theorem, which is that quotient, turns the probability of the evidence given a cause into the probability of the cause given the evidence." The 1 in 3 is then tied to that theorem.
+
+## Standalone definition
+
+This round the live page is the series `sessions`. The Skimmer acquired it; the worksheet `slips` did not, because doctors and spam filters never entered the trace. The definition sentence is: "Bayes' theorem, which is P(H given E) equals P(E given H) times P(H) divided by P(E), turns evidence into the cause."

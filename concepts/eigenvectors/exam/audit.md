@@ -9,3 +9,5 @@ Reason: the arrow was given as an eigenvector. The standard procedure finds lamb
 Rejected a later draft that said some arrows only stretch and never stated A v = lambda v as the definition.
 
 Approved the frozen file in this directory, including the definition gate. The fresh matrix stays here. It is not copied into DESIGN.md.
+
+Rejected, in this round, a definition that pointed at an earlier line ("that quotient", "this rule", "that limit", "this integral") and did not restate the formula in the same sentence. Approved a standalone definition.
