@@ -1,7 +1,7 @@
 {
   "concept": "bayes",
   "passBars": {
-    "definition": "Says Bayes' theorem is the rule P(H|E) equals P(E|H) times P(H) divided by P(E), and that this named rule is what turns the probability of evidence given a cause into the probability of the cause given the evidence. Pointing at an earlier quotient, without restating it, fails.",
+    "definition": "Says Bayes' theorem is P(H|E) equals P(E|H) times P(H) divided by P(E), and that this result is how likely the cause is given the evidence. A formula that never says that probability in plain words, including 'turns evidence into the cause', fails.",
     "motivation": "Says Bayes's essay, published by Price in 1763, and Laplace's later rule, asked for the probability of a hypothesis given data, because people already knew how to compute the probability of data given a hypothesis.",
     "use": "Names a medical test or a spam filter, and says the wanted number is the posterior probability of the cause, not the accuracy of the test.",
     "procedure": "Uses P(H|E) = P(E|H) P(H) / P(E) with P(E) equal to both ways the evidence arises, names prior, likelihood, and posterior, and the fresh work is the posterior 35/57. A count of cases that never writes the probabilities does not pass.",

@@ -47,7 +47,7 @@ const PROCEDURE_MEANINGS = [
 
 const CONTRAST = ["not", "only", "instead", "still", "wrong", "zero", "never"];
 const FORMAL = ["eigen", "posterior", "harmonic", "theorem", "coefficient"];
-const GLOSS = ["means", "mean", "called"];
+const GLOSS = ["means", "called"];
 
 export function isChrome(text) {
   return /^(all explainers|skip to content)$/i.test(text.trim());

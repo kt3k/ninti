@@ -1,7 +1,7 @@
 {
   "concept": "derivative",
   "passBars": {
-    "definition": "Says the derivative f'(a) is the limit, as h goes to 0, of (f(a+h) - f(a)) divided by h. Pointing at 'that limit' without writing the quotient in the same sentence fails.",
+    "definition": "Says the derivative is the limit as h goes to 0 of the rise divided by h, and that this result is the slope at that one point. Naming f prime, without the slope or the rate in plain words, fails.",
     "motivation": "Says Newton, in the 1660s, wanted a velocity at one instant, and Leibniz, in 1684, wanted the slope of a tangent. The average rise over a whole interval does not give either.",
     "use": "Names instantaneous speed of a moving body, or the slope a lens uses, as a use of that limit.",
     "procedure": "Computes the limit of (f(a+h) - f(a)) / h on a fresh function. The fresh work is that the derivative is 3. Signed area equal to a change in height, by itself, does not pass.",

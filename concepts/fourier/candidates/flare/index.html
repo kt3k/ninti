@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every frequency in a click</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #eef2f4; color: #142028; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #142028; color: #eef2f4; padding: 8px 12px; }
+    .skip:focus { top: 12px; }
+    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #142028; }
+    main { max-width: 40rem; margin: 0 auto; padding: 16px 20px 72px; }
+    h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
+    .opening { min-height: 100vh; }
+    p, li, figcaption { margin: 0 0 12px; }
+    figure { margin: 0 0 12px; } figcaption { font-size: 16px; }
+  </style>
+</head>
+<body data-medium="story">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p><a class="back" href="../../../../index.html">All explainers</a></p>
+    <div class="opening">
+      <p class="kicker">One pulse</p>
+      <h1>Every frequency in a click</h1>
+      <p>1 click is not a repeating tone. A radar pulse still needs every frequency.</p>
+      <p>The Fourier transform, which is the integral of f(t) times e to the -i omega t, returns F(omega), how much of each frequency the signal contains.</p>
+      <figure>
+      <svg viewBox="0 0 320 80" width="100%" height="80" aria-hidden="true" focusable="false">
+        <rect x="12" y="18" width="70" height="44" fill="none" stroke="#1d4e63" stroke-width="3"/>
+        <circle cx="150" cy="40" r="26" fill="none" stroke="#1d4e63" stroke-width="3"/>
+        <path d="M210 58 C240 10, 270 10, 300 58" fill="none" stroke="#1d4e63" stroke-width="3"/>
+      </svg>
+      <figcaption>The pulse is drawn once. The heights are frequencies.</figcaption>
+    </figure>
+    </div>
+          <p>A heat pulse has no period, so discrete tones cannot finish it.</p>
+      <p>The integral gives every real frequency.</p>
+      <p>A lens and a sound pulse use that same F(omega).</p>
+      <p>If f(t) is e to the -t, F(omega) is 1 divided by (1 + i omega).</p>
+      <p>The value is complex, not one real size, because the signal need not repeat.</p>
+  </main>
+</body>
+</html>

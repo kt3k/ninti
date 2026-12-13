@@ -1,7 +1,7 @@
 {
   "concept": "eigenvectors",
   "passBars": {
-    "definition": "Says an eigenvector is a nonzero vector v for which A v equals lambda v, and that lambda is the eigenvalue. Saying some arrows only stretch, without that equation in the same sentence, fails.",
+    "definition": "Says an eigenvector is a nonzero v with A v equals lambda v, and that this is a direction the matrix only scales. An equation that never says the arrow is only scaled fails.",
     "motivation": "Says Euler's principal axes for a rotating body, and Cauchy's characteristic equation, looked for directions a linear map does not mix, because a generic basis turns every arrow.",
     "use": "Names a bridge vibration mode, a population map, or PageRank as a direction that is only scaled.",
     "procedure": "Finds lambda from det(A - lambda I) = 0 and then a nonzero v from (A - lambda I) v = 0. The fresh work is that the eigenvalues are 7 and 1. A stretch factor for an arrow already known to stay on its line does not pass.",

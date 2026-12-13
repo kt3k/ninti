@@ -190,3 +190,33 @@ The Auditor also rejected a draft that said a crest is level and never named the
 ## Standalone definition
 
 This round the live page is the worksheet `slips`. Dialogue, series, and worksheet all acquired. The worksheet was the shortest. The definition sentence is: "The derivative, which is the limit as h goes to 0 of the rise divided by h, is f prime of a."
+
+## Round 2. What the result is for
+
+The Designer did not open `exam/`. The analysis: the derivative is the limit of the rise over h, and that number is the slope at one point. A newcomer lacks a speed at one instant. The obvious mistake is to use one chord across the whole curve, or to think a crest is the steepest place. Understood means they can say the limit and that it is the slope, why Newton and Leibniz needed it, a car or a lens, the limit for x squared at 4, and that a crest has slope 0.
+
+Refused: another worksheet that names f prime and never says slope. The previous live page did that.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| Previous live worksheet | Worksheet | Did not understand. The definition is f prime, not the slope. | Did not understand. Same sentence. |
+| `hill` | Story | Acquired | Acquired |
+| `leaf` | Sheet | Did not understand. No Newton and no Leibniz. | Did not understand. Same gap. |
+| `road` | Dialogue | Did not understand. Stopped before the expansion. | Acquired |
+
+`hill` wins. The definition sentence is: "The derivative, which is the limit as h goes to 0 of the rise divided by h, is the slope at that one point."
+
+Skimmer trace, not a wall (50 words in view), end budget 60, 132 words read. The trace includes that sentence, Newton around 1665 and Leibniz in 1684, the lens, the expansion at 4, the limit 8, and the level crest. The fresh limit was worked from that procedure and matched the sealed result.
+
+## Round 3. A gloss is not the word mean
+
+The Designer did not open `exam/`. The story already said the limit is the slope. The essay keeps Newton, Leibniz, the lens, the expansion, and the level crest.
+
+| Candidate | Medium | Skimmer | Reader |
+| --- | --- | --- | --- |
+| `hill` | Story | Acquired | Acquired |
+| `instant` | Essay | Acquired | Acquired |
+| `rise` | Worksheet | Did not understand. No Newton and no Leibniz. | Did not understand. |
+| `meter` | Interactive | Did not understand. Stopped before the expansion. | Acquired |
+
+`instant` wins, 125 words against 132. The definition sentence is unchanged: "The derivative, which is the limit as h goes to 0 of the rise divided by h, is the slope at that one point."

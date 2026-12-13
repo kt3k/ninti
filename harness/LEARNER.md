@@ -12,7 +12,7 @@ The Examiner writes `concepts/<slug>/exam/assessment.json` from the concept name
 
 | Dimension | The newcomer can say, in their own words |
 | --- | --- |
-| `definition` | One standalone grammatical sentence, with a main verb: the concept's name, what it is, and the key formula or operation written in that same sentence. "Which is that quotient", "this rule", or "that limit" fails when the sentence does not itself state the formula. A relative clause with no main clause fails, even if it contains the formula. A property has to follow from that sentence. Reciting consequences without the statement fails |
+| `definition` | One standalone grammatical sentence, with a main verb: the concept's name, what it is, the key formula or operation, and, in plain words, what that result means or what the operation does. The reader must be able to say what the named thing is for from that sentence alone. "Which is that quotient", "this rule", or "that limit" fails when the sentence does not itself state the formula. "Returns F(omega)" or "turns evidence into the cause" fails when the sentence never says what that result is. A relative clause with no main clause fails, even if it contains the formula. A property has to follow from that sentence. Reciting consequences without the statement fails |
 | `motivation` | Why anyone came up with the idea, and what puzzle or need existed before it |
 | `use` | Which concrete problems it solves, or historically solved |
 | `procedure` | A procedure they then carry out on the fresh example, with the work shown |
@@ -69,7 +69,7 @@ For each block:
 
 `tools/budget.mjs` asks what the sentence is about. A plural, a possessive, or an ordinary verb ending is the same meaning as the root. "Bridges" is a bridge. "Cars" is a car. "Lenses" is a lens. "Doctors" is a doctor. "Factories" is a factory. The rater does not require the singular spelling, and it does not treat a longer lookalike as the root: "cartoon" is not a car.
 
-- **Understood 0** when the block has more than 32 words, or it uses eigen, posterior, harmonic, theorem, or coefficient, including their ordinary inflections, without a gloss. A gloss is "means", "is a", "is an", "called", or "which is". Otherwise understood is 1.
+- **Understood 0** when the block has more than 32 words, or it uses eigen, posterior, harmonic, theorem, or coefficient, including their ordinary inflections, without a gloss. A gloss is "means", "is a", "is an", "called", or "which is". The noun "mean" is not a gloss: "the mean of the sample" does not explain "theorem". Otherwise understood is 1.
 - **Interest 2** when a short block's number is doing work: it also names a concrete thing or a procedure, or it contains a contrast (not, only, instead, still, wrong, zero, never), or it contains at least two numbers. A heading that only says "Session 1" is not interesting for having a numeral. Inflections count, as above.
 - **Interest 1** when interest is not already 2 and the block is about a concrete job or object (doctor, disease, illness, spam, heat, sound, picture, image, music, map, bridge, speed, poll, census, factory, filter, lens, car, carriage, population, tone, signal, and the inflections of those), or it states a procedure (divide, add, count, average, multiply, subtract, minus, rise, factor, speed), or it is a button or label of at most 8 words, or it is an `h1` of at most 14 words.
 - **Interest 0** otherwise.
@@ -137,6 +137,7 @@ Pass bars and the fresh example are in concepts/<slug>/exam/assessment.json.
 The Designer does not read that file. The Grader does.
 For the procedure, do the fresh example and show the work.
 Say, in your own words, what you can answer for each dimension.
+For definition, use the definition sentence by itself. A naive reader has to be able to say what the named thing is for, from that sentence and its formula. A vague verb or a bare symbol is "not acquired".
 If the text never gave it, say "not acquired" for that dimension.
 Then mark each acquired dimension thin, solid, or rich, using harness/LEARNER.md.
 ```

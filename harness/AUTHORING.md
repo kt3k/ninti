@@ -15,7 +15,7 @@ concepts/<slug>/index.html
 
 `DESIGN.md` has these sections: Analysis, Candidates, Results, Winner, What lost, Medium, Audit. The Designer writes the analysis and the candidates. The Examiner and the Auditor own the Audit section: rejected bars, reasons, and the approval. Results are the Grader's verdicts for the Skimmer and the Reader. Winner says why that rank won. Medium names the format of the live page.
 
-The Examiner writes `exam/assessment.json` from the concept name alone: `passBars` for definition, motivation, use, procedure, and core, and `freshExample` with `prompt` and `accept`. The five bars are a gate, not a sum. Definition is the statement of the named concept. The Designer does not open `exam/`. The prompt and the accept string must not appear on a page or in `DESIGN.md`. `DESIGN.md` records the audit without copying the sealed example.
+The Examiner writes `exam/assessment.json` from the concept name alone: `passBars` for definition, motivation, use, procedure, and core, and `freshExample` with `prompt` and `accept`. The five bars are a gate, not a sum. Definition is the statement of the named concept, including what the result means in plain words. The Designer does not open `exam/`. The prompt and the accept string must not appear on a page or in `DESIGN.md`. `DESIGN.md` records the audit without copying the sealed example.
 
 A candidate is a complete page. Relative asset URLs only. A link that reads "All explainers" points at the landing page. The optional kit is `assets/js/kit.js`. Using it is allowed. Importing another concept's script is not.
 
