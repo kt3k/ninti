@@ -24,19 +24,23 @@ test("a plain result in the main clause is a definition", () => {
 });
 
 test("the five live definitions are complete sentences", () => {
+  // Identify the definition by concept, independently of the old essay's wording.
   const pages = [
-    ["concepts/bayes/index.html", /is how likely the cause is given the evidence/],
-    ["concepts/fourier/index.html", /how much of each frequency the signal contains/],
-    ["concepts/eigenvectors/index.html", /is a direction the matrix only scales/],
-    ["concepts/derivative/index.html", /is the slope at that one point/],
-    ["concepts/central-limit/index.html", /which is a rule for averages/],
+    ["bayes", /Bayes['’] theorem/i, /P\(H\|E\).*P\(E\|H\).*P\(H\).*P\(E\)/, /how likely .* given/i],
+    ["fourier", /Fourier transform/i, /integral.*f\(t\).*e.*−iωt.*dt/, /how much of each .*frequency/i],
+    ["eigenvectors", /an eigenvector is/i, /nonzero.*Av equals λv/, /only scales/i],
+    ["derivative", /the derivative/i, /limit.*f\(a\+h\).*f\(a\).*divided by h.*0/, /the slope at/i],
+    ["central-limit", /central limit theorem/i, /independent.*finite.*population mean.*sigma\/√n/, /approximately normal/i],
   ];
-  for (const [file, pattern] of pages) {
+  for (const [slug, name, operation, meaning] of pages) {
+    const file = `concepts/${slug}/index.html`;
     const html = fs.readFileSync(file, "utf8");
     const blocks = [...html.matchAll(/<(p|h1|li|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
       .map((match) => match[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
-    const sentence = blocks.find((text) => pattern.test(text));
+    const sentence = blocks.flatMap((text) => text.split(/(?<=[.!?])\s+/)).find((text) => name.test(text));
     assert.ok(sentence, `missing definition in ${file}`);
+    assert.match(sentence, operation);
+    assert.match(sentence, meaning);
     assert.equal(hasMainVerb(sentence), true, sentence);
     assert.equal(statesPurpose(sentence), true, sentence);
   }

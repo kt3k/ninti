@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One hot spot on a wire — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { border-bottom: 2px solid; }
+    @media screen { header { min-height: 84vh; } }
+    header { background: linear-gradient(0deg,#facda0,transparent); padding: 1em; }
+  </style>
+</head>
+<body data-medium="essay">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>One hot spot on a wire</h1>
+      <p>Heat a single 1 cm patch of a very long wire. Where is the next hot patch?</p>
+      <p>Nowhere. A wave repeating every 10 cm would predict another 10 cm away.</p>
+      <p>Fourier studied how heat spreads. For a pattern repeating every 10 cm, he could add waves that fit.</p>
+      <p>Those waves complete 1, 2, 3 or more cycles per repeat. Any sum still repeats.</p>
+    </header>
+    <p>Stretch the repeat to 100 cm. Frequency spacing falls from 0.1 to 0.01 cycles per centimeter.</p>
+    <p>On an infinite wire, the copies disappear. Spacing shrinks to zero. An integral replaces the sum.</p>
+    <p>For a single sound pulse, time t replaces position.</p>
+    <p><strong>For an absolutely integrable signal f, the Fourier transform F(ω) is the integral ∫<sub>−∞</sub><sup>∞</sup> f(t)e<sup>−iωt</sup> dt, giving how much of each real angular frequency ω is present and its phase.</strong></p>
+    <p>Absolute integrability means finite area under |f(t)|. The factor e<sup>−iωt</sup> is a rotating arrow of length 1.</p>
+    <p>Multiply the signal by the arrow and add over time. Matching waves reinforce. Others can cancel.</p>
+    <p>The sum’s length measures strength. Its angle, called phase, locates the wave in its cycle.</p>
+    <p>A sound filter can reduce hum at 60 cycles per second. Each cycle spans 2π radians, so the target angular frequency is ω = 120π radians per second.</p>
+    <h2>One fading sound</h2>
+    <p>The signal is zero before time 0. Then it starts at 1 and fades as e<sup>−at</sup> with decay rate a &gt; 0.</p>
+    <p>Only times from 0 onward contribute. Multiply by e<sup>−iωt</sup> and add exponents to get e<sup>−(a+iω)t</sup>.</p>
+    <p>Integrate from 0 to infinity. An antiderivative is −e<sup>−(a+iω)t</sup>/(a+iω). Positive decay makes its limit zero.</p>
+    <p>Subtract its value at 0 to get F(ω) = 0 − (−1/(a+iω)) = 1/(a+iω).</p>
+    <p>At ω = 0 the arrow stands still, so the answer 1/a is just the pulse’s area.</p>
+  </main>
+</body>
+</html>

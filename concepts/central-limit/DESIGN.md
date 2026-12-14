@@ -220,3 +220,91 @@ The Designer did not open `exam/`. Once "mean" stopped counting as a gloss for "
 `census` wins. The definition sentence is: "The central limit theorem, which is a rule for averages, says independent samples, whatever their distribution, have an approximately normal mean with spread sigma divided by the square root of n."
 
 Skimmer trace, not a wall (50 words in view), end budget 24, 120 words read. The trace includes that sentence, de Moivre in 1733, Laplace, the impossible list, a poll and a factory, the spread 3, and independence. The fresh sample was worked from that procedure and matched the sealed result.
+
+## Round 4. Analysis
+
+For independent draws from one population with finite positive variance, the average, centered at the population mean and measured in units of population standard deviation over root n, approaches a standard normal distribution in law.
+
+One poll produces a number. A beginner has no object called the distribution of that number yet. They should distinguish repeating a poll from adding voters to one poll, name the theorem with its conditions, recover the coin-counting problem behind it, use it for polling and inspection, and predict a new standard error. Individual votes never have to become bell shaped.
+
+### Candidates
+
+First follow a factory worker from one reading to a whole distribution of means (batches, illustrated story). Compare actually computing small averages on paper (ballots) and returning for two later sessions on coins (returns). The last Fourier essay mentions a continuum without showing a change of scale. A single studio picture would overwrite the earlier distribution, just what the learner needs beside the new one.
+
+### Audit continuity
+
+This comparison keeps the Examiner and Auditor decisions recorded under Isolation and the subsequent definition revisions. The assessment at 3416151 predates every new design. The Designer worked from the concept, the public process and earlier public records, leaving the exam directory closed until grading. The divergence references are the live Fourier essay and the studio at f424015.
+
+### Results of round 4
+
+The first row is the previous live essay. Counts come from Chromium at 1280 × 720 via `tools/learner-capture.mjs` and `readTrace` in `tools/budget.mjs`. The first count is visible prose. The second includes only read and worked words, including controls. The Reader used the full capture and exercise work. These are simulated learners. The Grader judged meaning by hand against the existing bars.
+
+Depth is in definition, motivation, use, procedure, core order. One sequence applies to both learners unless separated by a slash (Skimmer first). Any miss decides the verdict.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence and gaps |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [census](candidates/census/index.html) | essay | 50 / 120 | Did not understand | Did not understand | missed, solid, solid, rich, solid | I can scale the spread. The standalone definition omits the center and the finite-variance condition. |
+| [ballots](candidates/ballots/index.html) | problems | 43 / 230 | Did not understand | Did not understand | solid, missed, rich, rich, rich | I work two poll shares and can mark the spread, but the story of counting tosses never tells me how de Moivre rescaled them. |
+| [returns](candidates/returns/index.html) | series | 64 / 194 | Did not understand | Did not understand | solid, missed, rich, rich, rich | I can carry the coin model over to a poll. The historical approximation omits centering and scaling the count. |
+| [batches](candidates/batches/index.html) | story | 45 / 483 | Acquired | Acquired | rich, rich, rich, rich, rich | I can compare equal standardized distances at two toss counts, use a factory threshold and predict the uncertainty of a poll. |
+
+#### Grader's reconstruction
+
+The average of independent readings from one population has a predictable spread around the population mean. With positive finite variance the standardized average tends to a normal law, even with a skew population. I can see why one binary reading has no central mass while a batch has many ways to land there. De Moivre avoided huge sums by centering the count and measuring in units growing like the square root of the number of trials. Laplace generalized the method.
+
+For the fresh calculation I took the square root of the sample size, divided the single-draw standard deviation by it and checked that squaring the quotient gave the original variance divided by the sample size. The population mean was not a divisor. The procedure notes apply to each trace with a passing procedure. The fresh prompt and result stay out of this record.
+
+### Winner and what lost
+
+The factory story earns its length. I can tell the exact standard error from the approximate bell, and compare the old counting problem at two different scales. Both other new designs apply the formula but leave the historical change of units implicit.
+
+The first comparison exposed a missing center in the definition. A separate Designer without access to the grading conversation or exam revised the three pages. Only the recaptured versions appear in the results.
+
+### Medium for round 4
+
+Illustrated story. The live page is [the selected candidate](candidates/batches/index.html) with relative paths adjusted.
+
+#### Rubric review
+
+- Skimmer (1280 and 390), 2/2. I can distinguish one draw from the average of many draws.
+- Visual and interaction (1280 and 1024), 2/2. The horizontal scale stays fixed. The last caption warns that bar heights are normalized separately.
+- Information architecture (1280), 2/2. The headings separate spread from the coin problem.
+- Mobile (390), 2/2. The chart follows its part of the story in the narrow layout. No gesture is required.
+
+#### Winning Skimmer trace
+
+Initial budget 36. U is understood, I is interest. Rows follow the measured reading order.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| The factory with two readings | 5 | 1 | 1 | 43 | read |
+| At Mina’s factory a sensor flashes 0 or 1. Each is equally likely, independently of earlier flashes. | 17 | 1 | 2 | 50 | read |
+| Her manager wants a bell curve. “With only two readings?” | 10 | 1 | 0 | 40 | read |
+| 1 flash. Equal bars mean equal chances. No flash ever lands at ½. | 13 | 1 | 0 | 27 | read |
+| Mina groups flashes into batches of 4. She adds the readings and divides by 4. | 15 | 1 | 2 | 36 | read |
+| Of 16 equally likely sequences, only 1 gives all zeros. Six split evenly. | 13 | 1 | 2 | 47 | read |
+| 4 flashes. Bars count sequences giving each average. The tallest marks ½, with 6 of 16. | 16 | 1 | 2 | 55 | read |
+| With 64 flashes per batch, Mina sees a narrow bell around 0.5. | 12 | 1 | 2 | 67 | read |
+| “The sensor still flashes 0 or 1. The bell belongs to the averages.” | 13 | 1 | 2 | 78 | read |
+| 64 flashes. About 1 batch in 10 averages exactly ½. Each chart rescales its tallest bar to fit. | 18 | 1 | 2 | 84 | read |
+| How wide is the bell? | 5 | 1 | 0 | 79 | read |
+| Mina calls the batch size n. She measures spread by the standard deviation, a typical distance from the average. | 19 | 1 | 1 | 72 | read |
+| Her population is half 0s and half 1s. Every reading lies 0.5 from the mean of 0.5. | 17 | 1 | 2 | 79 | read |
+| So the standard deviation of one reading, written sigma, is 0.5. | 11 | 1 | 2 | 92 | read |
+| The central limit theorem means averages of n independent draws from one population (finite standard deviation sigma>0) are approximately normal (bell-shaped) for large n, centered on the population mean with spread sigma/√n. | 32 | 1 | 1 | 72 | read |
+| For 4 flashes, divide 0.5 by √4 = 2. The averages have spread 0.25. | 14 | 1 | 2 | 82 | read |
+| For 64 flashes, divide 0.5 by √64 = 8. The spread falls to 0.0625. | 14 | 1 | 2 | 92 | read |
+| Even at 4, the spread is exact. Only the bell shape is approximate. | 13 | 1 | 2 | 103 | read |
+| In a bell, about 95% of averages fall within 2 standard deviations of the center. | 15 | 1 | 2 | 112 | read |
+| Mina marks 0.5 ± 2 × 0.0625 on the factory chart. An average outside 0.375 to 0.625 prompts inspection. | 19 | 1 | 1 | 105 | read |
+| A pollster can code yes as 1 and no as 0 to estimate uncertainty in a vote share. | 18 | 1 | 2 | 111 | read |
+| How far from half? | 4 | 1 | 0 | 107 | read |
+| In 1733 Abraham de Moivre tackled a similar puzzle. How often would 100 fair tosses give roughly 50 heads? | 19 | 1 | 0 | 88 | read |
+| Exact counting meant adding huge numbers of possible sequences for each acceptable count. There are 2¹⁰⁰ sequences altogether. | 18 | 1 | 2 | 94 | read |
+| De Moivre approximated those sums by areas under a bell. His trick was to measure distance from halfway in units proportional to √n. | 23 | 1 | 1 | 83 | read |
+| In modern units, subtract n/2 from the heads count and divide by its standard deviation, √n/2. | 16 | 1 | 2 | 91 | read |
+| For 55 heads in 100 tosses, the score is (55 − 50) ÷ 5 = 1. | 16 | 1 | 2 | 99 | read |
+| For 210 in 400, it’s (210 − 200) ÷ 10 = 1. Twice the excess is equally typical. | 18 | 1 | 2 | 105 | read |
+| That lets one bell serve many toss counts. Laplace later extended the method to more general sums. | 17 | 1 | 1 | 100 | read |
+| For averages, subtract the population mean and divide by sigma/√n. As n grows, these scores approach a normal distribution with mean 0 and standard deviation 1. | 26 | 1 | 1 | 86 | read |
+| Even a lopsided population works. Rare extremes can demand much larger batches before the bell fits well. | 17 | 1 | 1 | 81 | read |

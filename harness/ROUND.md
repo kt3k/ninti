@@ -107,3 +107,19 @@ New candidates against the round 2 winners. The essays repeat the gates without 
 `night` (121 words), `once` (105), `axis` (113), and `instant` (125) replace the stories, which had the same gates in more words. `census` replaces the central-limit worksheet. The fresh examples were worked again from these procedures and matched the sealed results.
 
 The definition sentences on the live pages are unchanged for the first four concepts. The central limit sentence is now: "The central limit theorem, which is a rule for averages, says independent samples, whatever their distribution, have an approximately normal mean with spread sigma divided by the square root of n."
+
+## Round 4 · Compare three new media with each live essay
+
+The five frozen assessments, reading budget and selection order are unchanged. Each comparison includes the previous winner. Reassessment is stricter about what a learner could reconstruct from the page alone. In particular, a location missing from a definition, an omitted solve after finding the roots, and an unstated integration interval count as gaps. These judgments explain changes relative to the earlier log. They do not represent a change to the simulated reader or a study with real learners.
+
+| Concept | Selected candidate | Medium | Opening words | Read words | Skimmer | Reader |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| [Bayes](../concepts/bayes/DESIGN.md#round-4-analysis) | roster | Interactive | 64 | 297 | Acquired | Acquired |
+| [Central limit](../concepts/central-limit/DESIGN.md#round-4-analysis) | batches | Illustrated story | 45 | 483 | Acquired | Acquired |
+| [Derivative](../concepts/derivative/DESIGN.md#round-4-analysis) | interval | Interactive | 62 | 298 | Acquired | Acquired |
+| [Eigenvectors](../concepts/eigenvectors/DESIGN.md#round-4-analysis) | blueprint | Printable sheet | 58 | 246 | Acquired | Acquired |
+| [Fourier](../concepts/fourier/DESIGN.md#round-4-analysis) | echo | Dialogue | 51 | 331 | Acquired | Acquired |
+
+These are full trace lengths. None of the winners required a length tie-break. Each design record includes the losing verdicts, the depth notes and the selected trace. The exercises in the comparison were worked using the operations in the budget module. No interactive state was required to pass. The five live captures matched the selected candidates in full text and reading trace after promotion.
+
+The Designer and Grader worked in sequence. The current exams were first opened after the draft candidates were frozen. Following grading, a separate Designer with no grading context revised the central-limit candidates and replaced a Fourier draft whose example coincided with the transfer task. The final comparison uses new captures of those pages. The live-definition unit test now identifies the named sentence and checks the mathematical content and purpose in that sentence. The previous test searched for specific phrases from the five earlier essays.

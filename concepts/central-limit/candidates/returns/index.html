@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three visits to the coin table — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    body { --paper: #f6f1e1; }
+    section { margin: 1rem 0 3rem; border-top: .4rem double; padding: 1em; }
+    section + section { background: white; }
+    @media screen { section:first-of-type { min-height: 85vh; } }
+  </style>
+</head>
+<body data-medium="series">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <section data-part="1">
+      <h1>Three visits to the coin table</h1>
+      <h2>Today · Count heads</h2>
+      <p>Score heads 1 and tails 0. Average 10 independent fair tosses. Repeat with a fresh set.</p>
+      <p>How often will the average be near 0.5? Listing all 1,024 sequences works for 10 tosses. Imagine trying 100.</p>
+      <p>In 1733 de Moivre used areas under a bell to approximate coin probabilities. Laplace extended this to other sums.</p>
+    </section>
+    <section data-part="2">
+      <h2>Tomorrow · Draw the averages</h2>
+      <p>Give each average a dot. The dots cluster near 0.5 even though no toss scores 0.5.</p>
+      <p>For n tosses, each score lies 0.5 from the mean. Its standard deviation sigma is 0.5.</p>
+      <p>The central limit theorem means averages of n independent draws from one population (finite standard deviation sigma&gt;0) are approximately normal (bell-shaped) for large n, centered on the population mean with spread sigma/√n.</p>
+    </section>
+    <section data-part="3">
+      <h2>Next time · Plan a poll</h2>
+      <p>In a population split 50–50, a yes vote scores 1 and a no scores 0. Again sigma = 0.5.</p>
+      <p>For 400 independent votes, divide 0.5 by √400 = 20. Poll averages have spread 0.025, or 2.5 percentage points.</p>
+      <p>A factory inspector can likewise predict how much a sample defect rate varies from batch to batch.</p>
+    </section>
+  </main>
+</body>
+</html>

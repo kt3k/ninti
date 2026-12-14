@@ -223,3 +223,77 @@ The Designer did not open `exam/`. The story already said the matrix only scales
 | `dial` | Interactive | Did not understand. Stopped before the determinant. | Acquired |
 
 `axis` wins, 113 words against 118. The definition sentence is unchanged: "An eigenvector, which is a nonzero v with A v equals lambda v, is a direction the matrix only scales."
+
+## Round 4. Analysis
+
+A nonzero vector is an eigenvector of a linear map when its image is a scalar multiple of it, even when the factor is negative or zero.
+
+The newcomer sees an arrow but does not distinguish its direction from its whole line or know how to search infinitely many lines. They should name the equation, explain the search for axes that do not mix, recognize a vibration mode and a stable ranking, find candidate factors by the determinant and test vectors. They must handle reversal and a real rotation with no such line.
+
+### Candidates
+
+Try a printable diagram of simultaneous images (blueprint) first, then a dialogue about a bridge (duet) and a switchable map (mirror). The last live essay on Fourier and the studio's stages both defer a second case. A turned arrow and a preserved line make more sense side by side.
+
+### Audit continuity
+
+This comparison keeps the Examiner and Auditor decisions recorded under Isolation and the subsequent definition revisions. The assessment at 3416151 predates every new design. The Designer worked from the concept, the public process and earlier public records, leaving the exam directory closed until grading. The divergence references are the live Fourier essay and the studio at f424015.
+
+### Results of round 4
+
+The first row is the previous live essay. Counts come from Chromium at 1280 × 720 via `tools/learner-capture.mjs` and `readTrace` in `tools/budget.mjs`. The first count is visible prose. The second includes only read and worked words, including controls. The Reader used the full capture and exercise work. These are simulated learners. The Grader judged meaning by hand against the existing bars.
+
+Depth is in definition, motivation, use, procedure, core order. One sequence applies to both learners unless separated by a slash (Skimmer first). Any miss decides the verdict.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence and gaps |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [axis](candidates/axis/index.html) | essay | 38 / 113 | Did not understand | Did not understand | solid, solid, solid, missed, solid | I can obtain the factors but never get a method to recover an arrow. |
+| [duet](candidates/duet/index.html) | dialogue | 70 / 161 | Did not understand | Did not understand | solid, rich, solid, missed, rich | I am given two arrows to test. Checking them does not teach me how to find one from a root. |
+| [mirror](candidates/mirror/index.html) | interactive | 53 / 151 | Did not understand | Did not understand | solid, rich, solid, missed, rich | I can classify the two axes by inspection. I have no general step for solving the vector equation from a factor. |
+| [blueprint](candidates/blueprint/index.html) | sheet | 58 / 246 | Acquired | Acquired | solid, rich, rich, rich, rich | I can both find the factors and solve for directions. The bridge and ranking use the same scaling condition in different ways. |
+
+#### Grader's reconstruction
+
+A nonzero input must map to a multiple of itself. A negative multiplier reverses it on its line. In the real plane a rotation can only keep a line by returning it to itself or reversing it. The quarter turn illustrates failure. Euler's rotating body and Cauchy's vibration modes motivate finding axes whose components do not mix. Motion in a fixed pattern and a ranking fixed under updates are two cases.
+
+I subtracted the unknown factor on both diagonal entries, multiplied them, and subtracted the off-diagonal product. That product vanished, so the roots came directly from the two diagonal factors. Only the sheet explicitly taught the second step. I solved the homogeneous equations for each root and verified a horizontal direction and a second, oblique direction by multiplication. The procedure notes apply to each trace with a passing procedure. The fresh prompt and result stay out of this record.
+
+### Winner and what lost
+
+The other pages let me recognize a direction when shown one. The sheet also makes me find a nonzero solution after finding the roots. Both columns are read in geometric order in the trace, so the right column cannot silently supply a missing calculation on the left.
+
+### Medium for round 4
+
+Printable sheet. The live page is [the selected candidate](candidates/blueprint/index.html) with relative paths adjusted.
+
+#### Rubric review
+
+- Skimmer (1280 and 390), 2/2. I can distinguish a scaled arrow from a turned one.
+- Visual and interaction (1280 and 1024), 2/2. The diagonal and horizontal examples use the same grid. Endpoints, coordinates and arrowheads work without color.
+- Information architecture (1280), 2/2. The solution method and interpretation are separate columns. I have to know how to read coordinates.
+- Mobile (390), 2/2. I see the pairs in sequence and can follow one complete calculation without horizontal scrolling.
+
+#### Winning Skimmer trace
+
+Initial budget 36. U is understood, I is interest. Rows follow the measured reading order.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Which arrows stay on their line? | 6 | 1 | 1 | 42 | read |
+| One pattern doubles. The map sends (1, 1) to (2, 2). | 11 | 1 | 2 | 55 | read |
+| The same map sends (1, 0) off its line to (1, 1). No single factor works. | 16 | 1 | 2 | 63 | read |
+| An eigenvector is a nonzero vector (arrow) v that a linear map A only scales: Av equals λv, where lambda (λ) is the scale factor. | 25 | 1 | 1 | 50 | read |
+| Find the factors | 3 | 1 | 1 | 59 | read |
+| Read the line | 3 | 1 | 0 | 56 | read |
+| Read (1, 0) as 1 step right and none up. | 10 | 1 | 2 | 70 | read |
+| A factor of −2 flips the arrow and doubles its length on the same line. | 15 | 1 | 2 | 79 | read |
+| This map adds both inputs for each output. Its matrix has rows (1, 1) and (1, 1). | 17 | 1 | 2 | 86 | read |
+| A 90° rotation leaves no real eigenvector. Every nonzero arrow leaves its line. | 13 | 1 | 0 | 73 | read |
+| Subtract λ from both diagonal entries. That’s A − λI, where I leaves every arrow unchanged. | 16 | 1 | 1 | 69 | read |
+| Euler sought principal axes of rotation. Ordinary axes mix motions. Cauchy’s characteristic equation separates vibration modes. | 16 | 1 | 0 | 53 | read |
+| For a 2 × 2 determinant, multiply down the main diagonal and subtract the other diagonal’s product. | 17 | 1 | 2 | 60 | read |
+| A bridge mode predicts which parts move together. | 8 | 1 | 1 | 64 | read |
+| Set the determinant to 0. Only then can (A − λI)v = 0 have a nonzero solution. | 17 | 1 | 2 | 71 | read |
+| PageRank seeks a ranking unchanged by a link update, a factor of 1. | 13 | 1 | 2 | 82 | read |
+| det(A − λI) = (1 − λ)² − 1 = λ(λ − 2) = 0. | 15 | 1 | 2 | 91 | read |
+| For factor 2, solve x+y = 2x = 2y. Choose (1, 1). | 12 | 1 | 2 | 103 | read |
+| For factor 0, x+y = 0. Try (1, −1). The map erases it. | 13 | 1 | 2 | 114 | read |

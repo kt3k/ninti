@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From a pulse to a spectrum — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    body { --paper: #edf4fa; }
+    section { margin: 2rem 0; padding: 1.4em; background: white; border-left: 3px solid; }
+    @media screen { section:first-of-type { min-height: 82vh; } }
+  </style>
+</head>
+<body data-medium="series">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <section data-part="1">
+      <h1>From a pulse to a spectrum</h1>
+      <h2>First sitting · Listen</h2>
+      <p>A sound pulse starts at 0 and never repeats. A list of tones at multiples of 1 frequency would repeat it.</p>
+      <p>Fourier studied heat diffusion. One hot spot on an infinite line needs a continuous range of frequencies.</p>
+    </section>
+    <section data-part="2">
+      <h2>Second sitting · Add</h2>
+      <p>Multiply by an arrow turning at speed ω. Add the arrows. Their complex sum has length and angle.</p>
+      <p>For an absolutely integrable signal f, the Fourier transform F(ω) is the integral ∫<sub>−∞</sub><sup>∞</sup> f(t)e<sup>−iωt</sup> dt, giving how much of each real angular frequency ω is present and its phase.</p>
+      <p>A filter can reduce one band of sound. A lens separates fine from broad patterns in an image.</p>
+    </section>
+    <section data-part="3">
+      <h2>Last sitting · Integrate</h2>
+      <p>Use 0 before time 0, then e<sup>−at</sup> with a positive decay rate a.</p>
+      <p>Add exponents and integrate e<sup>−(a+iω)t</sup> from 0 to infinity.</p>
+      <p>Evaluate −e<sup>−(a+iω)t</sup>/(a+iω) at infinity and subtract its value at 0. The result is 1/(a+iω).</p>
+    </section>
+  </main>
+</body>
+</html>

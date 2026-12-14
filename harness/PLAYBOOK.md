@@ -105,3 +105,13 @@ A sentence can name the theorem, state the quotient, and still leave a newcomer 
 ## "Mean" is not a gloss
 
 The central limit page said "theorem" and "mean" in one sentence, and the rater treated "mean" as the gloss "means." The Skimmer was marked as understanding a formal word that nobody had explained. A gloss is "means," "called," "is a," "is an," or "which is." The noun "mean" is the average, not a definition. If the sentence uses "theorem," it has to gloss that word on its own, or the low-attention reader does not get the sentence.
+
+## Round 4 · What a second case buys
+
+Five comparisons with the same exams. The choices below are local to these examples. Do not copy their layouts.
+
+- **Reversing a conditional probability.** In `bayes/roster`, holding the test rates still and changing the population makes it possible to predict which error count falls. State both outcomes for a reader who never touches the controls.
+- **Changing the unit of observation.** In `central-limit/batches`, the sensor keeps its two possible outputs. Each new chart counts a different batch size on the same horizontal scale. Explicitly distinguish the exact spread calculation from the approximate shape.
+- **Passing to a limit.** In `derivative/interval`, two sides of the same instant yield different averages and one limiting answer. The numbers matter most just when the two dots become difficult to distinguish.
+- **Finding an invariant direction.** In `eigenvectors/blueprint`, a pair of images makes the membership test cheap. Spend the saved effort on solving for the vectors after finding the roots.
+- **Extending a discrete description.** In `fourier/echo`, a second graph provokes a specific question about its peak. Answering it requires integrating from the actual start of the pulse. A graph of strength alone cannot teach phase.

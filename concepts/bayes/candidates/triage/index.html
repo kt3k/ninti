@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sort the test slips — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { padding: 1em 0 2em; border-bottom: 2px solid; }
+    @media screen { header { min-height: 84vh; } }
+    p[data-op] { padding-bottom: 2em; border-bottom: 1px dashed; }
+    b { color: #6c351b; }
+    header { background: #ffedbd; padding: 1.5em; }
+  </style>
+</head>
+<body data-medium="problems">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>Sort the test slips</h1>
+      <p>A clinic has 200 slips. Circle the positive ones on paper.</p>
+      <p>Of 20 people with the disease, 16 test positive. Of 180 others, 9 test positive.</p>
+      <p data-op="share" data-args="16,9">What share of positive slips came from the 16 sick people rather than the 9 others?</p>
+    </header>
+      <p>The doctor needs 16 out of 25. The test’s hit rate was 16 out of 20.</p>
+      <p>Let H mean disease and E a positive. The bar means given.</p>
+      <p>Bayes' theorem is a rule for how likely H is given evidence E: P(H|E) equals P(E|H) × P(H) divided by P(E), when P(E) is positive.</p>
+      <p>Multiply prior 10% by likelihood 80% to get 8%.</p>
+      <p>Add the other route to a flag: 8% + 90% × 5% = 12.5%.</p>
+      <p>Divide 8 by 12.5 for the posterior, which is a 64% chance of disease.</p>
+      <p>Use this as the prior for new evidence. A spam filter similarly updates the odds with each new clue.</p>
+      <p>In 1763 Price published Bayes’ solution to an inverse puzzle. People could predict counts from chances. Laplace generalized the reverse inference.</p>
+  </main>
+</body>
+</html>
