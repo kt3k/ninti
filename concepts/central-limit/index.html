@@ -3,41 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The spread of a mean</title>
+  <title>The factory with two readings — Ninti</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/reading.css">
   <style>
-    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; }
-    body { background: #f7f1e6; color: #1c1610; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
-    .skip { position: absolute; left: 12px; top: -48px; background: #1c1610; color: #f7f1e6; padding: 8px 12px; }
-    .skip:focus { top: 12px; }
-    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #1c1610; }
-    main { max-width: 38rem; margin: 0 auto; padding: 16px 20px 72px; }
-    h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
-    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
-    .opening { min-height: 100vh; }
-    p, li { margin: 0 0 12px; }
-    h1 { border-bottom: 2px solid #1c1610; padding-bottom: 8px; }
+    body { --paper: #fff8ed; --ink: #38291c; --accent: #863212; }
+    main { max-width: 58rem; }
+    h1 { max-width: 14ch; font-size: clamp(2.8rem, 7vw, 5rem); margin-bottom: .75em; }
+    section { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; padding: 2rem 0; border-top: 1px solid; font-size: 1.47rem; }
+    figure { margin: 0; color: #943f1c; }
+    section:nth-of-type(2) figure { color: #62501b; }
+    section:last-of-type figure { color: #185654; }
+    figcaption { text-align: center; }
+    article { margin: auto; max-width: 37rem; }
+    @media(max-width: 680px) { section { display: block; font-size: 1.25rem; } }
   </style>
 </head>
-<body data-medium="essay">
+<body data-medium="story">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
-    <p><a class="back" href="../../index.html">All explainers</a></p>
-    <div class="opening">
-      <p class="kicker">An essay</p>
-      <h1>The spread of a mean</h1>
-      <p>1 draw is often 0. A poll of 1000 still looks round.</p>
-      <p>The central limit theorem, which is a rule for averages, says independent samples, whatever their distribution, have an approximately normal mean with spread sigma divided by the square root of n.</p>
-    </div>
-          <p>De Moivre, in 1733, centered coin counts and divided by the square root.</p>
-      <p>Laplace extended it. Listing every outcome was impossible.</p>
-      <p>A factory sample uses that same spread.</p>
-      <p>Sigma is 9 and n is 9. Divide 9 by the square root of 9.</p>
-      <p>The spread of the mean is 3.</p>
-      <p>Draws must be independent, and the spread finite.</p>
-      <p>One draw keeps the lopsided shape. The bell belongs to the means.</p>
+    <a href="../../index.html">All explainers</a>
+    <h1>The factory with two readings</h1>
+    <section>
+      <div>
+        <p>At Mina’s factory a sensor flashes 0 or 1. Each is equally likely, independently of earlier flashes.</p>
+        <p>Her manager wants a bell curve. “With only two readings?”</p>
+      </div>
+      <figure><svg viewBox="0 0 360 175" role="img" aria-label="One flash gives either zero or one with equal probability.">
+          <g fill="currentColor"><rect x="22.00" y="25.000" width="28.00" height="110.000"/><rect x="310.00" y="25.000" width="28.00" height="110.000"/></g>
+          <path d="M20 135H340" stroke="currentColor"/>
+          <g text-anchor="middle"><text x="36" y="158">0</text><text x="180" y="158">½</text><text x="324" y="158">1</text></g>
+        </svg>
+        <figcaption>1 flash. Equal bars mean equal chances. No flash ever lands at ½.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <div>
+        <p>Mina groups flashes into batches of 4. She adds the readings and divides by 4.</p>
+        <p>Of 16 equally likely sequences, only 1 gives all zeros. Six split evenly.</p>
+      </div>
+      <figure><svg viewBox="0 0 360 175" role="img" aria-label="The five possible averages from zero to one occur in the ratio one, four, six, four, one.">
+          <g fill="currentColor"><rect x="22.00" y="116.667" width="28.00" height="18.333"/><rect x="94.00" y="61.667" width="28.00" height="73.333"/><rect x="166.00" y="25.000" width="28.00" height="110.000"/><rect x="238.00" y="61.667" width="28.00" height="73.333"/><rect x="310.00" y="116.667" width="28.00" height="18.333"/></g>
+          <path d="M20 135H340" stroke="currentColor"/>
+          <g text-anchor="middle"><text x="36" y="158">0</text><text x="180" y="158">½</text><text x="324" y="158">1</text></g>
+        </svg>
+        <figcaption>4 flashes. Bars count sequences giving each average. The tallest marks ½, with 6 of 16.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <div>
+        <p>With 64 flashes per batch, Mina sees a narrow bell around 0.5.</p>
+        <p>“The sensor still flashes 0 or 1. The bell belongs to the averages.”</p>
+      </div>
+      <figure><svg viewBox="0 0 360 175" role="img" aria-label="For 64 flashes the averages form a narrow bell, with most between three eighths and five eighths.">
+          <g fill="currentColor"><rect x="33.80" y="135.000" width="4.41" height="0.000"/><rect x="38.30" y="135.000" width="4.41" height="0.000"/><rect x="42.80" y="135.000" width="4.41" height="0.000"/><rect x="47.30" y="135.000" width="4.41" height="0.000"/><rect x="51.80" y="135.000" width="4.41" height="0.000"/><rect x="56.30" y="135.000" width="4.41" height="0.000"/><rect x="60.80" y="135.000" width="4.41" height="0.000"/><rect x="65.30" y="135.000" width="4.41" height="0.000"/><rect x="69.80" y="135.000" width="4.41" height="0.000"/><rect x="74.30" y="135.000" width="4.41" height="0.000"/><rect x="78.80" y="135.000" width="4.41" height="0.000"/><rect x="83.30" y="135.000" width="4.41" height="0.000"/><rect x="87.80" y="135.000" width="4.41" height="0.000"/><rect x="92.30" y="134.999" width="4.41" height="0.001"/><rect x="96.80" y="134.997" width="4.41" height="0.003"/><rect x="101.30" y="134.990" width="4.41" height="0.010"/><rect x="105.80" y="134.971" width="4.41" height="0.029"/><rect x="110.30" y="134.917" width="4.41" height="0.083"/><rect x="114.80" y="134.784" width="4.41" height="0.216"/><rect x="119.30" y="134.477" width="4.41" height="0.523"/><rect x="123.80" y="133.822" width="4.41" height="1.178"/><rect x="128.30" y="132.533" width="4.41" height="2.467"/><rect x="132.80" y="130.177" width="4.41" height="4.823"/><rect x="137.30" y="126.193" width="4.41" height="8.807"/><rect x="141.80" y="119.955" width="4.41" height="15.045"/><rect x="146.30" y="110.928" width="4.41" height="24.072"/><rect x="150.80" y="98.893" width="4.41" height="36.107"/><rect x="155.30" y="84.182" width="4.41" height="50.818"/><rect x="159.80" y="67.848" width="4.41" height="67.152"/><rect x="164.30" y="51.639" width="4.41" height="83.361"/><rect x="168.80" y="37.745" width="4.41" height="97.255"/><rect x="173.30" y="28.333" width="4.41" height="106.667"/><rect x="177.80" y="25.000" width="4.41" height="110.000"/><rect x="182.30" y="28.333" width="4.41" height="106.667"/><rect x="186.80" y="37.745" width="4.41" height="97.255"/><rect x="191.30" y="51.639" width="4.41" height="83.361"/><rect x="195.80" y="67.848" width="4.41" height="67.152"/><rect x="200.30" y="84.182" width="4.41" height="50.818"/><rect x="204.80" y="98.893" width="4.41" height="36.107"/><rect x="209.30" y="110.928" width="4.41" height="24.072"/><rect x="213.80" y="119.955" width="4.41" height="15.045"/><rect x="218.30" y="126.193" width="4.41" height="8.807"/><rect x="222.80" y="130.177" width="4.41" height="4.823"/><rect x="227.30" y="132.533" width="4.41" height="2.467"/><rect x="231.80" y="133.822" width="4.41" height="1.178"/><rect x="236.30" y="134.477" width="4.41" height="0.523"/><rect x="240.80" y="134.784" width="4.41" height="0.216"/><rect x="245.30" y="134.917" width="4.41" height="0.083"/><rect x="249.80" y="134.971" width="4.41" height="0.029"/><rect x="254.30" y="134.990" width="4.41" height="0.010"/><rect x="258.80" y="134.997" width="4.41" height="0.003"/><rect x="263.30" y="134.999" width="4.41" height="0.001"/><rect x="267.80" y="135.000" width="4.41" height="0.000"/><rect x="272.30" y="135.000" width="4.41" height="0.000"/><rect x="276.80" y="135.000" width="4.41" height="0.000"/><rect x="281.30" y="135.000" width="4.41" height="0.000"/><rect x="285.80" y="135.000" width="4.41" height="0.000"/><rect x="290.30" y="135.000" width="4.41" height="0.000"/><rect x="294.80" y="135.000" width="4.41" height="0.000"/><rect x="299.30" y="135.000" width="4.41" height="0.000"/><rect x="303.80" y="135.000" width="4.41" height="0.000"/><rect x="308.30" y="135.000" width="4.41" height="0.000"/><rect x="312.80" y="135.000" width="4.41" height="0.000"/><rect x="317.30" y="135.000" width="4.41" height="0.000"/><rect x="321.80" y="135.000" width="4.41" height="0.000"/></g>
+          <path d="M20 135H340" stroke="currentColor"/>
+          <g text-anchor="middle"><text x="36" y="158">0</text><text x="180" y="158">½</text><text x="324" y="158">1</text></g>
+        </svg>
+        <figcaption>64 flashes. About 1 batch in 10 averages exactly ½. Each chart rescales its tallest bar to fit.</figcaption>
+      </figure>
+    </section>
+    <article>
+      <h2>How wide is the bell?</h2>
+      <p>Mina calls the batch size n. She measures spread by the standard deviation, a typical distance from the average.</p>
+      <p>Her population is half 0s and half 1s. Every reading lies 0.5 from the mean of 0.5.</p>
+      <p>So the standard deviation of one reading, written sigma, is 0.5.</p>
+      <p><strong>The central limit theorem means averages of n independent draws from one population (finite standard deviation sigma&gt;0) are approximately normal (bell-shaped) for large n, centered on the population mean with spread sigma/√n.</strong></p>
+      <p>For 4 flashes, divide 0.5 by √4 = 2. The averages have spread 0.25.</p>
+      <p>For 64 flashes, divide 0.5 by √64 = 8. The spread falls to 0.0625.</p>
+      <p>Even at 4, the spread is exact. Only the bell shape is approximate.</p>
+      <p>In a bell, about 95% of averages fall within 2 standard deviations of the center.</p>
+      <p>Mina marks 0.5 ± 2 × 0.0625 on the factory chart. An average outside 0.375 to 0.625 prompts inspection.</p>
+      <p>A pollster can code yes as 1 and no as 0 to estimate uncertainty in a vote share.</p>
+      <h2>How far from half?</h2>
+      <p>In 1733 Abraham de Moivre tackled a similar puzzle. How often would 100 fair tosses give roughly 50 heads?</p>
+      <p>Exact counting meant adding huge numbers of possible sequences for each acceptable count. There are 2¹⁰⁰ sequences altogether.</p>
+      <p>De Moivre approximated those sums by areas under a bell. His trick was to measure distance from halfway in units proportional to √n.</p>
+      <p>In modern units, subtract n/2 from the heads count and divide by its standard deviation, √n/2.</p>
+      <p>For 55 heads in 100 tosses, the score is (55 − 50) ÷ 5 = 1.</p>
+      <p>For 210 in 400, it’s (210 − 200) ÷ 10 = 1. Twice the excess is equally typical.</p>
+      <p>That lets one bell serve many toss counts. Laplace later extended the method to more general sums.</p>
+      <p>For averages, subtract the population mean and divide by sigma/√n. As n grows, these scores approach a normal distribution with mean 0 and standard deviation 1.</p>
+      <p>Even a lopsided population works. Rare extremes can demand much larger batches before the bell fits well.</p>
+    </article>
   </main>
 </body>
 </html>

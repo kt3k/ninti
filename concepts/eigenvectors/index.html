@@ -3,39 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The direction that stays</title>
+  <title>Which arrows stay on their line? — Ninti</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/reading.css">
   <style>
-    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; }
-    body { background: #f4f7f2; color: #142016; font-family: "Source Sans 3", sans-serif; font-size: 19px; line-height: 1.45; }
-    .skip { position: absolute; left: 12px; top: -48px; background: #142016; color: #f4f7f2; padding: 8px 12px; }
-    .skip:focus { top: 12px; }
-    .back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; color: #142016; }
-    main { max-width: 38rem; margin: 0 auto; padding: 16px 20px 72px; }
-    h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
-    .kicker { letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
-    .opening { min-height: 100vh; }
-    p, li { margin: 0 0 12px; }
-    h1 { border-bottom: 2px solid #142016; padding-bottom: 8px; }
+    body { --ink: #182a4a; --paper: #f9f9f3; }
+    main { max-width: 61rem; }
+    .pair, .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; }
+    figure { margin: 0; border-top: 2px solid; padding-top: 1em; }
+    .rule { font-size: 1.45rem; padding: 1em; border-block: 2px solid; margin-top: 2em; }
+    .notes { font-size: 1.18rem; }
+    @media(max-width: 700px) { .pair, .notes { display: block; } figure { margin-top: 1em; } }
+    @media print { h1 { font-size: 26pt; } .notes, .rule, figcaption { font-size: 11pt; } figure svg { height: 130pt; } }
   </style>
 </head>
-<body data-medium="essay">
+<body data-medium="sheet">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
-    <p><a class="back" href="../../index.html">All explainers</a></p>
-    <div class="opening">
-      <p class="kicker">A bridge note</p>
-      <h1>The direction that stays</h1>
-      <p>A bridge mode scales 1 direction and does not turn it.</p>
-      <p>An eigenvector, which is a nonzero v with A v equals lambda v, is a direction the matrix only scales.</p>
+    <a href="../../index.html">All explainers</a>
+    <h1>Which arrows stay on their line?</h1>
+    <div class="pair">
+      <figure>
+        <svg viewBox="0 0 320 214" role="img" aria-label="An arrow from the origin to (1,1) doubles along the diagonal to (2,2).">
+          <path d="M64 198V14 M32 182H300 M136 182V14 M208 182V14 M64 110H300 M64 38H300" stroke="#a3b1bc" fill="none"/>
+          <path d="M64 182L230 16" stroke="currentColor" stroke-dasharray="3 5"/>
+          <path d="M64 182L208 38 M181 41L208 38L205 65" stroke="#006359" fill="none" stroke-width="5"/>
+          <path d="M64 182L136 110 M115 112L136 110L134 131" stroke="currentColor" fill="none" stroke-width="5"/>
+          <text x="86" y="96">(1, 1)</text><text x="220" y="50">(2, 2)</text>
+        </svg>
+        <figcaption>One pattern doubles. The map sends (1, 1) to (2, 2).</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 320 214" role="img" aria-label="A horizontal arrow at (1,0) turns up to (1,1).">
+          <path d="M64 198V14 M32 182H300 M136 182V14 M208 182V14 M64 110H300 M64 38H300" stroke="#a3b1bc" fill="none"/>
+          <path d="M64 182L136 110 M115 112L136 110L134 131" stroke="#006359" fill="none" stroke-width="5"/>
+          <path d="M64 182H136 M120 168L136 182L120 196" stroke="currentColor" fill="none" stroke-width="5"/>
+          <text x="145" y="113">(1, 1)</text><text x="145" y="188">(1, 0)</text>
+        </svg>
+        <figcaption>The same map sends (1, 0) off its line to (1, 1). No single factor works.</figcaption>
+      </figure>
     </div>
-          <p>Euler wanted principal axes of a spinning body. Cauchy wrote the characteristic equation because a generic basis turns every arrow.</p>
-      <p>For rows (3, 1) and (0, 8), det(A minus l I) equals (3 minus l) times (8 minus l).</p>
-      <p>Set that product to 0. Then l is 3 or l is 8.</p>
-      <p>A negative l flips the arrow on that same line. A quarter turn has no real eigenvector.</p>
-      <p>PageRank uses that same scaled direction.</p>
+    <p class="rule">An eigenvector is a nonzero vector (arrow) v that a linear map A only scales: Av equals λv, where lambda (λ) is the scale factor.</p>
+    <div class="notes">
+      <section>
+        <h2>Find the factors</h2>
+        <p>Read (1, 0) as 1 step right and none up.</p>
+        <p>This map adds both inputs for each output. Its matrix has rows (1, 1) and (1, 1).</p>
+        <p>Subtract λ from both diagonal entries. That’s A − λI, where I leaves every arrow unchanged.</p>
+        <p>For a 2 × 2 determinant, multiply down the main diagonal and subtract the other diagonal’s product.</p>
+        <p>Set the determinant to 0. Only then can (A − λI)v = 0 have a nonzero solution.</p>
+        <p>det(A − λI) = (1 − λ)² − 1 = λ(λ − 2) = 0.</p>
+        <p>For factor 2, solve x+y = 2x = 2y. Choose (1, 1).</p>
+        <p>For factor 0, x+y = 0. Try (1, −1). The map erases it.</p>
+      </section>
+      <section>
+        <h2>Read the line</h2>
+        <p>A factor of −2 flips the arrow and doubles its length on the same line.</p>
+        <p>A 90° rotation leaves no real eigenvector. Every nonzero arrow leaves its line.</p>
+        <p>Euler sought principal axes of rotation. Ordinary axes mix motions. Cauchy’s characteristic equation separates vibration modes.</p>
+        <p>A bridge mode predicts which parts move together.</p>
+        <p>PageRank seeks a ranking unchanged by a link update, a factor of 1.</p>
+      </section>
+    </div>
   </main>
 </body>
 </html>

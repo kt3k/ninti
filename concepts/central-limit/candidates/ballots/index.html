@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sketch a poll on paper — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { padding: 1em 0 2em; border-bottom: 2px solid; }
+    @media screen { header { min-height: 84vh; } }
+    p[data-op] { padding-bottom: 2em; border-bottom: 1px dashed; }
+    b { color: #6c351b; }
+    body { --paper: #f2f7ee; }
+  </style>
+</head>
+<body data-medium="problems">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>Sketch a poll on paper</h1>
+      <p>Write 1 for yes and 0 for no in a poll.</p>
+      <p data-op="average" data-args="1,0,0,1">Average 1, 0, 0, 1.</p>
+      <p data-op="average" data-args="1,1,1,0">Now average 1, 1, 1, 0.</p>
+    </header>
+    <p>Mark each average on a line from 0 to 1. Stack matching results from repeated polls.</p>
+    <p>A vote still takes only 2 values. Each dot now represents the yes share of an entire poll.</p>
+    <p>Try larger polls. Use n for the number of voters per poll and sigma for the spread of individual votes.</p>
+    <p><strong>The central limit theorem means averages of n independent draws from one population (finite standard deviation sigma&gt;0) are approximately normal (bell-shaped) for large n, centered on the population mean with spread sigma/√n.</strong></p>
+    <p>In a population split 50–50, every vote lies 0.5 from the mean of 0.5. So sigma = 0.5.</p>
+    <p>For 100 independent votes, divide 0.5 by √100 = 10. Mark one standard deviation either side of 0.5.</p>
+    <p>Check your marks against 0.45 and 0.55. The bell predicts about 68% of polls land within that range.</p>
+    <p>A factory can likewise check whether a sample defect rate looks surprising by coding each defect as 1.</p>
+    <p>Counting every way to get close to 50 heads in 100 fair tosses takes huge sums.</p>
+    <p>In 1733 de Moivre approximated those sums with areas under a bell. Laplace later extended the idea beyond coins.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A bridge in two voices — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { padding: 1em 0 2em; border-bottom: 2px solid; }
+    @media screen { header { min-height: 84vh; } }
+    p[data-op] { padding-bottom: 2em; border-bottom: 1px dashed; }
+    b { color: #6c351b; }
+    p { border-left: 3px solid; padding-left: .8em; } p:nth-of-type(even) { color: #175750; margin-left: 1em; }
+  </style>
+</head>
+<body data-medium="dialogue">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>A bridge in two voices</h1>
+      <p><b>Lee</b> I move the left end by 1. The map moves both ends by 1. Why?</p>
+      <p><b>Ray</b> Our bridge model mixes movements. Try moving both ends together by 1.</p>
+      <p><b>Lee</b> Now both move by 2. Same pattern, twice the size.</p>
+    </header>
+      <p>An eigenvector is a nonzero vector (arrow) v that a linear map A only scales: Av equals λv, where lambda (λ) is the scale factor.</p>
+      <p><b>Ray</b> For rows (1, 1) and (1, 1), subtract λ down the diagonal.</p>
+      <p><b>Lee</b> Multiply the diagonal entries and subtract the other pair’s product. So det(A − λI) = (1−λ)² − 1.</p>
+      <p><b>Ray</b> Set it to 0. The factors are 2 and 0. Test (1, 1) and (1, −1).</p>
+      <p><b>Lee</b> A negative factor would flip the pattern. A quarter turn leaves no real line fixed.</p>
+      <p><b>Ray</b> Euler sought principal axes for rotation. Cauchy’s characteristic equation helps separate motions that mix on ordinary axes. Bridge engineers use these modes to study resonance.</p>
+  </main>
+</body>
+</html>

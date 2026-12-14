@@ -267,3 +267,81 @@ The Designer did not open `exam/`. The round 2 story already stated how likely t
 | `knob` | Interactive | Did not understand. Stopped before the product. | Acquired |
 
 `night` wins on the word tie, 121 against 131, at the same depth. The definition sentence is unchanged: "Bayes' theorem, which is P(H given E) equals P(E given H) times P(H) divided by P(E), is how likely the cause is given the evidence."
+
+## Round 4. Analysis
+
+For evidence that can occur, the chance of a proposed cause afterwards is its share of the evidence, found by weighting its starting chance by how readily it produces that evidence and normalizing.
+
+A newcomer may have only one word, accuracy, for several fractions with different denominators. They need to distinguish a test on sick people from an inquiry about positive people. I want them to name Bayes' theorem and state the conditional formula, describe the old inverse problem, interpret both a lab flag and a junk filter, compute both routes into the evidence on unfamiliar probabilities and use the updated chance again. A high hit rate alone cannot settle the diagnosis.
+
+### Candidates
+
+Try changing the clinic population first. Holding the two test rates fixed isolates the cause of the reversal. Compare an interactive census (roster), a paper calculation (triage) and a conversation about a filter (inbox). The Fourier essay's single static assertion leaves the competing denominators invisible. The retired studio's one changing canvas would erase the first group before a comparison could be made.
+
+### Audit continuity
+
+This comparison keeps the Examiner and Auditor decisions recorded under Isolation and the subsequent definition revisions. The assessment at 3416151 predates every new design. The Designer worked from the concept, the public process and earlier public records, leaving the exam directory closed until grading. The divergence references are the live Fourier essay and the studio at f424015.
+
+### Results of round 4
+
+The first row is the previous live essay. Counts come from Chromium at 1280 × 720 via `tools/learner-capture.mjs` and `readTrace` in `tools/budget.mjs`. The first count is visible prose. The second includes only read and worked words, including controls. The Reader used the full capture and exercise work. These are simulated learners. The Grader judged meaning by hand against the existing bars.
+
+Depth is in definition, motivation, use, procedure, core order. One sequence applies to both learners unless separated by a slash (Skimmer first). Any miss decides the verdict.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence and gaps |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [night](candidates/night/index.html) | essay | 44 / 121 | Acquired | Acquired | solid, solid, solid, rich, solid | The inverse problem and two jobs are named, but I get little help distinguishing their reference groups. |
+| [triage](candidates/triage/index.html) | problems | 62 / 180 | Acquired | Acquired | solid, rich, solid, rich, rich | I can circle slips and reverse the fraction. The spam clue is mentioned without showing how its two groups differ. |
+| [inbox](candidates/inbox/index.html) | dialogue | 59 / 169 | Acquired | Acquired | solid, rich, solid, rich, rich | The receipt calculation makes false flags plausible. The doctor gets just an analogy. |
+| [roster](candidates/roster/index.html) | interactive | 64 / 297 | Acquired | Acquired | solid, rich, rich, rich, rich | I can predict how a change in prevalence moves the result and explain the two sources of flagged mail as well as the two clinic groups. |
+
+#### Grader's reconstruction
+
+I can ask for the probability of disease given a flag by multiplying the prior by the likelihood and dividing by the total chance of a flag. For positive evidence probability the denominator includes both routes, so holding the hit rate fixed leaves room for a different answer. I can use that answer as the next prior. Price's publication and the extension by Laplace address the reverse of predicting observations from a known cause.
+
+For the transfer I multiplied the prior by the likelihood, added the complement times the false-alarm rate to obtain the evidence probability, then divided the first product by this total. I checked the quotient exactly as a fraction. The procedure notes apply to each trace with a passing procedure. The fresh prompt and result stay out of this record.
+
+### Winner and what lost
+
+The two populations make different predictions with the same test. I can explain why a frequent word in junk mail can still produce mostly legitimate matches. Both jobs have a mechanism here. The shorter rivals carry the calculation but leave one job as a label or an analogy. No click was credited to the Skimmer.
+
+### Medium for round 4
+
+Interactive. The live page is [the selected candidate](candidates/roster/index.html) with relative paths adjusted.
+
+#### Rubric review
+
+- Skimmer (1280 and 390), 2/2. I can say why the same test yields two fractions.
+- Visual and interaction (1280 and 1024), 2/2. The plus and the square carry different facts. Switching groups changes both the count and the fraction.
+- Information architecture (1280), 2/2. The calculation below the changing roster identifies its own population.
+- Mobile (390), 2/2. I can toggle either way. The result sits below the grid and can require a short scroll.
+
+#### Winning Skimmer trace
+
+Initial budget 36. U is understood, I is interest. Rows follow the measured reading order.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| What does a positive test mean? | 6 | 1 | 1 | 42 | read |
+| A doctor tests 100 people. The test flags 80% with the disease and 10% without it. | 16 | 1 | 2 | 50 | read |
+| Change how common the disease is. | 6 | 1 | 1 | 56 | read |
+| Each mark represents one person. Squares have the disease. A plus means a positive test. | 15 | 1 | 1 | 53 | read |
+| 10 sick | 2 | 1 | 1 | 63 | read |
+| 50 sick | 2 | 1 | 1 | 73 | read |
+| 8 true positives + 9 false alarms = 17 positive tests. | 11 | 1 | 2 | 86 | read |
+| Of those 17, 8 have the disease. That’s about 47%. | 10 | 1 | 2 | 100 | read |
+| Which group are we counting? | 5 | 1 | 1 | 107 | read |
+| With 10 sick people, 8 of 10 sick people test positive. | 11 | 1 | 2 | 120 | read |
+| Turn the question around. Only 8 of 17 positives are sick. | 11 | 1 | 2 | 133 | read |
+| P means probability. Let H mean disease and E a positive test. Read the bar &#124; as “given”. | 18 | 1 | 1 | 127 | read |
+| Bayes' theorem is a rule for how likely H is given evidence E: P(H&#124;E) equals P(E&#124;H) × P(H) divided by P(E), when P(E) is positive. | 25 | 1 | 1 | 114 | read |
+| Multiply the prior P(H) = 10% by the likelihood P(E&#124;H) = 80%. That gives 8%. | 15 | 1 | 2 | 123 | read |
+| Add false alarms from the other 90%: P(E) = 8% + 90% × 10% = 17%. | 16 | 1 | 2 | 131 | read |
+| Divide 8% by 17%. The posterior, which is the updated chance of disease, is about 47%. | 16 | 1 | 2 | 139 | read |
+| With 50 sick people instead, the same test gives 40 true positives and just 5 false alarms. | 17 | 1 | 2 | 146 | read |
+| More disease means fewer healthy people to flag by mistake. That’s why the chance jumps from 47% to 89%. | 19 | 1 | 1 | 139 | read |
+| That posterior is a new prior for the next observation. Use test rates appropriate to this group. | 17 | 1 | 0 | 122 | read |
+| Why run the calculation backwards? | 5 | 1 | 0 | 117 | read |
+| Given a coin’s bias, you can predict heads. Can a count of heads reveal the bias? | 16 | 1 | 1 | 113 | read |
+| In 1763 Richard Price published Bayes’ work on this inverse problem. Laplace generalized the method. | 15 | 1 | 0 | 98 | read |
+| A spam filter asks how likely spam is given a word. Even a frequent spam word can appear in many more ordinary messages. | 23 | 1 | 1 | 87 | read |

@@ -23,11 +23,11 @@ Open `http://127.0.0.1:4173/`. The landing page lists every explainer from `asse
 
 | Page | Idea | Medium |
 | --- | --- | --- |
-| [When a yes is still probably no](concepts/bayes/) | A yes is the real flags out of every flag | Essay |
-| [Averages forget the shape you started with](concepts/central-limit/) | The central limit theorem | Essay |
-| [Steepness, and the area that brings you back](concepts/derivative/) | The derivative and the fundamental theorem | Essay |
-| [Arrows a transform will not turn](concepts/eigenvectors/) | Eigenvectors of a 2×2 matrix | Essay |
-| [A signal is a stack of pure tones](concepts/fourier/) | The Fourier transform | Essay |
+| [What does a positive test mean?](concepts/bayes/) | Bayes' theorem | Interactive |
+| [The factory with two readings](concepts/central-limit/) | The central limit theorem | Illustrated story |
+| [How fast at exactly 3 seconds?](concepts/derivative/) | The derivative | Interactive |
+| [Which arrows stay on their line?](concepts/eigenvectors/) | Eigenvectors of a matrix | Printable sheet |
+| [What pitch is a single click?](concepts/fourier/) | The Fourier transform | Dialogue |
 
 Every concept keeps the candidates that were measured, including the ones that lost, under `concepts/<slug>/candidates/`.
 
@@ -50,7 +50,7 @@ npm install
 npm run verify
 ```
 
-`verify` runs three things:
+`verify` runs four things:
 
 - `npm run check` — English, links, the document skeleton, the manifest, the assessment files, and a non-interactive candidate for every redesigned concept
 - `node tools/stage.mjs --check` — the same public copy GitHub Pages publishes: the landing page, the shared assets that exist, each live concept page (including a series part filed beside it), the harness docs, `.nojekyll`, and no development files. It does not require a concept to have a script

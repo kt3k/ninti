@@ -237,3 +237,84 @@ The Designer did not open `exam/`. The story already said what F(omega) is. The 
 | `scope` | Interactive | Did not understand. Stopped before the exponential. | Acquired |
 
 `once` wins, 105 words against 114. The definition sentence is unchanged: "The Fourier transform, which is the integral of f(t) times e to the -i omega t, returns F(omega), how much of each frequency the signal contains."
+
+## Round 4. Analysis
+
+For an absolutely integrable signal the Fourier transform adds the signal against a rotating complex wave over all time at each real angular frequency, giving magnitude and phase.
+
+The newcomer may know pitch but not how contributions cancel, what a complex answer records or why a list of harmonics presumes repetition. They should state the named integral, explain the heat problem on an unbounded line, use the result in sound and optics, integrate a new causal exponential and distinguish a continuous spectrum from a periodic series.
+
+### Candidates
+
+First try an exchange between a sound engineer and a musician (echo), with the two components of a single frequency drawn out. Compare an essay about heat (wire) and a series of short calculations (decay). The old Fourier essay never specifies when the pulse begins, so its integral need not converge. The retired studio's finite tone controls suggest a list of frequencies even when the signal never repeats.
+
+### Audit continuity
+
+This comparison keeps the Examiner and Auditor decisions recorded under Isolation and the subsequent definition revisions. The assessment at 3416151 predates every new design. The Designer worked from the concept, the public process and earlier public records, leaving the exam directory closed until grading. The divergence references are the live Fourier essay and the studio at f424015.
+
+### Results of round 4
+
+The first row is the previous live essay. Counts come from Chromium at 1280 × 720 via `tools/learner-capture.mjs` and `readTrace` in `tools/budget.mjs`. The first count is visible prose. The second includes only read and worked words, including controls. The Reader used the full capture and exercise work. These are simulated learners. The Grader judged meaning by hand against the existing bars.
+
+Depth is in definition, motivation, use, procedure, core order. One sequence applies to both learners unless separated by a slash (Skimmer first). Any miss decides the verdict.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence and gaps |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [once](candidates/once/index.html) | essay | 47 / 105 | Did not understand | Did not understand | solid, solid, solid, missed, solid | The pulse has no stated starting time. I cannot justify a convergent integral or recover its bounds from this page. |
+| [wire](candidates/wire/index.html) | essay | 85 / 0 | Did not understand | Acquired | missed, missed, missed, missed, missed / rich, rich, rich, rich, rich | The opening shows 85 words. I leave immediately as Skimmer. As Reader I can take the spacing to zero and work the integral. |
+| [decay](candidates/decay/index.html) | series | 48 / 118 | Did not understand | Acquired | solid, solid, rich, missed, rich / solid, solid, rich, rich, rich | The second sitting ends below the restart budget. Only the Reader sees the integration in the third. |
+| [echo](candidates/echo/index.html) | dialogue | 51 / 331 | Acquired | Acquired | rich, rich, rich, rich, rich | I can explain a single click, isolate a frequency band, and obtain a complex spectrum from the starting time and decay rate. |
+
+#### Grader's reconstruction
+
+I can test any real angular frequency by integrating a signal against a rotating complex exponential over all time. The length and angle of the sum give magnitude and phase. Repeating copies would invent additional clicks. This explains why the integral over a nonperiodic signal can replace a discrete series, both for heat on a line and for sound. A filter changes one band and a lens separates spatial detail.
+
+For transfer I used the zero part of the signal to remove negative times, added the exponents, divided the exponential by its constant exponent slope, then subtracted the lower endpoint value from the zero limit at infinity. The reciprocal was checked against the sealed answer. The procedure notes apply to each trace with a passing procedure. The fresh prompt and result stay out of this record.
+
+### Winner and what lost
+
+The exchange gets through both cancellation and the endpoint calculation in a single visit. Neither other new page reaches that operation for the Skimmer. The former essay quotes a transform pair without specifying a causal pulse.
+
+A draft of the wire essay independently picked the transfer case. It was excluded before scoring. A separate Designer without access to the grading conversation or exam rewrote that comparison with a symbolic rate. The table uses the replacement only.
+
+### Medium for round 4
+
+Dialogue. The live page is [the selected candidate](candidates/echo/index.html) with relative paths adjusted.
+
+#### Rubric review
+
+- Skimmer (1280 and 390), 2/2. I can distinguish a pulse from a train of repeated copies.
+- Visual and interaction (1280 and 1024), 2/2. The time graph and the spectrum have different horizontal labels. Phase is explained in words but not plotted.
+- Information architecture (1280), 2/2. The player asks about the peak before the engineer evaluates it. The antiderivative still requires calculus.
+- Mobile (390), 2/2. The two graphs stack in order. The integral and the worked example remain legible.
+
+#### Winning Skimmer trace
+
+Initial budget 36. U is understood, I is interest. Rows follow the measured reading order.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| What pitch is a single click? | 6 | 1 | 1 | 42 | read |
+| Player I tapped the mic once. Why does the sound display light up at so many frequencies? | 17 | 1 | 1 | 37 | read |
+| Engineer Try a signal that jumps to 1 at time 0 and fades. It never repeats. | 16 | 1 | 2 | 45 | read |
+| Time · one fading sound | 5 | 1 | 1 | 52 | read |
+| Magnitude · a continuous range of frequencies | 7 | 1 | 0 | 45 | read |
+| Player Can’t I just list the tones? | 7 | 1 | 1 | 50 | read |
+| Engineer A sound repeating every 2 seconds gives tones spaced 0.5 Hz apart. | 13 | 1 | 2 | 61 | read |
+| Repeating our signal would add extra clicks. | 7 | 1 | 1 | 66 | read |
+| Test every rotation speed ω. Multiply the signal by a turning arrow, then add over time. | 16 | 1 | 1 | 62 | read |
+| Two equal sound samples half a turn apart cancel. A full turn apart, they add. | 15 | 1 | 1 | 59 | read |
+| At time t, the arrow e−iωt has 2 coordinates: cos(ωt) and −sin(ωt). Here i² = −1. | 16 | 1 | 2 | 67 | read |
+| For an absolutely integrable signal f, the Fourier transform F(ω) is the integral ∫−∞∞ f(t)e−iωt dt, giving how much of each real angular frequency ω is present and its phase. | 30 | 1 | 1 | 49 | read |
+| The complex sum’s length gives strength. Its angle gives phase, where the cycle sits. | 14 | 1 | 1 | 47 | read |
+| Absolute integrability means finite area under the signal’s absolute value over all time. | 13 | 1 | 1 | 46 | read |
+| Player Why does the second picture peak at ½? | 9 | 1 | 1 | 49 | read |
+| Engineer Our signal is 0 before time 0, then e−2t. Add the exponents to get −(2+iω)t. | 16 | 1 | 2 | 57 | read |
+| For any decay speed a > 0, integrate e−(a+iω)t from 0 to infinity. | 13 | 1 | 2 | 68 | read |
+| Divide by the exponent’s slope −(a+iω) to get the antiderivative −e−(a+iω)t/(a+iω). | 11 | 1 | 1 | 69 | read |
+| At infinity the signal fades to 0. Subtract the starting value −1/(a+iω). | 12 | 1 | 2 | 81 | read |
+| So F(ω) = 1/(a+iω). With a = 2, the magnitude is 1/√(4+ω²), largest at ω = 0. | 17 | 1 | 2 | 88 | read |
+| Player Did this start with music? | 6 | 1 | 1 | 94 | read |
+| Engineer Fourier studied heat. His 1807 work used separate waves to describe temperature. On an infinite wire, one hot spot has no repeating interval. | 24 | 1 | 1 | 82 | read |
+| In the continuous description, each spatial frequency fades at its own rate. Add them back to predict the temperature. | 19 | 1 | 1 | 75 | read |
+| We can filter hum by reducing a narrow frequency band. In optics a lens separates spatial frequencies to reveal fine image detail. | 22 | 1 | 1 | 65 | read |

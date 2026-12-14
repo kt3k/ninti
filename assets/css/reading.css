@@ -1,0 +1,56 @@
+/* Reading defaults. Each lesson supplies its own layout and palette. */
+@font-face {
+  font-family: Source;
+  src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Source;
+  font-weight: 700;
+  src: url("../fonts/source-sans-3-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Fraunces;
+  font-weight: 700;
+  src: url("../fonts/fraunces-latin-700-normal.woff2") format("woff2");
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 1.28rem/1.48 Source, sans-serif;
+  background: var(--paper, #fcf9f1);
+  color: var(--ink, #212d32);
+}
+a { color: inherit; display: inline-flex; align-items: center; min-height: 48px; font-size: 1.05rem; text-underline-offset: .2em; }
+.skip { position: fixed; left: 1rem; top: -100px; padding: .5em; background: white; color: black; z-index: 2; }
+.skip:focus { top: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+main { max-width: 42rem; padding: 1rem 1.4rem 5rem; margin: auto; }
+h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: -.035em; margin: .45em 0; }
+h2 { font-size: 1.8rem; margin: 1.5em 0 .65em; }
+p { margin: .72em 0; text-wrap: pretty; }
+strong { color: var(--accent, #853717); }
+figure { margin: 1.4em 0; }
+svg { display: block; width: 100%; height: auto; }
+svg text { font: 16px Source, sans-serif; fill: currentColor; }
+figcaption { font-size: 1.1rem; margin-top: .6em; }
+button {
+  min-height: 48px;
+  min-width: 48px;
+  font: bold 1.12rem Source, sans-serif;
+  border: 1.5px solid;
+  border-radius: .35em;
+  padding: .5em .85em;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button[aria-pressed=true] { background: var(--accent); color: white; }
+button:focus-visible { outline-color: var(--ink, #212d32); }
+button:hover { text-decoration: underline; }
+@media print {
+  body { background: white; color: black; font-size: 12pt; }
+  main { padding: 0; }
+  a, button { display: none; }
+  figure, p { break-inside: avoid; }
+}

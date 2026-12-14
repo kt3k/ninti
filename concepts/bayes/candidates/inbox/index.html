@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why is my receipt in spam? — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { padding: 1em 0 2em; border-bottom: 2px solid; }
+    @media screen { header { min-height: 84vh; } }
+    p[data-op] { padding-bottom: 2em; border-bottom: 1px dashed; }
+    b { color: #6c351b; }
+    p { padding: .7em; background: white; } p:nth-of-type(even) { margin-left: 2em; background: #f7dfcd; }
+  </style>
+</head>
+<body data-medium="dialogue">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>Why is my receipt in spam?</h1>
+      <p><b>Sam</b> The filter catches 90% of spam. Isn’t a flagged message almost certainly junk?</p>
+      <p><b>Jo</b> Of 1,000 messages, only 20 are spam. The filter catches 18 and flags 49 receipts.</p>
+      <p><b>Sam</b> So there are 67 flags, and only 18 are spam!</p>
+    </header>
+      <p><b>Jo</b> Call spam H and a flag E. The bar means “given”.</p>
+      <p>Bayes' theorem is a rule for how likely H is given evidence E: P(H|E) equals P(E|H) × P(H) divided by P(E), when P(E) is positive.</p>
+      <p><b>Sam</b> Multiply my prior 2% by the likelihood 90%. That’s 1.8%.</p>
+      <p><b>Jo</b> Add 5% of the remaining 98% for false flags. You get 6.7%.</p>
+      <p><b>Sam</b> So 1.8 divided by 6.7 gives about 27%.</p>
+      <p><b>Jo</b> That posterior is a new prior when you check the sender. A doctor updates disease risk the same way.</p>
+      <p><b>Sam</b> Who first ran the odds backwards?</p>
+      <p><b>Jo</b> Price published Bayes’ work in 1763. Instead of predicting outcomes from a known chance, Bayes inferred the chance from outcomes. Laplace extended that approach.</p>
+  </main>
+</body>
+</html>

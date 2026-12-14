@@ -220,3 +220,81 @@ The Designer did not open `exam/`. The story already said the limit is the slope
 | `meter` | Interactive | Did not understand. Stopped before the expansion. | Acquired |
 
 `instant` wins, 125 words against 132. The definition sentence is unchanged: "The derivative, which is the limit as h goes to 0 of the rise divided by h, is the slope at that one point."
+
+## Round 4. Analysis
+
+At an interior point the derivative is the instantaneous slope if the slopes across nonzero steps approach the same finite number from both sides.
+
+The novice has a trip average but cannot yet divide a change by a vanishing time. They must name the difference quotient limit, recover the historical puzzles of motion and tangency, use the same operation on position and a surface, expand a fresh square and explain both a horizontal summit and why a single chord can mislead.
+
+### Candidates
+
+Try shrinking a time interval around one reading first (interval, interactive). Compare a pencil calculation from signed changes (logbook) and the story of a camera following a car (frames). The Fourier essay leaves its operation implicit. Here cancellation is the whole puzzle. In the retired studio one equation slot would replace the fraction before the learner could compare it with the simplified expression.
+
+### Audit continuity
+
+This comparison keeps the Examiner and Auditor decisions recorded under Isolation and the subsequent definition revisions. The assessment at 3416151 predates every new design. The Designer worked from the concept, the public process and earlier public records, leaving the exam directory closed until grading. The divergence references are the live Fourier essay and the studio at f424015.
+
+### Results of round 4
+
+The first row is the previous live essay. Counts come from Chromium at 1280 × 720 via `tools/learner-capture.mjs` and `readTrace` in `tools/budget.mjs`. The first count is visible prose. The second includes only read and worked words, including controls. The Reader used the full capture and exercise work. These are simulated learners. The Grader judged meaning by hand against the existing bars.
+
+Depth is in definition, motivation, use, procedure, core order. One sequence applies to both learners unless separated by a slash (Skimmer first). Any miss decides the verdict.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence and gaps |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [instant](candidates/instant/index.html) | essay | 43 / 125 | Acquired | Acquired | solid, rich, solid, rich, solid | I get the historical dates and a square expansion. The lens has no task beyond using a slope. |
+| [frames](candidates/frames/index.html) | story | 67 / 171 | Did not understand | Did not understand | solid, missed, solid, rich, rich | I can narrow the camera interval. I cannot date either historical development. |
+| [logbook](candidates/logbook/index.html) | problems | 63 / 162 | Did not understand | Did not understand | solid, missed, rich, rich, solid | I work a distance and an average and learn the two jobs, but the historical timing is absent. |
+| [interval](candidates/interval/index.html) | interactive | 62 / 298 | Acquired | Acquired | rich, rich, rich, rich, rich | I can approach from either side and say what fails with a zero step. I can connect the same limit to motion and a lens surface. |
+
+#### Grader's reconstruction
+
+I get the local slope by taking the two-sided finite limit of the rise divided by a nonzero step. A long interval gives an average. A smooth interior summit has a horizontal tangent because the slope cannot stay strictly positive or negative there. The trip average cannot answer Newton's question about an instant or supply the tangent in Leibniz's work. The surface angle is a second use.
+
+For transfer I multiplied out the cube, subtracted the constant position, canceled one power of the nonzero step and took the limit. The linear term of the original expansion supplied the surviving coefficient. This uses ordinary polynomial arithmetic beyond the worked square. The procedure notes apply to each trace with a passing procedure. The fresh prompt and result stay out of this record.
+
+### Winner and what lost
+
+The dated problems and two jobs survive without any clicks. The two-sided comparison and the failed zero-step calculation explain the limit. Both alternatives leave the chronology out. The old essay never shows how a slope helps a lens maker.
+
+### Medium for round 4
+
+Interactive. The live page is [the selected candidate](candidates/interval/index.html) with relative paths adjusted.
+
+#### Rubric review
+
+- Skimmer (1280 and 390), 2/2. I can predict a closer average on either side of the chosen instant.
+- Visual and interaction (1280 and 1024), 2/2. The dashed chord moves while the filled point stays fixed. Close points nearly coincide, so I rely on the numerical readout too.
+- Information architecture (1280), 2/2. The step is named before the quotient and the singular case is explained immediately afterwards.
+- Mobile (390), 2/2. Four time choices fit and I can restore the original interval.
+
+#### Winning Skimmer trace
+
+Initial budget 36. U is understood, I is interest. Rows follow the measured reading order.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| How fast at exactly 3 seconds? | 6 | 1 | 1 | 42 | read |
+| A car travels t² metres in t seconds. That’s time multiplied by itself. At 3 seconds it has covered 9 metres. | 21 | 1 | 1 | 33 | read |
+| Choose another time. What speed does the dashed line measure? | 10 | 1 | 1 | 35 | read |
+| 2 s | 2 | 1 | 1 | 45 | read |
+| 2.9 s | 2 | 1 | 1 | 55 | read |
+| 3.1 s | 2 | 1 | 1 | 65 | read |
+| 5 s | 2 | 1 | 1 | 75 | read |
+| Average speed: 16 metres divided by 2 seconds = 8 m/s. | 11 | 1 | 2 | 88 | read |
+| The solid curve records the car’s position. The filled dot stays at 3 seconds. | 14 | 1 | 2 | 98 | read |
+| Close in from both sides | 5 | 1 | 0 | 93 | read |
+| From 2 to 3 seconds, average speed is 5 m/s. From 3 to 5, it’s 8 m/s. | 17 | 1 | 2 | 100 | read |
+| Closer in, the two averages are 5.9 and 6.1 m/s. Both point to 6. | 14 | 1 | 2 | 110 | read |
+| Slope means rise divided by the time step. Write f(a) for position at time a. Take a step h forward or back. | 22 | 1 | 1 | 100 | read |
+| The derivative f′(a) is the slope at a: the limit of [f(a+h) − f(a)] divided by h as h approaches 0 from both sides, if that finite limit exists. | 29 | 1 | 1 | 83 | read |
+| For f(t) = t² at 3, subtract the starting position: (3+h)² − 9 = 6h + h². | 17 | 1 | 2 | 90 | read |
+| Divide by h while h ≠ 0. The average speed is 6 + h. | 14 | 1 | 2 | 100 | read |
+| Let h approach 0. The car’s speed at that instant is 6 m/s. | 13 | 1 | 2 | 111 | read |
+| Using h = 0 at the start would give 0/0. The limit uses only nearby times. | 16 | 1 | 2 | 119 | read |
+| What else has a slope? | 5 | 1 | 0 | 114 | read |
+| In the 1660s Newton wanted to know how fast a moving body travelled at one instant. A whole trip’s average speed hid every change along the way. | 27 | 1 | 1 | 99 | read |
+| Leibniz published his calculus in 1684 to tackle tangents, lines that match a curve’s local slope. | 16 | 1 | 0 | 83 | read |
+| A lens maker uses the tangent to find the surface angle where a ray hits. | 15 | 1 | 1 | 80 | read |
+| At a smooth hilltop, rise gives way to fall. The slope there is 0 even at maximum height. | 18 | 1 | 2 | 86 | read |

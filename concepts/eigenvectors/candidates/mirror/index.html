@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does a flip count? — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    body { --accent: #993515; }
+    figure { max-width: 27rem; margin: 1.5rem auto; }
+    button { margin: .25em 0; }
+  </style>
+</head>
+<body data-medium="interactive">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <h1>Does a flip count?</h1>
+    <p>A map reflects arrows across the horizontal axis. Pick an arrow to test.</p>
+    <div>
+      <button type="button" value="1,0">Right</button>
+      <button type="button" value="0,1">Up</button>
+      <button type="button" value="1,1">Diagonal</button>
+    </div>
+    <figure>
+      <svg viewBox="0 0 340 238" role="img" aria-label="Reflection across a horizontal mirror. The dashed arrow is the input.">
+        <path d="M0 119H340" stroke="currentColor"/>
+        <path id="after" stroke="#993515" stroke-width="7" fill="none"/>
+        <path id="before" stroke="#142635" stroke-dasharray="6 3" stroke-width="3" fill="none"/>
+      </svg>
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <p>An eigenvector is a nonzero vector (arrow) v that a linear map A only scales: Av equals λv, where lambda (λ) is the scale factor.</p>
+    <p>The map’s rows are (1, 0) and (0, −1). Subtract λ from each diagonal entry.</p>
+    <p>Multiply along the main diagonal and subtract the cross product of entries. Set det(A − λI) = (1−λ)(−1−λ) − 0 = 0.</p>
+    <p>Factor 1 keeps horizontal arrows fixed. Factor −1 reverses vertical arrows along their line.</p>
+    <p>A 90° rotation in this plane preserves no real line through the origin.</p>
+    <p>Euler studied principal axes of rotation. Cauchy used the characteristic equation to find modes when standard axes mixed motion.</p>
+    <p>Engineers find vibration patterns of a bridge that change only in scale.</p>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll("button");
+    function arrow(id, x, y) {
+      const angle = Math.atan2(-y, x);
+      const point = offset => [170+90*x-16*Math.cos(angle+offset),119-90*y-16*Math.sin(angle+offset)];
+      const tip = [170+90*x,119-90*y];
+      document.getElementById(id).setAttribute("d", `M170 119L${tip} M${point(-0.6)}L${tip}L${point(0.6)}`);
+    }
+    function reflect(button) {
+      for (const b of buttons) b.setAttribute("aria-pressed", b === button);
+      const [x,y] = button.value.split(",").map(Number);
+      arrow("before", x, y);
+      arrow("after", x, -y);
+      const result = !x ? "factor −1" : !y ? "factor 1" : "no scale factor";
+      document.querySelector("figcaption").textContent = `Dashed input (${x}, ${y}) maps to solid (${x}, ${-y}): ${result}.`;
+    }
+    for (const b of buttons) b.addEventListener("click", () => reflect(b));
+    reflect(buttons[1]);
+  </script>
+</body>
+</html>
