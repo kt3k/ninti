@@ -318,3 +318,78 @@ Initial budget 36. U is understood, I is interest. Rows follow the measured read
 | Engineer Fourier studied heat. His 1807 work used separate waves to describe temperature. On an infinite wire, one hot spot has no repeating interval. | 24 | 1 | 1 | 82 | read |
 | In the continuous description, each spatial frequency fades at its own rate. Add them back to predict the temperature. | 19 | 1 | 1 | 75 | read |
 | We can filter hum by reducing a narrow frequency band. In optics a lens separates spatial frequencies to reveal fine image detail. | 22 | 1 | 1 | 65 | read |
+
+## Round 5. Analysis
+
+### Audit and scope
+
+The Round 4 winner at `28fe57a` is the control. The earlier Examiner and Auditor decisions and the reading protocol stand. The same author designed and graded this round after seeing the exams during Round 4. This is an unblinded comparison with simulated learners. It cannot establish independent transfer. The divergence references are the current Fourier dialogue and the retired studio at `f424015`.
+
+### Candidates and learning goals
+
+For an absolutely integrable signal the Fourier transform adds its contributions against a rotating complex exponential over all time at every real angular frequency.
+
+The novice may expect a lone sound to have no frequencies, or expect two equal magnitudes to give identical results. They should state the integral, explain the problem with periodic copies on an infinite line, use it for pulses and filtering, work a new exponential integral and distinguish phase from strength.
+
+Compare a rotatable frequency probe (phasor), a heat essay (rail) and a series about time shifts (delay). The current dialogue draws strength but leaves phase invisible. A single studio canvas would make it hard to see both real and imaginary components beside the signal. Try a complex answer that can be read directly off a drawing.
+
+### Round 5 results
+
+The first row is the incumbent. Visible words count opening prose at 1280 × 720. Read words include controls and completed exercises. Depth runs in definition, motivation, use, procedure, core order. One sequence applies to both learners unless a slash separates the Skimmer from the Reader.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [echo](candidates/echo/index.html) | dialogue | 51 / 331 | Acquired | Acquired | rich, rich, rich, rich, rich | I can connect the spectrum peak to the pulse area and describe phase, although the graph only displays magnitude. |
+| [delay](candidates/delay/index.html) | series | 41 / 102 | Did not understand | Acquired | solid, solid, rich, missed, rich / solid, solid, rich, rich, rich | The second session ends with 30 words left, short of the 36 needed to return. Only the Reader integrates the pulse. |
+| [rail](candidates/rail/index.html) | essay | 54 / 81 | Did not understand | Acquired | missed, rich, solid, missed, missed / rich, rich, rich, rich, rich | The Skimmer reaches heat on a line and the closing frequency gaps but stops before the named transform. The Reader can integrate the pulse. |
+| [phasor](candidates/phasor/index.html) | interactive | 48 / 279 | Acquired | Acquired | rich, rich, rich, rich, rich | I can separate phase from magnitude at opposite frequencies, work the pulse integral and explain the periodic copies that a discrete series would add. |
+
+#### Grader's account of the winner
+
+I can integrate an absolutely integrable signal against a rotating unit wave at every real angular frequency. The complex sum has a length and an angle. Opposite frequencies can give equal lengths and different angles. The pulse has no repeating period, just as an isolated heat source on an infinite line needs no repeating copies. Individual frequencies can be damped to predict cooling or filter sound.
+
+The negative-time term vanishes. I combined the real decay exponent with the imaginary rotation, integrated the resulting exponential from its start to infinity, and subtracted the initial antiderivative from its zero limit. This gives the reciprocal of the complex decay rate. I checked the calculation against the unchanged assessment. Its prompt and result stay outside this record.
+
+### Winner and what lost
+
+Both leading pages give the heat problem, a pulse integral and two uses. The new page connects the historical problem to the spectrum by word 260, versus 290 in the dialogue. With the application detail the traces end at 279 and 331. The arrow also makes the sign of the angle testable. The series and essay lose the integral for the Skimmer.
+
+### Medium for round 5
+
+Interactive. The live capture matches [phasor](candidates/phasor/index.html) in full text and reading trace.
+
+#### Review at the three viewports
+
+- Skimmer, 2/2. I can say which part of the arrow distinguishes opposite frequencies.
+- Visual and interaction, 2/2. The angles change sign while the two equal magnitudes keep the same displayed length. The tip coordinates also work without color.
+- Information architecture, 2/2. The readout precedes its derivation. The integral still assumes elementary calculus.
+- Mobile, 2/2. The four frequency buttons can be reached together and the arrow fits below them.
+
+#### Round 5 Skimmer trace
+
+The opening budget is 36. U means understood and I means interest. These are the captured blocks in measured order, including controls before any clicks.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| What does phase tell us? | 5 | 1 | 1 | 43 | read |
+| A sound pulse starts at time 0 and fades. Test a rotation speed ω in radians per second. | 18 | 1 | 2 | 49 | read |
+| −1 | 1 | 1 | 1 | 60 | read |
+| 0 | 1 | 1 | 1 | 71 | read |
+| +1 | 1 | 1 | 1 | 82 | read |
+| +2 | 1 | 1 | 1 | 93 | read |
+| Speed 1 · Tip (0.5, -0.5) · Strength 0.71 · Phase -45° | 12 | 1 | 2 | 105 | read |
+| Arrow length measures strength. Phase is the angle from the right, positive counterclockwise. | 13 | 1 | 0 | 92 | read |
+| At speeds −1 and +1 the arrows have equal length but opposite angles. Phase tells you where in its cycle a wave sits. | 23 | 1 | 1 | 81 | read |
+| A list of tones at multiples of one frequency would repeat the sound. Our single click never repeats. | 18 | 1 | 1 | 75 | read |
+| How the arrow forms | 4 | 1 | 0 | 71 | read |
+| Multiply the signal at each time t by a rotating unit arrow e−iωt, then add over time. | 17 | 1 | 1 | 66 | read |
+| Its coordinates are cos(ωt) and −sin(ωt), with i² = −1. Opposite contributions cancel. | 13 | 1 | 0 | 53 | read |
+| For an absolutely integrable signal f, the Fourier transform F(ω) is the integral ∫−∞∞ f(t)e−iωt dt, giving how much of each real angular frequency ω is present and its phase. | 30 | 1 | 1 | 35 | read |
+| Absolute integrability means finite area under &#124;f&#124;. Each complex sum gives one arrow. | 13 | 1 | 1 | 34 | read |
+| Our signal is 0 before time 0 and e−t afterwards. Add exponents to get −(1+iω)t. | 15 | 1 | 2 | 43 | read |
+| Integrate from 0 to infinity. The antiderivative −e−(1+iω)t/(1+iω) fades to 0. | 11 | 1 | 2 | 56 | read |
+| Subtract its starting value. F(ω) = 1/(1+iω). For decay rate a > 0, replace 1 inside the denominator by a. | 20 | 1 | 1 | 48 | read |
+| At speed 1, multiply top and bottom by 1−i. The result (1−i)/2 puts the tip at (0.5, −0.5). | 18 | 1 | 2 | 54 | read |
+| Before sound, heat | 3 | 1 | 1 | 63 | read |
+| Fourier studied heat. Separate repeating waves could model periodic temperatures. One hot spot on an infinite wire needed a continuous range of frequencies. | 23 | 1 | 1 | 52 | read |
+| Predict cooling by damping each frequency separately. A sound filter likewise reduces hum by weakening a narrow frequency band. | 19 | 1 | 1 | 45 | read |

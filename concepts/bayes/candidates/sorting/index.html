@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which parcels need opening? — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { font-size: 1.55rem; padding: 1em 0 1.4em; border-bottom: 2px solid; }
+    article { padding: 1.25em 0; }
+    p[data-op] { border-bottom: 1px dashed; padding-bottom: 2em; }
+    b { color: var(--accent, #85451c); }
+    @media print { header { font-size: 13pt; } }
+    header { border-block: 6px double; margin-top: 1em; }
+  </style>
+</head>
+<body data-medium="problems">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>Which parcels need opening?</h1>
+      <p>A factory scanner flags 15 damaged parcels and 35 intact ones.</p>
+      <p data-op="share" data-args="15,35">Draw two piles. What share of the 50 flags show real damage?</p>
+      <p>The scanner caught 15 of 20 damaged parcels. How can a 75% hit rate produce so many false alarms?</p>
+    </header>
+    <article>
+      <h2>Rebuild the count</h2>
+      <p>Of 200 parcels, 20 have damage H. A flag is evidence E. Read | as “given”.</p>
+      <p>Bayes' theorem is a rule for how likely H is given evidence E: P(H|E) equals P(E|H) × P(H) divided by P(E), for P(E) &gt; 0.</p>
+      <p>Multiply prior 10% by likelihood 75% to get 7.5%. Add 35/200 for intact parcels flagged in error.</p>
+      <p>Divide 7.5% by 25%. The posterior is a 30% chance of damage. Use it as the prior for a second inspection.</p>
+      <p>A spam filter asks for spam given a flag. Starting with spam and counting flags gives the opposite conditional.</p>
+      <p>In 1763 Price published Bayes’ study of the inverse problem. Predicting outcomes from known chances was familiar. Laplace developed the reverse calculation further.</p>
+    </article>
+  </main>
+</body>
+</html>

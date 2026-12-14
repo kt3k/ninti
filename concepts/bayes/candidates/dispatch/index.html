@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What set off the alarm? — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { font-size: 1.55rem; padding: 1em 0 1.4em; border-bottom: 2px solid; }
+    article { padding: 1.25em 0; }
+    p[data-op] { border-bottom: 1px dashed; padding-bottom: 2em; }
+    b { color: var(--accent, #85451c); }
+    @media print { header { font-size: 13pt; } }
+    body { --paper: #f6f2e9; } p { padding-left: 1em; border-left: 2px solid; } p:nth-of-type(even) { margin-left: 1.5em; } header p { padding-block: .4em; }
+  </style>
+</head>
+<body data-medium="dialogue">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>What set off the alarm?</h1>
+      <p><b>Jo</b> The factory alarm detects 95% of leaks. So we almost certainly have a leak?</p>
+      <p><b>Kim</b> Look at 1,000 shifts. There were 20 leaks, 19 detected. Dust caused 49 more alarms.</p>
+      <p><b>Jo</b> Only 19 leaks in 68 alarms! I was counting leaks when I needed to count alarms.</p>
+    </header>
+    <article>
+      <p><b>Kim</b> Write H for leak, E for alarm. The bar means given.</p>
+      <p>Bayes' theorem is a rule for how likely H is given evidence E: P(H|E) equals P(E|H) × P(H) divided by P(E), for P(E) &gt; 0.</p>
+      <p><b>Jo</b> Multiply the 2% prior by the 95% likelihood. Real alarms account for 1.9% of shifts.</p>
+      <p><b>Kim</b> Add dust alarms: 1.9% + 4.9% = 6.8%.</p>
+      <p><b>Jo</b> Divide 1.9 by 6.8. That posterior is a 28% chance, roughly. That’s my prior when the next sensor reports.</p>
+      <p><b>Kim</b> Doctors also need disease given a positive test. A high detection rate alone tells them too little.</p>
+      <p><b>Jo</b> Who worked out how to reverse the question?</p>
+      <p><b>Kim</b> Predicting results from known chances came first. Price published Bayes’ inverse approach in 1763. Laplace generalized it.</p>
+    </article>
+  </main>
+</body>
+</html>

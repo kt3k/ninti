@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One hot spot, infinitely many waves — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { font-size: 1.55rem; padding: 1em 0 1.4em; border-bottom: 2px solid; }
+    article { padding: 1.25em 0; }
+    p[data-op] { border-bottom: 1px dashed; padding-bottom: 2em; }
+    b { color: var(--accent, #85451c); }
+    @media print { header { font-size: 13pt; } }
+    body { --paper: #f6f0e8; --ink: #3b2414; } header { border-top: 6px double; margin-top: 1em; }
+  </style>
+</head>
+<body data-medium="essay">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>One hot spot, infinitely many waves</h1>
+      <p>Heat a 2 cm patch of a long rail. A pattern repeating every 10 cm would invent a whole row of hot patches.</p>
+      <p>For a repeating pattern, the allowed frequencies are spaced 1 divided by the repeat length apart.</p>
+      <p>Make that length grow. What happens to the gaps?</p>
+    </header>
+    <article>
+      <h2>The gaps close</h2>
+      <p>Fourier’s heat problem on an infinite line leads to an integral over continuous frequencies. Predict the temperature by following each wave as it fades.</p>
+      <p>A one-time sound pulse poses the same problem in time. A filter can reduce hum near 60 Hz.</p>
+      <p>For an absolutely integrable signal f, the Fourier transform F(ω) is the integral ∫<sub>−∞</sub><sup>∞</sup> f(t)e<sup>−iωt</sup> dt, giving how much of each real angular frequency ω is present and its phase.</p>
+      <p>Multiply by a rotating arrow and add over all time. The complex sum records size and angle.</p>
+      <p>For the signal zero before 0 and e<sup>−2t</sup> after, add exponents to obtain e<sup>−(2+iω)t</sup>.</p>
+      <p>Integrate from 0 to infinity. The antiderivative −e<sup>−(2+iω)t</sup>/(2+iω) vanishes at infinity.</p>
+      <p>Subtract its value at 0 to get 1/(2+iω). Other positive decay rates replace 2.</p>
+    </article>
+  </main>
+</body>
+</html>

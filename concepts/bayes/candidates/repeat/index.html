@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two positives, two different chances — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    body { --paper: #fffaf1; --ink: #242336; --accent: #006657; }
+    main { max-width: 60rem; }
+    header { max-width: 48rem; margin: 1.4rem auto; font-size: 1.34rem; }
+    h1 { max-width: 17ch; font-size: clamp(2.4rem,5vw,3.7rem); }
+    figure { padding: 1rem 0; border-block: 1px solid; margin: 1.6rem 0; }
+    table { width: 100%; border-spacing: 1.1rem .65rem; text-align: center; }
+    th { font-weight: normal; }
+    tbody th { font-weight: bold; text-align: left; }
+    tbody td { width: 27%; font: bold clamp(1.5rem, 4vw, 2.4rem) Fraunces, serif; padding: .35em 0; border-radius: 8px; background: #b6ead9; }
+    tbody tr + tr td { background: #fbd4b4; }
+    figcaption { text-align: center; margin: .65rem auto; }
+    article { max-width: 38rem; margin: auto; }
+    .rule { background: #e0f5ea; padding: 1em; border-left: 4px solid var(--accent); }
+    @media(max-width: 640px) {
+      table { border-spacing: .25rem .55rem; font-size: 1rem; }
+      tbody td { width: 24%; }
+      header { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body data-medium="story">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>Two positives, two different chances</h1>
+      <p>Dr Rao tests 1,000 people. Of these, 100 have the disease.</p>
+      <p>The test flags 90% of sick people and 10% of healthy people.</p>
+      <p>She retests only the positives. Assume the same rates still hold within each group.</p>
+    </header>
+    <figure>
+      <table aria-label="People remaining after each positive result">
+        <thead>
+          <tr><td></td><th scope="col">At first</th><th scope="col">One +</th><th scope="col">Two +</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Sick</th><td>100</td><td>90</td><td>81</td></tr>
+          <tr><th scope="row">Healthy</th><td>900</td><td>90</td><td>9</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Of 180 positives, 90 are sick. Of 90 double positives, 81 are sick.</figcaption>
+    </figure>
+    <article>
+      <h2>Why did the chance change?</h2>
+      <p>The test catches 90% of sick people. But only 50% of the first positives have the disease.</p>
+      <p>Each round keeps 9 in 10 sick people and only 1 in 10 healthy people.</p>
+      <p>Write H for disease, E for a positive and P for probability. Read | as “given”.</p>
+      <p class="rule">Bayes' theorem is a rule for how likely H is given evidence E: P(H|E) equals P(E|H) × P(H) divided by P(E), for P(E) &gt; 0.</p>
+      <p>Multiply the prior P(H) = 10% by the likelihood P(E|H) = 90%. That gives 9%.</p>
+      <p>Add false positives: P(E) = 9% + 90% × 10% = 18%.</p>
+      <p>Divide 9 by 18. The posterior is a 50% chance of disease.</p>
+      <p>That becomes the next prior. Divide 50% × 90% by (50% × 90% + 50% × 10%) to get <strong>90%</strong>.</p>
+      <p>Copying the first report would add no evidence. The second test needs its own rates among first positives.</p>
+      <h2>Which way does the question run?</h2>
+      <p>A known coin bias predicts head counts. Could the counts reveal the bias?</p>
+      <p>In 1763 Richard Price published Bayes’ work on that inverse problem. Laplace generalized the method.</p>
+      <p>A spam filter likewise needs the chance of spam given a word. Counting how often spam contains that word misses ordinary mail.</p>
+    </article>
+  </main>
+</body>
+</html>

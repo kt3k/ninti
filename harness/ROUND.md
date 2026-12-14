@@ -123,3 +123,30 @@ The five frozen assessments, reading budget and selection order are unchanged. E
 These are full trace lengths. None of the winners required a length tie-break. Each design record includes the losing verdicts, the depth notes and the selected trace. The exercises in the comparison were worked using the operations in the budget module. No interactive state was required to pass. The five live captures matched the selected candidates in full text and reading trace after promotion.
 
 The Designer and Grader worked in sequence. The current exams were first opened after the draft candidates were frozen. Following grading, a separate Designer with no grading context revised the central-limit candidates and replaced a Fourier draft whose example coincided with the transfer task. The final comparison uses new captures of those pages. The live-definition unit test now identifies the named sentence and checks the mathematical content and purpose in that sentence. The previous test searched for specific phrases from the five earlier essays.
+
+## Round 5 · Can a learner make another prediction with fewer words?
+
+All five incumbents at `28fe57a` were captured again and compared with 15 new candidates. The same author designed and graded this round with knowledge of the earlier exams. The five assessments, reading budget, tests and selection order are unchanged. Treat the ratings as an unblinded simulation. A fresh blind evaluation would be needed to establish transfer independently.
+
+| Concept | Previous → selected | Opening words | Previous → selected read words | Skimmer | Reader |
+| --- | --- | ---: | ---: | --- | --- |
+| [Bayes](../concepts/bayes/DESIGN.md#round-5-analysis) | roster → repeat | 55 | 297 → 266 | Acquired | Acquired |
+| [Central limit](../concepts/central-limit/DESIGN.md#round-5-analysis) | batches → skew | 71 | 483 → 294 | Acquired | Acquired |
+| [Derivative](../concepts/derivative/DESIGN.md#round-5-analysis) | interval → summit | 50 | 298 → 281 | Acquired | Acquired |
+| [Eigenvectors](../concepts/eigenvectors/DESIGN.md#round-5-analysis) | blueprint → fold | 62 | 246 → 240 | Acquired | Acquired |
+| [Fourier](../concepts/fourier/DESIGN.md#round-5-analysis) | echo → phasor | 48 | 331 → 279 | Acquired | Acquired |
+
+Both readers passed on the incumbents as well. The top pairs tied on depth. The selected pages reached all five gates earlier, as detailed in the individual design records. The table measures entire Skimmer traces, including controls. These fell from 1,655 to 1,360 words across the five lessons. The model counts a button label but never clicks it. The count says nothing about time spent studying a graph or checking the algebra.
+
+Each proposed winner was promoted with relative paths adjusted. Capturing the five live pages again produced the same text and traces as the candidates. Separate interaction checks covered all batch sizes, both slopes at each distance, and the complex value and phase at each frequency.
+
+To reproduce the comparison, capture the following candidates from the repository root with Bash. Use `readTrace(blocks, medium)` and `diligentRead(fullBlocks)` from `tools/budget.mjs` on each entry. Judge the captured text under `LEARNER.md`.
+
+```bash
+node tools/learner-capture.mjs \
+  bayes/candidates/{roster,repeat,dispatch,sorting} \
+  central-limit/candidates/{batches,heads,precision,skew} \
+  derivative/candidates/{interval,drop,laps,summit} \
+  eigenvectors/candidates/{blueprint,partners,pairing,fold} \
+  fourier/candidates/{echo,delay,rail,phasor}
+```

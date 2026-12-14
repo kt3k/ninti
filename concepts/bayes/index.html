@@ -3,95 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What does a positive test mean? — Ninti</title>
+  <title>Two positives, two different chances — Ninti</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/reading.css">
   <style>
-    body { --paper: #f8f6ec; --ink: #182f30; --accent: #075e54; }
-    main { max-width: 65rem; }
-    header { display: grid; grid-template-columns: 1fr 23rem; align-items: center; gap: 2rem 6%; padding: 2rem 0; }
-    header p { font-size: 1.45rem; }
-    .choices { display: flex; gap: .6rem; }
-    figure { margin: 0; }
-    #people { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
-    #people span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; border: 1px solid #80968b; font: bold 1.2rem/1 Source; }
-    #people .sick { border-radius: 3px; background: #075e54; color: white; }
-    #people .false { background: #f9bd73; border-color: #99500c; }
-    .answer { grid-column: 1/-1; border-block: 2px solid; padding: 1.1rem 0; }
-    .answer p { margin: 0; }
-    #chance { font-weight: bold; color: var(--accent); }
-    article { max-width: 39rem; margin: auto; }
-    .rule { background: #dcece4; padding: 1em; font-size: 1.4rem; }
-    @media (max-width: 780px) {
-      header { display: block; padding-top: 0; }
-      header p { font-size: 1.2rem; }
-      figure { max-width: 23rem; margin: 1.5rem auto; }
+    body { --paper: #fffaf1; --ink: #242336; --accent: #006657; }
+    main { max-width: 60rem; }
+    header { max-width: 48rem; margin: 1.4rem auto; font-size: 1.34rem; }
+    h1 { max-width: 17ch; font-size: clamp(2.4rem,5vw,3.7rem); }
+    figure { padding: 1rem 0; border-block: 1px solid; margin: 1.6rem 0; }
+    table { width: 100%; border-spacing: 1.1rem .65rem; text-align: center; }
+    th { font-weight: normal; }
+    tbody th { font-weight: bold; text-align: left; }
+    tbody td { width: 27%; font: bold clamp(1.5rem, 4vw, 2.4rem) Fraunces, serif; padding: .35em 0; border-radius: 8px; background: #b6ead9; }
+    tbody tr + tr td { background: #fbd4b4; }
+    figcaption { text-align: center; margin: .65rem auto; }
+    article { max-width: 38rem; margin: auto; }
+    .rule { background: #e0f5ea; padding: 1em; border-left: 4px solid var(--accent); }
+    @media(max-width: 640px) {
+      table { border-spacing: .25rem .55rem; font-size: 1rem; }
+      tbody td { width: 24%; }
+      header { font-size: 1.2rem; }
     }
   </style>
 </head>
-<body data-medium="interactive">
+<body data-medium="story">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <a href="../../index.html">All explainers</a>
     <header>
-      <div>
-        <h1>What does a positive test mean?</h1>
-        <p>A doctor tests 100 people. The test flags 80% with the disease and 10% without it.</p>
-        <p>Change how common the disease is.</p>
-        <div class="choices">
-          <button type="button" aria-pressed="true" value="10">10 sick</button>
-          <button type="button" aria-pressed="false" value="50">50 sick</button>
-        </div>
-      </div>
-      <figure>
-        <div id="people" aria-hidden="true"></div>
-        <figcaption>Each mark represents one person. Squares have the disease. A plus means a positive test.</figcaption>
-      </figure>
-      <div class="answer" aria-live="polite" aria-atomic="true">
-        <p id="total"></p>
-        <p id="chance"></p>
-      </div>
+      <h1>Two positives, two different chances</h1>
+      <p>Dr Rao tests 1,000 people. Of these, 100 have the disease.</p>
+      <p>The test flags 90% of sick people and 10% of healthy people.</p>
+      <p>She retests only the positives. Assume the same rates still hold within each group.</p>
     </header>
+    <figure>
+      <table aria-label="People remaining after each positive result">
+        <thead>
+          <tr><td></td><th scope="col">At first</th><th scope="col">One +</th><th scope="col">Two +</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Sick</th><td>100</td><td>90</td><td>81</td></tr>
+          <tr><th scope="row">Healthy</th><td>900</td><td>90</td><td>9</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Of 180 positives, 90 are sick. Of 90 double positives, 81 are sick.</figcaption>
+    </figure>
     <article>
-      <h2>Which group are we counting?</h2>
-      <p>With 10 sick people, 8 of 10 sick people test positive.</p>
-      <p>Turn the question around. Only 8 of 17 positives are sick.</p>
-      <p>P means probability. Let H mean disease and E a positive test. Read the bar | as “given”.</p>
-      <p class="rule">Bayes' theorem is a rule for how likely H is given evidence E: P(H|E) equals P(E|H) × P(H) divided by P(E), when P(E) is positive.</p>
-      <p>Multiply the prior P(H) = 10% by the likelihood P(E|H) = 80%. That gives 8%.</p>
-      <p>Add false alarms from the other 90%: P(E) = 8% + 90% × 10% = 17%.</p>
-      <p>Divide 8% by 17%. The posterior, which is the updated chance of disease, is about 47%.</p>
-      <p>With 50 sick people instead, the same test gives 40 true positives and just 5 false alarms.</p>
-      <p>More disease means fewer healthy people to flag by mistake. That’s why the chance jumps from 47% to 89%.</p>
-      <p>That posterior is a new prior for the next observation. Use test rates appropriate to this group.</p>
-      <h2>Why run the calculation backwards?</h2>
-      <p>Given a coin’s bias, you can predict heads. Can a count of heads reveal the bias?</p>
-      <p>In 1763 Richard Price published Bayes’ work on this inverse problem. Laplace generalized the method.</p>
-      <p>A spam filter asks how likely spam is given a word. Even a frequent spam word can appear in many more ordinary messages.</p>
+      <h2>Why did the chance change?</h2>
+      <p>The test catches 90% of sick people. But only 50% of the first positives have the disease.</p>
+      <p>Each round keeps 9 in 10 sick people and only 1 in 10 healthy people.</p>
+      <p>Write H for disease, E for a positive and P for probability. Read | as “given”.</p>
+      <p class="rule">Bayes' theorem is a rule for how likely H is given evidence E: P(H|E) equals P(E|H) × P(H) divided by P(E), for P(E) &gt; 0.</p>
+      <p>Multiply the prior P(H) = 10% by the likelihood P(E|H) = 90%. That gives 9%.</p>
+      <p>Add false positives: P(E) = 9% + 90% × 10% = 18%.</p>
+      <p>Divide 9 by 18. The posterior is a 50% chance of disease.</p>
+      <p>That becomes the next prior. Divide 50% × 90% by (50% × 90% + 50% × 10%) to get <strong>90%</strong>.</p>
+      <p>Copying the first report would add no evidence. The second test needs its own rates among first positives.</p>
+      <h2>Which way does the question run?</h2>
+      <p>A known coin bias predicts head counts. Could the counts reveal the bias?</p>
+      <p>In 1763 Richard Price published Bayes’ work on that inverse problem. Laplace generalized the method.</p>
+      <p>A spam filter likewise needs the chance of spam given a word. Counting how often spam contains that word misses ordinary mail.</p>
     </article>
   </main>
-  <script>
-    const options = document.querySelectorAll("button");
-    function show(sick) {
-      const hits = sick * 0.8;
-      const alarms = (100 - sick) * 0.1;
-      const positives = hits + alarms;
-      const people = document.querySelector("#people");
-      people.replaceChildren();
-      for (let i = 0; i < 100; i++) {
-        const mark = document.createElement("span");
-        if (i < sick) mark.className = "sick";
-        else if (i < sick + alarms) mark.className = "false";
-        if (i < hits || mark.className === "false") mark.textContent = "+";
-        people.append(mark);
-      }
-      for (const button of options) button.setAttribute("aria-pressed", Number(button.value) === sick);
-      document.querySelector("#total").textContent = `${hits} true positives + ${alarms} false alarms = ${positives} positive tests.`;
-      document.querySelector("#chance").textContent =
-        `Of those ${positives}, ${hits} have the disease. That’s about ${Math.round(100 * hits / positives)}%.`;
-    }
-    for (const button of options) button.addEventListener("click", () => show(Number(button.value)));
-    show(10);
-  </script>
 </body>
 </html>

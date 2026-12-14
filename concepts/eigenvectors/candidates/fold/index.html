@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can a flip preserve a line? — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    body { --paper: #fcf9f5; --ink: #232946; --accent: #953607; }
+    main { max-width: 55rem; }
+    h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
+    .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    figure { margin: 1rem 0; border-block: 1px solid; padding: 1em 0; }
+    figcaption { text-align: center; font-weight: bold; }
+    .key { font-size: 1.42rem; padding: .9em; background: #edeaf9; }
+    article { max-width: 39rem; margin: auto; }
+    @media screen and (max-width: 650px) { .maps { display: block; } }
+    @media print {
+      h1 { font-size: 25pt; }
+      figure { padding: 0; margin: .5em 0; }
+      svg { max-height: 122pt; }
+      figcaption, .key { font-size: 12pt; }
+      h2 { font-size: 16pt; margin: .65em 0; }
+      article { max-width: none; font-size: 11pt; }
+    }
+  </style>
+</head>
+<body data-medium="sheet">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <h1>Can a flip preserve a line?</h1>
+    <p>Draw an arrow from (0, 0) to (x, y). Our map sends it to (x + 2y, 2x + y).</p>
+    <div class="maps">
+      <figure>
+        <svg viewBox="0 0 320 216" role="img" aria-label="The input (1,1) and output (3,3) point the same way from the origin.">
+          <path d="M24 174H294 M84 12V204 M60 198L242 16" fill="none" stroke="#9092a2" stroke-dasharray="4 4"/>
+          <path d="M84 174L228 30 M206 32L228 30L226 52" stroke="#b34914" fill="none" stroke-width="5"/>
+          <path d="M84 174L132 126 M116 127L132 126L131 142" fill="none" stroke="currentColor" stroke-width="5"/>
+          <circle cx="84" cy="174" r="4"/>
+          <text x="79" y="114">(1, 1)</text><text x="240" y="36">(3, 3)</text>
+        </svg>
+        <figcaption>Factor +3 · (1, 1) triples.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 320 216" role="img" aria-label="The input (1,−1) and output (−1,1) point opposite ways from the origin.">
+          <path d="M18 108H302 M160 12V204 M68 16L252 200" fill="none" stroke="#9092a2" stroke-dasharray="4 4"/>
+          <path d="M160 108L112 60 M113 77L112 60L129 61" stroke="#b34914" fill="none" stroke-width="5"/>
+          <path d="M160 108L208 156 M207 139L208 156L191 155" stroke="currentColor" fill="none" stroke-width="5"/>
+          <circle cx="160" cy="108" r="4"/>
+          <text x="49" y="56">(−1, 1)</text><text x="217" y="172">(1, −1)</text>
+        </svg>
+        <figcaption>Factor −1 · (1, −1) reverses.</figcaption>
+      </figure>
+    </div>
+    <p class="key">An eigenvector is a nonzero vector v that a linear map A only scales: Av equals λv, where λ (lambda) is the scale factor.</p>
+    <article>
+      <h2>Find every factor</h2>
+      <p>The map has matrix rows (1, 2) and (2, 1). Subtract λ from both diagonal entries to form A − λI.</p>
+      <p>For (A − λI)v = 0 to allow nonzero v, the determinant must vanish.</p>
+      <p>For a 2 × 2 matrix, multiply down the main diagonal and subtract the other product.</p>
+      <p><strong>det(A − λI) = (1 − λ)² − 4 = (λ − 3)(λ + 1) = 0.</strong></p>
+      <p>Factor 3 gives x + 2y = 3x, so y = x. Choose (1, 1).</p>
+      <p>Factor −1 gives x + 2y = −x, so y = −x. Choose (1, −1).</p>
+      <p>Both satisfy the second row. A flip preserves the line. Factor 0 would erase the arrow.</p>
+      <p>Only rotations by multiples of 180° preserve a real line through the origin in the plane.</p>
+      <h2>Why these lines?</h2>
+      <p>Euler sought principal axes of spinning bodies. Ordinary axes can mix motions. Cauchy’s characteristic equation finds directions that separate them.</p>
+      <p>A bridge mode keeps its shape at different amplitudes.</p>
+      <p>PageRank seeks a ranking unchanged by a link update, a factor of 1.</p>
+    </article>
+  </main>
+</body>
+</html>
