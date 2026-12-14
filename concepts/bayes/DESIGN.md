@@ -345,3 +345,75 @@ Initial budget 36. U is understood, I is interest. Rows follow the measured read
 | Given a coin’s bias, you can predict heads. Can a count of heads reveal the bias? | 16 | 1 | 1 | 113 | read |
 | In 1763 Richard Price published Bayes’ work on this inverse problem. Laplace generalized the method. | 15 | 1 | 0 | 98 | read |
 | A spam filter asks how likely spam is given a word. Even a frequent spam word can appear in many more ordinary messages. | 23 | 1 | 1 | 87 | read |
+
+## Round 5. Analysis
+
+### Audit and scope
+
+The Round 4 winner at `28fe57a` is the control. The earlier Examiner and Auditor decisions and the reading protocol stand. The same author designed and graded this round after seeing the exams during Round 4. This is an unblinded comparison with simulated learners. It cannot establish independent transfer. The divergence references are the current Fourier dialogue and the retired studio at `f424015`.
+
+### Candidates and learning goals
+
+For evidence with positive probability, the chance of a hypothesis after observation is the share of all routes to the observation that pass through that hypothesis.
+
+A beginner may know percentages but quietly change the group that counts as the whole. Success means stating the named quotient, explaining why prediction had to be reversed, using that distinction with tests and filters, calculating from probabilities in a new setting and predicting how the next update changes when the prior changes.
+
+Try an illustrated story about a second positive (repeat), a pencil exercise with parcel scans (sorting) and a dialogue about an alarm (dispatch). A second pass through the same population could make updating more concrete than changing clinics. The live Fourier exchange leaves phase to the prose. Here I want the changing reference group visible. The studio's single changing view would erase the first result.
+
+### Round 5 results
+
+The first row is the incumbent. Visible words count opening prose at 1280 × 720. Read words include controls and completed exercises. Depth runs in definition, motivation, use, procedure, core order. One sequence applies to both learners unless a slash separates the Skimmer from the Reader.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [roster](candidates/roster/index.html) | interactive | 64 / 297 | Acquired | Acquired | solid, rich, rich, rich, rich | I can compare two clinics at fixed test rates. I know to carry the posterior forward but have no worked retest. |
+| [sorting](candidates/sorting/index.html) | problems | 46 / 174 | Acquired | Acquired | solid, solid, rich, rich, rich | The two piles give me 15 damaged parcels among 50 flags. I can translate that into probabilities. The historical reversal has no worked-out question of its own. |
+| [dispatch](candidates/dispatch/index.html) | dialogue | 65 / 180 | Acquired | Acquired | solid, solid, rich, rich, rich | I can distinguish alarms per leak from leaks per alarm. The history names who reversed the calculation but never gives a specific historical puzzle. |
+| [repeat](candidates/repeat/index.html) | story | 55 / 266 | Acquired | Acquired | solid, rich, rich, rich, rich | The coin example gives me both the old prediction and the inverse question. I can actually perform a second update and explain why a duplicate report contributes nothing. |
+
+#### Grader's account of the winner
+
+I can find how likely a hypothesis is given evidence by dividing its joint probability with the evidence by the chance of the evidence. In the clinic both groups can produce positives, so the detection rate answers a different question. I can use the same distinction to interpret a spam flag. Price's publication of Bayes and the later extension by Laplace make sense once I ask whether heads counts can reveal an unknown bias.
+
+I computed the joint probability as prior times likelihood. I added the complement's contribution to obtain the marginal, then divided the first product by that sum and reduced the fraction. I checked the calculation against the unchanged assessment. Its prompt and result stay outside this record.
+
+### Winner and what lost
+
+The two clinic pages tie on depth. The retest reaches the history at word 244, compared with 274 for the roster. The second use appears at 266 versus 297. The retest gives a concrete second prior and states when its rates apply. The other approaches are shorter but supply less historical context.
+
+### Medium for round 5
+
+Illustrated story. The live capture matches [repeat](candidates/repeat/index.html) in full text and reading trace.
+
+#### Review at the three viewports
+
+- Skimmer, 2/2. I can identify which people enter the second test.
+- Visual and interaction, 2/2. The two rows retain the same labels as the counts shrink. I can follow the healthy row without using color.
+- Information architecture, 2/2. The table comes before the conditional notation, and the inverse problem follows the calculation.
+- Mobile, 2/2. The three counts fit across the phone. The opening is close to the wall at 77 words.
+
+#### Round 5 Skimmer trace
+
+The opening budget is 36. U means understood and I means interest. These are the captured blocks in measured order, including controls before any clicks.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Two positives, two different chances | 5 | 1 | 1 | 43 | read |
+| Dr Rao tests 1,000 people. Of these, 100 have the disease. | 11 | 1 | 2 | 56 | read |
+| The test flags 90% of sick people and 10% of healthy people. | 12 | 1 | 2 | 68 | read |
+| She retests only the positives. Assume the same rates still hold within each group. | 14 | 1 | 0 | 54 | read |
+| Of 180 positives, 90 are sick. Of 90 double positives, 81 are sick. | 13 | 1 | 2 | 65 | read |
+| Why did the chance change? | 5 | 1 | 0 | 60 | read |
+| The test catches 90% of sick people. But only 50% of the first positives have the disease. | 17 | 1 | 2 | 67 | read |
+| Each round keeps 9 in 10 sick people and only 1 in 10 healthy people. | 15 | 1 | 2 | 76 | read |
+| Write H for disease, E for a positive and P for probability. Read &#124; as “given”. | 16 | 1 | 1 | 72 | read |
+| Bayes' theorem is a rule for how likely H is given evidence E: P(H&#124;E) equals P(E&#124;H) × P(H) divided by P(E), for P(E) > 0. | 25 | 1 | 1 | 59 | read |
+| Multiply the prior P(H) = 10% by the likelihood P(E&#124;H) = 90%. That gives 9%. | 15 | 1 | 2 | 68 | read |
+| Add false positives: P(E) = 9% + 90% × 10% = 18%. | 12 | 1 | 2 | 80 | read |
+| Divide 9 by 18. The posterior is a 50% chance of disease. | 12 | 1 | 2 | 92 | read |
+| That becomes the next prior. Divide 50% × 90% by (50% × 90% + 50% × 10%) to get 90%. | 20 | 1 | 1 | 84 | read |
+| Copying the first report would add no evidence. The second test needs its own rates among first positives. | 18 | 1 | 1 | 78 | read |
+| Which way does the question run? | 6 | 1 | 0 | 72 | read |
+| A known coin bias predicts head counts. Could the counts reveal the bias? | 13 | 1 | 1 | 71 | read |
+| In 1763 Richard Price published Bayes’ work on that inverse problem. Laplace generalized the method. | 15 | 1 | 0 | 56 | read |
+| A spam filter likewise needs the chance of spam given a word. Counting how often spam contains that word misses ordinary mail. | 22 | 1 | 1 | 46 | read |

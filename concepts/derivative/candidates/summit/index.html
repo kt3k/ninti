@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is every hilltop level? — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    body { --paper: #edf4e9; --ink: #123f39; --accent: #185248; }
+    main { max-width: 60rem; }
+    header { text-align: center; }
+    h1 { margin: .28em 0; }
+    figure svg { max-height: 265px; }
+    @media (min-width: 651px) and (max-height: 650px) {
+      figure svg { max-height: 195px; }
+      header p { margin-block: .5rem; }
+    }
+    header p { max-width: 32rem; margin: 1em auto; }
+    button { margin: .18rem; }
+    .hills { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    figure { background: #fffefa; border-radius: .8rem; margin: 0; padding: .7em 1em; text-align: center; }
+    figure p { font-weight: bold; color: #93300b; margin: .3em 0; }
+    article { margin: 2rem auto; max-width: 38rem; }
+    .limit { padding: 1rem; border-block: 1px solid; font-size: 1.37rem; }
+    @media(max-width: 650px) {
+      .hills { display: block; }
+      figure { margin-bottom: 1rem; }
+      button { font-size: 1rem; padding-inline: .56em; }
+    }
+  </style>
+</head>
+<body data-medium="interactive">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>Is every hilltop level?</h1>
+      <p>Both hills rise to height 1 at x = 0. Bring the white dots closer to the top.</p>
+      <div role="group" aria-label="Distance from the summit">
+        <button type="button" value="1">1 away</button>
+        <button type="button" value=".5">0.5 away</button>
+        <button type="button" value=".1">0.1 away</button>
+      </div>
+    </header>
+    <div class="hills">
+      <figure>
+        <svg viewBox="0 0 320 226" role="img" aria-label="Smooth summit with flattening chords">
+          <path d="M10 190H310 M160 12V195" stroke="#b6c3b6" fill="none"/>
+          <path d="M20 180 Q160 -100 300 180" fill="none" stroke="currentColor" stroke-width="4"/>
+          <path class="sides" fill="none" stroke="#ae410c" stroke-width="5" stroke-dasharray="6 4"/>
+          <circle cx="160" cy="40" r="5" fill="currentColor"/>
+          <g class="points" fill="white" stroke="#9d380c" stroke-width="3"><circle r="6"/><circle r="6"/></g>
+          <g text-anchor="middle"><text x="20" y="213">−1</text><text x="160" y="213">0</text><text x="300" y="213">1</text></g>
+        </svg>
+        <figcaption>Rounded · y = 1 − x²</figcaption>
+        <p aria-live="polite"></p>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 320 226" role="img" aria-label="Sharp peak with unchanged slopes">
+          <path d="M10 190H310 M160 12V195" stroke="#b6c3b6" fill="none"/>
+          <path d="M20 180L160 40L300 180" fill="none" stroke="currentColor" stroke-width="4"/>
+          <path class="sides" fill="none" stroke="#ae410c" stroke-width="5" stroke-dasharray="6 4"/>
+          <circle cx="160" cy="40" r="5" fill="currentColor"/>
+          <g class="points" fill="white" stroke="#9d380c" stroke-width="3"><circle r="6"/><circle r="6"/></g>
+          <g text-anchor="middle"><text x="20" y="213">−1</text><text x="160" y="213">0</text><text x="300" y="213">1</text></g>
+        </svg>
+        <figcaption>Sharp · y = 1 − |x|</figcaption>
+        <p aria-live="polite"></p>
+      </figure>
+    </div>
+    <article>
+      <p>Divide rise by horizontal step. Each dashed segment gives an average slope.</p>
+      <p>At distance 0.1 on the rounded hill, the slopes are +0.1 and −0.1. Shorter steps bring both closer to 0.</p>
+      <p>On the sharp hill, |x| means distance from 0. The slopes stay +1 and −1. They never agree.</p>
+      <h2>When is there a slope?</h2>
+      <p>Write f(a) for height at position a. Take a step h to either side.</p>
+      <p class="limit">The derivative f′(a) is the slope at a, the limit of [f(a+h) − f(a)] divided by h as h approaches 0 from both sides, if that finite limit exists.</p>
+      <p>For the rounded hill at 0, subtract the starting height: (1 − h²) − 1 = −h².</p>
+      <p>Divide by h while h ≠ 0. The slope −h approaches 0 from either side.</p>
+      <p>So the smooth crest is level. The sharp crest has no derivative.</p>
+      <p>At any a, expand 1 − (a+h)² and subtract (1 − a²). Divide −2ah − h² by h.</p>
+      <p>As h approaches 0, −2a − h approaches −2a.</p>
+      <h2>Speed and tangents</h2>
+      <p>Newton sought instantaneous speed in the 1660s. A whole trip’s average speed hides changes along the way.</p>
+      <p>For a car moving forward, apply the limit to position over time to get its speed.</p>
+      <p>In 1684 Leibniz published a method for tangents. A lens maker uses the tangent’s slope to find the surface angle.</p>
+    </article>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll("button");
+    function approach(step) {
+      for (const button of buttons) button.setAttribute("aria-pressed", Number(button.value) === step);
+      document.querySelectorAll("figure").forEach((figure, i) => {
+        const slope = i === 0 ? step : 1;
+        const y = 40 + 140 * step * slope;
+        const x = 140 * step;
+        figure.querySelector(".sides").setAttribute("d", `M${160-x} ${y}L160 40L${160+x} ${y}`);
+        figure.querySelectorAll(".points circle").forEach((dot, j) => {
+          dot.setAttribute("cx", j === 0 ? 160-x : 160+x);
+          dot.setAttribute("cy", y);
+        });
+        figure.querySelector("p").textContent = `Left slope +${slope} · Right slope −${slope}`;
+      });
+    }
+    buttons.forEach(button => button.addEventListener("click", () => approach(Number(button.value))));
+    approach(0.5);
+  </script>
+</body>
+</html>

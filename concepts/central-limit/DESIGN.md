@@ -308,3 +308,79 @@ Initial budget 36. U is understood, I is interest. Rows follow the measured read
 | That lets one bell serve many toss counts. Laplace later extended the method to more general sums. | 17 | 1 | 1 | 100 | read |
 | For averages, subtract the population mean and divide by sigma/√n. As n grows, these scores approach a normal distribution with mean 0 and standard deviation 1. | 26 | 1 | 1 | 86 | read |
 | Even a lopsided population works. Rare extremes can demand much larger batches before the bell fits well. | 17 | 1 | 1 | 81 | read |
+
+## Round 5. Analysis
+
+### Audit and scope
+
+The Round 4 winner at `28fe57a` is the control. The earlier Examiner and Auditor decisions and the reading protocol stand. The same author designed and graded this round after seeing the exams during Round 4. This is an unblinded comparison with simulated learners. It cannot establish independent transfer. The divergence references are the current Fourier dialogue and the retired studio at `f424015`.
+
+### Candidates and learning goals
+
+For independent draws from one population with positive finite variance, the standardized sample mean tends in distribution to a standard normal.
+
+A novice sees one survey and needs a mental picture of the many possible survey results. I want them to state the theorem with its center and width, explain the historical cost of exact counting, budget for precision in polling and inspection, apply the square-root law to another sample size, and distinguish a skew population from its averages.
+
+Try a switchable distribution with a visibly lopsided source (skew), a conversation between two pollsters (precision) and paper arithmetic on coins (heads). The live Fourier plots use different horizontal units. Here keeping one scale makes the change in spread visible. The old studio would spread the poll and its consequences across separate stages.
+
+### Round 5 results
+
+The first row is the incumbent. Visible words count opening prose at 1280 × 720. Read words include controls and completed exercises. Depth runs in definition, motivation, use, procedure, core order. One sequence applies to both learners unless a slash separates the Skimmer from the Reader.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [batches](candidates/batches/index.html) | story | 45 / 483 | Acquired | Acquired | rich, rich, rich, rich, rich | I can connect equal standardized distances to two toss counts. The story gives useful inspection bounds and starts from a symmetric population. |
+| [precision](candidates/precision/index.html) | dialogue | 55 / 156 | Did not understand | Did not understand | rich, missed, rich, rich, rich | I can size a poll, but the Skimmer stops before de Moivre. Even the Reader never gets the historical change of units. |
+| [heads](candidates/heads/index.html) | problems | 54 / 188 | Acquired | Acquired | rich, rich, solid, rich, rich | I can build the two-toss histogram and apply the spread in a poll. The poll is the only practical application. |
+| [skew](candidates/skew/index.html) | interactive | 71 / 294 | Acquired | Acquired | rich, rich, rich, rich, rich | The skewed population stays fixed. I can halve the spread, explain the counting shortcut and apply it to inspection and polls. |
+
+#### Grader's account of the winner
+
+For many independent draws from one population with a finite positive standard deviation, the average is approximately normal around the population mean with spread sigma over root n. A single score stays binary. More combinations now give averages near the center. De Moivre centered fair coin counts and scaled by a multiple of root n to avoid enumeration. Laplace generalized the argument. I can flag an unusual defect rate and predict the price in sample size of halving poll uncertainty.
+
+For transfer I took the square root of the sample size and divided the original standard deviation by it. Squaring that quotient gives the single-draw variance divided by the number of draws. I checked the calculation against the unchanged assessment. Its prompt and result stay outside this record.
+
+### Winner and what lost
+
+Both top traces are rich. The new page brings the last historical fact within 294 words. The story needs at least 440 to reach Laplace. Its inspection example gives more detail but does not raise a depth rating. The non-symmetric input makes the difference between individual observations and their means particularly easy to see. The first measured opening had 82 words. Tightening the instructions brought it to 71 without changing the model.
+
+### Medium for round 5
+
+Interactive. The live capture matches [skew](candidates/skew/index.html) in full text and reading trace.
+
+#### Review at the three viewports
+
+- Skimmer, 2/2. I can tell that a batch average and one part have different possible values.
+- Visual and interaction, 2/2. The line stays at 0.2 while the width changes. Heights are rescaled, so only compare them within a chart.
+- Information architecture, 2/2. The caption states the batch size. The first worked comparison translates it into a spread.
+- Mobile, 2/2. The four choices fit in one row. The readout updates without a drag.
+
+#### Round 5 Skimmer trace
+
+The opening budget is 36. U means understood and I means interest. These are the captured blocks in measured order, including controls before any clicks.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1 | 1 | 1 | 1 | 47 | read |
+| 4 | 1 | 1 | 1 | 58 | read |
+| 16 | 1 | 1 | 1 | 69 | read |
+| 64 | 1 | 1 | 1 | 80 | read |
+| Where does the bell come from? | 6 | 1 | 1 | 86 | read |
+| Each factory part scores 1 for a flaw or 0 for none. Each has an independent 20% chance of a flaw. | 21 | 1 | 1 | 77 | read |
+| Choose a batch size. Which averages become common? | 8 | 1 | 1 | 81 | read |
+| 16 parts per batch · Average centered at 0.2 · Spread 0.1 | 12 | 1 | 2 | 93 | read |
+| Taller bars mean likelier averages. Each chart rescales its tallest bar. | 11 | 1 | 1 | 94 | read |
+| One part gives 0 or 1. With 64, many combinations average near 0.2. | 13 | 1 | 2 | 105 | read |
+| Single parts stay just as lopsided. The averages form the bell. | 11 | 1 | 1 | 106 | read |
+| How much narrower? | 3 | 1 | 0 | 103 | read |
+| Standard deviation measures typical distance from the mean. Here a single part has spread sigma = √(0.2 × 0.8) = 0.4. | 21 | 1 | 0 | 82 | read |
+| The central limit theorem means averages of n independent draws from one population (finite standard deviation sigma>0) are approximately normal (bell-shaped) for large n, centered on the population mean with spread sigma/√n. | 32 | 1 | 1 | 62 | read |
+| For 16 parts, divide 0.4 by √16 = 4. The spread is 0.1. | 13 | 1 | 2 | 73 | read |
+| For 64, divide by 8 instead. The spread halves to 0.05. | 11 | 1 | 2 | 86 | read |
+| This spread is exact. The bell is approximate, especially for small batches or very rare flaws. | 16 | 1 | 0 | 70 | read |
+| A factory uses the spread to spot unusual batches. A poll needs 4 times as many independent votes to halve its standard error. | 23 | 1 | 1 | 59 | read |
+| One bell for many counts | 5 | 1 | 1 | 66 | read |
+| Listing every outcome of 100 coin tosses takes 2¹⁰⁰ sequences. How often would heads land near 50? | 17 | 1 | 2 | 73 | read |
+| In 1733 de Moivre approximated fair coin counts with a bell. Subtract half the toss count and divide by half its square root. | 23 | 1 | 1 | 62 | read |
+| 55 heads in 100 gives (55 − 50)/5 = 1. So does 210 in 400: (210 − 200)/10 = 1. | 20 | 1 | 0 | 42 | read |
+| Laplace extended the method to other sums. For averages, subtract the population mean and divide by sigma/√n. These scores approach the standard normal distribution. | 24 | 1 | 1 | 30 | read |

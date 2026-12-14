@@ -297,3 +297,74 @@ Initial budget 36. U is understood, I is interest. Rows follow the measured read
 | det(A − λI) = (1 − λ)² − 1 = λ(λ − 2) = 0. | 15 | 1 | 2 | 91 | read |
 | For factor 2, solve x+y = 2x = 2y. Choose (1, 1). | 12 | 1 | 2 | 103 | read |
 | For factor 0, x+y = 0. Try (1, −1). The map erases it. | 13 | 1 | 2 | 114 | read |
+
+## Round 5. Analysis
+
+### Audit and scope
+
+The Round 4 winner at `28fe57a` is the control. The earlier Examiner and Auditor decisions and the reading protocol stand. The same author designed and graded this round after seeing the exams during Round 4. This is an unblinded comparison with simulated learners. It cannot establish independent transfer. The divergence references are the current Fourier dialogue and the retired studio at `f424015`.
+
+### Candidates and learning goals
+
+For a linear map an eigenvector is a nonzero vector sent to a scalar multiple of itself, even if the multiple is negative or zero.
+
+The novice has to distinguish an arrow from its entire line, then move from recognizing a preserved line to finding one. Success means stating the equation, explaining the search for unmixed axes, using it for vibration and ranking, finding factors and solving for an arrow, and predicting what happens under reversal or rotation.
+
+Try a printed pair of worked directions (fold), a conversation about coupled motion (partners) and a worksheet on coordinate maps (pairing). A negative solution inside the actual calculation could connect reversal to algebra. The live Fourier dialogue separates a picture from the operation. Here each root should face its own picture. The old single equation slot would displace the first solution.
+
+### Round 5 results
+
+The first row is the incumbent. Visible words count opening prose at 1280 × 720. Read words include controls and completed exercises. Depth runs in definition, motivation, use, procedure, core order. One sequence applies to both learners unless a slash separates the Skimmer from the Reader.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [blueprint](candidates/blueprint/index.html) | sheet | 58 / 246 | Acquired | Acquired | solid, rich, rich, rich, rich | I can solve for a doubled and an erased direction. The flip is described separately. |
+| [partners](candidates/partners/index.html) | dialogue | 75 / 182 | Acquired | Acquired | solid, rich, solid, rich, solid | The bridge example supplies a mechanism for a mode. The negative case is mentioned after both positive factors. |
+| [pairing](candidates/pairing/index.html) | problems | 73 / 179 | Acquired | Acquired | solid, rich, solid, rich, rich | I can recover the sign missing from a ratio of lengths. The only application is a bridge mode. |
+| [fold](candidates/fold/index.html) | sheet | 62 / 240 | Acquired | Acquired | solid, rich, rich, rich, rich | The second root gives the reversed arrow pictured at the top. I can distinguish a preserved line from a preserved orientation and name two applications. |
+
+#### Grader's account of the winner
+
+For a linear map a nonzero vector is an eigenvector when the output is a scalar multiple of it. A negative multiplier changes the orientation while preserving the line. In the plane a rotation would need to return or reverse the arrow. Euler's principal axes and Cauchy's characteristic equation address the mixing of components. A bridge mode keeps its shape and a stationary ranking has unit scale.
+
+I subtracted the unknown from the two diagonal entries and subtracted the off-diagonal product from their product. The latter cross term was zero. For each root I solved the two homogeneous equations, chose a free coordinate, and checked the resulting horizontal and oblique directions by multiplication. I checked the calculation against the unchanged assessment. Its prompt and result stay outside this record.
+
+### Winner and what lost
+
+The two sheets tie on depth. The new sheet reaches a practical application after both directions and the history by word 227. The old sheet first solves for a direction at word 233. Including the second job and both solutions gives 240 versus 246. Here reversal is one of the roots, so it can be checked by substitution. The two shorter candidates cover a single job.
+
+### Medium for round 5
+
+Printable sheet. The live capture matches [fold](candidates/fold/index.html) in full text and reading trace.
+
+#### Review at the three viewports
+
+- Skimmer, 2/2. I can explain why both arrows qualify even though one turns around.
+- Visual and interaction, 2/2. Labeled coordinates identify each tip. The two plots use the same unit length.
+- Information architecture, 2/2. I can match each root to its picture and find both equations without leaving the sheet.
+- Mobile, 2/2. The figures stack and the determinant wraps. The print version fits one A4 page.
+
+#### Round 5 Skimmer trace
+
+The opening budget is 36. U means understood and I means interest. These are the captured blocks in measured order, including controls before any clicks.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Can a flip preserve a line? | 6 | 1 | 1 | 42 | read |
+| Draw an arrow from (0, 0) to (x, y). Our map sends it to (x + 2y, 2x + y). | 20 | 1 | 1 | 34 | read |
+| Factor +3 · (1, 1) triples. | 6 | 1 | 2 | 52 | read |
+| Factor −1 · (1, −1) reverses. | 6 | 1 | 2 | 70 | read |
+| An eigenvector is a nonzero vector v that a linear map A only scales: Av equals λv, where λ (lambda) is the scale factor. | 24 | 1 | 1 | 58 | read |
+| Find every factor | 3 | 1 | 1 | 67 | read |
+| The map has matrix rows (1, 2) and (2, 1). Subtract λ from both diagonal entries to form A − λI. | 21 | 1 | 1 | 58 | read |
+| For (A − λI)v = 0 to allow nonzero v, the determinant must vanish. | 14 | 1 | 0 | 44 | read |
+| For a 2 × 2 matrix, multiply down the main diagonal and subtract the other product. | 16 | 1 | 2 | 52 | read |
+| det(A − λI) = (1 − λ)² − 4 = (λ − 3)(λ + 1) = 0. | 17 | 1 | 2 | 59 | read |
+| Factor 3 gives x + 2y = 3x, so y = x. Choose (1, 1). | 15 | 1 | 2 | 68 | read |
+| Factor −1 gives x + 2y = −x, so y = −x. Choose (1, −1). | 15 | 1 | 2 | 77 | read |
+| Both satisfy the second row. A flip preserves the line. Factor 0 would erase the arrow. | 16 | 1 | 2 | 85 | read |
+| Only rotations by multiples of 180° preserve a real line through the origin in the plane. | 16 | 1 | 2 | 93 | read |
+| Why these lines? | 3 | 1 | 0 | 90 | read |
+| Euler sought principal axes of spinning bodies. Ordinary axes can mix motions. Cauchy’s characteristic equation finds directions that separate them. | 20 | 1 | 0 | 70 | read |
+| A bridge mode keeps its shape at different amplitudes. | 9 | 1 | 1 | 73 | read |
+| PageRank seeks a ranking unchanged by a link update, a factor of 1. | 13 | 1 | 2 | 84 | read |

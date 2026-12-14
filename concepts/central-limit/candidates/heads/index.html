@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draw a coin histogram — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { font-size: 1.55rem; padding: 1em 0 1.4em; border-bottom: 2px solid; }
+    article { padding: 1.25em 0; }
+    p[data-op] { border-bottom: 1px dashed; padding-bottom: 2em; }
+    b { color: var(--accent, #85451c); }
+    @media print { header { font-size: 13pt; } }
+    header { border-top: 3px solid; margin-top: 1em; }
+  </style>
+</head>
+<body data-medium="problems">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>Draw a coin histogram</h1>
+      <p>Write 0 for tails and 1 for heads. Toss a fair coin twice.</p>
+      <p data-op="average" data-args="0,1">Average 0 and 1. Mark that spot on a line.</p>
+      <p data-op="average" data-args="1,0">Average 1 and 0. Stack this mark above the first.</p>
+    </header>
+    <article>
+      <p>Add 00 and 11. You get two marks in the middle, where no single toss can land.</p>
+      <h2>What happens with longer runs?</h2>
+      <p>For 100 tosses the list grows to 2¹⁰⁰ rows. In 1733 de Moivre found a shortcut.</p>
+      <p>Subtract half the toss count from the head count and divide by half the square root of the toss count.</p>
+      <p>He approximated these scores with a bell. Laplace extended this to other sums.</p>
+      <p>The central limit theorem means averages of n independent draws from one population (finite standard deviation sigma&gt;0) are approximately normal (bell-shaped) for large n, centered on the population mean with spread sigma/√n.</p>
+      <p>For one fair coin, sigma is 0.5. Divide by √100 to get 0.05.</p>
+      <p>A yes/no poll uses the same spread at an even split to estimate how much its yes share varies. The votes themselves never become bell-shaped.</p>
+    </article>
+  </main>
+</body>
+</html>

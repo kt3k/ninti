@@ -115,3 +115,13 @@ Five comparisons with the same exams. The choices below are local to these examp
 - **Passing to a limit.** In `derivative/interval`, two sides of the same instant yield different averages and one limiting answer. The numbers matter most just when the two dots become difficult to distinguish.
 - **Finding an invariant direction.** In `eigenvectors/blueprint`, a pair of images makes the membership test cheap. Spend the saved effort on solving for the vectors after finding the roots.
 - **Extending a discrete description.** In `fourier/echo`, a second graph provokes a specific question about its peak. Answering it requires integrating from the actual start of the pulse. A graph of strength alone cannot teach phase.
+
+## Round 5 · Predict what stays the same
+
+These observations come from a comparison by an author who had seen the exams. They are hypotheses for a later blind run. Do not copy the formats by default.
+
+- **Sequential evidence.** Follow one cohort into the next test and specify the new conditional rates. A copied result gives a useful check on whether the learner has identified fresh evidence.
+- **Sampling variation.** Keep the defect probability and the horizontal scale fixed. Change the batch size. A skewed source makes it easy to distinguish the distribution of individual readings from that of averages. Label any rescaling of bar heights.
+- **Existence of a limit.** Keep height fixed and compare two summit shapes at the same distance. Ask which slopes will still disagree after the distance shrinks.
+- **Signed scaling.** Pick a map where solving for the roots actually produces a negative factor. A second calculation based only on lengths would discard the sign.
+- **Phase.** Choose a conjugate pair of responses of a real signal. The equal lengths make the change of angle a question the learner can answer from the drawing.

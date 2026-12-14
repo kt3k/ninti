@@ -298,3 +298,80 @@ Initial budget 36. U is understood, I is interest. Rows follow the measured read
 | Leibniz published his calculus in 1684 to tackle tangents, lines that match a curve’s local slope. | 16 | 1 | 0 | 83 | read |
 | A lens maker uses the tangent to find the surface angle where a ray hits. | 15 | 1 | 1 | 80 | read |
 | At a smooth hilltop, rise gives way to fall. The slope there is 0 even at maximum height. | 18 | 1 | 2 | 86 | read |
+
+## Round 5. Analysis
+
+### Audit and scope
+
+The Round 4 winner at `28fe57a` is the control. The earlier Examiner and Auditor decisions and the reading protocol stand. The same author designed and graded this round after seeing the exams during Round 4. This is an unblinded comparison with simulated learners. It cannot establish independent transfer. The divergence references are the current Fourier dialogue and the retired studio at `f424015`.
+
+### Candidates and learning goals
+
+An instantaneous slope exists at an interior point when the slopes over nonzero steps of either sign converge to one finite value.
+
+A beginner may expect a speed at an instant to require division by zero, or mistake a high position for a high rate. They should be able to state the limit, connect the historical motion and tangent puzzles, use the idea for a moving object and a surface, simplify a new polynomial quotient and recognize where two sides disagree.
+
+Try a switch between a rounded crest and a sharp one (summit), a paper table of laps (laps) and a short essay about a falling object (drop). The comparison tests whether a counterexample earns its space. I want two approach directions visible at once, unlike the old slider, and unlike the Fourier dialogue I want the learner to see the failure as soon as they change the curve.
+
+### Round 5 results
+
+The first row is the incumbent. Visible words count opening prose at 1280 × 720. Read words include controls and completed exercises. Depth runs in definition, motivation, use, procedure, core order. One sequence applies to both learners unless a slash separates the Skimmer from the Reader.
+
+| Candidate | Medium | Visible / read | Skimmer | Reader | Depth | Evidence |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [interval](candidates/interval/index.html) | interactive | 62 / 298 | Acquired | Acquired | rich, rich, rich, rich, rich | I get both sides of one instant and a reason to avoid dividing by zero. Both sides converge. |
+| [laps](candidates/laps/index.html) | problems | 56 / 146 | Acquired | Acquired | rich, rich, solid, rich, solid | I calculate the two intervals and use the limit for speed. The crest is asserted, with no contrasting peak or second practical job. |
+| [drop](candidates/drop/index.html) | essay | 98 / 0 | Did not understand | Acquired | missed, missed, missed, missed, missed / rich, rich, rich, rich, rich | The 98-word opening loses the Skimmer. The Reader can explain an interval with zero net change and recover the instantaneous slope. |
+| [summit](candidates/summit/index.html) | interactive | 50 / 281 | Acquired | Acquired | rich, rich, rich, rich, rich | I can compare agreement with disagreement and use the same limiting operation for velocity and a lens profile. |
+
+#### Grader's account of the winner
+
+For an interior point I need one finite limit of the rise divided by the step as it shrinks from either side. A whole-interval average can miss the instant Newton wanted and the local slope of Leibniz's tangent. I can use the limit for forward speed or lens tilt. The rounded maximum flattens. At the corner the two limiting slopes disagree even though the height is maximal.
+
+For transfer I expanded the cubic product, subtracted the constant term and canceled the nonzero step before taking the limit. All remaining positive powers of the step vanish. This assumes ordinary multiplication of polynomials. I checked the calculation against the unchanged assessment. Its prompt and result stay outside this record.
+
+### Winner and what lost
+
+The two interactives reach the same depth. The final historical application completes the summit comparison at word 281, ahead of the old crest at 298. The two curves also test a boundary of the rule. The track sheet is faster but less explanatory at a crest. The essay does not get past the first view.
+
+### Medium for round 5
+
+Interactive. The live capture matches [summit](candidates/summit/index.html) in full text and reading trace.
+
+#### Review at the three viewports
+
+- Skimmer, 2/2. I can predict that a shorter step will not make a corner smooth.
+- Visual and interaction, 2/2. The markers change together. At the smallest step the numbers make the small slopes easier to judge than the line.
+- Information architecture, 2/2. I see both examples before the symbolic definition. The same navigation returns me to the other concepts.
+- Mobile, 2/2. The plots stack, so I have to scroll to compare them. Both show the same distance.
+
+#### Round 5 Skimmer trace
+
+The opening budget is 36. U means understood and I means interest. These are the captured blocks in measured order, including controls before any clicks.
+
+| Block | Words | U | I | Budget after | Action |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Is every hilltop level? | 4 | 1 | 1 | 44 | read |
+| Both hills rise to height 1 at x = 0. Bring the white dots closer to the top. | 18 | 1 | 2 | 50 | read |
+| 1 away | 2 | 1 | 1 | 60 | read |
+| 0.5 away | 2 | 1 | 1 | 70 | read |
+| 0.1 away | 2 | 1 | 1 | 80 | read |
+| Rounded · y = 1 − x² | 7 | 1 | 0 | 73 | read |
+| Sharp · y = 1 − &#124;x&#124; | 7 | 1 | 0 | 66 | read |
+| Left slope +0.5 · Right slope −0.5 | 7 | 1 | 2 | 83 | read |
+| Left slope +1 · Right slope −1 | 7 | 1 | 2 | 100 | read |
+| Divide rise by horizontal step. Each dashed segment gives an average slope. | 12 | 1 | 1 | 100 | read |
+| At distance 0.1 on the rounded hill, the slopes are +0.1 and −0.1. Shorter steps bring both closer to 0. | 20 | 1 | 0 | 80 | read |
+| On the sharp hill, &#124;x&#124; means distance from 0. The slopes stay +1 and −1. They never agree. | 18 | 1 | 2 | 86 | read |
+| When is there a slope? | 5 | 1 | 0 | 81 | read |
+| Write f(a) for height at position a. Take a step h to either side. | 14 | 1 | 0 | 67 | read |
+| The derivative f′(a) is the slope at a, the limit of [f(a+h) − f(a)] divided by h as h approaches 0 from both sides, if that finite limit exists. | 29 | 1 | 1 | 50 | read |
+| For the rounded hill at 0, subtract the starting height: (1 − h²) − 1 = −h². | 17 | 1 | 2 | 57 | read |
+| Divide by h while h ≠ 0. The slope −h approaches 0 from either side. | 15 | 1 | 2 | 66 | read |
+| So the smooth crest is level. The sharp crest has no derivative. | 12 | 1 | 0 | 54 | read |
+| At any a, expand 1 − (a+h)² and subtract (1 − a²). Divide −2ah − h² by h. | 18 | 1 | 2 | 60 | read |
+| As h approaches 0, −2a − h approaches −2a. | 9 | 1 | 2 | 75 | read |
+| Speed and tangents | 3 | 1 | 1 | 84 | read |
+| Newton sought instantaneous speed in the 1660s. A whole trip’s average speed hides changes along the way. | 17 | 1 | 2 | 91 | read |
+| For a car moving forward, apply the limit to position over time to get its speed. | 16 | 1 | 1 | 87 | read |
+| In 1684 Leibniz published a method for tangents. A lens maker uses the tangent’s slope to find the surface angle. | 20 | 1 | 1 | 79 | read |

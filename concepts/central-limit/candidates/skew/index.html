@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where does the bell come from? — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    body { --ink: #152f53; --accent: #214e89; --paper: #eff4f9; }
+    main { max-width: 68rem; }
+    .lead { display: grid; grid-template-columns: 1fr 1.15fr; gap: 5%; align-items: center; padding: 2.5rem 0; border-bottom: 2px solid; }
+    header p { font-size: 1.4rem; }
+    figure { background: white; border: 1px solid #b3c3d9; padding: 1.35rem; margin: 0; border-radius: .8rem; }
+    figure svg { max-height: 310px; }
+    .sizes { display: flex; justify-content: center; gap: .45rem; margin-bottom: 1.25rem; }
+    figcaption { text-align: center; font-weight: bold; }
+    article { max-width: 38rem; margin: 2rem auto; }
+    .law { padding: 1em; background: white; border-left: 4px solid var(--accent); }
+    @media(max-width: 770px) { .lead { display: block; padding-top: 0; } header p { font-size: 1.2rem; } figure { padding: 1rem .55rem; margin-top: 2rem; } }
+  </style>
+</head>
+<body data-medium="interactive">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <div class="lead">
+      <header>
+        <h1>Where does the bell come from?</h1>
+        <p>Each factory part scores 1 for a flaw or 0 for none. Each has an independent 20% chance of a flaw.</p>
+        <p>Choose a batch size. Which averages become common?</p>
+      </header>
+      <figure>
+        <div class="sizes" role="group" aria-label="Parts per batch">
+          <button type="button" value="1">1</button>
+          <button type="button" value="4">4</button>
+          <button type="button" value="16">16</button>
+          <button type="button" value="64">64</button>
+        </div>
+        <svg viewBox="0 0 360 244" role="img" aria-label="Exact distribution of the batch average. Taller bars represent more likely averages within a chart.">
+          <g id="bars" fill="#265c9f"></g>
+          <path d="M20 204H340" stroke="currentColor"/>
+          <path d="M84 26V204" stroke="#a13914" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="84" y="18" text-anchor="middle">mean 0.2</text>
+          <text x="20" y="227" text-anchor="middle">0</text>
+          <text x="180" y="227" text-anchor="middle">0.5</text>
+          <text x="340" y="227" text-anchor="middle">1</text>
+        </svg>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+    </div>
+    <article>
+      <p>Taller bars mean likelier averages. Each chart rescales its tallest bar.</p>
+      <p>One part gives 0 or 1. With 64, many combinations average near 0.2.</p>
+      <p>Single parts stay just as lopsided. The averages form the bell.</p>
+      <h2>How much narrower?</h2>
+      <p>Standard deviation measures typical distance from the mean. Here a single part has spread sigma = √(0.2 × 0.8) = 0.4.</p>
+      <p class="law">The central limit theorem means averages of n independent draws from one population (finite standard deviation sigma&gt;0) are approximately normal (bell-shaped) for large n, centered on the population mean with spread sigma/√n.</p>
+      <p>For 16 parts, divide 0.4 by √16 = 4. The spread is 0.1.</p>
+      <p>For 64, divide by 8 instead. The spread halves to 0.05.</p>
+      <p>This spread is exact. The bell is approximate, especially for small batches or very rare flaws.</p>
+      <p>A factory uses the spread to spot unusual batches. A poll needs 4 times as many independent votes to halve its standard error.</p>
+      <h2>One bell for many counts</h2>
+      <p>Listing every outcome of 100 coin tosses takes 2¹⁰⁰ sequences. How often would heads land near 50?</p>
+      <p>In 1733 de Moivre approximated fair coin counts with a bell. Subtract half the toss count and divide by half its square root.</p>
+      <p>55 heads in 100 gives (55 − 50)/5 = 1. So does 210 in 400: (210 − 200)/10 = 1.</p>
+      <p>Laplace extended the method to other sums. For averages, subtract the population mean and divide by sigma/√n. These scores approach the standard normal distribution.</p>
+    </article>
+  </main>
+  <script>
+    const controls = document.querySelectorAll(".sizes button");
+    const bars = document.querySelector("#bars");
+    function draw(n) {
+      const p = 0.2;
+      // Binomial masses by adjacent ratios, starting with zero defects.
+      const chance = [(1 - p) ** n];
+      for (let k = 1; k <= n; k++) {
+        chance.push(chance[k - 1] * (n - k + 1) / k * p / (1 - p));
+      }
+      const peak = Math.max(...chance);
+      const width = Math.min(22, 284 / n);
+      bars.replaceChildren();
+      chance.forEach((mass, k) => {
+        const bar = document.createElementNS(bars.namespaceURI, "rect");
+        const height = 165 * mass / peak;
+        bar.setAttribute("x", 20 + 320 * k / n - width / 2);
+        bar.setAttribute("y", 204 - height);
+        bar.setAttribute("width", width);
+        bar.setAttribute("height", height);
+        bars.append(bar);
+      });
+      for (const button of controls) button.setAttribute("aria-pressed", Number(button.value) === n);
+      const spread = Math.sqrt(p * (1 - p) / n);
+      document.querySelector("figcaption").textContent =
+        `${n} ${n === 1 ? "part" : "parts"} per batch · Average centered at 0.2 · Spread ${spread}`;
+    }
+    controls.forEach(button => button.addEventListener("click", () => draw(Number(button.value))));
+    draw(16);
+  </script>
+</body>
+</html>

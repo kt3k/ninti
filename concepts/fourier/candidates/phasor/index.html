@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does phase tell us? — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    body { --paper: #11273a; --ink: #f0f8ff; --accent: #a53a06; }
+    main { max-width: 60rem; }
+    header { max-width: 53rem; }
+    h1 { font-size: clamp(2.45rem, 5vw, 3.9rem); }
+    figure svg { max-height: 335px; }
+    @media (min-width: 701px) and (max-height: 650px) { figure svg { max-height: 230px; } }
+    header p { font-size: 1.38rem; }
+    .lab { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 2rem; border-block: 1px solid #85a0b0; padding: 1.2em 0; }
+    figure { margin: 0; }
+    .speeds { display: flex; gap: .6rem; }
+    #reading { font-size: 1.4rem; color: #ffce95; font-variant-numeric: tabular-nums; min-height: 4.5em; }
+    article { max-width: 37rem; margin: 2.5rem auto; }
+    .law { font-size: 1.4rem; background: #20435b; padding: 1em; border-left: 4px solid #9bf5d9; }
+    @media(max-width: 700px) {
+      .lab { display: block; }
+      #reading { min-height: 3em; font-size: 1.18rem; }
+      header p { font-size: 1.17rem; }
+    }
+    @media print { body { background: #11273a; color: white; print-color-adjust: exact; } }
+  </style>
+</head>
+<body data-medium="interactive">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>What does phase tell us?</h1>
+      <p>A sound pulse starts at time 0 and fades. Test a rotation speed ω in radians per second.</p>
+    </header>
+    <section class="lab">
+      <div>
+        <div class="speeds" role="group" aria-label="Angular frequency in radians per second">
+          <button type="button" value="-1">−1</button>
+          <button type="button" value="0">0</button>
+          <button type="button" value="1">+1</button>
+          <button type="button" value="2">+2</button>
+        </div>
+        <p id="reading" aria-live="polite"></p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 360 310" role="img" aria-label="Complex frequency response. The arrow starts at zero. Its length gives strength and its angle gives phase.">
+          <defs>
+            <marker id="tip" orient="auto" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5">
+              <path d="M0 0L5 2.5L0 5Z" fill="#ffbf7c"/>
+            </marker>
+          </defs>
+          <path d="M64 20V290 M18 155H338" fill="none" stroke="#a6bed0"/>
+          <path d="M184 35V275 M64 35H304V275H64" stroke="#678497" stroke-dasharray="3 5" fill="none"/>
+          <g text-anchor="middle">
+            <text x="119" y="19">imaginary</text><text x="325" y="142">real</text>
+            <text x="48" y="177">0</text><text x="45" y="40">½</text>
+            <text x="40" y="280">−½</text><text x="184" y="179">½</text><text x="304" y="179">1</text>
+          </g>
+          <path id="angle" fill="none" stroke="#9bf5d9" stroke-width="3"/>
+          <line x1="64" y1="155" id="pointer" stroke="#ffbf7c" stroke-width="4" marker-end="url(#tip)"/>
+          <circle cx="64" cy="155" r="5" fill="#ffbf7c"/>
+        </svg>
+        <figcaption>Arrow length measures strength. Phase is the angle from the right, positive counterclockwise.</figcaption>
+      </figure>
+    </section>
+    <article>
+      <p>At speeds −1 and +1 the arrows have equal length but opposite angles. Phase tells you where in its cycle a wave sits.</p>
+      <p>A list of tones at multiples of one frequency would repeat the sound. Our single click never repeats.</p>
+      <h2>How the arrow forms</h2>
+      <p>Multiply the signal at each time t by a rotating unit arrow e<sup>−iωt</sup>, then add over time.</p>
+      <p>Its coordinates are cos(ωt) and −sin(ωt), with i² = −1. Opposite contributions cancel.</p>
+      <p class="law">For an absolutely integrable signal f, the Fourier transform F(ω) is the integral ∫<sub>−∞</sub><sup>∞</sup> f(t)e<sup>−iωt</sup> dt, giving how much of each real angular frequency ω is present and its phase.</p>
+      <p>Absolute integrability means finite area under |f|. Each complex sum gives one arrow.</p>
+      <p>Our signal is 0 before time 0 and e<sup>−t</sup> afterwards. Add exponents to get −(1+iω)t.</p>
+      <p>Integrate from 0 to infinity. The antiderivative −e<sup>−(1+iω)t</sup>/(1+iω) fades to 0.</p>
+      <p>Subtract its starting value. F(ω) = 1/(1+iω). For decay rate a &gt; 0, replace 1 inside the denominator by a.</p>
+      <p>At speed 1, multiply top and bottom by 1−i. The result (1−i)/2 puts the tip at (0.5, −0.5).</p>
+      <h2>Before sound, heat</h2>
+      <p>Fourier studied heat. Separate repeating waves could model periodic temperatures. One hot spot on an infinite wire needed a continuous range of frequencies.</p>
+      <p>Predict cooling by damping each frequency separately. A sound filter likewise reduces hum by weakening a narrow frequency band.</p>
+    </article>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll(".speeds button");
+    const pointer = document.querySelector("#pointer");
+    function probe(w) {
+      for (const b of buttons) b.setAttribute("aria-pressed", Number(b.value) === w);
+      // 1 / (1 + iw) = (1 - iw) / (1 + w²)
+      const x = 1 / (1 + w*w);
+      const y = -w*x;
+      const phase = Math.atan2(y, x);
+      pointer.setAttribute("x2", 64 + 240*x);
+      pointer.setAttribute("y2", 155 - 240*y);
+      const endX = 64 + 42*Math.cos(phase);
+      const endY = 155 - 42*Math.sin(phase);
+      document.querySelector("#angle").setAttribute("d",
+        w ? `M106 155 A42 42 0 0 ${w > 0 ? 1 : 0} ${endX} ${endY}` : "");
+      document.querySelector("#reading").textContent =
+        `Speed ${w} · Tip (${x}, ${y}) · Strength ${Math.hypot(x, y).toFixed(2)} · Phase ${Math.round(phase*180/Math.PI)}°`;
+    }
+    buttons.forEach(button => button.addEventListener("click", () => probe(Number(button.value))));
+    probe(1);
+  </script>
+</body>
+</html>

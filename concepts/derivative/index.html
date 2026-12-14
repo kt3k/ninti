@@ -3,94 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How fast at exactly 3 seconds? — Ninti</title>
+  <title>Is every hilltop level? — Ninti</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/reading.css">
   <style>
-    body { --paper: #eff6fa; --ink: #142f49; --accent: #a4340b; }
-    main { max-width: 66rem; }
-    h1 { font-family: Source, sans-serif; font-size: clamp(2.65rem, 7vw, 5rem); }
-    .road { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 4%; border-block: 2px solid; padding: 1.25rem 0; }
-    .times { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5em; }
-    .times button { padding: .5em .7em; }
-    #slope { min-height: 3em; font-weight: bold; font-variant-numeric: tabular-nums; color: var(--accent); }
-    figure { margin: 0; }
-    article { max-width: 38rem; margin: auto; }
-    .limit { border-left: 4px solid var(--accent); padding: .6em 1em; background: white; }
-    @media(max-width: 760px) { .road { display: block; } }
+    body { --paper: #edf4e9; --ink: #123f39; --accent: #185248; }
+    main { max-width: 60rem; }
+    header { text-align: center; }
+    h1 { margin: .28em 0; }
+    figure svg { max-height: 265px; }
+    @media (min-width: 651px) and (max-height: 650px) {
+      figure svg { max-height: 195px; }
+      header p { margin-block: .5rem; }
+    }
+    header p { max-width: 32rem; margin: 1em auto; }
+    button { margin: .18rem; }
+    .hills { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    figure { background: #fffefa; border-radius: .8rem; margin: 0; padding: .7em 1em; text-align: center; }
+    figure p { font-weight: bold; color: #93300b; margin: .3em 0; }
+    article { margin: 2rem auto; max-width: 38rem; }
+    .limit { padding: 1rem; border-block: 1px solid; font-size: 1.37rem; }
+    @media(max-width: 650px) {
+      .hills { display: block; }
+      figure { margin-bottom: 1rem; }
+      button { font-size: 1rem; padding-inline: .56em; }
+    }
   </style>
 </head>
 <body data-medium="interactive">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <a href="../../index.html">All explainers</a>
-    <h1>How fast at exactly 3 seconds?</h1>
-    <div class="road">
-      <div>
-        <p>A car travels t² metres in t seconds. That’s time multiplied by itself. At 3 seconds it has covered 9 metres.</p>
-        <p>Choose another time. What speed does the dashed line measure?</p>
-        <div class="times">
-          <button type="button" value="2">2 s</button>
-          <button type="button" value="2.9">2.9 s</button>
-          <button type="button" value="3.1">3.1 s</button>
-          <button type="button" value="5">5 s</button>
-        </div>
-        <p id="slope" aria-live="polite"></p>
+    <header>
+      <h1>Is every hilltop level?</h1>
+      <p>Both hills rise to height 1 at x = 0. Bring the white dots closer to the top.</p>
+      <div role="group" aria-label="Distance from the summit">
+        <button type="button" value="1">1 away</button>
+        <button type="button" value=".5">0.5 away</button>
+        <button type="button" value=".1">0.1 away</button>
       </div>
+    </header>
+    <div class="hills">
       <figure>
-        <svg viewBox="0 0 360 300" role="img" aria-label="Position against time. The dashed line joins the selected point to the fixed point at three seconds.">
-          <path stroke="#b3c8d6" stroke-width="1" d="M40 35H340 M40 115H340 M40 195H340 M90 35V260 M190 35V260 M290 35V260"/>
-          <path fill="none" stroke="currentColor" d="M40 25V260H340"/>
-          <text x="5" y="19">metres</text><text x="221" y="289">seconds</text>
-          <text x="15" y="39">25</text><text x="21" y="184">9</text>
-          <text x="35" y="282">0</text><text x="185" y="282">3</text><text x="285" y="282">5</text>
-          <path d="M40 260Q173 260 306 5.2784" fill="none" stroke="currentColor" stroke-width="3"/>
-          <path d="M40 179H190V260" stroke="currentColor" stroke-dasharray="2 4" fill="none"/>
-          <line id="chord" stroke="#ac3a0b" stroke-dasharray="8 4" stroke-width="3"/>
-          <circle cx="190" cy="179" r="5" fill="currentColor"/>
-          <circle id="moving" r="5" fill="white" stroke="#ac3a0b" stroke-width="3"/>
+        <svg viewBox="0 0 320 226" role="img" aria-label="Smooth summit with flattening chords">
+          <path d="M10 190H310 M160 12V195" stroke="#b6c3b6" fill="none"/>
+          <path d="M20 180 Q160 -100 300 180" fill="none" stroke="currentColor" stroke-width="4"/>
+          <path class="sides" fill="none" stroke="#ae410c" stroke-width="5" stroke-dasharray="6 4"/>
+          <circle cx="160" cy="40" r="5" fill="currentColor"/>
+          <g class="points" fill="white" stroke="#9d380c" stroke-width="3"><circle r="6"/><circle r="6"/></g>
+          <g text-anchor="middle"><text x="20" y="213">−1</text><text x="160" y="213">0</text><text x="300" y="213">1</text></g>
         </svg>
-        <figcaption>The solid curve records the car’s position. The filled dot stays at 3 seconds.</figcaption>
+        <figcaption>Rounded · y = 1 − x²</figcaption>
+        <p aria-live="polite"></p>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 320 226" role="img" aria-label="Sharp peak with unchanged slopes">
+          <path d="M10 190H310 M160 12V195" stroke="#b6c3b6" fill="none"/>
+          <path d="M20 180L160 40L300 180" fill="none" stroke="currentColor" stroke-width="4"/>
+          <path class="sides" fill="none" stroke="#ae410c" stroke-width="5" stroke-dasharray="6 4"/>
+          <circle cx="160" cy="40" r="5" fill="currentColor"/>
+          <g class="points" fill="white" stroke="#9d380c" stroke-width="3"><circle r="6"/><circle r="6"/></g>
+          <g text-anchor="middle"><text x="20" y="213">−1</text><text x="160" y="213">0</text><text x="300" y="213">1</text></g>
+        </svg>
+        <figcaption>Sharp · y = 1 − |x|</figcaption>
+        <p aria-live="polite"></p>
       </figure>
     </div>
     <article>
-      <h2>Close in from both sides</h2>
-      <p>From 2 to 3 seconds, average speed is 5 m/s. From 3 to 5, it’s 8 m/s.</p>
-      <p>Closer in, the two averages are 5.9 and 6.1 m/s. Both point to 6.</p>
-      <p>Slope means rise divided by the time step. Write f(a) for position at time a. Take a step h forward or back.</p>
-      <p class="limit">The derivative f′(a) is the slope at a: the limit of [f(a+h) − f(a)] divided by h as h approaches 0 from both sides, if that finite limit exists.</p>
-      <p>For f(t) = t² at 3, subtract the starting position: (3+h)² − 9 = 6h + h².</p>
-      <p>Divide by h while h ≠ 0. The average speed is 6 + h.</p>
-      <p>Let h approach 0. The car’s speed at that instant is <strong>6 m/s</strong>.</p>
-      <p>Using h = 0 at the start would give 0/0. The limit uses only nearby times.</p>
-      <h2>What else has a slope?</h2>
-      <p>In the 1660s Newton wanted to know how fast a moving body travelled at one instant. A whole trip’s average speed hid every change along the way.</p>
-      <p>Leibniz published his calculus in 1684 to tackle tangents, lines that match a curve’s local slope.</p>
-      <p>A lens maker uses the tangent to find the surface angle where a ray hits.</p>
-      <p>At a smooth hilltop, rise gives way to fall. The slope there is 0 even at maximum height.</p>
+      <p>Divide rise by horizontal step. Each dashed segment gives an average slope.</p>
+      <p>At distance 0.1 on the rounded hill, the slopes are +0.1 and −0.1. Shorter steps bring both closer to 0.</p>
+      <p>On the sharp hill, |x| means distance from 0. The slopes stay +1 and −1. They never agree.</p>
+      <h2>When is there a slope?</h2>
+      <p>Write f(a) for height at position a. Take a step h to either side.</p>
+      <p class="limit">The derivative f′(a) is the slope at a, the limit of [f(a+h) − f(a)] divided by h as h approaches 0 from both sides, if that finite limit exists.</p>
+      <p>For the rounded hill at 0, subtract the starting height: (1 − h²) − 1 = −h².</p>
+      <p>Divide by h while h ≠ 0. The slope −h approaches 0 from either side.</p>
+      <p>So the smooth crest is level. The sharp crest has no derivative.</p>
+      <p>At any a, expand 1 − (a+h)² and subtract (1 − a²). Divide −2ah − h² by h.</p>
+      <p>As h approaches 0, −2a − h approaches −2a.</p>
+      <h2>Speed and tangents</h2>
+      <p>Newton sought instantaneous speed in the 1660s. A whole trip’s average speed hides changes along the way.</p>
+      <p>For a car moving forward, apply the limit to position over time to get its speed.</p>
+      <p>In 1684 Leibniz published a method for tangents. A lens maker uses the tangent’s slope to find the surface angle.</p>
     </article>
   </main>
   <script>
-    const choices = document.querySelectorAll("button");
-    function measure(t) {
-      for (const button of choices) button.setAttribute("aria-pressed", Number(button.value) === t);
-      const dot = document.querySelector("#moving");
-      dot.setAttribute("cx", 40 + 50 * t);
-      dot.setAttribute("cy", 260 - 9 * t * t);
-      // The secant through (3,9) and (t,t²) has slope 3+t and intercept -3t.
-      const line = document.querySelector("#chord");
-      const speed = 3 + t;
-      line.setAttribute("x1", 40 + 50 * 3 * t / speed);
-      line.setAttribute("y1", 260);
-      line.setAttribute("x2", 40 + 50 * (27 + 3 * t) / speed);
-      line.setAttribute("y2", 17);
-      const distance = Number(Math.abs(t*t - 9).toFixed(2));
-      const time = Number(Math.abs(t - 3).toFixed(1));
-      document.querySelector("#slope").textContent =
-        `Average speed: ${distance} metres divided by ${time} ${time === 1 ? "second" : "seconds"} = ${speed} m/s.`;
+    const buttons = document.querySelectorAll("button");
+    function approach(step) {
+      for (const button of buttons) button.setAttribute("aria-pressed", Number(button.value) === step);
+      document.querySelectorAll("figure").forEach((figure, i) => {
+        const slope = i === 0 ? step : 1;
+        const y = 40 + 140 * step * slope;
+        const x = 140 * step;
+        figure.querySelector(".sides").setAttribute("d", `M${160-x} ${y}L160 40L${160+x} ${y}`);
+        figure.querySelectorAll(".points circle").forEach((dot, j) => {
+          dot.setAttribute("cx", j === 0 ? 160-x : 160+x);
+          dot.setAttribute("cy", y);
+        });
+        figure.querySelector("p").textContent = `Left slope +${slope} · Right slope −${slope}`;
+      });
     }
-    for (const button of choices) button.addEventListener("click", () => measure(Number(button.value)));
-    measure(5);
+    buttons.forEach(button => button.addEventListener("click", () => approach(Number(button.value))));
+    approach(0.5);
   </script>
 </body>
 </html>

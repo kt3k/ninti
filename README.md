@@ -23,11 +23,11 @@ Open `http://127.0.0.1:4173/`. The landing page lists every explainer from `asse
 
 | Page | Idea | Medium |
 | --- | --- | --- |
-| [What does a positive test mean?](concepts/bayes/) | Bayes' theorem | Interactive |
-| [The factory with two readings](concepts/central-limit/) | The central limit theorem | Illustrated story |
-| [How fast at exactly 3 seconds?](concepts/derivative/) | The derivative | Interactive |
-| [Which arrows stay on their line?](concepts/eigenvectors/) | Eigenvectors of a matrix | Printable sheet |
-| [What pitch is a single click?](concepts/fourier/) | The Fourier transform | Dialogue |
+| [Two positives, two different chances](concepts/bayes/) | Bayes' theorem | Illustrated story |
+| [Where does the bell come from?](concepts/central-limit/) | The central limit theorem | Interactive |
+| [Is every hilltop level?](concepts/derivative/) | The derivative | Interactive |
+| [Can a flip preserve a line?](concepts/eigenvectors/) | Eigenvectors of a matrix | Printable sheet |
+| [What does phase tell us?](concepts/fourier/) | The Fourier transform | Interactive |
 
 Every concept keeps the candidates that were measured, including the ones that lost, under `concepts/<slug>/candidates/`.
 

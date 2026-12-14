@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read the track clock — Ninti</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/reading.css">
+  <style>
+    header { font-size: 1.55rem; padding: 1em 0 1.4em; border-bottom: 2px solid; }
+    article { padding: 1.25em 0; }
+    p[data-op] { border-bottom: 1px dashed; padding-bottom: 2em; }
+    b { color: var(--accent, #85451c); }
+    @media print { header { font-size: 13pt; } }
+    body { --paper: #f3f5f8; } header { border-top: 5px solid; margin-top: 1rem; }
+  </style>
+</head>
+<body data-medium="problems">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <a href="../../../../index.html">All explainers</a>
+    <header>
+      <h1>Read the track clock</h1>
+      <p>A car’s position is t² metres at t seconds. Mark 5 seconds on a time line.</p>
+      <p data-op="subtract" data-args="36,25">Subtract 25 from 36 for the rise from 5 to 6 seconds.</p>
+      <p data-op="subtract" data-args="25,16">Subtract 16 from 25 for the rise from 4 to 5.</p>
+    </header>
+    <article>
+      <p>The 1-second averages are 11 and 9 m/s. What speed lies between them?</p>
+      <p>The derivative f′(a) is the slope at a, the limit of [f(a+h) − f(a)] divided by h as h approaches 0 from both sides, if that finite limit exists.</p>
+      <p>At time 5, expand (5+h)² and subtract 25. Divide 10h+h² by h to get 10+h.</p>
+      <p>Let h approach 0. The car’s instantaneous speed is 10 m/s.</p>
+      <p>Newton sought instantaneous velocity in the 1660s. A whole lap gives only an average.</p>
+      <p>Leibniz tackled tangent slopes in 1684. At a smooth crest that tangent is level with slope 0.</p>
+    </article>
+  </main>
+</body>
+</html>
